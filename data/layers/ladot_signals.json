@@ -1,0 +1,45 @@
+{
+ "id": "ladot_signals",
+ "title": "Traffic signals, City of LA (LADOT)",
+ "group": "control",
+ "geom": "point",
+ "kind": "inventory",
+ "count": 5593,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:38Z",
+ "source": {
+  "name": "LADOT Signal Locations",
+  "agency": "LADOT",
+  "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
+  "license": "City of Los Angeles open data"
+ },
+ "source_fields": [
+  "ID",
+  "ST1",
+  "ST2",
+  "ST3",
+  "lat",
+  "lon",
+  "Shape"
+ ],
+ "seconds": 6,
+ "as_of": "2026-11-29",
+ "as_of_note": "agency does not publish an update date; date of download",
+ "years": {
+  "2026": 5593
+ },
+ "tiles": "data/layers/ladot_signals.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals_2229.dxf"
+ }
+}

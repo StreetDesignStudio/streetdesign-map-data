@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "release_tag": "data-repair-46457491265-1",
+  "generated_at": "2026-11-30T16:04:36.648192+00:00",
+  "scope": "all",
+  "selected_ids": [],
+  "refresh_failed_layers": [
+    "osm_control"
+  ],
+  "combined": {
+    "status": "complete_with_retained",
+    "crs": "EPSG:2229",
+    "layers": [
+      {
+        "id": "caltrans_aadt",
+        "count": 1571,
+        "source_built": "2026-11-29T17:51Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2023": 1571
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/caltrans_aadt.gpkg",
+        "source_file": {
+          "count": 1571,
+          "source_srs_id": 4326,
+          "bytes": 512000,
+          "sha256": "8a72c9c1e09581fdd3964f4e74df3051d84beea41b52f5b39a4dad718b591e00"
+        }
+      },
+      {
+        "id": "lacounty_adt",
+        "count": 2769,
+        "source_built": "2026-11-29T17:52Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2021": 55,
+          "2022": 619,
+          "2023": 555,
+          "2024": 526,
+          "2025": 685,
+          "2026": 329
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacounty_adt.gpkg",
+        "source_file": {
+          "count": 2769,
+          "source_srs_id": 4326,
+          "bytes": 913408,
+          "sha256": "c2613aa0128081f443781d09be296e9a8d68c183cb26180d0b74a1aaa688a018"
+        }
+      },
+      {
+        "id": "glendale_adt",
+        "count": 466,
+        "source_built": "2026-11-29T17:52Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2024": 466
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/glendale_adt.gpkg",
+        "source_file": {
+          "count": 466,
+          "source_srs_id": 4326,
+          "bytes": 356352,
+          "sha256": "2609cdee199faa5ba59a26111238a1bb9e4409a4d305dffc5e1f537414f9ab18"
+        }
+      },
+      {
+        "id": "lacity_adt",
+        "count": 692,
+        "source_built": "2026-11-29T18:33Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2021": 50,
+          "2022": 90,
+          "2023": 82,
+          "2024": 172,
+          "2025": 224,
+          "2026": 74
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt.gpkg",
+        "source_file": {
+          "count": 692,
+          "source_srs_id": 4326,
+          "bytes": 438272,
+          "sha256": "77f5f1e4f4f1359c1ce92dbca15fdf87d66110a788c9a63d9089f03349cc4c5e"
+        }
+      },
+      {
+        "id": "lacity_tmc",
+        "count": 432,
+        "source_built": "2026-11-29T18:33Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2021": 53,
+          "2022": 163,
+          "2023": 65,
+          "2024": 83,
+          "2025": 21,
+          "2026": 47
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc.gpkg",
+        "source_file": {
+          "count": 432,
+          "source_srs_id": 4326,
+          "bytes": 323584,
+          "sha256": "181099bb5460ea798f07eae250004e55813cd6b18e27ceb01b3ec20e16b8e814"
+        }
+      },
+      {
+        "id": "speed_surveys",
+        "count": 57,
+        "source_built": "2026-11-29T18:33Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2022": 57
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/speed_surveys.gpkg",
+        "source_file": {
+          "count": 57,
+          "source_srs_id": 4326,
+          "bytes": 139264,
+          "sha256": "2052059e50c7f5d1bdcb7b8cce9bc179ed942ab16060a9255ca075d79be28406"
+        }
+      },
+      {
+        "id": "lacity_speeds",
+        "count": 24,
+        "source_built": "2026-11-29T18:33Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2021": 5,
+          "2022": 9,
+          "2023": 10
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds.gpkg",
+        "source_file": {
+          "count": 24,
+          "source_srs_id": 4326,
+          "bytes": 122880,
+          "sha256": "3926fbb17d028d9d73d74114c16e7809a18f47c0ae4e96bbd667b5834e7c1755"
+        }
+      },
+      {
+        "id": "ladot_walkbike",
+        "count": 248,
+        "source_built": "2026-11-29T18:33Z",
+        "as_of": null,
+        "as_of_note": null,
+        "years": {
+          "2021": 93,
+          "2023": 76,
+          "2025": 79
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_walkbike.gpkg",
+        "source_file": {
+          "count": 248,
+          "source_srs_id": 4326,
+          "bytes": 159744,
+          "sha256": "b57e00be6b8845f1b54887246e3ef02a1b3f6ffa7a31c3466680087cfe3aef33"
+        }
+      },
+      {
+        "id": "osm_control",
+        "count": 122986,
+        "source_built": "2026-11-28T18:07Z",
+        "as_of": "2026-07-24",
+        "as_of_note": null,
+        "years": {
+          "2026": 122986
+        },
+        "refresh_error": "RuntimeError: Overpass did not answer",
+        "refresh_failed": "2026-11-29T18:38Z",
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control.gpkg",
+        "source_file": {
+          "count": 122986,
+          "source_srs_id": 4326,
+          "bytes": 24932352,
+          "sha256": "a9034e96e5ea73fe6e9f50cf70d12f49231ed320b6fbaef6d744f7abebed9378"
+        }
+      },
+      {
+        "id": "ladot_signals",
+        "count": 5593,
+        "source_built": "2026-11-29T18:38Z",
+        "as_of": "2026-11-29",
+        "as_of_note": "agency does not publish an update date; date of download",
+        "years": {
+          "2026": 5593
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_signals.gpkg",
+        "source_file": {
+          "count": 5593,
+          "source_srs_id": 4326,
+          "bytes": 1261568,
+          "sha256": "2eb1b3d13bb2be3fbde344e486ff677e436e44da7a919d0f874823cc336ef49d"
+        }
+      },
+      {
+        "id": "ladot_stop_yield",
+        "count": 52825,
+        "source_built": "2026-11-29T18:39Z",
+        "as_of": "2026-11-29",
+        "as_of_note": "agency does not publish an update date; date of download",
+        "years": {
+          "2026": 52825
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield.gpkg",
+        "source_file": {
+          "count": 52825,
+          "source_srs_id": 4326,
+          "bytes": 10895360,
+          "sha256": "a2edc1fed737fcc0b5317e28db7efafff5af66b19b0538ca724b468f80ee8538"
+        }
+      },
+      {
+        "id": "county_signals",
+        "count": 2259,
+        "source_built": "2026-11-29T18:39Z",
+        "as_of": "2026-11-29",
+        "as_of_note": "agency does not publish an update date; date of download",
+        "years": {
+          "2026": 2259
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals.gpkg",
+        "source_file": {
+          "count": 2259,
+          "source_srs_id": 4326,
+          "bytes": 643072,
+          "sha256": "9116daa42908bf300e95e47d239543e2aafcbb80fb19bdcd6549b1a81495ba09"
+        }
+      },
+      {
+        "id": "transit_routes",
+        "count": 856,
+        "source_built": "2026-11-29T18:39Z",
+        "as_of": "2026-11-29",
+        "as_of_note": null,
+        "years": {
+          "2026": 856
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_routes.gpkg",
+        "source_file": {
+          "count": 856,
+          "source_srs_id": 4326,
+          "bytes": 9297920,
+          "sha256": "4102cd6f0b466ea56cf6848b717cba67d22252bbc73d609421671d9c6909afab"
+        }
+      },
+      {
+        "id": "transit_stops",
+        "count": 28887,
+        "source_built": "2026-11-29T18:39Z",
+        "as_of": "2026-11-29",
+        "as_of_note": null,
+        "years": {
+          "2026": 28887
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops.gpkg",
+        "source_file": {
+          "count": 28887,
+          "source_srs_id": 4326,
+          "bytes": 10764288,
+          "sha256": "8ad5f11793a838d505c71c5ee5b5f05eac0e520ec6622d5fe96d93ab0211e0dc"
+        }
+      },
+      {
+        "id": "ladot_meters",
+        "count": 35042,
+        "source_built": "2026-11-29T18:39Z",
+        "as_of": "2026-11-29",
+        "as_of_note": null,
+        "years": {
+          "2026": 35042
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_meters.gpkg",
+        "source_file": {
+          "count": 35042,
+          "source_srs_id": 4326,
+          "bytes": 7438336,
+          "sha256": "5ab0a015c0bff8e6f08c1f9c7c3ba38405c99a3373478df02fdb5e43f55da37a"
+        }
+      },
+      {
+        "id": "smgov_meters",
+        "count": 5710,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2026",
+        "as_of_note": null,
+        "years": {
+          "2026": 5710
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/smgov_meters.gpkg",
+        "source_file": {
+          "count": 5710,
+          "source_srs_id": 4326,
+          "bytes": 1318912,
+          "sha256": "2bf77ee56042ad6f21763ec48407d8bd54300b76e8e307fc24a53ae8535bcd50"
+        }
+      },
+      {
+        "id": "pasadena_meters",
+        "count": 897,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2023-03-22",
+        "as_of_note": null,
+        "years": {
+          "2023": 897
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/pasadena_meters.gpkg",
+        "source_file": {
+          "count": 897,
+          "source_srs_id": 4326,
+          "bytes": 307200,
+          "sha256": "469103e311483a0c1ce9ba4da54a48383161034b38ba804047dfcb8b4aa9c94e"
+        }
+      },
+      {
+        "id": "pasadena_meter_districts",
+        "count": 6,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2026-10-21",
+        "as_of_note": null,
+        "years": {
+          "2026": 6
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/pasadena_meter_districts.gpkg",
+        "source_file": {
+          "count": 6,
+          "source_srs_id": 4326,
+          "bytes": 106496,
+          "sha256": "4e4fcbb26f1c838cb6c86fb90b10cea2033da3b9d83c9c0444969602dbff090e"
+        }
+      },
+      {
+        "id": "smgov_preferential",
+        "count": 1647,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2026-07-23",
+        "as_of_note": null,
+        "years": {
+          "2026": 1647
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/smgov_preferential.gpkg",
+        "source_file": {
+          "count": 1647,
+          "source_srs_id": 4326,
+          "bytes": 794624,
+          "sha256": "a8a57f5391b2595229f3e8282ed9897c95bd33b9b850e33722af66dcd7ef68e9"
+        }
+      },
+      {
+        "id": "sweeping_la",
+        "count": 871,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2026-10-19",
+        "as_of_note": null,
+        "years": {
+          "2026": 871
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/sweeping_la.gpkg",
+        "source_file": {
+          "count": 871,
+          "source_srs_id": 4326,
+          "bytes": 17309696,
+          "sha256": "c795b891c85d549662146a26842c9ba9a20eb1fa9d6a3d425df58d7d0374795b"
+        }
+      },
+      {
+        "id": "sweeping_county",
+        "count": 27871,
+        "source_built": "2026-11-29T18:40Z",
+        "as_of": "2026-11-05",
+        "as_of_note": null,
+        "years": {
+          "2026": 27871
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/sweeping_county.gpkg",
+        "source_file": {
+          "count": 27871,
+          "source_srs_id": 4326,
+          "bytes": 14417920,
+          "sha256": "4f615ad275b62774a59d95a4ee76f6c96b089a942a68f4c12f18535b1f8dc04b"
+        }
+      },
+      {
+        "id": "sweeping_longbeach",
+        "count": 336,
+        "source_built": "2026-11-29T18:41Z",
+        "as_of": "2024-11-08",
+        "as_of_note": null,
+        "years": {
+          "2024": 336
+        },
+        "status": "retained",
+        "retained_from": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/sweeping_longbeach.gpkg",
+        "source_file": {
+          "count": 336,
+          "source_srs_id": 4326,
+          "bytes": 884736,
+          "sha256": "f7c5a6189785924976cbf6d6d75f5f0f5b182d21a602c9b6c7f19a23ba0ba548"
+        }
+      }
+    ],
+    "missing_layers": [],
+    "retained_layers": [
+      "caltrans_aadt",
+      "lacounty_adt",
+      "glendale_adt",
+      "lacity_adt",
+      "lacity_tmc",
+      "speed_surveys",
+      "lacity_speeds",
+      "ladot_walkbike",
+      "osm_control",
+      "ladot_signals",
+      "ladot_stop_yield",
+      "county_signals",
+      "transit_routes",
+      "transit_stops",
+      "ladot_meters",
+      "smgov_meters",
+      "pasadena_meters",
+      "pasadena_meter_districts",
+      "smgov_preferential",
+      "sweeping_la",
+      "sweeping_county",
+      "sweeping_longbeach"
+    ],
+    "expected_nonempty_layers": 22,
+    "expected_records": 292045,
+    "url": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-repair-46457491265-1/all-layers-2229.gpkg",
+    "bytes": 101736448,
+    "sha256": "c8fcb8227bd2a66a60e1ea682c9d43f64a1520bcfcb3858ce8e2c8e1bfe95725",
+    "count": 292045,
+    "layer_count": 22,
+    "operation": "repair_from_published_exports",
+    "source_refresh_run": false,
+    "input_snapshots": {
+      "registry_sha256": "ebac0452c1e58f3cbdcda4e78ffa5fac1e030408b0944a1137a11bfba0f7e4d1",
+      "index_sha256": "a39e4e1d9a666e2ea3103ac680f915b224a4c45355f2ccd1d0de86f76291672a"
+    },
+    "note": "Reassembled from existing published individual GeoPackages. Source dates and previous refresh errors are unchanged.",
+    "matches_current_index": true
+  },
+  "refresh_status": "partial",
+  "asset_receipts": [
+    {
+      "name": "all-layers-2229.gpkg",
+      "bytes": 101736448,
+      "sha256": "c8fcb8227bd2a66a60e1ea682c9d43f64a1520bcfcb3858ce8e2c8e1bfe95725"
+    }
+  ],
+  "publish_assets": [
+    "all-layers-2229.gpkg",
+    "publication-data-repair-46457491265-1.json"
+  ],
+  "report_url": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-repair-46457491265-1/publication-data-repair-46457491265-1.json"
+}

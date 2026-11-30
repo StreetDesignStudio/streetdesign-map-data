@@ -1,0 +1,1836 @@
+{
+  "schemaVersion": 1,
+  "kind": "la-basemap-pmtiles-snapshot",
+  "snapshotDate": "2026-11-30",
+  "generatedDate": "2026-11-30",
+  "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+  "manifestPreparedAt": "2026-11-30T16:13:20.293861+00:00",
+  "publication": {
+    "status": "staged_for_publication",
+    "liveDeploymentVerified": false,
+    "repository": "drzkid96/fp-sign-inventory",
+    "snapshotDirectory": "data/basemap/2026-11-30",
+    "plannedPagesBaseUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/",
+    "atomicPublicationRequired": true,
+    "note": "Publish this metadata and all 21 canonical archives together. Planned URLs identify the intended Pages location; this manifest does not establish that the files are live. Temporary upload transport parts are outside this snapshot."
+  },
+  "scope": {
+    "collectionRole": "historical_and_reference_geometry",
+    "signs": "deferred by the current user scope; historical sign audits and existing producer records remain preserved",
+    "completeCountywideDetailedInventory": false
+  },
+  "aggregate": {
+    "themeCount": 19,
+    "sourceLayerCount": 20,
+    "archiveCount": 21,
+    "totalTileBytes": 297361420,
+    "sourceRecordsAcrossDisplayLayers": 1391830,
+    "largestArchiveBytes": 62000885,
+    "allArchivesBelow100MiB": true,
+    "allArchivesBelow65MB": true
+  },
+  "inputs": [
+    {
+      "id": "prefit_gis_master",
+      "filename": "LA_COUNTY_AVAILABLE_BASEMAP_EPSG2229_2026-11-30.gpkg",
+      "bytes": 2555060224,
+      "sha256": "22125f9fbac152e19db97978baf1c36b39e1400e85a0e4e7dc992d9d98217e9e",
+      "crs": "EPSG:2229",
+      "units": "US survey feet",
+      "role": "Preserved 35-layer GIS master. Its joined curb and back-sidewalk lines precede CAD curve fitting and are not the input used for those two web layers."
+    },
+    {
+      "id": "cad_matched_curb_shp",
+      "filename": "la_curb_faces_shp_epsg2229_2026-11-30.zip",
+      "member": "shapefile/curb_face.shp",
+      "bytes": 61261933,
+      "sha256": "08943edc06884d50e98320bf01984128b69c90a91c3d8b63ec3a6f978478800d",
+      "crs": "EPSG:2229",
+      "units": "US survey feet",
+      "role": "Actual curb-face web input, matched to the accepted CAD geometry."
+    },
+    {
+      "id": "cad_matched_back_sidewalk_shp",
+      "filename": "la_back_of_sidewalk_shp_epsg2229_2026-11-30.zip",
+      "member": "shapefile/back_sidewalk.shp",
+      "bytes": 58679720,
+      "sha256": "f4f4aa5c4d62db2b37549fa70c31c800452ddcd3300425d4371c0a147885637b",
+      "crs": "EPSG:2229",
+      "units": "US survey feet",
+      "role": "Actual back-sidewalk web input, matched to the accepted CAD geometry."
+    }
+  ],
+  "processing": {
+    "displayOnly": true,
+    "sourceCrs": "EPSG:2229",
+    "sourceUnits": "US survey feet",
+    "intermediateCoordinates": "EPSG:4326 longitude/latitude, seven decimal places",
+    "vectorTileCoordinates": "Web Mercator tile coordinates (EPSG:3857 display)",
+    "generator": "Tippecanoe v2.82.0",
+    "generalization": [
+      "coordinate quantization",
+      "line/polygon simplification",
+      "tile clipping and splitting",
+      "zoom-dependent feature dropping"
+    ],
+    "curbAndBackSidewalkSourceTolerances": {
+      "cadFitMaximumErrorUSSurveyFeet": 0.02,
+      "cadTangencyMaximumDegrees": 3,
+      "matchedShpMaximumChordErrorUSSurveyFeet": 0.005,
+      "meaning": "Processing agreement with input geometry, not positional or survey accuracy."
+    },
+    "identityPolicy": "Display IDs are unique within each logical source layer and snapshot. Pavement/compliance IDs include the source-feature FID where agency OIDs repeat. County partitions preserve the original feature IDs and property IDs exactly. Semantic duplicates across different source roles are not inferred from these IDs.",
+    "countyCenterlinePartition": {
+      "method": "WGS84 geometry-centroid latitude",
+      "thresholdLatitude": 34.09,
+      "northSourceCount": 170471,
+      "southSourceCount": 214311,
+      "unionSourceCount": 384782,
+      "fullGeometryRetained": true,
+      "inputRecordBytesPreserved": true,
+      "featureIdSetsDisjoint": true,
+      "propertyIdSetsDisjoint": true,
+      "unionMatchesOriginalIds": true,
+      "note": "Geographic bounds overlap where full features cross the partition latitude. Load both archives for the logical county_street_centerlines layer."
+    }
+  },
+  "limitations": [
+    "This is an available-data basemap. Detailed curb, back-sidewalk and driveway coverage is concentrated in the City of Los Angeles; the collection is not a complete countywide field inventory.",
+    "BOE mapped areas are based on 2014 LARIAC imagery and 2017 digitizing. The 2026 extraction, packaging and web generation dates do not establish current field conditions.",
+    "Source counts describe original input records. Tiles may omit, split or repeat a source feature by zoom and tile boundary, so rendered feature counts are not authoritative inventory counts.",
+    "The 1,391,830 summed source rows include both the X and side-line roles for each of 357,842 driveway symbols. They are not 1,391,830 distinct physical assets.",
+    "Driveway X/side symbols are derived drafting symbols, not measured driveway outlines. 35,375 accepted symbols use oriented-box approximations; rejected and review geometry remain in separate engineering deliverables.",
+    "Ramp inventory contains 79,527 recorded presence points and 12,232 HASRAMP=No records; it does not represent 91,759 existing ramps.",
+    "County CAMS lines are an addressing/cartographic inventory, not measured pavement edges or a verified routing network.",
+    "Culver/West LA coverage is limited to available source areas. Capture dates were not established for those geometries.",
+    "Pasadena curb markings are a 280-record pilot, not a complete city curb inventory.",
+    "OSM layers are incomplete voluntary mapping from a bounded county/tag query; two invalid source relations remain archived exceptions.",
+    "NOAA layers contain 13,810 LiDAR and 13,810 DEM tile-index polygons and source URLs. The point clouds and elevation rasters are not bundled.",
+    "Sidewalk inventory/compliance records do not certify ADA compliance. Coverage-grid counts indicate source presence, not a physical completeness percentage.",
+    "Web geometry is for display. Use the preserved CAD-matched SHP/CAD products or the documented GIS master for engineering work, with their separate geometry roles and source limitations.",
+    "Structural validation and decoded tile samples do not independently establish positional accuracy, source licensing for every use, or current field conditions."
+  ],
+  "themes": [
+    {
+      "id": "curbs",
+      "name": "Curb faces",
+      "sourceLayers": [
+        "curb_face"
+      ],
+      "count": 42904,
+      "countUnit": "features"
+    },
+    {
+      "id": "back_sidewalk",
+      "name": "Back of sidewalk",
+      "sourceLayers": [
+        "back_sidewalk"
+      ],
+      "count": 97827,
+      "countUnit": "features"
+    },
+    {
+      "id": "driveways",
+      "name": "Driveway X symbols",
+      "sourceLayers": [
+        "driveway_x",
+        "driveway_sides"
+      ],
+      "count": 357842,
+      "countUnit": "driveway symbols"
+    },
+    {
+      "id": "ramp_inventory",
+      "name": "Access ramp inventory",
+      "sourceLayers": [
+        "ramp_inventory"
+      ],
+      "count": 91759,
+      "countUnit": "features"
+    },
+    {
+      "id": "alley_sidewalk_areas",
+      "name": "Alley sidewalk areas",
+      "sourceLayers": [
+        "alley_sidewalk_areas"
+      ],
+      "count": 14539,
+      "countUnit": "features"
+    },
+    {
+      "id": "county_street_centerlines",
+      "name": "County street centerlines",
+      "sourceLayers": [
+        "county_street_centerlines"
+      ],
+      "count": 384782,
+      "countUnit": "features"
+    },
+    {
+      "id": "pavement_areas",
+      "name": "Mapped pavement areas",
+      "sourceLayers": [
+        "pavement_areas"
+      ],
+      "count": 154,
+      "countUnit": "features"
+    },
+    {
+      "id": "block_areas",
+      "name": "Mapped blocks",
+      "sourceLayers": [
+        "block_areas"
+      ],
+      "count": 756,
+      "countUnit": "features"
+    },
+    {
+      "id": "culver_freeway_areas",
+      "name": "Culver City freeway areas",
+      "sourceLayers": [
+        "culver_freeway_areas"
+      ],
+      "count": 2,
+      "countUnit": "features"
+    },
+    {
+      "id": "culver_water_areas",
+      "name": "Culver City water areas",
+      "sourceLayers": [
+        "culver_water_areas"
+      ],
+      "count": 3,
+      "countUnit": "features"
+    },
+    {
+      "id": "culver_state_park_areas",
+      "name": "Culver City state park areas",
+      "sourceLayers": [
+        "culver_state_park_areas"
+      ],
+      "count": 1,
+      "countUnit": "features"
+    },
+    {
+      "id": "osm_kerbs",
+      "name": "OSM mapped kerbs",
+      "sourceLayers": [
+        "osm_kerbs"
+      ],
+      "count": 1965,
+      "countUnit": "features"
+    },
+    {
+      "id": "osm_transport_areas",
+      "name": "OSM transportation areas",
+      "sourceLayers": [
+        "osm_transport_areas"
+      ],
+      "count": 1672,
+      "countUnit": "features"
+    },
+    {
+      "id": "pasadena_curb_markings",
+      "name": "Pasadena curb markings",
+      "sourceLayers": [
+        "pasadena_curb_markings"
+      ],
+      "count": 280,
+      "countUnit": "features"
+    },
+    {
+      "id": "sidewalk_inventory_areas",
+      "name": "Sidewalk inventory areas",
+      "sourceLayers": [
+        "sidewalk_inventory_areas"
+      ],
+      "count": 12,
+      "countUnit": "features"
+    },
+    {
+      "id": "sidewalk_compliance_parcels",
+      "name": "Sidewalk compliance parcels",
+      "sourceLayers": [
+        "sidewalk_compliance_parcels"
+      ],
+      "count": 7025,
+      "countUnit": "features"
+    },
+    {
+      "id": "noaa_lidar_tile_index",
+      "name": "LiDAR tile footprints",
+      "sourceLayers": [
+        "noaa_lidar_tile_index"
+      ],
+      "count": 13810,
+      "countUnit": "features"
+    },
+    {
+      "id": "noaa_dem_tile_index",
+      "name": "DEM tile footprints",
+      "sourceLayers": [
+        "noaa_dem_tile_index"
+      ],
+      "count": 13810,
+      "countUnit": "features"
+    },
+    {
+      "id": "coverage_main_grid",
+      "name": "Basemap source coverage grid",
+      "sourceLayers": [
+        "coverage_main_grid"
+      ],
+      "count": 4845,
+      "countUnit": "features"
+    }
+  ],
+  "layers": [
+    {
+      "id": "curb_face",
+      "sourceLayer": "curb_face",
+      "themeId": "curbs",
+      "sourceCount": 42904,
+      "archiveIds": [
+        "curb_face"
+      ],
+      "archiveCount": 1,
+      "bytes": 38874781,
+      "minzoom": 13,
+      "maxzoom": 17,
+      "bounds": [
+        -118.668164,
+        33.70583,
+        -118.155466,
+        34.329869
+      ],
+      "inputId": "cad_matched_curb_shp",
+      "inputLayer": null,
+      "webGeometryOrigin": "CAD-matched Shapefile: accepted fitted curve primitives densified to a maximum 0.005 US survey foot chord error; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "Primarily City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ]
+    },
+    {
+      "id": "back_sidewalk",
+      "sourceLayer": "back_sidewalk",
+      "themeId": "back_sidewalk",
+      "sourceCount": 97827,
+      "archiveIds": [
+        "back_sidewalk"
+      ],
+      "archiveCount": 1,
+      "bytes": 43279102,
+      "minzoom": 14,
+      "maxzoom": 17,
+      "bounds": [
+        -118.668172,
+        33.705809,
+        -118.155514,
+        34.329882
+      ],
+      "inputId": "cad_matched_back_sidewalk_shp",
+      "inputLayer": null,
+      "webGeometryOrigin": "CAD-matched Shapefile: accepted fitted curve primitives densified to a maximum 0.005 US survey foot chord error; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "Primarily City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances."
+      ]
+    },
+    {
+      "id": "driveway_x",
+      "sourceLayer": "driveway_x",
+      "themeId": "driveways",
+      "sourceCount": 357842,
+      "archiveIds": [
+        "driveway_x"
+      ],
+      "archiveCount": 1,
+      "bytes": 38569195,
+      "minzoom": 15,
+      "maxzoom": 17,
+      "bounds": [
+        -118.662909,
+        33.706112,
+        -118.155601,
+        34.328242
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "driveway_x",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "Primarily City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
+        "35,375 symbols use oriented-box approximations. Complex footprints remain in the review download."
+      ]
+    },
+    {
+      "id": "driveway_sides",
+      "sourceLayer": "driveway_sides",
+      "themeId": "driveways",
+      "sourceCount": 357842,
+      "archiveIds": [
+        "driveway_sides"
+      ],
+      "archiveCount": 1,
+      "bytes": 37249809,
+      "minzoom": 15,
+      "maxzoom": 17,
+      "bounds": [
+        -118.662909,
+        33.706112,
+        -118.155601,
+        34.328242
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "driveway_sides",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "Primarily City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source geometry is not maintained. Web tiles are generalized; CAD/SHP retain documented drafting tolerances.",
+        "35,375 symbols use oriented-box approximations. Complex footprints remain in the review download."
+      ]
+    },
+    {
+      "id": "ramp_inventory",
+      "sourceLayer": "ramp_inventory",
+      "themeId": "ramp_inventory",
+      "sourceCount": 91759,
+      "archiveIds": [
+        "ramp_inventory"
+      ],
+      "archiveCount": 1,
+      "bytes": 4809622,
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.667556,
+        33.706565,
+        -118.155503,
+        34.329338
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "ramp_inventory",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "county_street_centerlines",
+      "sourceLayer": "county_street_centerlines",
+      "themeId": "county_street_centerlines",
+      "sourceCount": 384782,
+      "archiveIds": [
+        "county_street_centerlines_north",
+        "county_street_centerlines_south"
+      ],
+      "archiveCount": 2,
+      "bytes": 119381767,
+      "minzoom": 8,
+      "maxzoom": 15,
+      "bounds": [
+        -118.9452,
+        32.806279,
+        -117.625304,
+        34.823276
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "county_street_centerlines",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA County CAMS",
+        "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0",
+        "sourceDateLabel": "Agency edit 2026-11-23",
+        "extractedAt": "2026-11-30",
+        "coverage": "88 cities and unincorporated Los Angeles County",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Addressing/cartographic inventory, not a routing or pavement-edge dataset."
+      ]
+    },
+    {
+      "id": "pavement_areas",
+      "sourceLayer": "pavement_areas",
+      "themeId": "pavement_areas",
+      "sourceCount": 154,
+      "archiveIds": [
+        "pavement_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 2662796,
+      "minzoom": 11,
+      "maxzoom": 16,
+      "bounds": [
+        -118.542848,
+        33.912239,
+        -118.304588,
+        34.0871039
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "pavement_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer",
+        "sourceDateLabel": "Capture date not established",
+        "extractedAt": "2026-11-30",
+        "coverage": "Culver City and available West Los Angeles coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "osm_kerbs",
+      "sourceLayer": "osm_kerbs",
+      "themeId": "osm_kerbs",
+      "sourceCount": 1965,
+      "archiveIds": [
+        "osm_kerbs"
+      ],
+      "archiveCount": 1,
+      "bytes": 808340,
+      "minzoom": 13,
+      "maxzoom": 17,
+      "bounds": [
+        -118.819993,
+        33.750461,
+        -117.7507,
+        34.747741
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "osm_kerbs",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "sourceDateLabel": "Retrieved 2026-11-30; observation dates vary",
+        "extractedAt": "2026-11-30",
+        "coverage": "Sparse, voluntarily mapped features in the County study area",
+        "license": {
+          "name": "Open Database License (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      },
+      "limitations": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "osm_transport_areas",
+      "sourceLayer": "osm_transport_areas",
+      "themeId": "osm_transport_areas",
+      "sourceCount": 1672,
+      "archiveIds": [
+        "osm_transport_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 736530,
+      "minzoom": 12,
+      "maxzoom": 16,
+      "bounds": [
+        -118.809295,
+        33.706415,
+        -117.705817,
+        34.725785
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "osm_transport_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/copyright",
+        "sourceDateLabel": "Retrieved 2026-11-30; observation dates vary",
+        "extractedAt": "2026-11-30",
+        "coverage": "Sparse, voluntarily mapped features in the County study area",
+        "license": {
+          "name": "Open Database License (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      },
+      "limitations": [
+        "Incomplete physical coverage. Two unresolved relations remain in the source archive."
+      ]
+    },
+    {
+      "id": "pasadena_curb_markings",
+      "sourceLayer": "pasadena_curb_markings",
+      "themeId": "pasadena_curb_markings",
+      "sourceCount": 280,
+      "archiveIds": [
+        "pasadena_curb_markings"
+      ],
+      "archiveCount": 1,
+      "bytes": 82552,
+      "minzoom": 13,
+      "maxzoom": 17,
+      "bounds": [
+        -118.159013,
+        34.125582,
+        -118.075056,
+        34.180596
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "pasadena_curb_markings",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "City of Pasadena curb marking pilot",
+        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/CurbMarking/FeatureServer/0",
+        "sourceDateLabel": "Retrieved 2026-11-30; capture date unreported",
+        "extractedAt": "2026-11-30",
+        "coverage": "Partial Pasadena pilot coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "280 records do not constitute a complete city curb inventory."
+      ]
+    },
+    {
+      "id": "alley_sidewalk_areas",
+      "sourceLayer": "alley_sidewalk_areas",
+      "themeId": "alley_sidewalk_areas",
+      "sourceCount": 14539,
+      "archiveIds": [
+        "alley_sidewalk_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 2993599,
+      "minzoom": 14,
+      "maxzoom": 17,
+      "bounds": [
+        -118.656732,
+        33.70689,
+        -118.161173,
+        34.325369
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "alley_sidewalk_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA BOE mapped areas",
+        "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/Sidewalks_Mapped_Areas/FeatureServer",
+        "sourceDateLabel": "2014 imagery · digitized 2017",
+        "extractedAt": "2026-11-30",
+        "coverage": "City of Los Angeles mapped coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "sidewalk_inventory_areas",
+      "sourceLayer": "sidewalk_inventory_areas",
+      "themeId": "sidewalk_inventory_areas",
+      "sourceCount": 12,
+      "archiveIds": [
+        "sidewalk_inventory_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 328394,
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.672881,
+        33.698074,
+        -118.148737,
+        34.343064
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "sidewalk_inventory_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/",
+        "sourceDateLabel": "Retrieved 2026-11-30; observation dates vary",
+        "extractedAt": "2026-11-30",
+        "coverage": "Published City of Los Angeles inventory coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "sidewalk_compliance_parcels",
+      "sourceLayer": "sidewalk_compliance_parcels",
+      "themeId": "sidewalk_compliance_parcels",
+      "sourceCount": 7025,
+      "archiveIds": [
+        "sidewalk_compliance_parcels"
+      ],
+      "archiveCount": 1,
+      "bytes": 1401324,
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.66817,
+        33.707455,
+        -118.166086,
+        34.326296
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "sidewalk_compliance_parcels",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "City of Los Angeles NavigateLA",
+        "url": "https://navigatela.lacity.org/",
+        "sourceDateLabel": "Retrieved 2026-11-30; observation dates vary",
+        "extractedAt": "2026-11-30",
+        "coverage": "Published City of Los Angeles inventory coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Source parcel/inventory records are retained; presence is not a certification of ADA compliance."
+      ]
+    },
+    {
+      "id": "block_areas",
+      "sourceLayer": "block_areas",
+      "themeId": "block_areas",
+      "sourceCount": 756,
+      "archiveIds": [
+        "block_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 233816,
+      "minzoom": 11,
+      "maxzoom": 15,
+      "bounds": [
+        -118.448386,
+        33.976859,
+        -118.36975,
+        34.035006
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "block_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer",
+        "sourceDateLabel": "Capture date not established",
+        "extractedAt": "2026-11-30",
+        "coverage": "Culver City and available West Los Angeles coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "culver_freeway_areas",
+      "sourceLayer": "culver_freeway_areas",
+      "themeId": "culver_freeway_areas",
+      "sourceCount": 2,
+      "archiveIds": [
+        "culver_freeway_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 41206,
+      "minzoom": 11,
+      "maxzoom": 15,
+      "bounds": [
+        -118.496361,
+        33.937291,
+        -118.285445,
+        34.09479
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "culver_freeway_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer",
+        "sourceDateLabel": "Capture date not established",
+        "extractedAt": "2026-11-30",
+        "coverage": "Culver City and available West Los Angeles coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "culver_water_areas",
+      "sourceLayer": "culver_water_areas",
+      "themeId": "culver_water_areas",
+      "sourceCount": 3,
+      "archiveIds": [
+        "culver_water_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 9903,
+      "minzoom": 9,
+      "maxzoom": 14,
+      "bounds": [
+        -118.45779,
+        33.963137,
+        -118.372124,
+        34.036378
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "culver_water_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer",
+        "sourceDateLabel": "Capture date not established",
+        "extractedAt": "2026-11-30",
+        "coverage": "Culver City and available West Los Angeles coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "culver_state_park_areas",
+      "sourceLayer": "culver_state_park_areas",
+      "themeId": "culver_state_park_areas",
+      "sourceCount": 1,
+      "archiveIds": [
+        "culver_state_park_areas"
+      ],
+      "archiveCount": 1,
+      "bytes": 2611,
+      "minzoom": 9,
+      "maxzoom": 14,
+      "bounds": [
+        -118.385151,
+        34.014479,
+        -118.377972,
+        34.020567
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "culver_state_park_areas",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "Culver City GIS",
+        "url": "https://gisproxy.culvercity.org/arcgis/rest/services/PropInfoData/MapServer",
+        "sourceDateLabel": "Capture date not established",
+        "extractedAt": "2026-11-30",
+        "coverage": "Culver City and available West Los Angeles coverage",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": []
+    },
+    {
+      "id": "noaa_lidar_tile_index",
+      "sourceLayer": "noaa_lidar_tile_index",
+      "themeId": "noaa_lidar_tile_index",
+      "sourceCount": 13810,
+      "archiveIds": [
+        "noaa_lidar_tile_index"
+      ],
+      "archiveCount": 1,
+      "bytes": 2952073,
+      "minzoom": 9,
+      "maxzoom": 13,
+      "bounds": [
+        -118.950866,
+        33.291693,
+        -117.632924,
+        34.830185
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "noaa_lidar_tile_index",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "NOAA LARIAC LiDAR",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8651/index.html",
+        "sourceDateLabel": "2015–2016 collection; see individual tile metadata",
+        "extractedAt": "2026-11-30",
+        "coverage": "Los Angeles County published tile index",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "noaa_dem_tile_index",
+      "sourceLayer": "noaa_dem_tile_index",
+      "themeId": "noaa_dem_tile_index",
+      "sourceCount": 13810,
+      "archiveIds": [
+        "noaa_dem_tile_index"
+      ],
+      "archiveCount": 1,
+      "bytes": 2093825,
+      "minzoom": 9,
+      "maxzoom": 13,
+      "bounds": [
+        -118.9507,
+        33.291785,
+        -117.633022,
+        34.830113
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "noaa_dem_tile_index",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "NOAA LARIAC DEM",
+        "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/CA_Los_Angeles_DEM_2015_8659/index.html",
+        "sourceDateLabel": "2015–2016 collection; see individual tile metadata",
+        "extractedAt": "2026-11-30",
+        "coverage": "Los Angeles County published tile index",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Tile index and source URLs only; full LiDAR/DEM data are not bundled."
+      ]
+    },
+    {
+      "id": "coverage_main_grid",
+      "sourceLayer": "coverage_main_grid",
+      "themeId": "coverage_main_grid",
+      "sourceCount": 4845,
+      "archiveIds": [
+        "coverage_main_grid"
+      ],
+      "archiveCount": 1,
+      "bytes": 850175,
+      "minzoom": 8,
+      "maxzoom": 12,
+      "bounds": [
+        -118.946764,
+        32.7974419,
+        -117.640727,
+        34.831542
+      ],
+      "inputId": "prefit_gis_master",
+      "inputLayer": "coverage_main_grid",
+      "webGeometryOrigin": "Named layer in the preserved EPSG:2229 GIS master; then generalized for web display.",
+      "provenance": {
+        "publisher": "LA basemap source QA",
+        "url": "https://drive.google.com/file/d/1lR54lVYjm0OwU0iTlo3ueAoS3gfThVdr/view",
+        "sourceDateLabel": "Assessment 2026-11-30",
+        "extractedAt": "2026-11-30",
+        "coverage": "5,000-foot grid across County land",
+        "license": "Publisher terms apply; original source attribution retained"
+      },
+      "limitations": [
+        "Counts indicate source presence, not percent of physical assets mapped."
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "id": "curb_face",
+      "archiveId": "curb_face",
+      "file": "curb_face.pmtiles",
+      "path": "data/basemap/2026-11-30/curb_face.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/curb_face.pmtiles",
+      "sourceLayer": "curb_face",
+      "sourceCount": 42904,
+      "bytes": 38874781,
+      "sha256": "c5f066d0cfe77734f1d857ac2798bdac5801a1791a5d91df271ba4d57d716c52",
+      "minzoom": 13,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.668164,
+        33.70583,
+        -118.155466,
+        34.329869
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22482,
+            52480
+          ],
+          "featureCount": 7,
+          "geometryTypes": {
+            "LineString": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "back_sidewalk",
+      "archiveId": "back_sidewalk",
+      "file": "back_sidewalk.pmtiles",
+      "path": "data/basemap/2026-11-30/back_sidewalk.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/back_sidewalk.pmtiles",
+      "sourceLayer": "back_sidewalk",
+      "sourceCount": 97827,
+      "bytes": 43279102,
+      "sha256": "aa27ecaa97eef98f24fb5507d246f4e74e87f021eb26baa4e1f1f26807ca08b7",
+      "minzoom": 14,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.668172,
+        33.705809,
+        -118.155514,
+        34.329882
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22482,
+            52480
+          ],
+          "featureCount": 9,
+          "geometryTypes": {
+            "LineString": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "driveway_x",
+      "archiveId": "driveway_x",
+      "file": "driveway_x.pmtiles",
+      "path": "data/basemap/2026-11-30/driveway_x.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/driveway_x.pmtiles",
+      "sourceLayer": "driveway_x",
+      "sourceCount": 357842,
+      "bytes": 38569195,
+      "sha256": "4575d1b9fffc75f276b6bc3bdfd6af300ef418969b0494cfe5d3fa5e6ed3fb21",
+      "minzoom": 15,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.662909,
+        33.706112,
+        -118.155601,
+        34.328242
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22473,
+            52481
+          ],
+          "featureCount": 3,
+          "geometryTypes": {
+            "MultiLineString": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "driveway_sides",
+      "archiveId": "driveway_sides",
+      "file": "driveway_sides.pmtiles",
+      "path": "data/basemap/2026-11-30/driveway_sides.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/driveway_sides.pmtiles",
+      "sourceLayer": "driveway_sides",
+      "sourceCount": 357842,
+      "bytes": 37249809,
+      "sha256": "5af891198a430f35edd15786ab9a6b1960b097f73b74a74cee237b59aa7432dd",
+      "minzoom": 15,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.662909,
+        33.706112,
+        -118.155601,
+        34.328242
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22473,
+            52481
+          ],
+          "featureCount": 3,
+          "geometryTypes": {
+            "MultiLineString": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "ramp_inventory",
+      "archiveId": "ramp_inventory",
+      "file": "ramp_inventory.pmtiles",
+      "path": "data/basemap/2026-11-30/ramp_inventory.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/ramp_inventory.pmtiles",
+      "sourceLayer": "ramp_inventory",
+      "sourceCount": 91759,
+      "bytes": 4809622,
+      "sha256": "cab53adcd1f5c55679630b830476d49d507a9e10a5965d04ed047f4035b36116",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "targetMaxzoom": 16,
+      "bounds": [
+        -118.667556,
+        33.706565,
+        -118.155503,
+        34.329338
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            16,
+            11234,
+            26243
+          ],
+          "featureCount": 28,
+          "geometryTypes": {
+            "Point": 28
+          }
+        }
+      }
+    },
+    {
+      "id": "county_street_centerlines_north",
+      "archiveId": "county_street_centerlines_north",
+      "file": "county_street_centerlines_north.pmtiles",
+      "path": "data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+      "sourceLayer": "county_street_centerlines",
+      "sourceCount": 170471,
+      "bytes": 62000885,
+      "sha256": "263ac8b8eb33e353460eb39fc3f8b3fc555c57247f3156c64e983aa760654dc2",
+      "minzoom": 8,
+      "maxzoom": 15,
+      "targetMaxzoom": 15,
+      "bounds": [
+        -118.902743,
+        34.08288,
+        -117.625304,
+        34.823276
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            15,
+            5561,
+            13080
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "MultiLineString": 1
+          }
+        }
+      },
+      "partition": {
+        "of": "county_street_centerlines",
+        "name": "north",
+        "method": "WGS84 geometry-centroid latitude",
+        "thresholdLatitude": 34.09,
+        "predicate": ">= 34.09",
+        "fullGeometryRetained": true
+      }
+    },
+    {
+      "id": "county_street_centerlines_south",
+      "archiveId": "county_street_centerlines_south",
+      "file": "county_street_centerlines_south.pmtiles",
+      "path": "data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+      "sourceLayer": "county_street_centerlines",
+      "sourceCount": 214311,
+      "bytes": 57380882,
+      "sha256": "f7df04fcf5ef7def60a33e597628c1076c3421ac57302844aeafd6b332b5d5c5",
+      "minzoom": 8,
+      "maxzoom": 15,
+      "targetMaxzoom": 15,
+      "bounds": [
+        -118.9452,
+        32.806279,
+        -117.706812,
+        34.095535
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            15,
+            5610,
+            13217
+          ],
+          "featureCount": 2,
+          "geometryTypes": {
+            "LineString": 2
+          }
+        }
+      },
+      "partition": {
+        "of": "county_street_centerlines",
+        "name": "south",
+        "method": "WGS84 geometry-centroid latitude",
+        "thresholdLatitude": 34.09,
+        "predicate": "< 34.09",
+        "fullGeometryRetained": true
+      }
+    },
+    {
+      "id": "pavement_areas",
+      "archiveId": "pavement_areas",
+      "file": "pavement_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/pavement_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/pavement_areas.pmtiles",
+      "sourceLayer": "pavement_areas",
+      "sourceCount": 154,
+      "bytes": 2662796,
+      "sha256": "56647272f47828addd990f33b814ac1a05dfc5ddbb828d1ad9ed7da36ab9f5a3",
+      "minzoom": 11,
+      "maxzoom": 16,
+      "targetMaxzoom": 16,
+      "bounds": [
+        -118.542848,
+        33.912239,
+        -118.304588,
+        34.0871039
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            16,
+            11187,
+            26163
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "Polygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "osm_kerbs",
+      "archiveId": "osm_kerbs",
+      "file": "osm_kerbs.pmtiles",
+      "path": "data/basemap/2026-11-30/osm_kerbs.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/osm_kerbs.pmtiles",
+      "sourceLayer": "osm_kerbs",
+      "sourceCount": 1965,
+      "bytes": 808340,
+      "sha256": "aa8714443d1918e4af5cdb7972b801cc0a4ae63849078caaa8756f39a08bc8fc",
+      "minzoom": 13,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.819993,
+        33.750461,
+        -117.7507,
+        34.747741
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22348,
+            52238
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "LineString": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "osm_transport_areas",
+      "archiveId": "osm_transport_areas",
+      "file": "osm_transport_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+      "sourceLayer": "osm_transport_areas",
+      "sourceCount": 1672,
+      "bytes": 736530,
+      "sha256": "b9c71d3ef0efa4add72a57ab13907c676b5ff0415e1000cf9eaa46c5571da852",
+      "minzoom": 12,
+      "maxzoom": 16,
+      "targetMaxzoom": 16,
+      "bounds": [
+        -118.809295,
+        33.706415,
+        -117.705817,
+        34.725785
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            16,
+            11238,
+            26240
+          ],
+          "featureCount": 4,
+          "geometryTypes": {
+            "Polygon": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "pasadena_curb_markings",
+      "archiveId": "pasadena_curb_markings",
+      "file": "pasadena_curb_markings.pmtiles",
+      "path": "data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+      "sourceLayer": "pasadena_curb_markings",
+      "sourceCount": 280,
+      "bytes": 82552,
+      "sha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
+      "minzoom": 13,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.159013,
+        34.125582,
+        -118.075056,
+        34.180596
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22520,
+            52303
+          ],
+          "featureCount": 17,
+          "geometryTypes": {
+            "LineString": 17
+          }
+        }
+      }
+    },
+    {
+      "id": "alley_sidewalk_areas",
+      "archiveId": "alley_sidewalk_areas",
+      "file": "alley_sidewalk_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+      "sourceLayer": "alley_sidewalk_areas",
+      "sourceCount": 14539,
+      "bytes": 2993599,
+      "sha256": "bb25ba676814c99f46bfbed26470a2f0c1f8c3934ae689123d5eed6e3bab3d65",
+      "minzoom": 14,
+      "maxzoom": 17,
+      "targetMaxzoom": 17,
+      "bounds": [
+        -118.656732,
+        33.70689,
+        -118.161173,
+        34.325369
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            17,
+            22469,
+            52487
+          ],
+          "featureCount": 144,
+          "geometryTypes": {
+            "Polygon": 144
+          }
+        }
+      }
+    },
+    {
+      "id": "sidewalk_inventory_areas",
+      "archiveId": "sidewalk_inventory_areas",
+      "file": "sidewalk_inventory_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+      "sourceLayer": "sidewalk_inventory_areas",
+      "sourceCount": 12,
+      "bytes": 328394,
+      "sha256": "78449875b28dcc579a39a79b2410cd6927cafbc678ef7976e7612c3779e8ec76",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "targetMaxzoom": 16,
+      "bounds": [
+        -118.672881,
+        33.698074,
+        -118.148737,
+        34.343064
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            16,
+            11244,
+            26240
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "Polygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "sidewalk_compliance_parcels",
+      "archiveId": "sidewalk_compliance_parcels",
+      "file": "sidewalk_compliance_parcels.pmtiles",
+      "path": "data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+      "sourceLayer": "sidewalk_compliance_parcels",
+      "sourceCount": 7025,
+      "bytes": 1401324,
+      "sha256": "942a3bb5d566ccec3da0ffb1e4697df80a65cd022dc4d83e54cd0c44ae21a08b",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "targetMaxzoom": 16,
+      "bounds": [
+        -118.66817,
+        33.707455,
+        -118.166086,
+        34.326296
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            16,
+            11234,
+            26243
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "Polygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "block_areas",
+      "archiveId": "block_areas",
+      "file": "block_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/block_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/block_areas.pmtiles",
+      "sourceLayer": "block_areas",
+      "sourceCount": 756,
+      "bytes": 233816,
+      "sha256": "f15da3fc7a1c351c61e6f6621126a0735fc07927f3d95538f9a22eb0aed1bd70",
+      "minzoom": 11,
+      "maxzoom": 15,
+      "targetMaxzoom": 15,
+      "bounds": [
+        -118.448386,
+        33.976859,
+        -118.36975,
+        34.035006
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            15,
+            5603,
+            13089
+          ],
+          "featureCount": 2,
+          "geometryTypes": {
+            "Polygon": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "culver_freeway_areas",
+      "archiveId": "culver_freeway_areas",
+      "file": "culver_freeway_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+      "sourceLayer": "culver_freeway_areas",
+      "sourceCount": 2,
+      "bytes": 41206,
+      "sha256": "ade4cdd960cbd2adcfecbb3afa168badb07fabaf26f2a34e90a35642b6b83a91",
+      "minzoom": 11,
+      "maxzoom": 15,
+      "targetMaxzoom": 15,
+      "bounds": [
+        -118.496361,
+        33.937291,
+        -118.285445,
+        34.09479
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            15,
+            5599,
+            13079
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "Polygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "culver_water_areas",
+      "archiveId": "culver_water_areas",
+      "file": "culver_water_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/culver_water_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_water_areas.pmtiles",
+      "sourceLayer": "culver_water_areas",
+      "sourceCount": 3,
+      "bytes": 9903,
+      "sha256": "1fd93ffa37db13f60db7974325a1c65422333bbdfa3631914ebcae3ee2cfd5c1",
+      "minzoom": 9,
+      "maxzoom": 14,
+      "targetMaxzoom": 14,
+      "bounds": [
+        -118.45779,
+        33.963137,
+        -118.372124,
+        34.036378
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            14,
+            2801,
+            6545
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "MultiPolygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "culver_state_park_areas",
+      "archiveId": "culver_state_park_areas",
+      "file": "culver_state_park_areas.pmtiles",
+      "path": "data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+      "sourceLayer": "culver_state_park_areas",
+      "sourceCount": 1,
+      "bytes": 2611,
+      "sha256": "79ece6893388550f051a4360bc9e3f324b9e2cef32b853a5aa857106d796b540",
+      "minzoom": 9,
+      "maxzoom": 14,
+      "targetMaxzoom": 14,
+      "bounds": [
+        -118.385151,
+        34.014479,
+        -118.377972,
+        34.020567
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            14,
+            2804,
+            6544
+          ],
+          "featureCount": 1,
+          "geometryTypes": {
+            "Polygon": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "noaa_lidar_tile_index",
+      "archiveId": "noaa_lidar_tile_index",
+      "file": "noaa_lidar_tile_index.pmtiles",
+      "path": "data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+      "sourceLayer": "noaa_lidar_tile_index",
+      "sourceCount": 13810,
+      "bytes": 2952073,
+      "sha256": "0a639337e7f1a128c839c799f3cbd85676e6b9ba2100303ae41a645ac5df0aaf",
+      "minzoom": 9,
+      "maxzoom": 13,
+      "targetMaxzoom": 13,
+      "bounds": [
+        -118.950866,
+        33.291693,
+        -117.632924,
+        34.830185
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            13,
+            1403,
+            3291
+          ],
+          "featureCount": 28,
+          "geometryTypes": {
+            "Polygon": 28
+          }
+        }
+      }
+    },
+    {
+      "id": "noaa_dem_tile_index",
+      "archiveId": "noaa_dem_tile_index",
+      "file": "noaa_dem_tile_index.pmtiles",
+      "path": "data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+      "sourceLayer": "noaa_dem_tile_index",
+      "sourceCount": 13810,
+      "bytes": 2093825,
+      "sha256": "65540fffab45cf4e526c00a3e9a04310ccbb7a1eeffec90433e29068cbe54f41",
+      "minzoom": 9,
+      "maxzoom": 13,
+      "targetMaxzoom": 13,
+      "bounds": [
+        -118.9507,
+        33.291785,
+        -117.633022,
+        34.830113
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            13,
+            1403,
+            3291
+          ],
+          "featureCount": 28,
+          "geometryTypes": {
+            "Polygon": 28
+          }
+        }
+      }
+    },
+    {
+      "id": "coverage_main_grid",
+      "archiveId": "coverage_main_grid",
+      "file": "coverage_main_grid.pmtiles",
+      "path": "data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+      "plannedUrl": "https://drzkid96.github.io/fp-sign-inventory/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+      "sourceLayer": "coverage_main_grid",
+      "sourceCount": 4845,
+      "bytes": 850175,
+      "sha256": "b92bd236d7a2b565a3216692cb7a42a57f0275753f491a42e68ff80c9339b5a7",
+      "minzoom": 8,
+      "maxzoom": 12,
+      "targetMaxzoom": 12,
+      "bounds": [
+        -118.946764,
+        32.7974419,
+        -117.640727,
+        34.831542
+      ],
+      "validation": {
+        "status": "passed",
+        "validatedAt": "2026-11-30T16:04:52.365411+00:00",
+        "headerVersion": 3,
+        "tileType": "MVT",
+        "sourceCountMatchesInputAndTileStatistics": true,
+        "allDirectoryReferencesWithinFile": true,
+        "directoryCountsMatchHeader": true,
+        "sha256AndBytesVerified": true,
+        "decodedSample": {
+          "zxy": [
+            12,
+            701,
+            1652
+          ],
+          "featureCount": 8,
+          "geometryTypes": {
+            "Polygon": 8
+          }
+        }
+      }
+    }
+  ],
+  "attribution": {
+    "openStreetMap": {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "Open Database License (ODbL)",
+      "sourceLayers": [
+        "osm_kerbs",
+        "osm_transport_areas"
+      ]
+    },
+    "agencyData": "Retain each publisher URL and source date. Agency open-data/public-record labels do not establish a blanket license for unrelated imagery or artwork.",
+    "sourceDatePolicy": "Source vintage, agency edit date, retrieval, generation, validation and publication are separate facts. Historical reference geometry is not relabeled as a post-2021 observation."
+  }
+}

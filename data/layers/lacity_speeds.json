@@ -1,0 +1,47 @@
+{
+ "id": "lacity_speeds",
+ "title": "City of LA speed studies (LADOT)",
+ "group": "speeds",
+ "geom": "line",
+ "kind": "observed",
+ "count": 24,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:33Z",
+ "source": {
+  "name": "LADOT Traffic Data (NavigateLA count reports)",
+  "agency": "LADOT",
+  "url": "https://navigatela.lacity.org/navigatela/",
+  "license": "City of Los Angeles public records"
+ },
+ "source_fields": null,
+ "seconds": 1,
+ "years": {
+  "2021": 5,
+  "2022": 9,
+  "2023": 10
+ },
+ "navigatela": {
+  "locations": 11943,
+  "pages_read": 4126,
+  "pages_not_yet_read": 5449,
+  "pdf_links": 26396,
+  "undated_links": 9307,
+  "files_since_limit": 1210,
+  "new_files_read": 443,
+  "not_read": 62
+ },
+ "tiles": "data/layers/lacity_speeds.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_speeds_2229.dxf"
+ }
+}

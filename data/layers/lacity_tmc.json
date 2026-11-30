@@ -1,0 +1,50 @@
+{
+ "id": "lacity_tmc",
+ "title": "City of LA turning movement counts (LADOT)",
+ "group": "tmc",
+ "geom": "point",
+ "kind": "observed",
+ "count": 432,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:33Z",
+ "source": {
+  "name": "LADOT Traffic Data (NavigateLA count reports)",
+  "agency": "LADOT",
+  "url": "https://navigatela.lacity.org/navigatela/",
+  "license": "City of Los Angeles public records"
+ },
+ "source_fields": null,
+ "seconds": 0,
+ "years": {
+  "2021": 53,
+  "2022": 163,
+  "2023": 65,
+  "2024": 83,
+  "2025": 21,
+  "2026": 47
+ },
+ "navigatela": {
+  "locations": 11943,
+  "pages_read": 4126,
+  "pages_not_yet_read": 5449,
+  "pdf_links": 26396,
+  "undated_links": 9307,
+  "files_since_limit": 1210,
+  "new_files_read": 443,
+  "not_read": 62
+ },
+ "tiles": "data/layers/lacity_tmc.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_tmc_2229.dxf"
+ }
+}
