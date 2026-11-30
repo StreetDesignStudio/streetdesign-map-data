@@ -1,0 +1,1756 @@
+{
+  "schema": "sds.map-publication-verification.v1",
+  "verifiedAt": "2026-11-30T21:04:12.414994+00:00",
+  "publicBase": "https://streetdesignstudio.github.io/streetdesign-map-data/",
+  "sourceCommit": "7b680bb098e304ff0e2511553c8ae3b39e8ec2b1",
+  "publishedDataCommit": "5b7af4eee8599c331f15cee252167110666bc515",
+  "fullFileVerification": {
+    "workflowRun": "https://github.com/StreetDesignStudio/streetdesign-map-data/actions/runs/46512416417",
+    "files": 71,
+    "bytes": 374213565,
+    "method": "Full SHA-256 and Git blob hashes verified against the pinned allowlist before publication."
+  },
+  "publicHttpVerification": {
+    "archives": 43,
+    "requests": 129,
+    "method": "Header, middle and final byte ranges matched pinned source bytes; HTTP 206, exact Content-Range and public CORS required.",
+    "fullArchivesDownloadedOverHttp": false
+  },
+  "archives": [
+    {
+      "path": "data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+      "bytes": 2993599,
+      "sourceSha256": "bb25ba676814c99f46bfbed26470a2f0c1f8c3934ae689123d5eed6e3bab3d65",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2993599",
+          "accessControlAllowOrigin": "*",
+          "sha256": "bb98314c915cc03548f3c2cf4aa756271f673bcab3477fffe8a98a2db8843f8c",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1496799,
+          "end": 1496830,
+          "status": 206,
+          "contentRange": "bytes 1496799-1496830/2993599",
+          "accessControlAllowOrigin": "*",
+          "sha256": "31ce012c450bb5d549f2d6887753f21f24b14c18fcc2ec4178a8d6d7df4d415b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2993567,
+          "end": 2993598,
+          "status": 206,
+          "contentRange": "bytes 2993567-2993598/2993599",
+          "accessControlAllowOrigin": "*",
+          "sha256": "01edb0c3f8fd56886cecc9665917943b9c32079ecb6f6eb558310b54258e22c7",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/back_sidewalk.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/back_sidewalk.pmtiles",
+      "bytes": 43279102,
+      "sourceSha256": "aa27ecaa97eef98f24fb5507d246f4e74e87f021eb26baa4e1f1f26807ca08b7",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/43279102",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a26c5c826b1a3d0c82c5e35064ce6e7fa16c0dbb64ed48799684eb6e478decc6",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 21639551,
+          "end": 21639582,
+          "status": 206,
+          "contentRange": "bytes 21639551-21639582/43279102",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5f98f79b1616b9971588b11c1c0f2d27d300c76efde7f91363657b1bce30c216",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 43279070,
+          "end": 43279101,
+          "status": 206,
+          "contentRange": "bytes 43279070-43279101/43279102",
+          "accessControlAllowOrigin": "*",
+          "sha256": "6f1642b0e39ea8b8dc129436bdac2162ed248782ad12ad86153b4c486c197567",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/block_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/block_areas.pmtiles",
+      "bytes": 233816,
+      "sourceSha256": "f15da3fc7a1c351c61e6f6621126a0735fc07927f3d95538f9a22eb0aed1bd70",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/233816",
+          "accessControlAllowOrigin": "*",
+          "sha256": "b83f6e924eebb71793ca47146daafce968b49ac29522d40057799a1f4692193c",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 116908,
+          "end": 116939,
+          "status": 206,
+          "contentRange": "bytes 116908-116939/233816",
+          "accessControlAllowOrigin": "*",
+          "sha256": "1b63161eef7babadaee4e37d63150f57f8d9fbecfd6519e736fbf28100b9be24",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 233784,
+          "end": 233815,
+          "status": 206,
+          "contentRange": "bytes 233784-233815/233816",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c9a5a32ae6c49048e6087ad9456e8b5b70992903ffd0b55823bbdfb80e804049",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+      "bytes": 62000885,
+      "sourceSha256": "263ac8b8eb33e353460eb39fc3f8b3fc555c57247f3156c64e983aa760654dc2",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/62000885",
+          "accessControlAllowOrigin": "*",
+          "sha256": "33d31aaa662d7bd810df517e3e3830bce55233214ecf84ea437c037e68195973",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 31000442,
+          "end": 31000473,
+          "status": 206,
+          "contentRange": "bytes 31000442-31000473/62000885",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9724d51ef0e3e0679fdac54e0ce13429997302a33e018229d0534067d440960c",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 62000853,
+          "end": 62000884,
+          "status": 206,
+          "contentRange": "bytes 62000853-62000884/62000885",
+          "accessControlAllowOrigin": "*",
+          "sha256": "bef62d49c5a9f2764caa571de3f25bc4ca18abc429c5c144edb6cf64397c9db0",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+      "bytes": 57380882,
+      "sourceSha256": "f7df04fcf5ef7def60a33e597628c1076c3421ac57302844aeafd6b332b5d5c5",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/57380882",
+          "accessControlAllowOrigin": "*",
+          "sha256": "dab83113905e749875bc5060db3d741be421998b64990e860aadf1b3620178fb",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 28690441,
+          "end": 28690472,
+          "status": 206,
+          "contentRange": "bytes 28690441-28690472/57380882",
+          "accessControlAllowOrigin": "*",
+          "sha256": "6aeea596ba5f4a6be0ead0312c8e713eba164dacdf627aca402b63c9b8a532ed",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 57380850,
+          "end": 57380881,
+          "status": 206,
+          "contentRange": "bytes 57380850-57380881/57380882",
+          "accessControlAllowOrigin": "*",
+          "sha256": "18fa19b6f0e9b45cfbd73ffba660b68de845696a91ec8a0c1318e805a4080a6c",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+      "bytes": 850175,
+      "sourceSha256": "b92bd236d7a2b565a3216692cb7a42a57f0275753f491a42e68ff80c9339b5a7",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/850175",
+          "accessControlAllowOrigin": "*",
+          "sha256": "4802297e84fefbee0e9fb5b0f842840d2c51c1781f51124be6ab6f998ac3080c",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 425087,
+          "end": 425118,
+          "status": 206,
+          "contentRange": "bytes 425087-425118/850175",
+          "accessControlAllowOrigin": "*",
+          "sha256": "23dec4c3b64a26aa57a37d95c38277789c48c2efc5af9e16829b1be5d2650db5",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 850143,
+          "end": 850174,
+          "status": 206,
+          "contentRange": "bytes 850143-850174/850175",
+          "accessControlAllowOrigin": "*",
+          "sha256": "f8e1eb298557089747d99803f55e39dd8333719dd01d2b14214e203b325977e5",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+      "bytes": 41206,
+      "sourceSha256": "ade4cdd960cbd2adcfecbb3afa168badb07fabaf26f2a34e90a35642b6b83a91",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/41206",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2f50736ecd99edf7b2cd27b48911675ee308dce13f9441b403936ca845699416",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 20603,
+          "end": 20634,
+          "status": 206,
+          "contentRange": "bytes 20603-20634/41206",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9093eda1b921c7d994e783dd9dc1c8936066c9333c01f185100da35a6b20728d",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 41174,
+          "end": 41205,
+          "status": 206,
+          "contentRange": "bytes 41174-41205/41206",
+          "accessControlAllowOrigin": "*",
+          "sha256": "3b41befb9beab65b6def7f04ba024448255f95c7bb7a605aad08d9c383a8e207",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+      "bytes": 2611,
+      "sourceSha256": "79ece6893388550f051a4360bc9e3f324b9e2cef32b853a5aa857106d796b540",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2611",
+          "accessControlAllowOrigin": "*",
+          "sha256": "3ede099f3cf1a1448cd483dd245c09ace489e7460df6082bf201d8ed81c1f750",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1305,
+          "end": 1336,
+          "status": 206,
+          "contentRange": "bytes 1305-1336/2611",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a9be7901d152137cb16fc2fb0a9f83a677626f8ffaad9a27aa65c9757050cda5",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2579,
+          "end": 2610,
+          "status": 206,
+          "contentRange": "bytes 2579-2610/2611",
+          "accessControlAllowOrigin": "*",
+          "sha256": "241afd5603e41416b7d5234b0e06396f01fb2aaa2ba42db78276934039c1fac1",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_water_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/culver_water_areas.pmtiles",
+      "bytes": 9903,
+      "sourceSha256": "1fd93ffa37db13f60db7974325a1c65422333bbdfa3631914ebcae3ee2cfd5c1",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/9903",
+          "accessControlAllowOrigin": "*",
+          "sha256": "8544f8ec40d3812a7e8979c7f4e2ea2c198d684809a355b4b6ef44cbb4ccb0de",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 4951,
+          "end": 4982,
+          "status": 206,
+          "contentRange": "bytes 4951-4982/9903",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9c87d31e17c459712fbf2ed22926f65a5e271e02812741a5ba90831363e72a99",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 9871,
+          "end": 9902,
+          "status": 206,
+          "contentRange": "bytes 9871-9902/9903",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a21c8efd6966f6fed0ab7486023c8dfb97842c7cab66e2495a1855f7695e5d5f",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/curb_face.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/curb_face.pmtiles",
+      "bytes": 38874781,
+      "sourceSha256": "c5f066d0cfe77734f1d857ac2798bdac5801a1791a5d91df271ba4d57d716c52",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/38874781",
+          "accessControlAllowOrigin": "*",
+          "sha256": "05af80578a8cdc223fd62cef8ba6f1a2b29b76220f0463964b5a263b832a6b01",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 19437390,
+          "end": 19437421,
+          "status": 206,
+          "contentRange": "bytes 19437390-19437421/38874781",
+          "accessControlAllowOrigin": "*",
+          "sha256": "81eca82b0e09c5b0cd85614c812a1ef129fc6711e3ebcc55b85c489e5e510bb9",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 38874749,
+          "end": 38874780,
+          "status": 206,
+          "contentRange": "bytes 38874749-38874780/38874781",
+          "accessControlAllowOrigin": "*",
+          "sha256": "702c93da1da083ebf55bd45cca793d9b4a38a3b11ea08553fd14a57997479148",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/driveway_sides.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_sides.pmtiles",
+      "bytes": 37249809,
+      "sourceSha256": "5af891198a430f35edd15786ab9a6b1960b097f73b74a74cee237b59aa7432dd",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/37249809",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a91e7fc02df334c3bdc4e29a0f83997d31b3f01cb2b89d76aa1522ff026cc14f",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 18624904,
+          "end": 18624935,
+          "status": 206,
+          "contentRange": "bytes 18624904-18624935/37249809",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a076f824c621a35c1755e208968433c1bab7754c03edf4adb4ab5b93f61ead4a",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 37249777,
+          "end": 37249808,
+          "status": 206,
+          "contentRange": "bytes 37249777-37249808/37249809",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2dcee630e548f5bf51f3c8e01e5198093f57627ded0a50d31151a4ecd353cc48",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/driveway_x.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/driveway_x.pmtiles",
+      "bytes": 38569195,
+      "sourceSha256": "4575d1b9fffc75f276b6bc3bdfd6af300ef418969b0494cfe5d3fa5e6ed3fb21",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/38569195",
+          "accessControlAllowOrigin": "*",
+          "sha256": "e8a92f339f9251707057419e0a29548841054908986b655762c89b6e72ac94c6",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 19284597,
+          "end": 19284628,
+          "status": 206,
+          "contentRange": "bytes 19284597-19284628/38569195",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c6848c6b6bf2274e44dd8465d7d9640b053943d218748248627db1652d7c593f",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 38569163,
+          "end": 38569194,
+          "status": 206,
+          "contentRange": "bytes 38569163-38569194/38569195",
+          "accessControlAllowOrigin": "*",
+          "sha256": "26820f30e690f55642ba8ae23bcc2321b07f854483e140010124a6c8692b6881",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+      "bytes": 2093825,
+      "sourceSha256": "65540fffab45cf4e526c00a3e9a04310ccbb7a1eeffec90433e29068cbe54f41",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2093825",
+          "accessControlAllowOrigin": "*",
+          "sha256": "0fcbec4ccf5668c0478c13dcf69f99ee9478db20892c5c62f5014aa0fb7a2db3",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1046912,
+          "end": 1046943,
+          "status": 206,
+          "contentRange": "bytes 1046912-1046943/2093825",
+          "accessControlAllowOrigin": "*",
+          "sha256": "3e4d6e25488a9e1681c9906573489690d88a442330426646135af8bb3804a531",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2093793,
+          "end": 2093824,
+          "status": 206,
+          "contentRange": "bytes 2093793-2093824/2093825",
+          "accessControlAllowOrigin": "*",
+          "sha256": "d56651b19e1ceff7846d5e127adf0cfa4d392a96d72e205c3c6dc3a47576f3fc",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+      "bytes": 2952073,
+      "sourceSha256": "0a639337e7f1a128c839c799f3cbd85676e6b9ba2100303ae41a645ac5df0aaf",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2952073",
+          "accessControlAllowOrigin": "*",
+          "sha256": "19ceba856087ef1d96fdedf0a2683e8c21f0211d3e9488e669678554c4a154b3",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1476036,
+          "end": 1476067,
+          "status": 206,
+          "contentRange": "bytes 1476036-1476067/2952073",
+          "accessControlAllowOrigin": "*",
+          "sha256": "618fcf77a110a1d900f3f505ed6b6c3d439f90d2a4c8a698dd6c71f8612afaaf",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2952041,
+          "end": 2952072,
+          "status": 206,
+          "contentRange": "bytes 2952041-2952072/2952073",
+          "accessControlAllowOrigin": "*",
+          "sha256": "d75b3ee8cf0fb470263d382036d0f729a4ee6a7e8b310253b0c19b5443ccbe96",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/osm_kerbs.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_kerbs.pmtiles",
+      "bytes": 808340,
+      "sourceSha256": "aa8714443d1918e4af5cdb7972b801cc0a4ae63849078caaa8756f39a08bc8fc",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/808340",
+          "accessControlAllowOrigin": "*",
+          "sha256": "10429ab5f9bbd343e9be7f6e85f41c291b8ddff9bc63a4e3a2d091adac8fc9f3",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 404170,
+          "end": 404201,
+          "status": 206,
+          "contentRange": "bytes 404170-404201/808340",
+          "accessControlAllowOrigin": "*",
+          "sha256": "7683da0fdaac17cab389a0f22471254f8fb495bed5c7d7a553cb417d4fa3c87b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 808308,
+          "end": 808339,
+          "status": 206,
+          "contentRange": "bytes 808308-808339/808340",
+          "accessControlAllowOrigin": "*",
+          "sha256": "b498e31658c7f166d9602ae0764cf6512d6e75cda4effcdebeef278eb310cbf0",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+      "bytes": 736530,
+      "sourceSha256": "b9c71d3ef0efa4add72a57ab13907c676b5ff0415e1000cf9eaa46c5571da852",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/736530",
+          "accessControlAllowOrigin": "*",
+          "sha256": "62bd5afbb3307d8fb508a24e9598207d1d48fb689e686f4c5b926f4f1a0066c0",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 368265,
+          "end": 368296,
+          "status": 206,
+          "contentRange": "bytes 368265-368296/736530",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9b0b5417faf2ffcdfe1e478d0cd08f7a33b06ff3831698dbb13e65c095af12fc",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 736498,
+          "end": 736529,
+          "status": 206,
+          "contentRange": "bytes 736498-736529/736530",
+          "accessControlAllowOrigin": "*",
+          "sha256": "bef65888a3a9e59281c17bcb03553364093cf5b76d19c5cf56b1d87260630f3e",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+      "bytes": 82552,
+      "sourceSha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/82552",
+          "accessControlAllowOrigin": "*",
+          "sha256": "b9aef8249ba8e322fb5bd612e511ab6ae08278d96c107403aede328e307fe127",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 41276,
+          "end": 41307,
+          "status": 206,
+          "contentRange": "bytes 41276-41307/82552",
+          "accessControlAllowOrigin": "*",
+          "sha256": "33cc94008c015d57afb527f6c8fe94457148ba498f16cd19b3458d8c55f04f4c",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 82520,
+          "end": 82551,
+          "status": 206,
+          "contentRange": "bytes 82520-82551/82552",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a40a5a612711199cb30df883d625d1f9269a16ee13ab4d0fdd8c156af5b029b2",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/pavement_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/pavement_areas.pmtiles",
+      "bytes": 2662796,
+      "sourceSha256": "56647272f47828addd990f33b814ac1a05dfc5ddbb828d1ad9ed7da36ab9f5a3",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2662796",
+          "accessControlAllowOrigin": "*",
+          "sha256": "31246285061b01e6e7f71d8041e359296d3a7c23feea6526f2428218bac4b768",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1331398,
+          "end": 1331429,
+          "status": 206,
+          "contentRange": "bytes 1331398-1331429/2662796",
+          "accessControlAllowOrigin": "*",
+          "sha256": "de3a32c5154ec0355dac71d866f6c9b9ce792879fccaad378fd14394b7908e86",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2662764,
+          "end": 2662795,
+          "status": 206,
+          "contentRange": "bytes 2662764-2662795/2662796",
+          "accessControlAllowOrigin": "*",
+          "sha256": "372983f79e16aff18721520a9d468fc040cab6a370fdba3f58b93e81358866a0",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/ramp_inventory.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/ramp_inventory.pmtiles",
+      "bytes": 4809622,
+      "sourceSha256": "cab53adcd1f5c55679630b830476d49d507a9e10a5965d04ed047f4035b36116",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/4809622",
+          "accessControlAllowOrigin": "*",
+          "sha256": "79730468d74b49be27787a5a5dbf70cf03d1eb08b56dd6020fbefbdae030ec8b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2404811,
+          "end": 2404842,
+          "status": 206,
+          "contentRange": "bytes 2404811-2404842/4809622",
+          "accessControlAllowOrigin": "*",
+          "sha256": "d438ec0edb337539b67aaf98025a66ccfc397b45a38aa3a06b88ff5a02bdea7e",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 4809590,
+          "end": 4809621,
+          "status": 206,
+          "contentRange": "bytes 4809590-4809621/4809622",
+          "accessControlAllowOrigin": "*",
+          "sha256": "0638501915e95eb84eedc709b3a85c3ebf0503c01561b21de5bd3eb59daafcf0",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+      "bytes": 1401324,
+      "sourceSha256": "942a3bb5d566ccec3da0ffb1e4697df80a65cd022dc4d83e54cd0c44ae21a08b",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1401324",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a2de032c0d8c714244f466a9089ac2b3080aa9be6efba3409c73e57bd700a723",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 700662,
+          "end": 700693,
+          "status": 206,
+          "contentRange": "bytes 700662-700693/1401324",
+          "accessControlAllowOrigin": "*",
+          "sha256": "f9381acb0bb31348c9e5cc62c05bad63f154b7299d95616a01866d7dea6ad595",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1401292,
+          "end": 1401323,
+          "status": 206,
+          "contentRange": "bytes 1401292-1401323/1401324",
+          "accessControlAllowOrigin": "*",
+          "sha256": "db8ebe26f76908bb7e38d2c6fffbae9fe494a32b8f1f66ec3cd72e738dac83a3",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+      "bytes": 328394,
+      "sourceSha256": "78449875b28dcc579a39a79b2410cd6927cafbc678ef7976e7612c3779e8ec76",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/328394",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9993a679577e834ec65177ef5dd92199006e461f74452ca943525f6dbaff3189",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 164197,
+          "end": 164228,
+          "status": 206,
+          "contentRange": "bytes 164197-164228/328394",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a7076d1ae686fdbc8352174c20e0c9374cb2f3e7418d18fc5371d494a2f933d5",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 328362,
+          "end": 328393,
+          "status": 206,
+          "contentRange": "bytes 328362-328393/328394",
+          "accessControlAllowOrigin": "*",
+          "sha256": "23fc3279abaaaa8a298d3aae911489a06ec1e872a81386eee72fb15e214c146e",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/caltrans_aadt.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/caltrans_aadt.pmtiles",
+      "bytes": 1369751,
+      "sourceSha256": "044eccce30519a72e3c35f4e625a596db84dbd1efb1efc70a86973aab19aaf30",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1369751",
+          "accessControlAllowOrigin": "*",
+          "sha256": "4c12b90b38be1e2a90cf1ff85b5b1ad9838de3e757c825f508999dc8fb5e9bff",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 684875,
+          "end": 684906,
+          "status": 206,
+          "contentRange": "bytes 684875-684906/1369751",
+          "accessControlAllowOrigin": "*",
+          "sha256": "743db9bafa4ad893f8a2bc4ac1e9d986147ac6fc549bd5aa2b5a05c5c1e88654",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1369719,
+          "end": 1369750,
+          "status": 206,
+          "contentRange": "bytes 1369719-1369750/1369751",
+          "accessControlAllowOrigin": "*",
+          "sha256": "e8311f80cb4858680a64b09eca699ca2ce11c963c6afd9a9e139965e3d227a81",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/county_signals.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/county_signals.pmtiles",
+      "bytes": 1854348,
+      "sourceSha256": "b70acf4bb0ad25b7d0d474b59328ec677deeac9df0232b6a6d1197d58e0a9b4f",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1854348",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ab4e3d7642cd29dee2d2d52f108d8fc523e8ddfab8aa8836cce3cf3ee7f9a250",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 927174,
+          "end": 927205,
+          "status": 206,
+          "contentRange": "bytes 927174-927205/1854348",
+          "accessControlAllowOrigin": "*",
+          "sha256": "6244fe37ee250de9771918014254b4676e9249eb48d88a7c38b650be672ad733",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1854316,
+          "end": 1854347,
+          "status": 206,
+          "contentRange": "bytes 1854316-1854347/1854348",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c4041141d476796cc13abe2ee4c012f8c77aa25a6eedc0ddf749ac1065df79f5",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/glendale_adt.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/glendale_adt.pmtiles",
+      "bytes": 308443,
+      "sourceSha256": "3f5e71cd84dc9c2377e8cbd1ccda553c164a0bea4cacaa7c8dfe7eb892d352c3",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/308443",
+          "accessControlAllowOrigin": "*",
+          "sha256": "42d38dd48deb38c67341d4400a01edafa66800a6140340c003cf18a7f6ba25bc",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 154221,
+          "end": 154252,
+          "status": 206,
+          "contentRange": "bytes 154221-154252/308443",
+          "accessControlAllowOrigin": "*",
+          "sha256": "f3bbdb961414fd35a71d6308575044bb7d5fabafb5f78e49d17c5332faf35c38",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 308411,
+          "end": 308442,
+          "status": 206,
+          "contentRange": "bytes 308411-308442/308443",
+          "accessControlAllowOrigin": "*",
+          "sha256": "94647b00ca36b08fea4d6d118fe72a17c5c784fd52a28b9679db4df08bdd5e90",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/lacity_adt.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/lacity_adt.pmtiles",
+      "bytes": 1257457,
+      "sourceSha256": "dec5067e5fee1744a32aa39cccf9fe6498ea0a3fc55230c03a8b308dcd876bfd",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1257457",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c59b8704b514fc708d2263e9583c08bd77550714a432a5dde9abda4235d70860",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 628728,
+          "end": 628759,
+          "status": 206,
+          "contentRange": "bytes 628728-628759/1257457",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ba52e2d6e39610bb63b0c82102509e43f0be79b9a99ef11cb73560c21ab7d6cc",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1257425,
+          "end": 1257456,
+          "status": 206,
+          "contentRange": "bytes 1257425-1257456/1257457",
+          "accessControlAllowOrigin": "*",
+          "sha256": "bc3a9145f740e5185e84fc8e0e803c05edadc180199fbdc4fb780634ac5af20f",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/lacity_speeds.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/lacity_speeds.pmtiles",
+      "bytes": 80571,
+      "sourceSha256": "fb7919779ad2aada700b60b019d92c6e1601bcf75be064a23f9ea3a5a0ab85da",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/80571",
+          "accessControlAllowOrigin": "*",
+          "sha256": "733140005b683472af236b751272e478096a992805ca42e3572a279f73e91266",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 40285,
+          "end": 40316,
+          "status": 206,
+          "contentRange": "bytes 40285-40316/80571",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ffe14b7dbe8164523a26c1c4362ee4c1f1816c75d3097cabc5ce7722773873cb",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 80539,
+          "end": 80570,
+          "status": 206,
+          "contentRange": "bytes 80539-80570/80571",
+          "accessControlAllowOrigin": "*",
+          "sha256": "e0c4f686ac58cb2399ae5ae1822d6ffbb87b8bf610d1555935a17f56882484b6",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/lacity_tmc.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/lacity_tmc.pmtiles",
+      "bytes": 1000894,
+      "sourceSha256": "91b1798dd1ffe40b58d8a83baa9b91be224cef8731c32d32601bef69d5b93ecf",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1000894",
+          "accessControlAllowOrigin": "*",
+          "sha256": "423fc04fd8dd44d89617044d5049e45a1c0b5c9c0fbc4a4bb4b2a2ee849a8a78",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 500447,
+          "end": 500478,
+          "status": 206,
+          "contentRange": "bytes 500447-500478/1000894",
+          "accessControlAllowOrigin": "*",
+          "sha256": "da75b96bf880b6e63f582b75487812dc8c971c2b761609f4a87d61d8c65710a0",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1000862,
+          "end": 1000893,
+          "status": 206,
+          "contentRange": "bytes 1000862-1000893/1000894",
+          "accessControlAllowOrigin": "*",
+          "sha256": "842f8c10156891ff7f2cc5ff29716130a16bd2556b65f68bfab224af022981a3",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/lacounty_adt.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/lacounty_adt.pmtiles",
+      "bytes": 1055108,
+      "sourceSha256": "b1b1d747b94b3664d2d3ebc608049bd75b4b108bee66e629b3756c7a68961520",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/1055108",
+          "accessControlAllowOrigin": "*",
+          "sha256": "dc1643fb95e3585d08283a582c69e688f7fdf0028685997018940175efe45644",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 527554,
+          "end": 527585,
+          "status": 206,
+          "contentRange": "bytes 527554-527585/1055108",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a0ab21fec7e039346861fea50a0af4f37e235b85a0eced1a7941e8bd3dab17f2",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1055076,
+          "end": 1055107,
+          "status": 206,
+          "contentRange": "bytes 1055076-1055107/1055108",
+          "accessControlAllowOrigin": "*",
+          "sha256": "e28d898c76451d29aa5fd98f2c9cb4471a20749d6191dc5ee17a82c9cdbace60",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/ladot_meters.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/ladot_meters.pmtiles",
+      "bytes": 2721322,
+      "sourceSha256": "3a707214143a88769550340e2318f7de31bba1a7aa4df4f77760e71b53adc69b",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2721322",
+          "accessControlAllowOrigin": "*",
+          "sha256": "282d3491b0904380cb6a92246d3a30075901de5112d4a309531ba3de5e12798b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1360661,
+          "end": 1360692,
+          "status": 206,
+          "contentRange": "bytes 1360661-1360692/2721322",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2b5215c499db905a07a201e481cdd8bff36c621e33b7b93049e838134c80eee6",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2721290,
+          "end": 2721321,
+          "status": 206,
+          "contentRange": "bytes 2721290-2721321/2721322",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5fbcc904acb2afe758418a131c105bccbfe954c7d01490793d076915e0fb8d20",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/ladot_signals.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/ladot_signals.pmtiles",
+      "bytes": 2552010,
+      "sourceSha256": "0994b89b2f9f4e4acc74b3e8b18421e9d29b60c82dd585d5d4cca288f7bd5221",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/2552010",
+          "accessControlAllowOrigin": "*",
+          "sha256": "86d3487c7682303124be6c36a1bf5ba607d12c9434ea2ac79fd61eb42eb5eadc",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 1276005,
+          "end": 1276036,
+          "status": 206,
+          "contentRange": "bytes 1276005-1276036/2552010",
+          "accessControlAllowOrigin": "*",
+          "sha256": "7cbefbe597ff3ed2984dc050496bc2137cf5a9ab2ee71582608c21c0f7f2bafb",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2551978,
+          "end": 2552009,
+          "status": 206,
+          "contentRange": "bytes 2551978-2552009/2552010",
+          "accessControlAllowOrigin": "*",
+          "sha256": "be30863135fc3bdae2ad2679aed2b91a4af767947a3fecc8a414635d54863835",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/ladot_stop_yield.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/ladot_stop_yield.pmtiles",
+      "bytes": 9315798,
+      "sourceSha256": "a82604ca9c40b7bcca0c6e94cf9e23858d74917ad4c519f13bfe95a7bfe22fc3",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/9315798",
+          "accessControlAllowOrigin": "*",
+          "sha256": "6cb88f4782e84a1c55412d03256f6b21b672b89e3203548e4253203c161e0d1b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 4657899,
+          "end": 4657930,
+          "status": 206,
+          "contentRange": "bytes 4657899-4657930/9315798",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5926bd24caa298778a0af6c2b4b80055024a2ce11ae846d9683889f379ebe4db",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 9315766,
+          "end": 9315797,
+          "status": 206,
+          "contentRange": "bytes 9315766-9315797/9315798",
+          "accessControlAllowOrigin": "*",
+          "sha256": "80f6afa23a699c57b773423a646e109252271b597813b1e1e618141807038015",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/ladot_walkbike.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/ladot_walkbike.pmtiles",
+      "bytes": 204769,
+      "sourceSha256": "d25c89cb1ad208a96333a4139a2f94693a5cf2cc91d77f6ade1cccb97dc9bb5d",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/204769",
+          "accessControlAllowOrigin": "*",
+          "sha256": "66ae2be0834336b6259bfaecebd05b1f3ca7094047441d381a098a2eef73ab15",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 102384,
+          "end": 102415,
+          "status": 206,
+          "contentRange": "bytes 102384-102415/204769",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2149f403739e5050593893b68470fe663f3bbab07defd36016d70e83f374c774",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 204737,
+          "end": 204768,
+          "status": 206,
+          "contentRange": "bytes 204737-204768/204769",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5231206c5f7d2dd9751c7fe90c48239278bde8b7dfd2abc994347811c6f46d51",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/osm_control.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/osm_control.pmtiles",
+      "bytes": 19652093,
+      "sourceSha256": "e64ebb97982a9d159dd35cfed2f8cfd2be53503f53b7c4a22128acd2dc85bea7",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/19652093",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ffe48885e1feebc958c452108e2cc06cf495cf94af732b5b943e451f94094248",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 9826046,
+          "end": 9826077,
+          "status": 206,
+          "contentRange": "bytes 9826046-9826077/19652093",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c079b965dd70cf419ee27e1fee446b99fdf65eafde8a367e71fca64a6576307e",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 19652061,
+          "end": 19652092,
+          "status": 206,
+          "contentRange": "bytes 19652061-19652092/19652093",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a84649425c4280f2b5b3066a0e294a4f50aba0a2a995217285fee8d39044ef5e",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/pasadena_meter_districts.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/pasadena_meter_districts.pmtiles",
+      "bytes": 30553,
+      "sourceSha256": "a43c15bd47e1db073c6af04834224fe57e3fa87226baa238046e5593181e6c83",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/30553",
+          "accessControlAllowOrigin": "*",
+          "sha256": "4132bb3fafc94a9d9e09f8856579fccb15a901d4ecbc84024827bd9d2d351ec4",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 15276,
+          "end": 15307,
+          "status": 206,
+          "contentRange": "bytes 15276-15307/30553",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ec9477026c14c00cee71bd2269d69cc4893745b6e6e8e3d80889dc3730ac8039",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 30521,
+          "end": 30552,
+          "status": 206,
+          "contentRange": "bytes 30521-30552/30553",
+          "accessControlAllowOrigin": "*",
+          "sha256": "d2e4f58a6cc128ecac68f18e152f84919c6e0ee4820305008828010a59023659",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/pasadena_meters.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/pasadena_meters.pmtiles",
+      "bytes": 72928,
+      "sourceSha256": "bd7c0c4a814fcd47e479b900aebf7342d9a91a3d710dcbb2dc7edb09020f9e7b",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/72928",
+          "accessControlAllowOrigin": "*",
+          "sha256": "999750f410d8f942592b7479b9a461c625b46a4dea6ddd572f3cdd6496ef3962",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 36464,
+          "end": 36495,
+          "status": 206,
+          "contentRange": "bytes 36464-36495/72928",
+          "accessControlAllowOrigin": "*",
+          "sha256": "7b9a942ff9bf954262716c8918d0fae898ff522f0757210eaa7f575e6d737bab",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 72896,
+          "end": 72927,
+          "status": 206,
+          "contentRange": "bytes 72896-72927/72928",
+          "accessControlAllowOrigin": "*",
+          "sha256": "09c16d6941cfa732b166530e95cef5689a16483c7bbfb52ee164356319e83e9c",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/smgov_meters.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/smgov_meters.pmtiles",
+      "bytes": 374445,
+      "sourceSha256": "f8b95936e09fb9003e32a53a0ddbfc95a7028ae3b4296a9c4d8ceef5aa0f081b",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/374445",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5901c3c5da1371627d625efdde48287c8d3f6844a023bfa7d7515dce32e4abfa",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 187222,
+          "end": 187253,
+          "status": 206,
+          "contentRange": "bytes 187222-187253/374445",
+          "accessControlAllowOrigin": "*",
+          "sha256": "9ddd76dc02cfb0edfda386dbf13aeffcdc68c85b17120a0664399da07a300173",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 374413,
+          "end": 374444,
+          "status": 206,
+          "contentRange": "bytes 374413-374444/374445",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2127b3e8142052b91541febde4adc3f81e5019c1db403fa73aea7dbc30a8f32f",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/smgov_preferential.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/smgov_preferential.pmtiles",
+      "bytes": 534639,
+      "sourceSha256": "6b02ecfc5b1ed70403d04003e29d3441ab39929a7ef7a1b9b6f1026d9fb06630",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/534639",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a0ba323f4297bd845648e16d5c819bf2de1954b082fba0c8efb998d4919e2ee8",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 267319,
+          "end": 267350,
+          "status": 206,
+          "contentRange": "bytes 267319-267350/534639",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c64d7263c1909add13f09c92b7bf6654974854577d1315795528798dfed8732a",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 534607,
+          "end": 534638,
+          "status": 206,
+          "contentRange": "bytes 534607-534638/534639",
+          "accessControlAllowOrigin": "*",
+          "sha256": "af32571c9d1aa4324f20de45bab1066898b278239070a036f7370273632e0f51",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/speed_surveys.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/speed_surveys.pmtiles",
+      "bytes": 80131,
+      "sourceSha256": "1e3381d325fbb6434dd402988361a503ab085616386fdc1f76c281da212165d5",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/80131",
+          "accessControlAllowOrigin": "*",
+          "sha256": "34ef689e7cbc838e7e59b621a5b0e3ef235d7dc82e85bc54b8e18bf93619403e",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 40065,
+          "end": 40096,
+          "status": 206,
+          "contentRange": "bytes 40065-40096/80131",
+          "accessControlAllowOrigin": "*",
+          "sha256": "586ae678a3054f8d0b9b976b0185d327f5139b73a8bd430b0c494b1256a4de13",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 80099,
+          "end": 80130,
+          "status": 206,
+          "contentRange": "bytes 80099-80130/80131",
+          "accessControlAllowOrigin": "*",
+          "sha256": "0b501d65b1de1c452e8d7ffafd0d6b96c50eb8add4653b57ded8a1a30d12dfdd",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/sweeping_county.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/sweeping_county.pmtiles",
+      "bytes": 7285613,
+      "sourceSha256": "7ec677e28b464d837da3197b3b7beee8b9e625dc71bd1fc5c83dd8d9d84c8359",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/7285613",
+          "accessControlAllowOrigin": "*",
+          "sha256": "337106541861580f55e46167932f98aaf912128e4d143741600ecb9e50d66fbf",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 3642806,
+          "end": 3642837,
+          "status": 206,
+          "contentRange": "bytes 3642806-3642837/7285613",
+          "accessControlAllowOrigin": "*",
+          "sha256": "1a7437ab67dd789ca4a5a0e5f7a5f66de1f10fab9aceceb2f011848176b31a7e",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 7285581,
+          "end": 7285612,
+          "status": 206,
+          "contentRange": "bytes 7285581-7285612/7285613",
+          "accessControlAllowOrigin": "*",
+          "sha256": "24ae0b8b04f9c7c1ea5c1991db657395da2b2e454ac33ef6b6962b4194ee4642",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/sweeping_la.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/sweeping_la.pmtiles",
+      "bytes": 4409986,
+      "sourceSha256": "2372f5a36f4dd11fbf9906878de865b7bef062977ffba73a9256908ab29a1d97",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/4409986",
+          "accessControlAllowOrigin": "*",
+          "sha256": "5c5adfea7c57aa0c1735983557be387aaa4437f4141ff32be8468b82ad4d87b3",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 2204993,
+          "end": 2205024,
+          "status": 206,
+          "contentRange": "bytes 2204993-2205024/4409986",
+          "accessControlAllowOrigin": "*",
+          "sha256": "b25bd68ae2e6b259ab477da0e93ae2a7fbf6017dfc875981573219e03badaa2f",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 4409954,
+          "end": 4409985,
+          "status": 206,
+          "contentRange": "bytes 4409954-4409985/4409986",
+          "accessControlAllowOrigin": "*",
+          "sha256": "213c3d00c008ea666b59fcbe9fce24c9572674f66e28bdf15c8845fa37b74e48",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/sweeping_longbeach.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/sweeping_longbeach.pmtiles",
+      "bytes": 573880,
+      "sourceSha256": "6b551f85a10ae8c8b8dd4341a71bfecd2cb1349643c9927a9604f6e84ea25206",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/573880",
+          "accessControlAllowOrigin": "*",
+          "sha256": "76feb148a82690bc4fdfa3d408a0110324de377f171383c311aabb3c2e579278",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 286940,
+          "end": 286971,
+          "status": 206,
+          "contentRange": "bytes 286940-286971/573880",
+          "accessControlAllowOrigin": "*",
+          "sha256": "747431e9031be859c07e0fa328309bdf483004496e771e3f8e07581cda6ea787",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 573848,
+          "end": 573879,
+          "status": 206,
+          "contentRange": "bytes 573848-573879/573880",
+          "accessControlAllowOrigin": "*",
+          "sha256": "8c0e9eebad03ee0266d48e3ece5067c78eb777ca2590697f1e6be3d40fcf1e00",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/transit_routes.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/transit_routes.pmtiles",
+      "bytes": 12620661,
+      "sourceSha256": "48d0b5c16a3bc72b26baf1756ea939766550aa2cfe935cb334736ca966298d3d",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/12620661",
+          "accessControlAllowOrigin": "*",
+          "sha256": "a2aa914144cd1afdd0661a815d059ba1dcaab1701ab251123137718d2d6b7aa9",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 6310330,
+          "end": 6310361,
+          "status": 206,
+          "contentRange": "bytes 6310330-6310361/12620661",
+          "accessControlAllowOrigin": "*",
+          "sha256": "c3a029ba1c2271532519de8fb96b9d1a2bc9eb49ddb2d58f61cd1f509ece781b",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 12620629,
+          "end": 12620660,
+          "status": 206,
+          "contentRange": "bytes 12620629-12620660/12620661",
+          "accessControlAllowOrigin": "*",
+          "sha256": "2d2a22010a5ca14b38d528504d44ecadbc3ca4e49331db95d368912580a2ac1f",
+          "matchesPinnedSource": true
+        }
+      ]
+    },
+    {
+      "path": "data/layers/transit_stops.pmtiles",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/layers/transit_stops.pmtiles",
+      "bytes": 9268412,
+      "sourceSha256": "69d6b9a003b2483999f78e15422e8368f5b34aa321d09ba2469ad566ceb268f5",
+      "ranges": [
+        {
+          "start": 0,
+          "end": 126,
+          "status": 206,
+          "contentRange": "bytes 0-126/9268412",
+          "accessControlAllowOrigin": "*",
+          "sha256": "38d913cf35a95c3a872014d6ef27f0b75118012645aeff3db17ef14bc4cbb747",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 4634206,
+          "end": 4634237,
+          "status": 206,
+          "contentRange": "bytes 4634206-4634237/9268412",
+          "accessControlAllowOrigin": "*",
+          "sha256": "d3331559dd9a21ac702e0fc3b426696dceefae108200f2ef72e25662e5666fb9",
+          "matchesPinnedSource": true
+        },
+        {
+          "start": 9268380,
+          "end": 9268411,
+          "status": 206,
+          "contentRange": "bytes 9268380-9268411/9268412",
+          "accessControlAllowOrigin": "*",
+          "sha256": "ebe92b03b0441a2dbd803dbd76f726c819f80d3136b1004bb2ba8e3f2d3ef323",
+          "matchesPinnedSource": true
+        }
+      ]
+    }
+  ],
+  "publicMetadataVerification": {
+    "files": 28,
+    "method": "Complete response bytes checked against source SHA-256.",
+    "results": [
+      {
+        "path": "data/basemap/2026-11-30/README.md",
+        "status": 200,
+        "bytes": 9678,
+        "sha256": "a141a225994a857b0902b1ecfe0056505ce27db2efd7299e2f6724e115287ce5",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/basemap/2026-11-30/manifest.json",
+        "status": 200,
+        "bytes": 61016,
+        "sha256": "6cd1b4eb0b659c826c212c041bfc4121fb64fe1aacddca8cec970898902966df",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers.json",
+        "status": 200,
+        "bytes": 28156,
+        "sha256": "ebac0452c1e58f3cbdcda4e78ffa5fac1e030408b0944a1137a11bfba0f7e4d1",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/caltrans_aadt.json",
+        "status": 200,
+        "bytes": 1554,
+        "sha256": "639e974eaa037d85ff33ab7d7d66fa144eba1a6e72623ea0248f7ecc6f0ed644",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/county_signals.json",
+        "status": 200,
+        "bytes": 1568,
+        "sha256": "851b6f3821a518b95e00a7b3a040250b8b364f12e2262bd1ceae809203dcfde2",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/glendale_adt.json",
+        "status": 200,
+        "bytes": 1623,
+        "sha256": "4c7f41eb6cdb50a2cd6b430ccb216ca0494102be6b01b472371b2c7bc735efe1",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/index.json",
+        "status": 200,
+        "bytes": 55331,
+        "sha256": "a39e4e1d9a666e2ea3103ac680f915b224a4c45355f2ccd1d0de86f76291672a",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/lacity_adt.json",
+        "status": 200,
+        "bytes": 1552,
+        "sha256": "c6ed383a4acd4305b1e6c3d5494eaa5cdafb0bac0bb2b1a9fecd96f08f07c264",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/lacity_speeds.json",
+        "status": 200,
+        "bytes": 1523,
+        "sha256": "78e848f3cfbbff3c39a5f7e81d1a60354e8c47a6ba32270ccf8e90596d05a5e6",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/lacity_tmc.json",
+        "status": 200,
+        "bytes": 1553,
+        "sha256": "c2c5153c8108d155cdfac1c94fe6b5936b8f97d52d94857edd6e082d714b370c",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/lacounty_adt.json",
+        "status": 200,
+        "bytes": 4143,
+        "sha256": "99b43f11443219ff01a272f087a7ea2c2e401bb8298d0a2916ef4b3ebd00a808",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/ladot_meters.json",
+        "status": 200,
+        "bytes": 1578,
+        "sha256": "43e9b5fbceb7db7d6893c1ab529316c3fea14784f6301f321d6ec283e27fe785",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/ladot_signals.json",
+        "status": 200,
+        "bytes": 1449,
+        "sha256": "acba052e060abca41813aba95be54ccb51e32d28b019d32d117f2ce9cb68fcc4",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/ladot_stop_yield.json",
+        "status": 200,
+        "bytes": 1527,
+        "sha256": "73dc4094b0e8adb6046889ce3e13ce9042f961fdea26ad7ddd267af2c07c33ce",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/ladot_walkbike.json",
+        "status": 200,
+        "bytes": 1954,
+        "sha256": "6007c2ba36dfb1bdaf346bf2887a17822484c42cf8e8c64aa0e910baaa09040e",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/osm_control.json",
+        "status": 200,
+        "bytes": 1390,
+        "sha256": "93d22fed65112fc9738e64c2f24bcfdb4bc3f752c930b13e1e3d912deb95fe5c",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/pasadena_meter_districts.json",
+        "status": 200,
+        "bytes": 1609,
+        "sha256": "1b71dcc6ebf5ecc5e331f39374cddf6f5c96759579b40b5315f58c0209a6fd52",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/pasadena_meters.json",
+        "status": 200,
+        "bytes": 1722,
+        "sha256": "908c5dff67241a6b3d8a7b90388ef39497a1dd3403519b43e8189e2b98dec1fb",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/publication.json",
+        "status": 200,
+        "bytes": 15763,
+        "sha256": "a61b81718fb9d8816512740aacef2d12bedff00191d6870fbe60750805b34174",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/smgov_meters.json",
+        "status": 200,
+        "bytes": 1993,
+        "sha256": "acf7ebd7b1773c88636e4c8be8eed889dcb5055f854dc9f7ef38f8a4c2b2ce36",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/smgov_preferential.json",
+        "status": 200,
+        "bytes": 1633,
+        "sha256": "c17f2860558d4afd666ec237f891f6968e9a75ab41edd69d88e735f0edad0bd1",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/speed_surveys.json",
+        "status": 200,
+        "bytes": 3198,
+        "sha256": "e4352d19b67d46a3614bc4c26891396345198d490dd9be61e8e9385b74a6a6fc",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/sweeping_county.json",
+        "status": 200,
+        "bytes": 1730,
+        "sha256": "f99fa8eb4ad1facada6bcae61f921ffc9aa5dd175e10985d9a30ec386d2974da",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/sweeping_la.json",
+        "status": 200,
+        "bytes": 1698,
+        "sha256": "b1968c05ef0e9d4b00e53528f23bec9d3a41328bae3f8d1bc5a6e0ecc7ff2184",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/sweeping_longbeach.json",
+        "status": 200,
+        "bytes": 1445,
+        "sha256": "925e0fefed33d6017d6524a1ec5c6d0643a35fc3ccb917404271d5a9122d7b7a",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/transit_routes.json",
+        "status": 200,
+        "bytes": 10363,
+        "sha256": "7dfb3b213fd617b4db758a4b37ceb32d20bb12c1d442aca65054d803e6a89840",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/layers/transit_stops.json",
+        "status": 200,
+        "bytes": 10288,
+        "sha256": "14845d58aeff098905ff47619567d1443c0638574cbc64d9f77a26955dfad6fa",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      },
+      {
+        "path": "data/sources/speed_surveys.json",
+        "status": 200,
+        "bytes": 1296,
+        "sha256": "f31fa17190ddd761f4df8e8873a3368205f5bdbfe7ea33bdf5c7801aba6fca39",
+        "matchesPinnedSource": true,
+        "accessControlAllowOrigin": "*"
+      }
+    ]
+  }
+}
