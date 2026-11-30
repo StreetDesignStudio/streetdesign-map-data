@@ -1,0 +1,512 @@
+{
+  "sourceArtifact": {
+    "repo": "drzkid96/fp-sign-inventory",
+    "runId": 46462322323,
+    "artifactId": 15398981883,
+    "sha256": "51ccaf40304527156736e2787a4d24fb04c7d7771f60ae55876efd88d54c9669"
+  },
+  "sourceCommit": "7b680bb098e304ff0e2511553c8ae3b39e8ec2b1",
+  "destinationRepository": "StreetDesignStudio/streetdesign-map-data",
+  "files": [
+    {
+      "path": "data/basemap/2026-11-30/README.md",
+      "bytes": 9678,
+      "gitBlobSha": "171083617c392e438fb226675b404d5a0f7f58df",
+      "sha256": "a141a225994a857b0902b1ecfe0056505ce27db2efd7299e2f6724e115287ce5",
+      "kind": "engineering_metadata"
+    },
+    {
+      "path": "data/basemap/2026-11-30/alley_sidewalk_areas.pmtiles",
+      "bytes": 2993599,
+      "gitBlobSha": "92ed3157bedfba8616a29960241a60aaf9684bd3",
+      "sha256": "bb25ba676814c99f46bfbed26470a2f0c1f8c3934ae689123d5eed6e3bab3d65",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/back_sidewalk.pmtiles",
+      "bytes": 43279102,
+      "gitBlobSha": "5923708c31dda609b2def3302c787a3b27c344cc",
+      "sha256": "aa27ecaa97eef98f24fb5507d246f4e74e87f021eb26baa4e1f1f26807ca08b7",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/block_areas.pmtiles",
+      "bytes": 233816,
+      "gitBlobSha": "c702899774e8d5eea2bb00ced9a0876d118b28c5",
+      "sha256": "f15da3fc7a1c351c61e6f6621126a0735fc07927f3d95538f9a22eb0aed1bd70",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
+      "bytes": 62000885,
+      "gitBlobSha": "f89b2ce772570d86d9311d031904b1d92c2d9628",
+      "sha256": "263ac8b8eb33e353460eb39fc3f8b3fc555c57247f3156c64e983aa760654dc2",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/county_street_centerlines_south.pmtiles",
+      "bytes": 57380882,
+      "gitBlobSha": "3bb74ebe0f039300a04f8d35c446480890714ca8",
+      "sha256": "f7df04fcf5ef7def60a33e597628c1076c3421ac57302844aeafd6b332b5d5c5",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/coverage_main_grid.pmtiles",
+      "bytes": 850175,
+      "gitBlobSha": "694f1aa64feb1200f7e6466ea3945d04ed87c36a",
+      "sha256": "b92bd236d7a2b565a3216692cb7a42a57f0275753f491a42e68ff80c9339b5a7",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_freeway_areas.pmtiles",
+      "bytes": 41206,
+      "gitBlobSha": "7e89e7e65c540a441e4de6f62ba89f1a5f2a48d5",
+      "sha256": "ade4cdd960cbd2adcfecbb3afa168badb07fabaf26f2a34e90a35642b6b83a91",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_state_park_areas.pmtiles",
+      "bytes": 2611,
+      "gitBlobSha": "aafab64e06128b625a28114c046ea4f5271f8d96",
+      "sha256": "79ece6893388550f051a4360bc9e3f324b9e2cef32b853a5aa857106d796b540",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/culver_water_areas.pmtiles",
+      "bytes": 9903,
+      "gitBlobSha": "d5eba902b1bedc12ea89867034064786b8104033",
+      "sha256": "1fd93ffa37db13f60db7974325a1c65422333bbdfa3631914ebcae3ee2cfd5c1",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/curb_face.pmtiles",
+      "bytes": 38874781,
+      "gitBlobSha": "2d8fce7ccda5bee3d0c2eb3076d5b0fb9cfd9ff5",
+      "sha256": "c5f066d0cfe77734f1d857ac2798bdac5801a1791a5d91df271ba4d57d716c52",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/driveway_sides.pmtiles",
+      "bytes": 37249809,
+      "gitBlobSha": "b981b2c6296383a61b14622801d3fb371498f494",
+      "sha256": "5af891198a430f35edd15786ab9a6b1960b097f73b74a74cee237b59aa7432dd",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/driveway_x.pmtiles",
+      "bytes": 38569195,
+      "gitBlobSha": "d795761f87779836a685a9faafb10e0fa9035937",
+      "sha256": "4575d1b9fffc75f276b6bc3bdfd6af300ef418969b0494cfe5d3fa5e6ed3fb21",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/manifest.json",
+      "bytes": 61016,
+      "gitBlobSha": "46d41a58f1404a5510c748e009ea7434ce3acd01",
+      "sha256": "6cd1b4eb0b659c826c212c041bfc4121fb64fe1aacddca8cec970898902966df",
+      "kind": "engineering_metadata"
+    },
+    {
+      "path": "data/basemap/2026-11-30/noaa_dem_tile_index.pmtiles",
+      "bytes": 2093825,
+      "gitBlobSha": "5b85af544e1b86381237aa34bae7cf748eb7c198",
+      "sha256": "65540fffab45cf4e526c00a3e9a04310ccbb7a1eeffec90433e29068cbe54f41",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/noaa_lidar_tile_index.pmtiles",
+      "bytes": 2952073,
+      "gitBlobSha": "63df3934e8a34d17dbd1b2d11a4d965cefda0975",
+      "sha256": "0a639337e7f1a128c839c799f3cbd85676e6b9ba2100303ae41a645ac5df0aaf",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/osm_kerbs.pmtiles",
+      "bytes": 808340,
+      "gitBlobSha": "464349fac509c8f0d740e762701ed73273801d61",
+      "sha256": "aa8714443d1918e4af5cdb7972b801cc0a4ae63849078caaa8756f39a08bc8fc",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/osm_transport_areas.pmtiles",
+      "bytes": 736530,
+      "gitBlobSha": "0bb52a64bf67a3756408ba82ca108be800476472",
+      "sha256": "b9c71d3ef0efa4add72a57ab13907c676b5ff0415e1000cf9eaa46c5571da852",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/pasadena_curb_markings.pmtiles",
+      "bytes": 82552,
+      "gitBlobSha": "04c4e5d50925fd13b0006268fa37f7efa4ce72e1",
+      "sha256": "596883960eaa8aaab0cdb5c484bc91e86b5fbed3e5ea153cfa7696969d7ca9f4",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/pavement_areas.pmtiles",
+      "bytes": 2662796,
+      "gitBlobSha": "e4fd91a92e851cb852587dd129e97354edbcf667",
+      "sha256": "56647272f47828addd990f33b814ac1a05dfc5ddbb828d1ad9ed7da36ab9f5a3",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/ramp_inventory.pmtiles",
+      "bytes": 4809622,
+      "gitBlobSha": "67563c6b3cf120310efb8bf8e3ce5cea9dee5e45",
+      "sha256": "cab53adcd1f5c55679630b830476d49d507a9e10a5965d04ed047f4035b36116",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/sidewalk_compliance_parcels.pmtiles",
+      "bytes": 1401324,
+      "gitBlobSha": "fc60f368618e49f34c586e6f98a0ecb490566abc",
+      "sha256": "942a3bb5d566ccec3da0ffb1e4697df80a65cd022dc4d83e54cd0c44ae21a08b",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/basemap/2026-11-30/sidewalk_inventory_areas.pmtiles",
+      "bytes": 328394,
+      "gitBlobSha": "1ee05340babfec7b2854287d0a79388238be1b6c",
+      "sha256": "78449875b28dcc579a39a79b2410cd6927cafbc678ef7976e7612c3779e8ec76",
+      "kind": "engineering_pmtiles"
+    },
+    {
+      "path": "data/layers.json",
+      "bytes": 28156,
+      "gitBlobSha": "9d776b3730a2875641304c803262072a7ca8b10a",
+      "sha256": "ebac0452c1e58f3cbdcda4e78ffa5fac1e030408b0944a1137a11bfba0f7e4d1",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/caltrans_aadt.json",
+      "bytes": 1554,
+      "gitBlobSha": "7cbbceaec2dc05a94754f3c3f058fda009b23d29",
+      "sha256": "639e974eaa037d85ff33ab7d7d66fa144eba1a6e72623ea0248f7ecc6f0ed644",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/caltrans_aadt.pmtiles",
+      "bytes": 1369751,
+      "gitBlobSha": "98c82eb03fe73b2dc7b950dc17fcf36f69c70e33",
+      "sha256": "044eccce30519a72e3c35f4e625a596db84dbd1efb1efc70a86973aab19aaf30",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/county_signals.json",
+      "bytes": 1568,
+      "gitBlobSha": "4f990e47a328477017854d8c261acfb4275af91f",
+      "sha256": "851b6f3821a518b95e00a7b3a040250b8b364f12e2262bd1ceae809203dcfde2",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/county_signals.pmtiles",
+      "bytes": 1854348,
+      "gitBlobSha": "6845370f8b78c1a037fb208a92a36101342d83be",
+      "sha256": "b70acf4bb0ad25b7d0d474b59328ec677deeac9df0232b6a6d1197d58e0a9b4f",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/glendale_adt.json",
+      "bytes": 1623,
+      "gitBlobSha": "cedbbfd9d53478e11f6f417549d246e226c53854",
+      "sha256": "4c7f41eb6cdb50a2cd6b430ccb216ca0494102be6b01b472371b2c7bc735efe1",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/glendale_adt.pmtiles",
+      "bytes": 308443,
+      "gitBlobSha": "fcf74851e7a2a795ba4928ee989226a868e79f98",
+      "sha256": "3f5e71cd84dc9c2377e8cbd1ccda553c164a0bea4cacaa7c8dfe7eb892d352c3",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/index.json",
+      "bytes": 55331,
+      "gitBlobSha": "15fa4c133253ae4c6f432c5bebdf5965a616ebd1",
+      "sha256": "a39e4e1d9a666e2ea3103ac680f915b224a4c45355f2ccd1d0de86f76291672a",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/lacity_adt.json",
+      "bytes": 1552,
+      "gitBlobSha": "25a833394486c3d6d0555e79993738ce48d1021e",
+      "sha256": "c6ed383a4acd4305b1e6c3d5494eaa5cdafb0bac0bb2b1a9fecd96f08f07c264",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/lacity_adt.pmtiles",
+      "bytes": 1257457,
+      "gitBlobSha": "b2bb975cd08c6f601db031ca13e1058b609b01e1",
+      "sha256": "dec5067e5fee1744a32aa39cccf9fe6498ea0a3fc55230c03a8b308dcd876bfd",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/lacity_speeds.json",
+      "bytes": 1523,
+      "gitBlobSha": "1b3990bbe8aee8a2886bebd2f5b9a7ec588c4386",
+      "sha256": "78e848f3cfbbff3c39a5f7e81d1a60354e8c47a6ba32270ccf8e90596d05a5e6",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/lacity_speeds.pmtiles",
+      "bytes": 80571,
+      "gitBlobSha": "558c56e326580e8e0902f4fa4e66e507e1e80088",
+      "sha256": "fb7919779ad2aada700b60b019d92c6e1601bcf75be064a23f9ea3a5a0ab85da",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/lacity_tmc.json",
+      "bytes": 1553,
+      "gitBlobSha": "edafabc8d8eab43f2669098786944c287153e285",
+      "sha256": "c2c5153c8108d155cdfac1c94fe6b5936b8f97d52d94857edd6e082d714b370c",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/lacity_tmc.pmtiles",
+      "bytes": 1000894,
+      "gitBlobSha": "4042e8c72cfb42cf11f04e947eb3bb076242d324",
+      "sha256": "91b1798dd1ffe40b58d8a83baa9b91be224cef8731c32d32601bef69d5b93ecf",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/lacounty_adt.json",
+      "bytes": 4143,
+      "gitBlobSha": "656250c6a1bc4adf22f60b95cf183c56e9bdf315",
+      "sha256": "99b43f11443219ff01a272f087a7ea2c2e401bb8298d0a2916ef4b3ebd00a808",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/lacounty_adt.pmtiles",
+      "bytes": 1055108,
+      "gitBlobSha": "5b3706be42a31a6051b18a2eedbcdd123f151453",
+      "sha256": "b1b1d747b94b3664d2d3ebc608049bd75b4b108bee66e629b3756c7a68961520",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/ladot_meters.json",
+      "bytes": 1578,
+      "gitBlobSha": "e253e6ebfd107c35433c9ea6a98825a0a45c37b1",
+      "sha256": "43e9b5fbceb7db7d6893c1ab529316c3fea14784f6301f321d6ec283e27fe785",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/ladot_meters.pmtiles",
+      "bytes": 2721322,
+      "gitBlobSha": "1a17a2a6b723f7688ac9d58179726f16c59d24d9",
+      "sha256": "3a707214143a88769550340e2318f7de31bba1a7aa4df4f77760e71b53adc69b",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/ladot_signals.json",
+      "bytes": 1449,
+      "gitBlobSha": "33a7a58b4dd42bab387194db1a17894cbf554d6b",
+      "sha256": "acba052e060abca41813aba95be54ccb51e32d28b019d32d117f2ce9cb68fcc4",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/ladot_signals.pmtiles",
+      "bytes": 2552010,
+      "gitBlobSha": "5733ff6ef0c2c6567ef3a46dd77cf242f5b411d2",
+      "sha256": "0994b89b2f9f4e4acc74b3e8b18421e9d29b60c82dd585d5d4cca288f7bd5221",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/ladot_stop_yield.json",
+      "bytes": 1527,
+      "gitBlobSha": "54fc8190a5af52d005323140643910f44f3da28c",
+      "sha256": "73dc4094b0e8adb6046889ce3e13ce9042f961fdea26ad7ddd267af2c07c33ce",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/ladot_stop_yield.pmtiles",
+      "bytes": 9315798,
+      "gitBlobSha": "1799ecf3cac679fdbf06be07f2b2568538ad0d05",
+      "sha256": "a82604ca9c40b7bcca0c6e94cf9e23858d74917ad4c519f13bfe95a7bfe22fc3",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/ladot_walkbike.json",
+      "bytes": 1954,
+      "gitBlobSha": "1ab55f8cb7f3813eee2614f89a08f2cee30eda3f",
+      "sha256": "6007c2ba36dfb1bdaf346bf2887a17822484c42cf8e8c64aa0e910baaa09040e",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/ladot_walkbike.pmtiles",
+      "bytes": 204769,
+      "gitBlobSha": "49f9f318e1effc24a8cbbc4c65e12032ec9f9952",
+      "sha256": "d25c89cb1ad208a96333a4139a2f94693a5cf2cc91d77f6ade1cccb97dc9bb5d",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/osm_control.json",
+      "bytes": 1390,
+      "gitBlobSha": "05322851c5ff947a898e0a945dc26fce048cbe46",
+      "sha256": "93d22fed65112fc9738e64c2f24bcfdb4bc3f752c930b13e1e3d912deb95fe5c",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/osm_control.pmtiles",
+      "bytes": 19652093,
+      "gitBlobSha": "b8533898f490577f3d40f73045d31673d6b783bd",
+      "sha256": "e64ebb97982a9d159dd35cfed2f8cfd2be53503f53b7c4a22128acd2dc85bea7",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/pasadena_meter_districts.json",
+      "bytes": 1609,
+      "gitBlobSha": "e39cf0d815f9c725fac685119d1328846f3bae08",
+      "sha256": "1b71dcc6ebf5ecc5e331f39374cddf6f5c96759579b40b5315f58c0209a6fd52",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/pasadena_meter_districts.pmtiles",
+      "bytes": 30553,
+      "gitBlobSha": "92b619e895266a61ad9c437dc1b97917e6c324c9",
+      "sha256": "a43c15bd47e1db073c6af04834224fe57e3fa87226baa238046e5593181e6c83",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/pasadena_meters.json",
+      "bytes": 1722,
+      "gitBlobSha": "60e34be7b0fc91daf5abc82a2b4edc5809026d24",
+      "sha256": "908c5dff67241a6b3d8a7b90388ef39497a1dd3403519b43e8189e2b98dec1fb",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/pasadena_meters.pmtiles",
+      "bytes": 72928,
+      "gitBlobSha": "2f5bdea870078ecc987d29c351837264f573739e",
+      "sha256": "bd7c0c4a814fcd47e479b900aebf7342d9a91a3d710dcbb2dc7edb09020f9e7b",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/publication.json",
+      "bytes": 15763,
+      "gitBlobSha": "d5e5434d28c92736701a23a3cb938418880711c9",
+      "sha256": "a61b81718fb9d8816512740aacef2d12bedff00191d6870fbe60750805b34174",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/smgov_meters.json",
+      "bytes": 1993,
+      "gitBlobSha": "178551b62b3040e28e69d2f8d67994d1cb45d18f",
+      "sha256": "acf7ebd7b1773c88636e4c8be8eed889dcb5055f854dc9f7ef38f8a4c2b2ce36",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/smgov_meters.pmtiles",
+      "bytes": 374445,
+      "gitBlobSha": "e125e567d92c7adfc6e6e303d892b6a65d72e5a2",
+      "sha256": "f8b95936e09fb9003e32a53a0ddbfc95a7028ae3b4296a9c4d8ceef5aa0f081b",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/smgov_preferential.json",
+      "bytes": 1633,
+      "gitBlobSha": "1b7b6c520574af4593683c3057b5d79af1362e12",
+      "sha256": "c17f2860558d4afd666ec237f891f6968e9a75ab41edd69d88e735f0edad0bd1",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/smgov_preferential.pmtiles",
+      "bytes": 534639,
+      "gitBlobSha": "2d5ff2d947c4a3b01843e995605c5cf280823687",
+      "sha256": "6b02ecfc5b1ed70403d04003e29d3441ab39929a7ef7a1b9b6f1026d9fb06630",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/speed_surveys.json",
+      "bytes": 3198,
+      "gitBlobSha": "57f1871ce2caed1fef1d8cdc95e062bd82300584",
+      "sha256": "e4352d19b67d46a3614bc4c26891396345198d490dd9be61e8e9385b74a6a6fc",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/speed_surveys.pmtiles",
+      "bytes": 80131,
+      "gitBlobSha": "a07acf0ebe15edf658ea5c01fc7fb23b7e4ce7cd",
+      "sha256": "1e3381d325fbb6434dd402988361a503ab085616386fdc1f76c281da212165d5",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/sweeping_county.json",
+      "bytes": 1730,
+      "gitBlobSha": "d3123247e5ed5281da63f45f7ae56b97b8a84117",
+      "sha256": "f99fa8eb4ad1facada6bcae61f921ffc9aa5dd175e10985d9a30ec386d2974da",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/sweeping_county.pmtiles",
+      "bytes": 7285613,
+      "gitBlobSha": "982f05d0de0d262d2a9a56f87210c7e7515fb185",
+      "sha256": "7ec677e28b464d837da3197b3b7beee8b9e625dc71bd1fc5c83dd8d9d84c8359",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/sweeping_la.json",
+      "bytes": 1698,
+      "gitBlobSha": "c80d2babb34caea8ee40e315541536c86e1d484b",
+      "sha256": "b1968c05ef0e9d4b00e53528f23bec9d3a41328bae3f8d1bc5a6e0ecc7ff2184",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/sweeping_la.pmtiles",
+      "bytes": 4409986,
+      "gitBlobSha": "89bc6f250badf606da032af4ca79bcd037538f0a",
+      "sha256": "2372f5a36f4dd11fbf9906878de865b7bef062977ffba73a9256908ab29a1d97",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/sweeping_longbeach.json",
+      "bytes": 1445,
+      "gitBlobSha": "de39746fe2b55d752b7a2ceb0703f8f3b56bf6d1",
+      "sha256": "925e0fefed33d6017d6524a1ec5c6d0643a35fc3ccb917404271d5a9122d7b7a",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/sweeping_longbeach.pmtiles",
+      "bytes": 573880,
+      "gitBlobSha": "29e03dc1d03066e92cc7df2a349b0d4624fe8f8a",
+      "sha256": "6b551f85a10ae8c8b8dd4341a71bfecd2cb1349643c9927a9604f6e84ea25206",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/transit_routes.json",
+      "bytes": 10363,
+      "gitBlobSha": "9abfed0e0dfa2c4b1be84e1000bb23a3e68c93e3",
+      "sha256": "7dfb3b213fd617b4db758a4b37ceb32d20bb12c1d442aca65054d803e6a89840",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/transit_routes.pmtiles",
+      "bytes": 12620661,
+      "gitBlobSha": "61f394b5634b2ec89486180b1c1a4e13cc19e305",
+      "sha256": "48d0b5c16a3bc72b26baf1756ea939766550aa2cfe935cb334736ca966298d3d",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/layers/transit_stops.json",
+      "bytes": 10288,
+      "gitBlobSha": "1bee79cf728d44e882799646a3c1e27e4b3f4232",
+      "sha256": "14845d58aeff098905ff47619567d1443c0638574cbc64d9f77a26955dfad6fa",
+      "kind": "street_metadata"
+    },
+    {
+      "path": "data/layers/transit_stops.pmtiles",
+      "bytes": 9268412,
+      "gitBlobSha": "93fe696663b28149f64eefba7629758522c81750",
+      "sha256": "69d6b9a003b2483999f78e15422e8368f5b34aa321d09ba2469ad566ceb268f5",
+      "kind": "street_pmtiles"
+    },
+    {
+      "path": "data/sources/speed_surveys.json",
+      "bytes": 1296,
+      "gitBlobSha": "e6cdd00ca728d5815872d2089d24556339aa84ea",
+      "sha256": "f31fa17190ddd761f4df8e8873a3368205f5bdbfe7ea33bdf5c7801aba6fca39",
+      "kind": "street_metadata"
+    }
+  ],
+  "schema": "sds.map-snapshot.v1",
+  "snapshotDate": "2026-11-30",
+  "publicBase": "https://streetdesignstudio.github.io/streetdesign-map-data/"
+}
