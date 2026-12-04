@@ -1,0 +1,5 @@
+# Claude working instructions
+
+**Required before action:** read this repository's `AGENTS.md`; preserve its existing technical/source-specific instructions. Portfolio-wide contract: https://github.com/StreetDesignStudio/streetdesignstudio.github.io/blob/main/docs/quality/agent-orchestration.md .
+
+Inspect actual main HEAD, relevant PRs/issues, source generators and last CI before editing. Finish a bounded real user task; record uncompleted authorized scope in existing GitHub backlog. One writer per file, separate branches for independent workers, exact scope/input SHA/acceptance/stop condition for delegation. Never imply model delegation if unsupported. Independently review risky outputs when possible; distinguish implemented/checked/committed/PR/merged/deployed/verified/blocked, with PASS/FAIL/BLOCKED/NOT RUN evidence. Do not fabricate agency drawings, geometry, source citations, deployed UI or native CAD grip tests. After two identical failed attempts without new evidence, preserve blocker and next executable step instead of looping. Never expose secrets, proprietary assets or destroy production paths. Leave a GitHub issue/PR receipt for each ongoing task.
