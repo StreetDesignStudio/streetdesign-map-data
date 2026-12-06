@@ -1,0 +1,212 @@
+county,city,agency,street,from_limit,to_limit,adt,p85_mph,date,filename,page,drive_file_id
+Ventura,,Ventura County Public Works Agency,Bristol Rd,Montgomery Ave,,10600,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,3,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Broadway,Grimes Cyn Rd (SR23),,3400,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,3,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Calle Yucca,Camino Manzanas,,1700,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,3,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Camino Dos Rios,Lynn Rd,,3500,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,3,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Center School Rd,Telegraph Rd (SR126),,1000,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,3,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Donlon Rd,L.A. Ave (SR118),,1800,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,4,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Kanan Rd,Hollytree Dr / Oak Hills Dr,,11500,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,5,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Lockwood Valley Rd,Kern County Line,,730,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,5,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Lomita Ave,Telegraph Rd (SR126),,4140,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,5,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Lomita Ave,Reeves Rd,,450,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,5,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Panama Dr,Lake Shore Dr,,245,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,6,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Potrero Rd,Milepost 2.75,,3000,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,6,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Rice Ave,Lomita Ave,,2300,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,6,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Sespe St,Balcom Canyon Rd,,2500,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,7,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Sespe St,Santa Clara River,,3800,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,7,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Ventura,,Ventura County Public Works Agency,Valley Vista Dr,Calle Aurora,,5200,,2025-01-01,VCPWA_2025_Annual_Traffic_Volumes_ADT_Booklet.pdf,7,1vOScz2ylBUgdYD0aZPBCAJVHHIKdMv6Q
+Orange,Orange,City of Orange,Chapman Avenue,Crawford Canyon/Cannon,Calle Grande,16585,52.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,106,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Collins Ave,Glasell Street Cambridge Street,,17820,39.0,2026-04-14,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,115,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Lewis Street,South City Limits,Metropolitan/Lampson Avenue,13695,45.0,2026-04-22,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,165,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Newport Avenue,Chapman Avenue,Santiago Canyon Road,5733,42.0,2026-04-15,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,185,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Nohl Ranch Road,Tustin Street,East City Limits,7954,42.0,2026-04-22,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,186,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Orange-Olive Road,Glassell Street,Meats Avenue,12137,48.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,188,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Orange-Olive Road,Meats Avenue,Heim Avenue,12197,49.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,189,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Orange-Olive Road,Heim Avenue,Lincoln Avenue,10580,50.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,190,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Orange-Olive Road,Lincoln Avenue,Santa Ana Canyon Road,6896,48.0,2026-04-22,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,191,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Orange-Olive Road,Santa Ana Road Canyon Road,Riverdale Avenue,6179,48.0,2026-04-22,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,192,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Prospect Avenue,Palmyra Avenue,Chapman Avenue,8956,38.0,2026-04-16,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,196,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Prospect Avenue,Spring Street,Walnut Avenue,15846,41.0,2026-04-14,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,198,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Prospect Avenue,Walnut Avenue,Bond Avenue,14540,46.0,2026-04-28,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,199,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Riverdale Avenue,Orane-Olive Road,East City Limits,11607,48.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,205,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Spring Street,Esplande Street,East City Limits,4134,34.0,2026-04-14,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,222,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,State College Boulevard,Anaheim Way/Interstate 5 Northbound Ramps,North City Limits,21139,46.0,2026-04-13,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,223,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Town & Country Road,Main Street,Lawson Way,15071,33.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,231,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Town & Country Road,Lawson Way,Parker Street,8982,37.0,2026-04-21,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,232,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Tustin Street,Lincoln Street,North City Limits,16844,48.0,2026-04-23,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,239,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,Walnut Street,Hewes Street,Easterly Terminus,2200,29.0,2026-04-13,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,248,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Orange,Orange,City of Orange,White Oak Ridge,Newport Boulevard,Canyon View Avenue,1483,34.0,2026-04-22,B12_OC_Orange_Citywide_Speed_Limit_ETS_Appendices_2026.pdf,251,1ofZOS0YTkuVTYTHMTcxc5uGAIvkbEFz0
+Los Angeles,Culver City,City of Culver City,Centinela Avenue,City Limit Near Washington Boulevard,City Limit Near Washington Place,28295,37.0,2023-05-17,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,8,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Centinela Avenue,City Limit At Mesmer Avenue,City Limit At Green Valley Circle,20578,49.0,2023-05-17,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,9,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Fairfax Avenue,City Limit Near Washington Boulevard,City Limit At La Cienega Boulevard,37993,36.0,2023-05-15,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,17,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Grand View Boulevard,City Limit At Mitchell Avenue,City Limit Near Washington Boulevard,2528,26.0,2023-06-09,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,19,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Higuera Street,Hayden Avenue,City Limit Near Jefferson Boulevard,4598,33.0,2023-05-31,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,27,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,La Cienega Boulevard,City Limit Near Fairfax Avenue,City Limit Near Washington Boulevard,29089,36.0,2023-05-15,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,33,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Mclaughlin Avenue,City Limit At Washington Place,City Limit Near Washington Boulevard,3280,32.0,2023-06-09,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,35,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,National Boulevard,City Limit Near Washington Boulevard,City Limit At Jefferson Boulevard,21813,40.0,2023-05-15,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,36,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Slauson Avenue,Marina Freeway Ramps,City Limit Near Shenandoah Avenue,50789,45.0,2023-05-17,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,50,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Culver City,City of Culver City,Washington Place,Washington Boulevard / Zanja Street,City Limit At Grand View Boulevard,24861,37.0,2023-05-17,B09_CulverCity_2023_Engineering_Traffic_Survey_ETS.pdf,60,18aejx3fUJnRdvGd-zhyxD7oSA-1SgD8p
+Los Angeles,Pomona,City of Pomona,Avenida Rancheros,Santa Clara Dr,Rancho Navato Dr,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,16,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Riverside Drive,ECL,WCL,,49.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,21,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Alvarado Street NO,San Antonio Ave,Garey Ave,,31.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Arrow Highway YES,ECL,Garey Ave,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Arrow Highway NO,Garey Ave,WCL,,47.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Avenida Rancheros NO,Santa Clara Dr,Rancho Navato Dr,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Bonita Avenue NO,ECL,Garey Ave,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Bonita Avenue NO,Garey Ave,WCL,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,County Road NO,ECL,Garey Ave,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Dudley Street YES,Gillette Rd,Holt Ave,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Dudley Street NO,Mission Blvd,Phillips Blvd,,29.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,East End Avenue NO,Holt Ave,Mission Blvd,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,East End Avenue NO,Mission Blvd,SCL,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Fairplex Drive NO,NCL,McKinley Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Fairplex Drive NO,McKinley Ave,W McKinley Ave,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Fairplex Drive NO,W McKinley Ave,Murchison Ave,,50.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Fairplex Drive YES,Murchison Ave,Holt Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Ficus Street NO,Walnut Ave,Riverside Dr,,33.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,First Street YES,ECL,Towne Ave,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,First Street NO,Towne Ave,Park Ave,,33.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,40,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,First Street NO,Park Ave,Oak Ave,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Franklin Avenue NO,ECL,Reservoir St,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Franklin Avenue NO,Reservoir St,Garey Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Franklin Avenue YES,Garey Ave,White Ave,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Fulton Road NO,Bonita Ave,Arrow Hwy,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,NCL,Bonita Ave,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,Bonita Ave,La Verne Ave,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue NO,La Verne Ave,Willow St,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue NO,Willow St,Orange Grove Ave,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,Orange Grove Ave,Holt Ave,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,Holt Ave,Mission Blvd,,32.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,Mission Blvd,Franklin Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue YES,Franklin Ave,County Rd,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Garey Avenue NO,County Rd,SCL,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Grand Avenue NO,ECL,Reservoir St,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Grand Avenue NO,Reservoir St,Garey Ave,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Grand Avenue NO,Garey Ave,Hansen Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Grove Street NO,Towne Ave,Garey Ave,,28.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,41,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Grove Street NO,Garey Ave,WCL,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Hamilton Boulevard YES,Orange Grove Ave,Mission Blvd,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Hamilton Boulevard YES,Mission Blvd,Phillips Blvd,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Hamilton Boulevard NO,Phillips Blvd,Lexington Ave,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Harrison Avenue NO,Towne Ave,Garey Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Holt Avenue YES,Mills Ave,San Antonio Ave,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Holt Avenue YES,San Antonio Ave,Hamilton Blvd,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Holt Avenue YES,Hamilton Blvd,Fairplex Dr,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Humane Way YES,Valley Blvd,Mission Blvd,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Indian Hill Boulevard YES,American Ave,Holt Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Kingsley Avenue NO,ECL,San Antonio Ave,,26.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,La Verne Avenue YES,Mountain Ave,Towne Ave,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,La Verne Avenue YES,Towne Ave,Arrow Hwy,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Lexington Avenue NO,ECL,Reservoir St,,28.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Lexington Avenue NO,Reservoir St,Towne Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Lexington Avenue NO,Towne Ave,Garey Ave,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Lexington Avenue NO,Garey Ave,Hamilton Blvd,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Lincoln Avenue NO,ECL,San Antonio Ave,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,42,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,McKinley Avenue NO,Towne Ave,Orange Grove Ave,,33.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,McKinley Avenue NO,Orange Grove Ave,White Ave,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,McKinley Avenue NO,White Ave,Fairplex Dr,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Mission Boulevard YES,ECL,San Antonio Ave,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Mission Boulevard YES,San Antonio Ave,Park Ave,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Mission Boulevard YES,Park Ave,Dudley St,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Mission Boulevard YES,Dudley St,Humane Wy,,49.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Mission Boulevard YES,Humane Wy,Temple Ave,,52.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Monterey Avenue YES,Reservoir St,San Antonio Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Monterey Avenue YES,San Antonio Ave,Palomares St,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Monterey Avenue YES,Palomares St,Hamilton Ave,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Murchison Avenue YES,Fairplex Dr,Ridgeway St,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Ninth Street NO,ECL,Reservoir St,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Ninth Street NO,Reservoir St,White Ave,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Ninth Street NO,White Ave,Hansen Ave,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,North Ranch Road NO,Route 71,Village Loop Rd,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Old Pomona Road NO,Route 71,Village Loop Rd,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Olive Street YES,Reservoir St,Garey Ave,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,43,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Orange Grove Avenue NO,Arrow Hwy,La Verne Ave,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Orange Grove Avenue NO,La Verne Ave,McKinley Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Orange Grove Avenue NO,McKinley Ave,White Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Orange Grove Avenue YES,White Ave,Lewis St,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Orange Grove Avenue YES,Lewis St,Fairplex Dr,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Palomares Street NO,McKinley Ave,Holt Ave,,33.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Palomares Street NO,Holt Ave,Mission Blvd,,27.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Palomares Street NO,Mission Blvd,Franklin Ave,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Park Avenue NO,Garey Ave,Orange Grove Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Park Avenue YES,Orange Grove Ave,Holt Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Park Avenue NO,Holt Ave,Mission Blvd,,33.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Park Avenue NO,Mission Blvd,Rio Rancho Rd,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Philadelphia Street NO,ECL,Garey Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Phillips Boulevard NO,ECL,Reservoir St,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Phillips Boulevard NO,Reservoir St,Garey Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Phillips Boulevard NO,Garey Ave,Hamilton Blvd,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Phillips Boulevard NO,Hamilton Blvd,Hansen Ave,,47.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Phillips Ranch Road NO,Village Loop Rd,Scenic Ridge Dr,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,44,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Pomona Boulevard YES,Route 71,Temple Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Pomona Boulevard NO,Temple Ave,Valley Blvd,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Reservoir Street YES,Holt Ave,Mission Blvd,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Reservoir Street YES,Mission Blvd,Franklin Ave,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Reservoir Street YES,Franklin Ave,SCL,,48.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Ridgeway Street NO,Murchison Ave,Valley Blvd,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Rio Rancho Road YES,Garey Ave,Route 71 SB,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Rio Rancho Road NO,Route 71 SB,Phillips Ranch Rd,,46.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Riverside Drive NO,ECL,WCL,,49.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Antonio Avenue NO,Towne Ave,Lincoln Ave,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Antonio Avenue YES,Lincoln Ave,Holt Ave,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Antonio Avenue YES,Holt Ave,Mission Blvd,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Antonio Avenue NO,Mission Blvd,Phillips Blvd,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Antonio Avenue NO,Phillips Blvd,Philadelphia St,,39.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,San Bernardino Avenue YES,Mills Ave,Towne Ave,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Santa Clara Drive NO,Village Loop Rd,Avenida Rancheros,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Second Street NO,Park Ave,Oak Ave,,35.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Second Street NO,Oak Ave,Route 71,,36.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,45,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,South Campus Drive NO,Ridgeway St,E Campus Dr,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,South Campus Drive NO,E Campus Dr,Kellogg Dr,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,South Campus Drive YES,Kellogg Dr,Temple Ave,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Temple Avenue NO,Rancho Navato Dr,Pomona Blvd,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Temple Avenue NO,Pomona Blvd,WCL,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue YES,Foothill Blvd,Bonita Ave,,41.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue NO,Bonita Ave,Arrow Hwy,,40.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue YES,Arrow Hwy,San Bernardino Ave,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue NO,San Bernardino Ave,Holt Ave,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue NO,Holt Ave,Second St,,38.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue NO,Second St,Grand Ave,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue YES,Grand Ave,Lexington Ave,,44.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue YES,Lexington Ave,County Rd,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Towne Avenue NO,County Rd,SCL,,42.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Valley Boulevard YES,Fairplex Dr,Pomona Blvd,,53.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Valley Boulevard NO,Pomona Blvd,WCL,,49.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Val Vista Street YES,Loma Vista St,Gillette Rd,,34.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Village Loop Road NO,Phillips Ranch Rd,Old Pomona Rd,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,46,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Village Loop Road NO,Old Pomona Rd,North Ranch Rd,,27.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Village Loop Road NO,North Ranch Rd,Santa Clara Dr,,31.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Village Loop Road NO,Santa Clara Dr,Phillips Ranch Rd,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,Walnut Avenue NO,ECL,Ficus St,,28.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,White Avenue NO,NCL,McKinley Ave,,52.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,White Avenue YES,McKinley Ave,Orange Grove Ave,,45.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,White Avenue YES,Orange Grove Ave,Second St,,43.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Pomona,City of Pomona,White Avenue NO,Second St,Lexington Ave,,37.0,2023-06-01,B09_Pomona_2023_Engineering_Traffic_Survey_ETS_Report.pdf,47,14qsThpMPXDpDC4plzkqBcmhwUROSZJWf
+Los Angeles,Malibu,City of Malibu,Carbon Mesa,End of road,25,,25.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,22,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Los Angeles,Malibu,City of Malibu,Corral Canyon Rd,North City Limit,30,,30.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,22,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Los Angeles,Malibu,City of Malibu,Guernsey Avenue,Via Cabrillo,30,,30.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,24,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Los Angeles,Malibu,City of Malibu,Phillip Avenue,Morning View Drive,Cuthbert Road,,33.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,24,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Los Angeles,Malibu,City of Malibu,Rambla Vista,Pacific Coast Highway,25,,25.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,24,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Los Angeles,Malibu,City of Malibu,Pacific Coast Highway,Birdview,30,,30.0,2022-06-01,B09_Malibu_2022_Engineering_Traffic_Survey.pdf,24,1CA1cwQsPCBmsySSqofrZ0pZyCU5SGqau
+Riverside,Hemet,City of Hemet,Buena Vista Avenue,Menlo,35,,35.0,2023-11-14,B07_HEMET_SpeedSurvey_2023.pdf,58,118r8uru7Eyqy8tvV0PHLbZskgX6qTpPj
+Riverside,Hemet,City of Hemet,Buena Vista Avenue,Menlo,Oakland,,40.0,2023-11-14,B07_HEMET_SpeedSurvey_2023.pdf,58,118r8uru7Eyqy8tvV0PHLbZskgX6qTpPj
+Riverside,Hemet,City of Hemet,Buena Vista Avenue,Florida,Stetson,,40.0,2023-11-14,B07_HEMET_SpeedSurvey_2023.pdf,58,118r8uru7Eyqy8tvV0PHLbZskgX6qTpPj
+Riverside,Hemet,City of Hemet,Buena Vista Avenue,Stetson,Chambers,,39.0,2023-11-14,B07_HEMET_SpeedSurvey_2023.pdf,58,118r8uru7Eyqy8tvV0PHLbZskgX6qTpPj
+Riverside,Lake Elsinore,City of Lake Elsinore,Ardenwood Way,Highway 74,35,,29.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,25,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Avenue 6,Franklin Street,Mill Street,,39.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,28,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Camino Del Norte,Main Street,2nd Street,,54.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,31,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Camino Del Norte,Main Street,Franklin Street,,55.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,32,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Canyon View Drive,Summerhill Drive,35,,41.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,33,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Dexter Avenue,Northern City Limit,Highway 74,,46.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,46,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Franklin Street,Rodeo Grounds,Avenue 6,,39.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,52,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Franklin Street,Avenue 6,40,,35.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,52,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Grand Avenue,Eastern City Limit,45,,45.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,59,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Grape Street,Southern City Limit,45,,49.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,60,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Grand Avenue,Spectra Drive,40,,43.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,84,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,1 mile west of ECL,Grape Street,50,,50.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,93,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,SR-74,Sunsprite Street,40,,41.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,96,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+Riverside,Lake Elsinore,City of Lake Elsinore,Lake Street,North City Limit,50,,43.0,2022-07-01,B07_LAKE_ELSINORE_SpeedSurvey_2022.pdf,104,1DTe5GANsY52VHfKCaNyUuNPSiHZ0m-Jc
+San Diego,,County of San Diego DPW,El Monte Road,Lake Jenning Park Road,El Capitan Reservoir Gate,1539,50.1,2025-12-05,B10_SDCounty_TAC_ETS_Package_2025-12-05.pdf,20,1QuMiKvcn9wlLVAtEOes0PZBAX3iD-4gM
+San Diego,,County of San Diego DPW,Highway 8 Business,El Cajon city limits,Lake Jennings Park Road,8515,47.3,2025-12-05,B10_SDCounty_TAC_ETS_Package_2025-12-05.pdf,35,1QuMiKvcn9wlLVAtEOes0PZBAX3iD-4gM
+San Diego,,County of San Diego DPW,Calle Albara,State Route 54 (Jamacha Road),Wieghorst Way,4501,33.6,2026-08-07,B10_SDCounty_TAC_ETS_Package_2026-08-07.pdf,19,1SMOpehyPGkVHc-nNN1X96OeS87s9LUCr
+San Diego,,County of San Diego DPW,Horizon Hills Drive,El Cajon city limit,Fuerte Drive,1212,39.2,2025-10-03,CoSD_TAC_Speed_Surveys_2025-10-03.pdf,14,1wUygQ0x_RXEphilVe1SneE9AJr2hIrav
