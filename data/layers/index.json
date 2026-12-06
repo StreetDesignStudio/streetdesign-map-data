@@ -2,7 +2,7 @@
   "caltrans_aadt": {
     "id": "caltrans_aadt",
     "title": "State highway AADT (Caltrans)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 1571,
@@ -36,7 +36,7 @@
   "lacounty_adt": {
     "id": "lacounty_adt",
     "title": "County traffic counts (LA County Public Works)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 2769,
@@ -151,7 +151,7 @@
   "glendale_adt": {
     "id": "glendale_adt",
     "title": "Glendale ADT, 2024 existing",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "line",
     "kind": "observed",
     "count": 466,
@@ -185,7 +185,7 @@
   "speed_surveys": {
     "id": "speed_surveys",
     "title": "85th percentile speeds (E&TS reports)",
-    "group": "speeds",
+    "group": "count_sources",
     "geom": "line",
     "kind": "observed",
     "count": 57,
@@ -595,7 +595,7 @@
   "lacity_adt": {
     "id": "lacity_adt",
     "title": "City of LA 24-hour counts (LADOT)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 692,
@@ -693,7 +693,7 @@
   "lacity_speeds": {
     "id": "lacity_speeds",
     "title": "City of LA speed studies (LADOT)",
-    "group": "speeds",
+    "group": "count_sources",
     "geom": "line",
     "kind": "observed",
     "count": 24,
@@ -1600,7 +1600,7 @@
   "socal_caltrans_aadt": {
     "id": "socal_caltrans_aadt",
     "title": "SoCal state highway AADT (Caltrans 6-county, 2024)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 4623,
@@ -1642,7 +1642,7 @@
   "socal_caltrans_truck_aadt": {
     "id": "socal_caltrans_truck_aadt",
     "title": "SoCal highway truck AADT (Caltrans 6-county, 2024)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 2009,
@@ -1684,7 +1684,7 @@
   "socal_caltrans_ramp_adt": {
     "id": "socal_caltrans_ramp_adt",
     "title": "SoCal freeway ramp ADT (Caltrans D7/D8/D11/D12)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 3648,
@@ -1728,7 +1728,7 @@
   "sandiego_city_adt": {
     "id": "sandiego_city_adt",
     "title": "City of San Diego 24-hour counts (ADT, 2021+)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "point",
     "kind": "observed",
     "count": 2669,
@@ -1768,7 +1768,7 @@
   "socal_report_adt": {
     "id": "socal_report_adt",
     "title": "SoCal municipal report ADT (Ventura, Orange, LA, SD)",
-    "group": "volumes",
+    "group": "count_sources",
     "geom": "line",
     "kind": "observed",
     "count": 346,
@@ -1811,7 +1811,7 @@
   "socal_report_speeds_85th": {
     "id": "socal_report_speeds_85th",
     "title": "SoCal 85th percentile speeds (6-county E&TS reports)",
-    "group": "speeds",
+    "group": "count_sources",
     "geom": "line",
     "kind": "observed",
     "count": 572,
@@ -1849,6 +1849,93 @@
       "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th.kmz",
       "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th_shp.zip",
       "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th_2229.dxf"
+    }
+  },
+  "socal_counts_combined": {
+    "id": "socal_counts_combined",
+    "title": "All traffic counts, combined (ADT, AADT, ramp)",
+    "group": "volumes",
+    "geom": "line",
+    "kind": "observed",
+    "count": 12935,
+    "dropped": {
+      "before_limit": 0,
+      "undated": 0,
+      "no_location": 0,
+      "outside_county": 0,
+      "duplicates_merged": 6175
+    },
+    "built": "2026-12-06T20:49Z",
+    "as_of": "2026-12-06",
+    "source": {
+      "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+      "agency": "Multiple SoCal agencies (listed per record)",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+      "license": "Per record (see license field); public records and open data"
+    },
+    "years": {
+      "2021": 479,
+      "2022": 1794,
+      "2023": 1864,
+      "2024": 6337,
+      "2025": 1484,
+      "2026": 977
+    },
+    "counties": [
+      "Los Angeles",
+      "Orange",
+      "Riverside",
+      "San Bernardino",
+      "San Diego",
+      "Ventura"
+    ],
+    "tiles": "data/layers/socal_counts_combined.pmtiles",
+    "files": {
+      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.geojson",
+      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.csv",
+      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json"
+    }
+  },
+  "socal_speeds_combined": {
+    "id": "socal_speeds_combined",
+    "title": "All 85th percentile speeds, combined",
+    "group": "speeds",
+    "geom": "line",
+    "kind": "observed",
+    "count": 653,
+    "dropped": {
+      "before_limit": 0,
+      "undated": 0,
+      "no_location": 0,
+      "outside_county": 0,
+      "duplicates_merged": 6175
+    },
+    "built": "2026-12-06T20:49Z",
+    "as_of": "2026-12-06",
+    "source": {
+      "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+      "agency": "Multiple SoCal agencies (listed per record)",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+      "license": "Per record (see license field); public records and open data"
+    },
+    "years": {
+      "2021": 5,
+      "2022": 170,
+      "2023": 294,
+      "2025": 10,
+      "2026": 174
+    },
+    "counties": [
+      "Los Angeles",
+      "Orange",
+      "Riverside",
+      "San Diego"
+    ],
+    "tiles": "data/layers/socal_speeds_combined.pmtiles",
+    "files": {
+      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.geojson",
+      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.csv",
+      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json"
     }
   }
 }
