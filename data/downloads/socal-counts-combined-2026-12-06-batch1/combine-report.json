@@ -1,0 +1,144 @@
+{
+ "inputs": {
+  "socal_caltrans_aadt": 4623,
+  "caltrans_aadt": 1571,
+  "socal_caltrans_truck_aadt": 2009,
+  "socal_caltrans_ramp_adt": 3648,
+  "socal_report_adt": 346,
+  "socal_report_speeds_85th": 572,
+  "sandiego_city_adt": 2669,
+  "lacity_adt": 692,
+  "lacounty_adt": 2769,
+  "glendale_adt": 466,
+  "speed_surveys": 57,
+  "lacity_speeds": 24,
+  "chulavista_adt": 120,
+  "ranchocucamonga_speeds": 138,
+  "sandiego_ted_speeds": 462,
+  "sandiego_viewer_adt": 6103,
+  "santaana_adt": 272
+ },
+ "input_total": 26541,
+ "removed": {
+  "D1": 2296,
+  "D2": 1571,
+  "D3": 1950,
+  "D4": 236,
+  "D5": 2574
+ },
+ "removed_total": 8627,
+ "removed_examples": {
+  "D1": [
+   "ct-aadt-ORA-133-0.962",
+   "ct-aadt-ORA-133-3.416",
+   "ct-aadt-ORA-133-8.376",
+   "ct-aadt-ORA-133-8.927",
+   "ct-aadt-ORA-133-9.565"
+  ],
+  "D2": [
+   "405-32.996",
+   "405-33.29",
+   "405-33.29",
+   "405-34.764",
+   "405-34.764"
+  ],
+  "D3": [
+   "ct-truck-LA-101-0.000-A",
+   "ct-truck-LA-101-0.000-A",
+   "ct-truck-LA-101-1.329-B",
+   "ct-truck-LA-101-1.329-B",
+   "ct-truck-LA-101-0.387-A"
+  ],
+  "D4": [
+   "rpt-p85-ORA-1",
+   "rpt-p85-ORA-2",
+   "rpt-p85-ORA-3",
+   "rpt-p85-ORA-4",
+   "rpt-p85-ORA-5"
+  ],
+  "D5": [
+   "socal_caltrans_aadt:ct-aadt-SBD-62-79.476 = socal_caltrans_aadt:ct-aadt-RIV-62-79.476",
+   "socal_caltrans_aadt:ct-aadt-SBD-62-90.203 = socal_caltrans_aadt:ct-aadt-RIV-62-90.203",
+   "socal_caltrans_ramp_adt:ct-ramp-ORA-55-2.512-3313 = socal_caltrans_ramp_adt:ct-ramp-ORA-55-2.512-3312",
+   "sandiego_city_adt:sd-adt-1965 = sandiego_city_adt:sd-adt-1942",
+   "sandiego_city_adt:sd-adt-2247 = sandiego_city_adt:sd-adt-2231"
+  ]
+ },
+ "output_total": 17914,
+ "by_metric": {
+  "ADT": 10866,
+  "Ramp ADT": 3647,
+  "AADT": 2384,
+  "85th percentile speed": 1017
+ },
+ "by_kind": {
+  "count": 16661,
+  "speed": 936,
+  "count+speed": 317
+ },
+ "by_county": {
+  "San Diego": 8625,
+  "Los Angeles": 6605,
+  "Orange": 1278,
+  "San Bernardino": 523,
+  "Riverside": 488,
+  "Ventura": 395
+ },
+ "by_source_layer": {
+  "sandiego_viewer_adt": 3651,
+  "socal_caltrans_ramp_adt": 3647,
+  "lacounty_adt": 2669,
+  "sandiego_city_adt": 2650,
+  "socal_caltrans_aadt": 2325,
+  "lacity_adt": 692,
+  "glendale_adt": 466,
+  "sandiego_ted_speeds": 462,
+  "socal_report_adt": 346,
+  "socal_report_speeds_85th": 336,
+  "santaana_adt": 272,
+  "ranchocucamonga_speeds": 138,
+  "chulavista_adt": 120,
+  "socal_caltrans_truck_aadt": 59,
+  "speed_surveys": 57,
+  "lacity_speeds": 24
+ },
+ "by_agency": {
+  "City of San Diego": 6763,
+  "LA County Public Works": 2669,
+  "Caltrans": 2384,
+  "Caltrans District 7": 1826,
+  "Caltrans District 11": 1233,
+  "LADOT": 716,
+  "Caltrans District 12": 569,
+  "City of Glendale": 466,
+  "City of Santa Ana": 272,
+  "City of Orange": 161,
+  "City of Rancho Cucamonga": 138,
+  "City of Pomona": 121,
+  "City of Chula Vista": 120,
+  "City of Hemet": 111,
+  "Ventura County Public Works Agency": 110,
+  "City of Lake Elsinore": 83,
+  "Manhattan Beach": 57,
+  "City of Culver City": 52,
+  "County of San Diego DPW": 23,
+  "City of Malibu": 21,
+  "Caltrans District 8": 19
+ },
+ "by_year": {
+  "2024": 6367,
+  "2022": 3535,
+  "2023": 3032,
+  "2021": 2098,
+  "2025": 1903,
+  "2026": 979
+ },
+ "count_view": 16978,
+ "speed_view": 1253,
+ "count_types": {
+  "AADT": 2384,
+  "Ramp ADT": 3647,
+  "ADT": 10866,
+  "ADT (speed survey)": 81
+ }
+}

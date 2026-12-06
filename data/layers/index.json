@@ -1857,29 +1857,29 @@
     "group": "volumes",
     "geom": "line",
     "kind": "observed",
-    "count": 12935,
+    "count": 16978,
     "dropped": {
       "before_limit": 0,
       "undated": 0,
       "no_location": 0,
       "outside_county": 0,
-      "duplicates_merged": 6175
+      "duplicates_merged": 8627
     },
-    "built": "2026-12-06T20:49Z",
+    "built": "2026-12-06T21:15Z",
     "as_of": "2026-12-06",
     "source": {
-      "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+      "name": "Combined from 17 published SoCal count and speed layers (Caltrans, county and city counts, city open data portals, E&TS reports); duplicates removed by rules D1-D5",
       "agency": "Multiple SoCal agencies (listed per record)",
-      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/combine-report.json",
       "license": "Per record (see license field); public records and open data"
     },
     "years": {
-      "2021": 479,
-      "2022": 1794,
-      "2023": 1864,
-      "2024": 6337,
-      "2025": 1484,
-      "2026": 977
+      "2021": 1889,
+      "2022": 3284,
+      "2023": 2706,
+      "2024": 6351,
+      "2025": 1769,
+      "2026": 979
     },
     "counties": [
       "Los Angeles",
@@ -1891,9 +1891,9 @@
     ],
     "tiles": "data/layers/socal_counts_combined.pmtiles",
     "files": {
-      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.geojson",
-      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.csv",
-      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json"
+      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/socal_counts_speeds.geojson",
+      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/socal_counts_speeds.csv",
+      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/combine-report.json"
     }
   },
   "socal_speeds_combined": {
@@ -1902,40 +1902,42 @@
     "group": "speeds",
     "geom": "line",
     "kind": "observed",
-    "count": 653,
+    "count": 1253,
     "dropped": {
       "before_limit": 0,
       "undated": 0,
       "no_location": 0,
       "outside_county": 0,
-      "duplicates_merged": 6175
+      "duplicates_merged": 8627
     },
-    "built": "2026-12-06T20:49Z",
+    "built": "2026-12-06T21:15Z",
     "as_of": "2026-12-06",
     "source": {
-      "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+      "name": "Combined from 17 published SoCal count and speed layers (Caltrans, county and city counts, city open data portals, E&TS reports); duplicates removed by rules D1-D5",
       "agency": "Multiple SoCal agencies (listed per record)",
-      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+      "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/combine-report.json",
       "license": "Per record (see license field); public records and open data"
     },
     "years": {
-      "2021": 5,
-      "2022": 170,
-      "2023": 294,
-      "2025": 10,
+      "2021": 214,
+      "2022": 317,
+      "2023": 388,
+      "2024": 16,
+      "2025": 144,
       "2026": 174
     },
     "counties": [
       "Los Angeles",
       "Orange",
       "Riverside",
+      "San Bernardino",
       "San Diego"
     ],
     "tiles": "data/layers/socal_speeds_combined.pmtiles",
     "files": {
-      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.geojson",
-      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/socal_counts_speeds.csv",
-      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json"
+      "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/socal_counts_speeds.geojson",
+      "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/socal_counts_speeds.csv",
+      "Combine report": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch1/combine-report.json"
     }
   }
 }
