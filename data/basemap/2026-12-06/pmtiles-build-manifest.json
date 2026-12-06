@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T05:13:42Z",
+  "generated_at": "2026-12-06T06:08:21Z",
   "elapsed_sec": 383.2,
   "cells_processed": 261,
   "feature_counts": {
@@ -30,47 +30,48 @@
     "back_sidewalk": {
       "file": "back_sidewalk_normalized.pmtiles",
       "layer": "back_sidewalk",
-      "bytes": 33585093,
-      "sha256": "fb8b453246755c51583d089957f2e42b3dc0518c5638a72d93fa611b62a348f2",
-      "gitBlobSha": "efef2c5d7cfa0004167a258782a58682563301eb",
+      "bytes": 21103295,
+      "sha256": "6dad42ebd821e613e4689c1ae043021d343b0913e28101b6fd15dc434d1216a3",
+      "gitBlobSha": "db337d72424677ee9cac8bd9ab610e794c857168",
       "minzoom": 14,
-      "maxzoom": 17
+      "maxzoom": 16
     },
     "driveways_90deg": {
       "file": "driveways_90deg.pmtiles",
       "layer": "driveways_90deg",
-      "bytes": 24220613,
-      "sha256": "3c991004820e60d7e14fdfe52422b217d280657441650033c3a426f99f32b220",
-      "gitBlobSha": "94b35be39854e57b3df928e60636712a55ca30c2",
+      "bytes": 11442320,
+      "sha256": "4db819b67d1d6155b1ac1bf1c00d0b6654daf9a9c913520ad4e7a47f92235826",
+      "gitBlobSha": "d9f0760359614a25838d1f852e46421df27236e1",
       "minzoom": 15,
-      "maxzoom": 17
+      "maxzoom": 16
     },
     "curb_ramps": {
       "file": "curb_ramps_standardized.pmtiles",
       "layer": "curb_ramps",
-      "bytes": 13741279,
-      "sha256": "099f23b52687aed75beb17a476b32274c9e73a058857765d0d8f44402f5a6e88",
-      "gitBlobSha": "d9cd922fbc1c3153d9f3af668cf410cfff1f9126",
+      "bytes": 5567241,
+      "sha256": "76fbfae5d3e7cc92e6acc4275b23426617311b982964c0cddfd28c12dfcd7acf",
+      "gitBlobSha": "a54cff094f4b14c4bbdbbf85b7d34fd0a1d720e9",
       "minzoom": 14,
-      "maxzoom": 17
+      "maxzoom": 16
     },
     "pavement_markings": {
       "file": "pavement_markings.pmtiles",
       "layer": "pavement_markings",
-      "bytes": 14577848,
-      "sha256": "ec41478f5d4bdae90a6eddb6bec0a8da5b5c198121aaec1bd0233b070fac1447",
-      "gitBlobSha": "b17d0f9039739d19d9fde621580d070342c65543",
+      "bytes": 6578412,
+      "sha256": "70c9d333ea9e29dae0771933ec3d9bb758576d470eec20a5ff2c5eea22760409",
+      "gitBlobSha": "bdd037151321059c1bd46cfeaea09ecec3f29e86",
       "minzoom": 14,
-      "maxzoom": 17
+      "maxzoom": 16
     },
     "physical_assets": {
       "file": "citywide_physical_assets.pmtiles",
       "layer": "physical_assets",
-      "bytes": 16141319,
-      "sha256": "386cccac26985352df96cd850b546b9ae750c51e96706e722f9b5f5db4534a27",
-      "gitBlobSha": "1f752191e8a6c54ddf1d9c5fda3d1db21dd633d7",
+      "bytes": 5807333,
+      "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
+      "gitBlobSha": "fa525f6a07ccf3c4829cde2b8f67d052bc3716e3",
       "minzoom": 15,
-      "maxzoom": 17
+      "maxzoom": 16
     }
-  }
+  },
+  "optimization": "Z16 maxzoom lossless overzoom (0.40 ft precision), MultiLineString assembly packing, compact MVT property tables, simplification=1.5"
 }
