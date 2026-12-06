@@ -4,8 +4,9 @@ Usage: python3 coverage.py COMBINED_GEOJSON TIGER_DIR OUT_DIR
 Denominator: TIGER/Line 2025 all-roads edges for the 7 SoCal counties, MTFCC
 S1100 (primary), S1200 (secondary) and S1400 (local neighborhood road, city street);
 ramps, service drives, alleys, private roads, trails and paths are excluded.
-An edge (intersection to intersection) counts as covered when any count or speed
-feature lies within 30 m of it. Miles are measured in EPSG:3310 (CA Albers).
+Edges are cut into pieces of at most 400 m (1/4 mile), so one count on a long rural
+or freeway edge does not mark miles of road as covered. A piece counts as covered
+when any count or speed feature lies within 30 m of it. Miles are measured in EPSG:3310 (CA Albers).
 Outputs coverage_by_county.csv, coverage_by_city.csv and coverage.json.
 """
 import json, pathlib, sys
@@ -20,7 +21,13 @@ roads = []
 for fips, name in COUNTIES.items():
     r = gpd.read_file(tiger / f'tl_2025_{fips}_roads.zip')
     r = r[r.MTFCC.isin(CLASS)].to_crs(3310); r['county'] = name; roads.append(r[['LINEARID', 'MTFCC', 'county', 'geometry']])
-roads = gpd.GeoDataFrame(pd.concat(roads, ignore_index=True), crs=3310)
+roads = gpd.GeoDataFrame(pd.concat(roads, ignore_index=True), crs=3310).explode(index_parts=False).reset_index(drop=True)
+from shapely.ops import substring
+def pieces(g, step=400.0):
+    n = max(1, int(-(-g.length // step)))
+    return [substring(g, i * g.length / n, (i + 1) * g.length / n) for i in range(n)]
+roads['geometry'] = roads.geometry.map(pieces)
+roads = gpd.GeoDataFrame(roads.explode('geometry', ignore_index=True), geometry='geometry', crs=3310)
 roads['miles'] = roads.length / 1609.344
 places = gpd.read_file(tiger / 'tl_2025_06_place.zip').to_crs(3310)
 places = places[places.CLASSFP.isin(['C1'])][['NAME', 'geometry']]  # incorporated cities
@@ -52,7 +59,7 @@ summary = {'denominator': 'TIGER/Line 2025 roads, MTFCC S1100+S1200+S1400, 7 SoC
            'covered_miles': tot, 'covered_pct': {k: round(100 * v / roads.miles.sum(), 2) for k, v in tot.items()},
            'by_class': {CLASS[m]: {'miles': round(float(roads[roads.MTFCC == m].miles.sum()), 1),
                                     'pct_any': round(100 * float(roads[(roads.MTFCC == m) & roads.cov_any].miles.sum()) / float(roads[roads.MTFCC == m].miles.sum()), 2)} for m in CLASS},
-           'cities_total': int((by_city.city != 'Unincorporated').sum()),
+           'piece_max_m': 400, 'buffer_m': 30, 'cities_total': int((by_city.city != 'Unincorporated').sum()),
            'cities_with_any_data': int(((by_city.city != 'Unincorporated') & (by_city.any_miles > 0)).sum())}
 (out / 'coverage.json').write_text(json.dumps(summary, indent=1))
 print(json.dumps(summary, indent=1)); print(by_county.to_string()); print(by_cc.to_string())
