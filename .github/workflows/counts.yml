@@ -4,7 +4,7 @@ name: SoCal counts pipeline
 on:
   push:
     branches: ['feat/socal-counts-*']
-    paths: ['pipeline/counts/**', '.github/workflows/counts.yml']
+    paths: ['pipeline/counts/discover.py', '.github/workflows/counts.yml']
   workflow_dispatch:
 permissions:
   contents: read
