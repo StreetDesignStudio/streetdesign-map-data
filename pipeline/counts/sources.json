@@ -116,7 +116,9 @@
    "street": "FULLNAME",
    "from": "FROM_STREE",
    "to": "TO_STREET",
-   "src_id": "OBJECTID"
+   "src_id": "OBJECTID",
+   "scale": 1000,
+   "scale_note": "Corona publishes ADT in thousands with one decimal (7.7 = 7,700)"
   }
  ]
 }

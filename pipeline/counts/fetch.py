@@ -66,7 +66,7 @@ def main():
                 for col, yr in s['year_columns'].items():
                     v = num(p.get(col))
                     if v and yr >= since:
-                        emit(metric='ADT', volume=int(v), p85_mph=None, direction=None, year=yr, date=s.get('year_note', {}).get(col, str(yr)), suffix=yr)
+                        emit(metric='ADT', volume=int(round(v * s.get('scale', 1))), p85_mph=None, direction=None, year=yr, date=s.get('year_note', {}).get(col, str(yr)), suffix=yr)
                         break
                 else: rep['no_value_since'] += 1
                 continue
@@ -78,7 +78,7 @@ def main():
             if s['metric'] == 'ADT':
                 v = num(p.get(s['volume']))
                 if not v: rep['no_value'] += 1; continue
-                emit(metric='ADT', volume=int(v), p85_mph=None, direction=None, year=yr, date=date)
+                emit(metric='ADT', volume=int(round(v * s.get('scale', 1))), p85_mph=None, direction=None, year=yr, date=date)
             elif s.get('p85_by_direction'):
                 n = 0
                 for d, col in s['p85_by_direction'].items():
