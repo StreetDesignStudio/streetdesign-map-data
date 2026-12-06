@@ -1,0 +1,22 @@
+name: SoCal counts pipeline
+# Discovery and build for the combined SoCal traffic count and speed layer.
+# Runs on push to feature branches only; nothing here publishes to gh-pages.
+on:
+  push:
+    branches: ['feat/socal-counts-*']
+    paths: ['pipeline/counts/**', '.github/workflows/counts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Discover portals
+        run: python3 pipeline/counts/discover.py /tmp/candidates.json
+      - uses: actions/upload-artifact@v4
+        with: {name: candidates, path: /tmp/candidates.json}
