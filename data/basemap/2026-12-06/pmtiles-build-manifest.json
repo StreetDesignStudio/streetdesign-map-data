@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-06T04:59:59Z",
-  "elapsed_sec": 297.5,
+  "generated_at": "2026-12-06T05:13:42Z",
+  "elapsed_sec": 383.2,
   "cells_processed": 261,
   "feature_counts": {
-    "back_sidewalk_polylines": 124392,
+    "back_sidewalk_polylines": 918219,
     "driveways_90deg_lines": 914660,
     "driveways_90deg_openings": 228665,
     "curb_ramps_lines": 240558,
     "curb_ramps_standardized": 80186,
     "pavement_markings": {
-      "crosswalk": 22969,
-      "limit_line": 20193,
-      "double_yellow": 27436,
-      "lane_line": 20389
+      "crosswalk": 22361,
+      "limit_line": 34075,
+      "double_yellow": 27410,
+      "lane_line": 21065
     },
     "physical_assets": {
       "streetlight": 225271,
@@ -30,36 +30,36 @@
     "back_sidewalk": {
       "file": "back_sidewalk_normalized.pmtiles",
       "layer": "back_sidewalk",
-      "bytes": 14723435,
-      "sha256": "465d3234d17a891cb7497fd4d7b25bf9559a858bb10b22a33cbc90b47334a36d",
-      "gitBlobSha": "9377a8d4b24629f7e076991f7178433808b38540",
+      "bytes": 33585093,
+      "sha256": "fb8b453246755c51583d089957f2e42b3dc0518c5638a72d93fa611b62a348f2",
+      "gitBlobSha": "efef2c5d7cfa0004167a258782a58682563301eb",
       "minzoom": 14,
       "maxzoom": 17
     },
     "driveways_90deg": {
       "file": "driveways_90deg.pmtiles",
       "layer": "driveways_90deg",
-      "bytes": 24227274,
-      "sha256": "c93ecc8ef82a035242dda59543797dc8cf139882fd367451847e7cb7dd9847d1",
-      "gitBlobSha": "ebeedeb3541624cbae3d925dcc472a6aaf891285",
+      "bytes": 24220613,
+      "sha256": "3c991004820e60d7e14fdfe52422b217d280657441650033c3a426f99f32b220",
+      "gitBlobSha": "94b35be39854e57b3df928e60636712a55ca30c2",
       "minzoom": 15,
       "maxzoom": 17
     },
     "curb_ramps": {
       "file": "curb_ramps_standardized.pmtiles",
       "layer": "curb_ramps",
-      "bytes": 13732328,
-      "sha256": "c404d6f6c3f17d25b47ae342643bc47a02df862dc77a6cc554cee1b97bdd2b5d",
-      "gitBlobSha": "b1ca1410d1effb5f447720e7ac3bf777e32748aa",
+      "bytes": 13741279,
+      "sha256": "099f23b52687aed75beb17a476b32274c9e73a058857765d0d8f44402f5a6e88",
+      "gitBlobSha": "d9cd922fbc1c3153d9f3af668cf410cfff1f9126",
       "minzoom": 14,
       "maxzoom": 17
     },
     "pavement_markings": {
       "file": "pavement_markings.pmtiles",
       "layer": "pavement_markings",
-      "bytes": 13374735,
-      "sha256": "620b541d9365541cbce50d331654e71892151b7143be0334d0d38922f60b1036",
-      "gitBlobSha": "c9f09cea5b2ce0648cd847907581999682379168",
+      "bytes": 14577848,
+      "sha256": "ec41478f5d4bdae90a6eddb6bec0a8da5b5c198121aaec1bd0233b070fac1447",
+      "gitBlobSha": "b17d0f9039739d19d9fde621580d070342c65543",
       "minzoom": 14,
       "maxzoom": 17
     },
