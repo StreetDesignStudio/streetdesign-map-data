@@ -73,6 +73,7 @@ def main():
             yr, date = year_of(p.get(s.get('date') or s.get('year')))
             if yr is None: rep['undated'] += 1; continue
             if yr < since: rep['before_since'] += 1; continue
+            if yr > datetime.date.today().year or (date and date > datetime.date.today().isoformat()): rep['future_date'] += 1; continue
             date = date or str(yr)
             if s['metric'] == 'ADT':
                 v = num(p.get(s['volume']))
