@@ -12,10 +12,10 @@ QUERIES = ['traffic counts', 'traffic count', 'ADT', 'average daily traffic', 't
            'traffic volume', 'speed survey', '85th percentile speed', 'speed study', 'AADT']
 UA = {'User-Agent': 'sds-map-data-discovery/1.0'}
 
-def get(url, tries=3):
+def get(url, tries=2, timeout=25):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return json.load(r)
         except Exception as e:
             err = e; time.sleep(2 * (i + 1))
@@ -69,12 +69,12 @@ def layer_info(c):
     u = c.get('url') or ''
     if 'FeatureServer' not in u and 'MapServer' not in u:
         return
-    d = get(u.rstrip('/') + '?f=json')
+    d = get(u.rstrip('/') + '?f=json', tries=1)
     layers = []
-    for l in (d.get('layers') or [])[:8]:
+    for l in (d.get('layers') or [])[:4]:
         lu = u.rstrip('/') + f"/{l['id']}"
-        m = get(lu + '?f=json')
-        n = get(lu + '/query?where=1%3D1&returnCountOnly=true&f=json')
+        m = get(lu + '?f=json', tries=1)
+        n = get(lu + '/query?where=1%3D1&returnCountOnly=true&f=json', tries=1)
         layers.append({'id': l['id'], 'name': l.get('name'), 'geom': m.get('geometryType'), 'count': n.get('count'),
                        'edited': time.strftime('%Y-%m-%d', time.gmtime(((m.get('editingInfo') or {}).get('lastEditDate') or 0) / 1000)),
                        'fields': [f['name'] for f in (m.get('fields') or [])][:60], 'error': m.get('_error') or n.get('_error')})
@@ -83,8 +83,11 @@ def layer_info(c):
 if __name__ == '__main__':
     a, s = arcgis(), socrata()
     print('arcgis hits in SoCal extent:', len(a), ' socrata hits (all domains):', len(s))
-    for c in a.values():
-        layer_info(c)
+    import re, concurrent.futures as cf
+    hot = re.compile(r'traffic|count|adt|volume|speed|aadt', re.I)
+    pick = [c for c in a.values() if hot.search((c['title'] or '') + ' ' + ' '.join(c['tags']))][:250]
+    with cf.ThreadPoolExecutor(16) as ex:
+        list(ex.map(layer_info, pick))
     json.dump({'arcgis': list(a.values()), 'socrata': list(s.values())}, open(sys.argv[1] if len(sys.argv) > 1 else 'candidates.json', 'w'), indent=1)
     for c in sorted(a.values(), key=lambda c: c['owner'] or ''):
         n = sum((l.get('count') or 0) for l in c.get('layers', []))
