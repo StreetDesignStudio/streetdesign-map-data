@@ -40,12 +40,230 @@
       "id": "parking",
       "title": "Parking",
       "color": "#568CBB"
+    },
+    {
+      "id": "count_sources",
+      "title": "Count and speed sources (one layer per source)",
+      "color": "#5B6770"
     }
   ],
   "layers": [
     {
-      "id": "caltrans_aadt",
+      "id": "socal_counts_combined",
       "group": "volumes",
+      "title": "All traffic counts, combined (ADT, AADT, ramp)",
+      "kind": "observed",
+      "geom": "line",
+      "source": {
+        "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+        "agency": "Multiple SoCal agencies (listed per record)",
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+        "license": "Per record (see license field); public records and open data"
+      },
+      "style": {
+        "metric": "volume",
+        "stops": [
+          [
+            0,
+            2.5
+          ],
+          [
+            15000,
+            4.5
+          ],
+          [
+            100000,
+            8
+          ]
+        ],
+        "label": "{label}",
+        "colorBy": "count_type",
+        "colors": {
+          "ADT": "#00574A",
+          "AADT": "#1F6FB2",
+          "Ramp ADT": "#8A5CC2",
+          "ADT (speed survey)": "#B5832A"
+        }
+      },
+      "card": {
+        "title": "{location}",
+        "sub": "{agency} · {county} County",
+        "fields": [
+          [
+            "Count type",
+            "count_type",
+            "text"
+          ],
+          [
+            "Volume",
+            "volume",
+            "num"
+          ],
+          [
+            "Truck AADT",
+            "truck_aadt",
+            "num"
+          ],
+          [
+            "85th percentile speed",
+            "p85_mph",
+            "mph"
+          ],
+          [
+            "Posted limit",
+            "posted_mph",
+            "mph"
+          ],
+          [
+            "Direction",
+            "direction",
+            "text"
+          ],
+          [
+            "Date",
+            "date",
+            "text"
+          ],
+          [
+            "Agency",
+            "agency",
+            "text"
+          ],
+          [
+            "Source dataset",
+            "source_name",
+            "text"
+          ],
+          [
+            "Source document",
+            "source_doc",
+            "text"
+          ],
+          [
+            "Page",
+            "source_page",
+            "text"
+          ],
+          [
+            "Prior AADT",
+            "prior_volume",
+            "num"
+          ],
+          [
+            "Prior year",
+            "prior_year",
+            "text"
+          ],
+          [
+            "Also reported in",
+            "also_in",
+            "text"
+          ],
+          [
+            "License",
+            "license",
+            "text"
+          ]
+        ],
+        "note": "One record per count location and date. AADT only where Caltrans publishes AADT; all other volumes are 24-hour ADT. Duplicates across source layers are merged; see Also reported in."
+      }
+    },
+    {
+      "id": "socal_speeds_combined",
+      "group": "speeds",
+      "title": "All 85th percentile speeds, combined",
+      "kind": "observed",
+      "geom": "line",
+      "source": {
+        "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+        "agency": "Multiple SoCal agencies (listed per record)",
+        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+        "license": "Per record (see license field); public records and open data"
+      },
+      "style": {
+        "metric": "p85_mph",
+        "stops": [
+          [
+            20,
+            2
+          ],
+          [
+            35,
+            3.5
+          ],
+          [
+            55,
+            6
+          ]
+        ],
+        "label": "{p85_mph} mph"
+      },
+      "card": {
+        "title": "{location}",
+        "sub": "{agency} · {county} County",
+        "fields": [
+          [
+            "85th percentile speed",
+            "p85_mph",
+            "mph"
+          ],
+          [
+            "Posted limit",
+            "posted_mph",
+            "mph"
+          ],
+          [
+            "Volume",
+            "volume",
+            "num"
+          ],
+          [
+            "Direction",
+            "direction",
+            "text"
+          ],
+          [
+            "Date",
+            "date",
+            "text"
+          ],
+          [
+            "Agency",
+            "agency",
+            "text"
+          ],
+          [
+            "Source dataset",
+            "source_name",
+            "text"
+          ],
+          [
+            "Source document",
+            "source_doc",
+            "text"
+          ],
+          [
+            "Page",
+            "source_page",
+            "text"
+          ],
+          [
+            "Also reported in",
+            "also_in",
+            "text"
+          ],
+          [
+            "License",
+            "license",
+            "text"
+          ]
+        ],
+        "note": "Observed 85th percentile speeds from E&TS reports and speed studies (2021+). Never posted limits."
+      }
+    },
+    {
+      "id": "caltrans_aadt",
+      "group": "count_sources",
       "title": "State highway AADT (Caltrans)",
       "kind": "observed",
       "geom": "point",
@@ -128,7 +346,7 @@
     },
     {
       "id": "lacounty_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "County traffic counts (LA County Public Works)",
       "kind": "observed",
       "geom": "point",
@@ -197,7 +415,7 @@
     },
     {
       "id": "glendale_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "Glendale ADT, 2024 existing",
       "kind": "observed",
       "geom": "line",
@@ -260,7 +478,7 @@
     },
     {
       "id": "lacity_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "City of LA 24-hour counts (LADOT)",
       "kind": "observed",
       "geom": "point",
@@ -410,7 +628,7 @@
     },
     {
       "id": "speed_surveys",
-      "group": "speeds",
+      "group": "count_sources",
       "title": "85th percentile speeds (E&TS reports)",
       "kind": "observed",
       "geom": "line",
@@ -479,7 +697,7 @@
     },
     {
       "id": "lacity_speeds",
-      "group": "speeds",
+      "group": "count_sources",
       "title": "City of LA speed studies (LADOT)",
       "kind": "observed",
       "geom": "line",
@@ -1391,7 +1609,7 @@
     },
     {
       "id": "socal_caltrans_aadt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "SoCal state highway AADT (Caltrans 6-county, 2024)",
       "kind": "observed",
       "geom": "point",
@@ -1421,7 +1639,7 @@
       },
       "card": {
         "title": "{location}",
-        "sub": "{county} County \u00b7 {agency}",
+        "sub": "{county} County · {agency}",
         "fields": [
           [
             "AADT (both directions)",
@@ -1454,7 +1672,7 @@
     },
     {
       "id": "socal_caltrans_truck_aadt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "SoCal highway truck AADT (Caltrans 6-county, 2024)",
       "kind": "observed",
       "geom": "point",
@@ -1484,7 +1702,7 @@
       },
       "card": {
         "title": "{location}",
-        "sub": "{county} County \u00b7 Truck AADT",
+        "sub": "{county} County · Truck AADT",
         "fields": [
           [
             "Truck AADT",
@@ -1517,7 +1735,7 @@
     },
     {
       "id": "socal_caltrans_ramp_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "SoCal freeway ramp ADT (Caltrans D7/D8/D11/D12)",
       "kind": "observed",
       "geom": "point",
@@ -1547,7 +1765,7 @@
       },
       "card": {
         "title": "{location}",
-        "sub": "{county} County \u00b7 {agency}",
+        "sub": "{county} County · {agency}",
         "fields": [
           [
             "Ramp ADT",
@@ -1580,7 +1798,7 @@
     },
     {
       "id": "sandiego_city_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "City of San Diego 24-hour counts (ADT, 2021+)",
       "kind": "observed",
       "geom": "point",
@@ -1638,7 +1856,7 @@
     },
     {
       "id": "socal_report_adt",
-      "group": "volumes",
+      "group": "count_sources",
       "title": "SoCal municipal report ADT (Ventura, Orange, LA, SD)",
       "kind": "observed",
       "geom": "line",
@@ -1668,7 +1886,7 @@
       },
       "card": {
         "title": "{location}",
-        "sub": "{agency} \u00b7 {county} County",
+        "sub": "{agency} · {county} County",
         "fields": [
           [
             "Observed ADT",
@@ -1706,7 +1924,7 @@
     },
     {
       "id": "socal_report_speeds_85th",
-      "group": "speeds",
+      "group": "count_sources",
       "title": "SoCal 85th percentile speeds (6-county E&TS reports)",
       "kind": "observed",
       "geom": "line",
@@ -1736,7 +1954,7 @@
       },
       "card": {
         "title": "{location}",
-        "sub": "{agency} \u00b7 {county} County",
+        "sub": "{agency} · {county} County",
         "fields": [
           [
             "85th percentile speed",
