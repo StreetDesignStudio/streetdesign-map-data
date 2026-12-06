@@ -1,0 +1,5 @@
+# name|url   (raw public count documents, fetched by the runner, pushed to branch data/socal-counts-raw)
+rivco_counts.pdf|https://trans.rctlma.org/sites/g/files/aldnop401/files/migrated/Portals-7-documents-Traffic-2020-TRANS-WEB-COUNTS.PDF.pdf
+ontario_counts.html|https://www.ontarioca.gov/government/public-works/engineering/traffic-transportation/traffic-counts
+palmsprings_traffic_data.html|https://www.palmspringsca.gov/government/departments/engineering-services/traffic-management-center/traffic-data
+riverside_city_volume.pdf|https://riversideca.gov/pdf2/traffic-volume-count.pdf
