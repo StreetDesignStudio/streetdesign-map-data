@@ -1,0 +1,47 @@
+{
+ "id": "county_signals",
+ "title": "Traffic signals, county maintained (LA County Public Works)",
+ "group": "control",
+ "geom": "point",
+ "kind": "inventory",
+ "count": 2259,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:39Z",
+ "source": {
+  "name": "PW Jurisdiction Locator, signals",
+  "agency": "LA County Public Works",
+  "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Jurisdiction_Locator/MapServer/16",
+  "license": "LA County open data"
+ },
+ "source_fields": [
+  "OBJECTID",
+  "EQNUM",
+  "SIG_TYPE",
+  "ID",
+  "SHAPE",
+  "STATUS",
+  "MXCREATIONSTATE",
+  "GLOBALID",
+  "SD"
+ ],
+ "seconds": 3,
+ "as_of": "2026-11-29",
+ "as_of_note": "agency does not publish an update date; date of download",
+ "years": {
+  "2026": 2259
+ },
+ "tiles": "data/layers/county_signals.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/county_signals_2229.dxf"
+ }
+}

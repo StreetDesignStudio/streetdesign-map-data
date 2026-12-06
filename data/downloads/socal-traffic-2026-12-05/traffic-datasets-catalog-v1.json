@@ -1,0 +1,471 @@
+{
+  "schema": "socal.traffic-datasets.v1",
+  "generated_at": "2026-12-05T12:20:57Z",
+  "cutoff": "2021-01-01",
+  "formats": [
+    "GeoJSON",
+    "GeoPackage",
+    "Shapefile",
+    "KMZ",
+    "CSV",
+    "DXF (CA SP 5, ft)",
+    "PMTiles v3"
+  ],
+  "layers": [
+    {
+      "id": "socal_caltrans_aadt",
+      "count": 4623,
+      "geometry_types": {
+        "Point": 4623
+      },
+      "years": {
+        "2024": 4623
+      },
+      "counties": [
+        "Los Angeles",
+        "Orange",
+        "Riverside",
+        "San Bernardino",
+        "San Diego",
+        "Ventura"
+      ],
+      "agencies": [
+        "Caltrans"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "socal_caltrans_aadt.geojson",
+          "bytes": 2982051,
+          "sha256": "885c00d51cc193b325b1d7b8afd15870d8e9477be3c67fe7bbd75b442cda8500",
+          "gitBlobSha": "2b797fdd1c9c361536e6bbc24d5788110b10464e"
+        },
+        "CSV": {
+          "filename": "socal_caltrans_aadt.csv",
+          "bytes": 1770579,
+          "sha256": "a664677f039305764862e395408f828f9a7798238f2d1c6a710fa532f61c0266",
+          "gitBlobSha": "8ccc2feb0e5f02cd78682d65554892ac411a5d6d"
+        },
+        "GeoPackage": {
+          "filename": "socal_caltrans_aadt.gpkg",
+          "bytes": 2256896,
+          "sha256": "e7c273b0da2f08a302e06522b48f9852752d4747a23d92011f6dc3de9f59e6c8",
+          "gitBlobSha": "b9862ad6b9d76120cf97b86d1b1a156a34cd309d"
+        },
+        "KMZ": {
+          "filename": "socal_caltrans_aadt.kmz",
+          "bytes": 157989,
+          "sha256": "1eba97475036224d5b9cf3115c8d6b78927d972cdeb208a0167a38dc3009cf50",
+          "gitBlobSha": "25a623873bf7bd18747a809ca241e7c7ea22a46b"
+        },
+        "Shapefile": {
+          "filename": "socal_caltrans_aadt_shp.zip",
+          "bytes": 191706,
+          "sha256": "a9e74349d5b10936f29d05cf6bb9d392b031c5f693108379acb5682a86bda873",
+          "gitBlobSha": "dff792c1ea0268a049e44d55f3351534e454c78a"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "socal_caltrans_aadt_2229.dxf",
+          "bytes": 1498791,
+          "sha256": "c89fc4b09fe2c0800a9de2d6fa9dad858b4470cb81545dbb777cb80aecab6a9e",
+          "gitBlobSha": "37f3dfba09a0fc36704a054323028bf2a2f74abc"
+        },
+        "PMTiles": {
+          "filename": "socal_caltrans_aadt.pmtiles",
+          "bytes": 2688827,
+          "sha256": "0eb5206929b7fd29d9ccf3c72152e362e9d07fda5afb782d12177fc0f5e65250",
+          "gitBlobSha": "8357e9ab54344fc4b413e892e663e9e0bae64cbb"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_aadt_2229.dxf"
+      }
+    },
+    {
+      "id": "socal_caltrans_truck_aadt",
+      "count": 2009,
+      "geometry_types": {
+        "Point": 2009
+      },
+      "years": {
+        "2024": 2009
+      },
+      "counties": [
+        "Los Angeles",
+        "Orange",
+        "Riverside",
+        "San Bernardino",
+        "San Diego",
+        "Ventura"
+      ],
+      "agencies": [
+        "Caltrans"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "socal_caltrans_truck_aadt.geojson",
+          "bytes": 1376378,
+          "sha256": "b015adf9a88ba3a32d7706e3167053a40a440484859445284b8669b3823c9d34",
+          "gitBlobSha": "ac93f030fd3a31a4c26f39e0e3caba7c5ee95e41"
+        },
+        "CSV": {
+          "filename": "socal_caltrans_truck_aadt.csv",
+          "bytes": 787591,
+          "sha256": "728fb3e552d6d99af346f52edb0f4ca621047c026c7814cc34ca663aaf88d0b6",
+          "gitBlobSha": "9676d68d1eccef7c83cba0f2eceb9f4a80f22058"
+        },
+        "GeoPackage": {
+          "filename": "socal_caltrans_truck_aadt.gpkg",
+          "bytes": 1044480,
+          "sha256": "ca13a2bc5e6efe9e2a43d155a7160be8f23fb6e3a85553ffbd1236ae122b7212",
+          "gitBlobSha": "c608872c52a91418c0b589e5e115c1cf92f1381c"
+        },
+        "KMZ": {
+          "filename": "socal_caltrans_truck_aadt.kmz",
+          "bytes": 67803,
+          "sha256": "5ea33d1309c0d38df87c99a245d1c0f509e46b8651c9cce82a637ee61437c443",
+          "gitBlobSha": "710532fc14271363fad500a28545e3ae7b725324"
+        },
+        "Shapefile": {
+          "filename": "socal_caltrans_truck_aadt_shp.zip",
+          "bytes": 78915,
+          "sha256": "2388e1cc52601bc340c24ca0e30b1b39f6bba9276f8dc61fd15955e973882f8c",
+          "gitBlobSha": "3106ed3cd3c10a1ed9105546fc3012dc1b2364db"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "socal_caltrans_truck_aadt_2229.dxf",
+          "bytes": 669384,
+          "sha256": "812435a2ba42eb83162e5bf070f058148a917593f7b76a25943c184be2565797",
+          "gitBlobSha": "85edc2bfd20292dd46e39636f79e55540957c9a3"
+        },
+        "PMTiles": {
+          "filename": "socal_caltrans_truck_aadt.pmtiles",
+          "bytes": 1182873,
+          "sha256": "3066c51039b7863a71a31a77546a8a1a8ffb75a0a77886ee71c6436ed77cda2f",
+          "gitBlobSha": "0f4b5b59910cb598610611ee13eb395b234d0d35"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_truck_aadt_2229.dxf"
+      }
+    },
+    {
+      "id": "socal_caltrans_ramp_adt",
+      "count": 3648,
+      "geometry_types": {
+        "Point": 3648
+      },
+      "years": {
+        "2021": 370,
+        "2022": 1031,
+        "2023": 712,
+        "2024": 1535
+      },
+      "counties": [
+        "Los Angeles",
+        "Orange",
+        "Riverside",
+        "San Diego",
+        "Ventura"
+      ],
+      "agencies": [
+        "Caltrans District 11",
+        "Caltrans District 12",
+        "Caltrans District 7",
+        "Caltrans District 8"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "socal_caltrans_ramp_adt.geojson",
+          "bytes": 2419833,
+          "sha256": "70ff3083a6a722b1da7871889a8db113d87f57bd2fe7c1b9b534798ce401de55",
+          "gitBlobSha": "b6ed70a054e586cadeacdef9fff1c5928691947b"
+        },
+        "CSV": {
+          "filename": "socal_caltrans_ramp_adt.csv",
+          "bytes": 1463431,
+          "sha256": "74185507b35ead8fab5f7c100cfdad520d401807350899fff183fb67344459ce",
+          "gitBlobSha": "00e18b59e14600202798c4f5252833406eb36dd1"
+        },
+        "GeoPackage": {
+          "filename": "socal_caltrans_ramp_adt.gpkg",
+          "bytes": 1863680,
+          "sha256": "556088476e0eed4df5e1686d1d1d0b4eb1b855855e0fb54bc46570819a983a3b",
+          "gitBlobSha": "9854e12ffe9313db1e9796d48ee89436ff939ce3"
+        },
+        "KMZ": {
+          "filename": "socal_caltrans_ramp_adt.kmz",
+          "bytes": 172428,
+          "sha256": "252cc32f79c2a0b040910aab7aa71a393020e21b484a749dd6c5515a354e8db5",
+          "gitBlobSha": "7df4c416ab775bb81a3ae4f880b899dba4086779"
+        },
+        "Shapefile": {
+          "filename": "socal_caltrans_ramp_adt_shp.zip",
+          "bytes": 187648,
+          "sha256": "89b877ba467a5e4643b6723b0879b738a3704007e97693d4abcc10005581d577",
+          "gitBlobSha": "31cea88156701d311638ec5ccf2b39531f9d8af5"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "socal_caltrans_ramp_adt_2229.dxf",
+          "bytes": 1206502,
+          "sha256": "79a52ce5f236b9f6c202fff33912e6cf9b6168d82a5430a7c49937c9a4395ce2",
+          "gitBlobSha": "e1a9ae0c8f683cc03448bdd1f4e7f3aca9af076b"
+        },
+        "PMTiles": {
+          "filename": "socal_caltrans_ramp_adt.pmtiles",
+          "bytes": 1617418,
+          "sha256": "5a863b6064ef23191e726e4c2189961aaa4161c591e5dd999cc04868df57afd8",
+          "gitBlobSha": "d460b83805b2665491e9e59e744047a1888c1f3b"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_caltrans_ramp_adt_2229.dxf"
+      }
+    },
+    {
+      "id": "sandiego_city_adt",
+      "count": 2669,
+      "geometry_types": {
+        "Point": 2669
+      },
+      "years": {
+        "2023": 469,
+        "2024": 1270,
+        "2025": 525,
+        "2026": 405
+      },
+      "counties": [
+        "San Diego"
+      ],
+      "agencies": [
+        "City of San Diego"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "sandiego_city_adt.geojson",
+          "bytes": 1698418,
+          "sha256": "545d021848b1fd13dd66ed40693328ef5a28021f5d8872f4bbe762379cadf2f6",
+          "gitBlobSha": "af43360f836478588b1b4da7629e5480c0eba927"
+        },
+        "CSV": {
+          "filename": "sandiego_city_adt.csv",
+          "bytes": 979814,
+          "sha256": "d33c9857b58c11c0deb38c31382095d67493665dc5596696a5c737d090afb19f",
+          "gitBlobSha": "0e7f4f4e7a4d7c521120314f21ae085bd04ed46e"
+        },
+        "GeoPackage": {
+          "filename": "sandiego_city_adt.gpkg",
+          "bytes": 1265664,
+          "sha256": "c80eae56ce7bd899d7085d9813b281d3d1cef1eec4acf78c89b17daf293c64ef",
+          "gitBlobSha": "46fe204e7f4f5582b4817bc3d9704b0516db8d65"
+        },
+        "KMZ": {
+          "filename": "sandiego_city_adt.kmz",
+          "bytes": 178241,
+          "sha256": "10db46efa786d5aaaeba5a80191e40a659b4e0590f0c3e4763dc87b3327bb40a",
+          "gitBlobSha": "34c7a19c8150b7498164773044643ce3dac35938"
+        },
+        "Shapefile": {
+          "filename": "sandiego_city_adt_shp.zip",
+          "bytes": 180714,
+          "sha256": "e7ff868d2136b231829ea2fdcc36f1962ac0db22e99751bfeb7df727f555247c",
+          "gitBlobSha": "d3b38dd4de63f725747a518fda0edc9cf8bb6849"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "sandiego_city_adt_2229.dxf",
+          "bytes": 855757,
+          "sha256": "f5c06e53e4646fec8edec4081813dd10a9730bea91dae4ca693324d2bad455ce",
+          "gitBlobSha": "822b00dcf21b435757408578ee49e011ddfbf381"
+        },
+        "PMTiles": {
+          "filename": "sandiego_city_adt.pmtiles",
+          "bytes": 684696,
+          "sha256": "4f150eb27bb5aa8ff8002ce91bca5f240014ac7ad4da8dc432d576ed43e9a73e",
+          "gitBlobSha": "f50f750914d27c3ac7e7ec5b493006c31abe63b8"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/sandiego_city_adt_2229.dxf"
+      }
+    },
+    {
+      "id": "socal_report_adt",
+      "count": 346,
+      "geometry_types": {
+        "Point": 196,
+        "LineString": 150
+      },
+      "years": {
+        "2023": 52,
+        "2024": 2,
+        "2025": 118,
+        "2026": 174
+      },
+      "counties": [
+        "Los Angeles",
+        "Orange",
+        "San Diego",
+        "Ventura"
+      ],
+      "agencies": [
+        "City of Culver City",
+        "City of Orange",
+        "County of San Diego DPW",
+        "Ventura County Public Works Agency"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "socal_report_adt.geojson",
+          "bytes": 425573,
+          "sha256": "e4d36bcbb7f020e12e479c7775541f7d70c8c892cfb4e598ca247be4ddf78dd2",
+          "gitBlobSha": "682fd648cae022c0b426897ec9f34116cebe38c1"
+        },
+        "CSV": {
+          "filename": "socal_report_adt.csv",
+          "bytes": 294811,
+          "sha256": "ad189cd35a806eb76c241bc53f8f10368e8ed505cfbe3814757db74529db3eeb",
+          "gitBlobSha": "09124fc13f8b4fd0c8e9bf25a0c0c876ed3447ba"
+        },
+        "GeoPackage": {
+          "filename": "socal_report_adt.gpkg",
+          "bytes": 372736,
+          "sha256": "f6af500d44b1aa9af37ca2c2075d9cda754d0b880f994f36375a943f91c42e11",
+          "gitBlobSha": "c27fb370bf3c2f744db69cf8f70d00c42412723d"
+        },
+        "KMZ": {
+          "filename": "socal_report_adt.kmz",
+          "bytes": 48450,
+          "sha256": "977cee15d8ba66c7c77703c96c18cc3c7f505f75acd984e77c8bb6a634b3d4ad",
+          "gitBlobSha": "8a6e1032cea138cb1ae17a05d2f120a71596aee4"
+        },
+        "Shapefile": {
+          "filename": "socal_report_adt_shp.zip",
+          "bytes": 67532,
+          "sha256": "f5236caea737ddd4ee609e19aee7579aac8eae78e46810e9ca8cd914107ea57b",
+          "gitBlobSha": "15fe16a808c71601eda781680dba23f47d0747e1"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "socal_report_adt_2229.dxf",
+          "bytes": 294245,
+          "sha256": "2cb8b2c6319b89c46e9c89acf0df9e223d1499b14472a891d50b8cd8caf28878",
+          "gitBlobSha": "58f7b3f37552aae5973232f41f7bcf9afd93ed2a"
+        },
+        "PMTiles": {
+          "filename": "socal_report_adt.pmtiles",
+          "bytes": 481912,
+          "sha256": "f047db61d38bcfe2d885c66abd260503c53bf41310ddf97e7121a3e212deacfd",
+          "gitBlobSha": "f1ec787b75767e99e25e9a3d107559503b35d19a"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_adt_2229.dxf"
+      }
+    },
+    {
+      "id": "socal_report_speeds_85th",
+      "count": 572,
+      "geometry_types": {
+        "LineString": 371,
+        "Point": 201
+      },
+      "years": {
+        "2022": 104,
+        "2023": 284,
+        "2025": 10,
+        "2026": 174
+      },
+      "counties": [
+        "Los Angeles",
+        "Orange",
+        "Riverside",
+        "San Diego"
+      ],
+      "agencies": [
+        "City of Culver City",
+        "City of Hemet",
+        "City of Lake Elsinore",
+        "City of Malibu",
+        "City of Orange",
+        "City of Pomona",
+        "County of San Diego DPW"
+      ],
+      "files": {
+        "GeoJSON": {
+          "filename": "socal_report_speeds_85th.geojson",
+          "bytes": 749317,
+          "sha256": "3a6968478a3c222072bd7df6a74969ad6710037d0b16bd8a95369212b6d5c194",
+          "gitBlobSha": "8529e11480ff14f153a3d50b9e8be07ab88314c4"
+        },
+        "CSV": {
+          "filename": "socal_report_speeds_85th.csv",
+          "bytes": 528724,
+          "sha256": "8fdbea14820fc48cecf3baf7228bbef1ee61416852608a4f24e9a859412fa2d0",
+          "gitBlobSha": "c5fbb531cc833b669608f2c8773bc8b931241d7f"
+        },
+        "GeoPackage": {
+          "filename": "socal_report_speeds_85th.gpkg",
+          "bytes": 577536,
+          "sha256": "fcddb47c6e2bf30e515b776b6d2904425382a1046ee76485b18b27ab17287113",
+          "gitBlobSha": "6eef9ecf04b9cd8d33c5fbceb6ecfead2d2a452d"
+        },
+        "KMZ": {
+          "filename": "socal_report_speeds_85th.kmz",
+          "bytes": 85181,
+          "sha256": "173c1ad3c83cdf33d9d421d703d12ee7252e0982d80ff69a2822a80bf4e2945b",
+          "gitBlobSha": "a1671a887f710c88a338a1d1311c54c854e141e1"
+        },
+        "Shapefile": {
+          "filename": "socal_report_speeds_85th_shp.zip",
+          "bytes": 122337,
+          "sha256": "46e42111698b445242e7be5ea6b31d72c8ddec8dadb723a70e6da4b92ddef2aa",
+          "gitBlobSha": "5b527b0d02567bf107d21050a45c9a8794b5bb5d"
+        },
+        "DXF (CA SP 5, ft)": {
+          "filename": "socal_report_speeds_85th_2229.dxf",
+          "bytes": 540912,
+          "sha256": "82e2d2af54dd0117637e0a1abaa1b0ed60563c2811efb640f507063da300f21e",
+          "gitBlobSha": "a875556c0fa6bdb483f5aafb2daa1d4672411d6d"
+        },
+        "PMTiles": {
+          "filename": "socal_report_speeds_85th.pmtiles",
+          "bytes": 688043,
+          "sha256": "f87d9e2bca6a5b0e71492cc5d0faf66ba3dcc1c883d9cc49b2cc587aa0093874",
+          "gitBlobSha": "7403cc50732817ef142c743c0c957aeb66462a20"
+        }
+      },
+      "release_urls": {
+        "GeoJSON": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th.geojson",
+        "CSV": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th.csv",
+        "GeoPackage": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th.gpkg",
+        "KMZ": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th.kmz",
+        "Shapefile": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th_shp.zip",
+        "DXF (CA SP 5, ft)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/socal_report_speeds_85th_2229.dxf"
+      }
+    }
+  ],
+  "total_features": 13867
+}

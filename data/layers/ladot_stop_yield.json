@@ -1,0 +1,46 @@
+{
+ "id": "ladot_stop_yield",
+ "title": "Stop and yield signs, City of LA (LADOT)",
+ "group": "control",
+ "geom": "point",
+ "kind": "inventory",
+ "count": 52825,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:39Z",
+ "source": {
+  "name": "LADOT Stop and Yield Signs",
+  "agency": "LADOT",
+  "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
+  "license": "City of Los Angeles open data"
+ },
+ "source_fields": [
+  "OBJECTID",
+  "SOURCE",
+  "FACE_DIREC",
+  "SIGN_TYPE",
+  "ROUTE_MAP",
+  "Flag",
+  "TOOLTIP",
+  "Shape"
+ ],
+ "seconds": 50,
+ "as_of": "2026-11-29",
+ "as_of_note": "agency does not publish an update date; date of download",
+ "years": {
+  "2026": 52825
+ },
+ "tiles": "data/layers/ladot_stop_yield.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/ladot_stop_yield_2229.dxf"
+ }
+}

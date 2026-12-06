@@ -1,0 +1,359 @@
+{
+ "id": "transit_stops",
+ "title": "Transit stops",
+ "group": "transit",
+ "geom": "point",
+ "kind": "inventory",
+ "count": 28887,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:39Z",
+ "source": {
+  "name": "Each operator's GTFS feed",
+  "agency": "Transit operators (listed per stop)",
+  "url": "https://mobilitydatabase.org/",
+  "license": "Each operator's GTFS terms"
+ },
+ "source_fields": null,
+ "seconds": 0,
+ "as_of": "2026-11-29",
+ "years": {
+  "2026": 28887
+ },
+ "feeds": [
+  {
+   "operator": "Orange County Transportation Authority (OCTA)",
+   "url": "https://www.octa.net/current/google_transit.zip",
+   "routes": 97,
+   "stops": 3506,
+   "service_to": "20260808"
+  },
+  {
+   "operator": "Eastern Sierra Transit",
+   "url": "http://data.trilliumtransit.com/gtfs/easternsierra-ca-us/easternsierra-ca-us.zip",
+   "routes": 2,
+   "stops": 1,
+   "service_to": "20261231"
+  },
+  {
+   "operator": "Los Angeles County Metropolitan Transportation Authority (LA Metro)",
+   "url": "https://gitlab.com/LACMTA/gtfs_bus/raw/master/gtfs_bus.zip",
+   "routes": 228,
+   "stops": 11884,
+   "service_to": "20270401"
+  },
+  {
+   "operator": "Los Angeles County Metropolitan Transportation Authority (LA Metro)",
+   "url": "https://gitlab.com/LACMTA/gtfs_rail/raw/master/gtfs_rail.zip",
+   "routes": 12,
+   "stops": 114,
+   "service_to": "20260617"
+  },
+  {
+   "operator": "Torrance Transit",
+   "url": "https://transit.torranceca.gov/home/showdocument?id=16673",
+   "routes": 26,
+   "stops": 779,
+   "service_to": "20240113"
+  },
+  {
+   "operator": "Palos Verdes Peninsula Transit Authority (PVPTA)",
+   "url": "http://data.trilliumtransit.com/gtfs/pvpta-ca-us/pvpta-ca-us.zip",
+   "routes": 20,
+   "stops": 273,
+   "service_to": "20261030"
+  },
+  {
+   "operator": "Lawndale Beat",
+   "url": "http://data.trilliumtransit.com/gtfs/cityoflawndale-ca-us/cityoflawndale-ca-us.zip",
+   "routes": 4,
+   "stops": 44,
+   "service_to": "20261101"
+  },
+  {
+   "operator": "Big Blue Bus",
+   "url": "http://gtfs.bigbluebus.com/current.zip",
+   "routes": 33,
+   "stops": 911,
+   "service_to": "20260808"
+  },
+  {
+   "operator": "Simi Valley Transit",
+   "url": "http://data.trilliumtransit.com/gtfs/simivalley-ca-us/simivalley-ca-us.zip",
+   "routes": 6,
+   "stops": 204,
+   "service_to": "20301231"
+  },
+  {
+   "operator": "Pasadena Transit",
+   "url": "http://rt.pasadenatransit.net/rtt/public/utility/gtfs.aspx",
+   "routes": 21,
+   "stops": 446,
+   "service_to": "20271231"
+  },
+  {
+   "operator": "Kern Transit",
+   "url": "http://data.trilliumtransit.com/gtfs/kerncounty-ca-us/kerncounty-ca-us.zip",
+   "routes": 6,
+   "stops": 11,
+   "service_to": "20260627"
+  },
+  {
+   "operator": "Metrolink",
+   "url": "https://metrolinktrains.com/globalassets/about/gtfs/gtfs.zip",
+   "note": "no route shapes in feed; drawn stop to stop",
+   "routes": 12,
+   "stops": 37,
+   "service_to": "20231231"
+  },
+  {
+   "operator": "OmniTrans",
+   "url": "http://www.omnitrans.org/google/google_transit.zip",
+   "routes": 16,
+   "stops": 322,
+   "service_to": "20260809"
+  },
+  {
+   "operator": "Riverside Transit Agency",
+   "url": "http://www.riversidetransit.com/google_transit.zip",
+   "routes": 4,
+   "stops": 11,
+   "service_to": "20230909"
+  },
+  {
+   "operator": "Foothill Transit",
+   "url": "https://foothilltransit.rideralerts.com/myStop/GTFS-Zip.ashx",
+   "routes": 71,
+   "stops": 1986,
+   "service_to": "20270602"
+  },
+  {
+   "operator": "El Monte Transit",
+   "url": "http://data.trilliumtransit.com/gtfs/elmonte-ca-us/elmonte-ca-us.zip",
+   "routes": 7,
+   "stops": 167,
+   "service_to": "20251031"
+  },
+  {
+   "operator": "Bell Gardens Trolley",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/bellgardens-ca-us/bellgardens-ca-us.zip",
+   "routes": 1,
+   "stops": 52,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "Compton Renaissance",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/compton-ca-us/compton-ca-us.zip",
+   "routes": 5,
+   "stops": 127,
+   "service_to": "20221231"
+  },
+  {
+   "operator": "DowneyLINK",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/downey-ca-us/downey-ca-us.zip",
+   "routes": 6,
+   "stops": 91,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "Lynwood Trolley / Breeze",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/lynwood-ca-us/lynwood-ca-us.zip",
+   "routes": 6,
+   "stops": 92,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "Moorpark City Transit",
+   "url": "http://data.trilliumtransit.com/gtfs/moorparkcitytransit-ca-us/moorparkcitytransit-ca-us.zip",
+   "routes": 2,
+   "stops": 54,
+   "service_to": "20260901"
+  },
+  {
+   "operator": "Get Around Town Express",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/getaroundtownexpress-ca-us/getaroundtownexpress-ca-us.zip",
+   "routes": 2,
+   "stops": 33,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "Commerce Municipal Bus Lines",
+   "url": "https://citycommbus.com/gtfs",
+   "routes": 7,
+   "stops": 225,
+   "service_to": "20301231"
+  },
+  {
+   "operator": "Long Beach Transit (LBT)",
+   "url": "https://drive.google.com/uc?export=download&id=1869EVa1z6m_iD6QmvRXyTHtYiaSUBROl",
+   "routes": 72,
+   "stops": 1877,
+   "service_to": "20260822"
+  },
+  {
+   "operator": "Los Angeles Department of Transportation (LADOT - DASH - Commuter Express)",
+   "url": "https://ladotbus.com/gtfs",
+   "routes": 97,
+   "stops": 2789,
+   "service_to": "20270630"
+  },
+  {
+   "operator": "Beach Cities Transit",
+   "url": "https://redondobeachbct.com/gtfs",
+   "routes": 4,
+   "stops": 202,
+   "service_to": "20991231"
+  },
+  {
+   "operator": "reLAXsan",
+   "url": "https://relaxsan.s3.amazonaws.com/gtfs.zip",
+   "routes": 2,
+   "stops": 6,
+   "service_to": "20260413"
+  },
+  {
+   "operator": "BurbankBus",
+   "url": "https://rideburbankbus.com/gtfs",
+   "routes": 2,
+   "stops": 47,
+   "service_to": "20991231"
+  },
+  {
+   "operator": "Montebello Bus Lines",
+   "url": "https://mbl.rideralerts.com/infopoint/gtfs-zip.ashx",
+   "routes": 8,
+   "stops": 820,
+   "service_to": "20260627"
+  },
+  {
+   "operator": "Spirit Bus",
+   "url": "https://passio3.com/montereyp/passioTransit/gtfs/google_transit.zip",
+   "routes": 4,
+   "stops": 214,
+   "service_to": "20271231"
+  },
+  {
+   "operator": "El Segundo Transportation",
+   "url": "https://github.com/LACMTA/los-angeles-regional-gtfs/raw/main/elsegundo-ca-us/elsegundo-ca-us.zip",
+   "routes": 2,
+   "stops": 25,
+   "service_to": "20240607"
+  },
+  {
+   "operator": "Arcadia Transit",
+   "url": "https://passio3.com/ArcadiaCity/passioTransit/gtfs/google_transit.zip",
+   "routes": 3,
+   "stops": 85,
+   "service_to": "20271231"
+  },
+  {
+   "operator": "Baldwin Park Transit",
+   "url": "https://baldwinpark.tectransit.com/api/public/fixedRoute/gtfs",
+   "routes": 13,
+   "stops": 124,
+   "service_to": "20261228"
+  },
+  {
+   "operator": "Cudahy Area Rapid Transit",
+   "url": "https://www.cityofcudahy.com/DocumentCenter/View/2041",
+   "routes": 1,
+   "stops": 31,
+   "service_to": "20260131"
+  },
+  {
+   "operator": "City of Bell (La Campana)",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/lacampana-ca-us/lacampana-ca-us.zip",
+   "routes": 1,
+   "stops": 22,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "La Puente LINK",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/lapuente-ca-us/lapuente-ca-us.zip",
+   "routes": 2,
+   "stops": 92,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "Sierra Madre Gateway Coach",
+   "url": "https://raw.githubusercontent.com/LACMTA/los-angeles-regional-gtfs/main/sierramadre-ca-us/sierramadre-ca-us.zip",
+   "routes": 2,
+   "stops": 31,
+   "service_to": "20241231"
+  },
+  {
+   "operator": "GTrans",
+   "url": "https://ridegtrans.com/gtfs.zip",
+   "routes": 16,
+   "stops": 449,
+   "service_to": "20260718"
+  },
+  {
+   "operator": "Thousand Oaks Transit - Kanan Shuttle",
+   "url": "https://data.trilliumtransit.com/gtfs/kananshuttle-ca-us/kananshuttle-ca-us.zip",
+   "routes": 2,
+   "stops": 21,
+   "service_to": "20260405"
+  },
+  {
+   "operator": "Huntington Park Express",
+   "url": "https://www.hpca.gov/DocumentCenter/View/11702",
+   "routes": 2,
+   "stops": 85,
+   "service_to": "20260531"
+  },
+  {
+   "operator": "Bellflower Bus",
+   "url": "https://gtfs.remix.com/CalITP.zip",
+   "routes": 2,
+   "stops": 59,
+   "service_to": "20260831"
+  },
+  {
+   "operator": "Ventura County Transportation Commission",
+   "url": "https://www.goventura.org/wp-content/uploads/2026/02/20260213-GMV_Schedule.zip",
+   "routes": 14,
+   "stops": 22,
+   "service_to": "20301231"
+  },
+  {
+   "operator": "Glendora Transportation Division",
+   "url": "https://www.cityofglendora.gov/files/assets/city/v/3/recreation-amp-human-services/transportation/documents/gtfs-6-2025.zip",
+   "routes": 8,
+   "stops": 32,
+   "service_to": "20260731"
+  },
+  {
+   "operator": "Rosemead Explorer",
+   "url": "https://passio3.com/rosemead/passioTransit/gtfs/google_transit.zip",
+   "routes": 2,
+   "stops": 80,
+   "service_to": "20271231"
+  },
+  {
+   "operator": "Glendale Beeline",
+   "url": "https://www.glendaleca.gov/home/showdocument?id=29549",
+   "error": "BadZipFile: File is not a zip file"
+  },
+  {
+   "operator": "Culver City Bus",
+   "url": "https://web.culvercity.org/gtfs/gtfsexport.zip",
+   "routes": 21,
+   "stops": 404,
+   "service_to": "20261213"
+  }
+ ],
+ "tiles": "data/layers/transit_stops.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/transit_stops_2229.dxf"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "osm_control",
+ "title": "Signals, stops and yields, countywide (OpenStreetMap)",
+ "group": "control",
+ "geom": "point",
+ "kind": "inventory",
+ "count": 122986,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-28T18:07Z",
+ "source": {
+  "name": "OpenStreetMap highway=traffic_signals, stop, give_way, mini_roundabout",
+  "agency": "OpenStreetMap contributors",
+  "url": "https://www.openstreetmap.org/",
+  "license": "ODbL"
+ },
+ "seconds": 340,
+ "as_of": "2026-07-24",
+ "years": {
+  "2026": 122986
+ },
+ "tiles": "data/layers/osm_control.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/osm_control_2229.dxf"
+ },
+ "error": "RuntimeError: Overpass did not answer",
+ "failed": "2026-11-29T18:38Z"
+}

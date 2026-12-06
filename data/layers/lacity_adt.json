@@ -1,0 +1,50 @@
+{
+ "id": "lacity_adt",
+ "title": "City of LA 24-hour counts (LADOT)",
+ "group": "volumes",
+ "geom": "point",
+ "kind": "observed",
+ "count": 692,
+ "dropped": {
+  "before_limit": 0,
+  "undated": 0,
+  "no_location": 0,
+  "outside_county": 0
+ },
+ "built": "2026-11-29T18:33Z",
+ "source": {
+  "name": "LADOT Traffic Data (NavigateLA count reports)",
+  "agency": "LADOT",
+  "url": "https://navigatela.lacity.org/navigatela/",
+  "license": "City of Los Angeles public records"
+ },
+ "source_fields": null,
+ "seconds": 2469,
+ "years": {
+  "2021": 50,
+  "2022": 90,
+  "2023": 82,
+  "2024": 172,
+  "2025": 224,
+  "2026": 74
+ },
+ "navigatela": {
+  "locations": 11943,
+  "pages_read": 4126,
+  "pages_not_yet_read": 5449,
+  "pdf_links": 26396,
+  "undated_links": 9307,
+  "files_since_limit": 1210,
+  "new_files_read": 443,
+  "not_read": 62
+ },
+ "tiles": "data/layers/lacity_adt.pmtiles",
+ "files": {
+  "GeoJSON": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt.geojson",
+  "CSV": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt.csv",
+  "GeoPackage": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt.gpkg",
+  "KMZ": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt.kmz",
+  "Shapefile": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt_shp.zip",
+  "DXF (CA SP 5, ft)": "https://github.com/drzkid96/fp-sign-inventory/releases/download/data-latest/lacity_adt_2229.dxf"
+ }
+}
