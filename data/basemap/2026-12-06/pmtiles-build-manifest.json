@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-06T04:59:59Z",
+  "elapsed_sec": 297.5,
+  "cells_processed": 261,
+  "feature_counts": {
+    "back_sidewalk_polylines": 124392,
+    "driveways_90deg_lines": 914660,
+    "driveways_90deg_openings": 228665,
+    "curb_ramps_lines": 240558,
+    "curb_ramps_standardized": 80186,
+    "pavement_markings": {
+      "crosswalk": 22969,
+      "limit_line": 20193,
+      "double_yellow": 27436,
+      "lane_line": 20389
+    },
+    "physical_assets": {
+      "streetlight": 225271,
+      "fire_hydrant": 60767,
+      "mutcd_sign": 95141,
+      "utility_pole": 11978,
+      "traffic_signal_head": 2427,
+      "traffic_signal_cabinet": 476,
+      "pavement_marking": 643,
+      "pedestrian_signal_equipment": 427,
+      "signpost": 257
+    }
+  },
+  "pmtiles": {
+    "back_sidewalk": {
+      "file": "back_sidewalk_normalized.pmtiles",
+      "layer": "back_sidewalk",
+      "bytes": 14723435,
+      "sha256": "465d3234d17a891cb7497fd4d7b25bf9559a858bb10b22a33cbc90b47334a36d",
+      "gitBlobSha": "9377a8d4b24629f7e076991f7178433808b38540",
+      "minzoom": 14,
+      "maxzoom": 17
+    },
+    "driveways_90deg": {
+      "file": "driveways_90deg.pmtiles",
+      "layer": "driveways_90deg",
+      "bytes": 24227274,
+      "sha256": "c93ecc8ef82a035242dda59543797dc8cf139882fd367451847e7cb7dd9847d1",
+      "gitBlobSha": "ebeedeb3541624cbae3d925dcc472a6aaf891285",
+      "minzoom": 15,
+      "maxzoom": 17
+    },
+    "curb_ramps": {
+      "file": "curb_ramps_standardized.pmtiles",
+      "layer": "curb_ramps",
+      "bytes": 13732328,
+      "sha256": "c404d6f6c3f17d25b47ae342643bc47a02df862dc77a6cc554cee1b97bdd2b5d",
+      "gitBlobSha": "b1ca1410d1effb5f447720e7ac3bf777e32748aa",
+      "minzoom": 14,
+      "maxzoom": 17
+    },
+    "pavement_markings": {
+      "file": "pavement_markings.pmtiles",
+      "layer": "pavement_markings",
+      "bytes": 13374735,
+      "sha256": "620b541d9365541cbce50d331654e71892151b7143be0334d0d38922f60b1036",
+      "gitBlobSha": "c9f09cea5b2ce0648cd847907581999682379168",
+      "minzoom": 14,
+      "maxzoom": 17
+    },
+    "physical_assets": {
+      "file": "citywide_physical_assets.pmtiles",
+      "layer": "physical_assets",
+      "bytes": 16141319,
+      "sha256": "386cccac26985352df96cd850b546b9ae750c51e96706e722f9b5f5db4534a27",
+      "gitBlobSha": "1f752191e8a6c54ddf1d9c5fda3d1db21dd633d7",
+      "minzoom": 15,
+      "maxzoom": 17
+    }
+  }
+}
