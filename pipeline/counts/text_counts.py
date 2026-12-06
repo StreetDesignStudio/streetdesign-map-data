@@ -1,0 +1,102 @@
+"""Place count tables that give a street and a side of a cross street ('ARCHIBALD AVENUE, South of Fourth Street').
+
+Usage: text_counts.py RAW_DIR TIGER_DIR OUT_DIR
+Reads the tables listed in TABLES from RAW_DIR (the data/socal-counts-raw branch), finds where the street meets the
+cross street in TIGER/Line 2025 roads inside the city (500 m pad), and draws the street from that corner, on the
+named side, to the next crossing road (at most 400 m). Rows whose corner is not found, or is found in more than one
+place, are listed in text-counts-report.json and left out. Geometry is a placement from the agency's text, so each
+record carries location_method; the count values are observed.
+"""
+import html, json, pathlib, re, sys, zipfile, collections
+import geopandas as gpd
+from shapely.geometry import Point
+from shapely.ops import linemerge, substring, nearest_points
+
+SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
+       'court': 'ct', 'parkway': 'pkwy', 'highway': 'hwy', 'way': 'way', 'circle': 'cir', 'trail': 'trl'}
+ORD = {'first': '1st', 'second': '2nd', 'third': '3rd', 'fourth': '4th', 'fifth': '5th', 'sixth': '6th', 'seventh': '7th', 'eighth': '8th', 'ninth': '9th'}
+DIRS = {'n', 's', 'e', 'w', 'north', 'south', 'east', 'west'}
+FIX = {'misson': 'mission'}
+
+def norm(s):
+    s = re.sub(r'["\'.,]', '', str(s or '').lower()); w = [FIX.get(x, ORD.get(x, x)) for x in s.split()]
+    while len(w) > 1 and w[0] in DIRS: w = w[1:]
+    if len(w) > 1 and w[-1] in SUF: w[-1] = SUF[w[-1]]
+    return ' '.join(w)
+def base(k):
+    w = k.split(); return ' '.join(w[:-1]) if len(w) > 1 and w[-1] in SUF.values() else k
+
+def ontario(raw):
+    t = (raw / 'ontario_counts.html').read_text(encoding='utf8')
+    tb = re.findall(r'<table.*?</table>', t, re.S)[0]
+    rows = [[html.unescape(re.sub('<[^>]+>', '', x)).strip() for x in re.findall(r'<t[dh].*?</t[dh]>', tr, re.S)] for tr in re.findall(r'<tr.*?</tr>', tb, re.S)]
+    for i, (street, seg, cls, vol, date) in enumerate(rows[1:]):
+        m = re.match(r'(North|South|East|West) of (.+)', seg, re.I)
+        mo, d, y = (int(x) for x in date.split('/'))
+        yield {'id': f'ontario_adt:{i + 1}', 'street': street.title(), 'side': m.group(1)[0].lower(), 'cross': m.group(2).strip(),
+               'volume': int(vol.replace(',', '')), 'date': f'{y:04d}-{mo:02d}-{d:02d}', 'year': y, 'note': 'classification count' if cls == 'C' else None}
+
+TABLES = [{'id': 'ontario_adt', 'rows': ontario, 'city': 'Ontario', 'county': 'San Bernardino', 'fips': '071', 'agency': 'City of Ontario',
+           'name': 'City of Ontario Traffic Counts 2024 (Public Works, Engineering)',
+           'url': 'https://www.ontarioca.gov/government/public-works/engineering/traffic-transportation/traffic-counts',
+           'license': 'Public record, City of Ontario website'}]
+
+def main():
+    raw, tiger, out = (pathlib.Path(a) for a in sys.argv[1:4]); out.mkdir(parents=True, exist_ok=True)
+    places = gpd.read_file(tiger / 'tl_2025_06_place.zip', columns=['NAME', 'CLASSFP']).to_crs(3310)
+    report = {}
+    for T in TABLES:
+        roads = gpd.read_file(tiger / f"tl_2025_06{T['fips']}_roads.zip", columns=['FULLNAME', 'MTFCC']).to_crs(3310)
+        area = places[places.NAME == T['city']].geometry.union_all().buffer(500)
+        roads = roads[roads.intersects(area)].copy(); roads['k'] = roads.FULLNAME.map(norm); roads['b'] = roads.k.map(base)
+        named = roads[roads.FULLNAME.notna()]
+        def lines(name):
+            k = norm(name); g = named[named.k == k]
+            if g.empty: g = named[named.b == base(k)]
+            return None if g.empty else g.geometry.union_all()
+        rep = collections.Counter(); bad = []; feats = []
+        for r in T['rows'](raw):
+            s, c = lines(r['street']), lines(r['cross'])
+            if s is None or c is None: rep['street_not_found'] += 1; bad.append([r['street'], r['cross'], 'name not in TIGER']); continue
+            x = s.intersection(c); pts = [g for g in getattr(x, 'geoms', [x]) if g.geom_type == 'Point'] if not x.is_empty else []
+            if not pts:
+                pa, pb = nearest_points(s, c)
+                if pa.distance(pb) < 25: pts = [pa]
+            spread = max((p.distance(q) for p in pts for q in pts), default=0)
+            if not pts: rep['no_corner'] += 1; bad.append([r['street'], r['cross'], 'streets do not meet']); continue
+            if spread > 250: rep['corner_ambiguous'] += 1; bad.append([r['street'], r['cross'], f'meet in {len(pts)} places']); continue
+            P = pts[0]; m = linemerge(s) if s.geom_type == 'MultiLineString' else s
+            g = min(getattr(m, 'geoms', [m]), key=lambda q: q.distance(P)); t = g.project(P)
+            a, b = g.interpolate(max(0, t - 30)), g.interpolate(min(g.length, t + 30))
+            dx, dy = b.x - a.x, b.y - a.y
+            fwd = {'n': dy > 0, 's': dy < 0, 'e': dx > 0, 'w': dx < 0}[r['side']]
+            ks = norm(r['street'])
+            xs = []
+            for i in roads.sindex.query(g.buffer(8)):
+                row = roads.iloc[i]
+                if row.k and (row.k == ks or row.b == base(ks)): continue
+                if row.MTFCC not in ('S1100', 'S1200', 'S1400'): continue
+                for e in (row.geometry.coords[0], row.geometry.coords[-1]):
+                    q = Point(e)
+                    if q.distance(g) < 8: xs.append(g.project(q))
+            ahead = [u for u in xs if (u > t + 25 if fwd else u < t - 25)]
+            stop = (min(ahead) if fwd else max(ahead)) if ahead else (g.length if fwd else 0)
+            stop = min(stop, t + 400) if fwd else max(stop, t - 400)
+            if abs(stop - t) < 25: rep['too_short'] += 1; bad.append([r['street'], r['cross'], 'street ends at corner']); continue
+            line = substring(g, min(t, stop), max(t, stop))
+            geo = gpd.GeoSeries([line], crs=3310).to_crs(4326).iloc[0]
+            side = {'n': 'North', 's': 'South', 'e': 'East', 'w': 'West'}[r['side']]
+            props = {'uid': r['id'], 'metric': 'ADT', 'location': f"{r['street']}, {side} of {r['cross']}", 'street': r['street'],
+                     'from_limit': r['cross'], 'to_limit': None, 'city': T['city'], 'county': T['county'], 'agency': T['agency'],
+                     'volume': r['volume'], 'truck_aadt': None, 'truck_pct': None, 'p85_mph': None, 'posted_mph': None, 'direction': None,
+                     'year': r['year'], 'date': r['date'], 'source_layer': T['id'], 'source_name': T['name'], 'source_doc': None,
+                     'source_page': None, 'source_url': T['url'], 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
+                     'location_method': f'Placed from agency text: street from its corner with {r["cross"]} to the next crossing road (TIGER 2025)',
+                     'note': r.get('note')}
+            feats.append({'type': 'Feature', 'geometry': geo.__geo_interface__, 'properties': props}); rep['placed'] += 1
+        (out / f"{T['id']}.geojson").write_text(json.dumps({'type': 'FeatureCollection', 'features': feats}))
+        report[T['id']] = dict(rep, unplaced=bad); print(T['id'], dict(rep)); [print('  UNPLACED', b) for b in bad]
+    (out / 'text-counts-report.json').write_text(json.dumps(report, indent=1))
+
+if __name__ == '__main__':
+    main()
