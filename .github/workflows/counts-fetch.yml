@@ -1,0 +1,26 @@
+name: SoCal counts fetch
+# Downloads the portal sources in pipeline/counts/sources.json and pushes the normalized
+# GeoJSON to the data/socal-counts-sources branch for review. Does not touch gh-pages.
+on:
+  push:
+    branches: ['feat/socal-counts-*']
+    paths: ['pipeline/counts/sources.json', 'pipeline/counts/fetch.py', '.github/workflows/counts-fetch.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 pipeline/counts/fetch.py pipeline/counts/sources.json /tmp/fetched
+      - name: Push fetched data for review
+        run: |
+          cd /tmp/fetched
+          git init -q -b data/socal-counts-sources
+          git config user.name "counts-fetch-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "Fetched portal sources (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data/socal-counts-sources

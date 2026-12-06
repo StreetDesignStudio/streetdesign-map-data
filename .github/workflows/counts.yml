@@ -4,19 +4,23 @@ name: SoCal counts pipeline
 on:
   push:
     branches: ['feat/socal-counts-*']
-    paths: ['pipeline/counts/**', '.github/workflows/counts.yml']
+    paths: ['pipeline/counts/discover.py', 'pipeline/counts/probe-list.txt', '.github/workflows/counts.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   counts:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Probe listed candidates
+        run: python3 pipeline/counts/probe.py $(grep -v '^#' pipeline/counts/probe-list.txt)
       - name: Discover portals
+        if: ${{ hashFiles('pipeline/counts/RUN_DISCOVERY') != '' }}
         run: python3 pipeline/counts/discover.py /tmp/candidates.json
       - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('pipeline/counts/RUN_DISCOVERY') != '' }}
         with: {name: candidates, path: /tmp/candidates.json}

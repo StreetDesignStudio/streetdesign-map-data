@@ -1,0 +1,34 @@
+name: SoCal counts text tables
+# Places count tables given as street + side of cross street (text_counts.py) and pushes the GeoJSON
+# to branch data/socal-counts-text for review. Does not touch gh-pages.
+on:
+  push:
+    branches: ['feat/socal-counts-*']
+    paths: ['pipeline/counts/text_counts.py', '.github/workflows/counts-text.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q geopandas pyogrio shapely pandas && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Inputs
+        run: |
+          mkdir -p /tmp/in && cd /tmp/in
+          T=https://www2.census.gov/geo/tiger/TIGER2025
+          for c in 071 111; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
+          curl -sfO $T/PLACE/tl_2025_06_place.zip
+          git clone -q --depth 1 -b data/socal-counts-raw "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/raw
+      - run: python3 pipeline/counts/text_counts.py /tmp/raw /tmp/in /tmp/text
+      - name: Push placed tables for review
+        run: |
+          cd /tmp/text
+          git init -q -b data/socal-counts-text
+          git config user.name "counts-text-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "Placed text count tables (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data/socal-counts-text

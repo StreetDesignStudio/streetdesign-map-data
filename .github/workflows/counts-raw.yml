@@ -1,0 +1,27 @@
+name: SoCal counts raw documents
+# Downloads public count documents listed in raw-urls.txt and pushes them to branch data/socal-counts-raw.
+on:
+  push:
+    branches: ['feat/socal-counts-*']
+    paths: ['pipeline/counts/raw-urls.txt', '.github/workflows/counts-raw.yml']
+permissions:
+  contents: write
+jobs:
+  raw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download
+        run: |
+          mkdir -p out && cd out
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/pipeline/counts/raw-urls.txt" -o /tmp/urls.txt
+          grep -v '^#' /tmp/urls.txt | while IFS='|' read -r name url; do
+            [ -z "$name" ] && continue
+            code=$(curl -sL -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' -o "$name" -w '%{http_code}' -m 90 "$url" || echo ERR)
+            echo "$name $code $(stat -c %s "$name" 2>/dev/null)" | tee -a fetch-log.txt
+          done
+      - name: Push to data branch
+        run: |
+          cd out && git init -q && git checkout -q -b data/socal-counts-raw
+          git add -A && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Raw count documents from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data/socal-counts-raw

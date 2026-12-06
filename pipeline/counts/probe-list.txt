@@ -1,0 +1,1 @@
+https://gis.coronaca.gov/server/rest/services/Transportation/Average_Daily_Traffic_Counts/MapServer
