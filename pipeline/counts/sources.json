@@ -94,6 +94,29 @@
    "from": "FromStreet",
    "to": "ToStreet",
    "src_id": "OBJECTID"
+  },
+  {
+   "id": "corona_adt",
+   "agency": "City of Corona",
+   "county": "Riverside",
+   "city": "Corona",
+   "url": "https://gis.coronaca.gov/server/rest/services/Transportation/Average_Daily_Traffic_Counts/MapServer/0",
+   "name": "City of Corona Average Daily Traffic Counts (City of Corona GIS)",
+   "license": "City of Corona public GIS data",
+   "metric": "ADT",
+   "where": "Count_2021>0 OR Count_2022>0 OR Count_2023>0 OR Count_2024>0 OR Count_2025>0 OR Count_2026>0",
+   "year_columns": {
+    "Count_2026": 2026,
+    "Count_2025": 2025,
+    "Count_2024": 2024,
+    "Count_2023": 2023,
+    "Count_2022": 2022,
+    "Count_2021": 2021
+   },
+   "street": "FULLNAME",
+   "from": "FROM_STREE",
+   "to": "TO_STREET",
+   "src_id": "OBJECTID"
   }
  ]
 }

@@ -12,17 +12,25 @@ import geopandas as gpd
 from shapely.geometry import Point
 from shapely.ops import linemerge, substring, nearest_points
 
-SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
+SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'blv': 'blvd', 'canyon': 'cyn', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
        'court': 'ct', 'parkway': 'pkwy', 'highway': 'hwy', 'way': 'way', 'circle': 'cir', 'trail': 'trl'}
 ORD = {'first': '1st', 'second': '2nd', 'third': '3rd', 'fourth': '4th', 'fifth': '5th', 'sixth': '6th', 'seventh': '7th', 'eighth': '8th', 'ninth': '9th'}
 DIRS = {'n', 's', 'e', 'w', 'north', 'south', 'east', 'west'}
-FIX = {'misson': 'mission'}
+FIX = {'misson': 'mission', 'eucalytus': 'eucalyptus', 'rancho': 'ranch'}
+ALIAS = {'la ave': 'los angeles ave'}
 
 def norm(s):
-    s = re.sub(r'["\'.,]', '', str(s or '').lower()); w = [FIX.get(x, ORD.get(x, x)) for x in s.split()]
-    while len(w) > 1 and w[0] in DIRS: w = w[1:]
+    s = re.sub(r'\(.*?\)', ' ', str(s or '').lower()); s = re.sub(r'["\'.,]', '', s); w = [FIX.get(x, ORD.get(x, x)) for x in s.split()]
+    while len(w) > 2 and w[0] in DIRS: w = w[1:]            # keep lettered streets: "E St"
     if len(w) > 1 and w[-1] in SUF: w[-1] = SUF[w[-1]]
-    return ' '.join(w)
+    k = ' '.join(w); return ALIAS.get(k, k)
+
+def route(s):
+    """'I-10', 'SR-60', '(SR118)', '(US101)' -> TIGER names"""
+    out = []
+    for kind, n in re.findall(r'\b(I|SR|US)\s*-?\s*(\d+)\b', str(s or ''), re.I):
+        out += {'i': [f'i- {n}'], 'sr': [f'state rte {n}', f'state hwy {n}'], 'us': [f'us hwy {n}']}[kind.lower()]
+    return out
 def base(k):
     w = k.split(); return ' '.join(w[:-1]) if len(w) > 1 and w[-1] in SUF.values() else k
 
@@ -36,10 +44,29 @@ def ontario(raw):
         yield {'id': f'ontario_adt:{i + 1}', 'street': street.title(), 'side': m.group(1)[0].lower(), 'cross': m.group(2).strip(),
                'volume': int(vol.replace(',', '')), 'date': f'{y:04d}-{mo:02d}-{d:02d}', 'year': y, 'note': 'classification count' if cls == 'C' else None}
 
+def ventura_county(raw):
+    """2023 Traffic Volumes of Ventura County Roadways (unincorporated). Uses the 2023 ADT column; '*' values are skipped."""
+    import subprocess
+    txt = subprocess.run(['pdftotext', '-layout', str(raw / 'venturacounty_booklet_2023.html'), '-'], capture_output=True, text=True).stdout
+    street, i = None, 0
+    for line in txt.split('\n'):
+        m = re.match(r'^\s*([nsew])/o\s+(.+?)\s{2,}(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+\S+\s+\S+\s+\S+%\s*$', line)
+        if m and street:
+            v = m.group(7)
+            if not re.fullmatch(r'\d+', v): continue
+            i += 1
+            yield {'id': f'venturacounty_adt:{i}', 'street': street, 'side': m.group(1), 'cross': m.group(2).strip(), 'volume': int(v),
+                   'date': '2023', 'year': 2023, 'note': 'weekday ADT counted Sep 10 to Dec 15 2023, rounded to nearest 100'}
+        elif re.match(r'^[A-Z0-9][A-Z0-9 .\'&()/-]+$', line.strip()) and not re.search(r'\d{4}|ADT|LOCATION|TRAFFIC', line):
+            street = line.strip().title()
+
 TABLES = [{'id': 'ontario_adt', 'rows': ontario, 'city': 'Ontario', 'county': 'San Bernardino', 'fips': '071', 'agency': 'City of Ontario',
            'name': 'City of Ontario Traffic Counts 2024 (Public Works, Engineering)',
            'url': 'https://www.ontarioca.gov/government/public-works/engineering/traffic-transportation/traffic-counts',
-           'license': 'Public record, City of Ontario website'}]
+           'license': 'Public record, City of Ontario website'},
+          {'id': 'venturacounty_adt', 'rows': ventura_county, 'city': None, 'county': 'Ventura', 'fips': '111', 'agency': 'County of Ventura',
+           'name': '2023 Traffic Volumes of Ventura County Roadways (Public Works Agency, Roads and Transportation)',
+           'url': 'https://publicworks.venturacounty.gov/2023-traffic-volume-booklet', 'license': 'Public record, County of Ventura'}]
 
 def main():
     raw, tiger, out = (pathlib.Path(a) for a in sys.argv[1:4]); out.mkdir(parents=True, exist_ok=True)
@@ -47,13 +74,16 @@ def main():
     report = {}
     for T in TABLES:
         roads = gpd.read_file(tiger / f"tl_2025_06{T['fips']}_roads.zip", columns=['FULLNAME', 'MTFCC']).to_crs(3310)
-        area = places[places.NAME == T['city']].geometry.union_all().buffer(500)
-        roads = roads[roads.intersects(area)].copy(); roads['k'] = roads.FULLNAME.map(norm); roads['b'] = roads.k.map(base)
+        if T.get('city'):
+            area = places[places.NAME == T['city']].geometry.union_all().buffer(500); roads = roads[roads.intersects(area)]
+        roads = roads.copy(); roads['k'] = roads.FULLNAME.map(lambda n: norm(n) if n else ''); roads['b'] = roads.k.map(base)
         named = roads[roads.FULLNAME.notna()]
         def lines(name):
-            k = norm(name); g = named[named.k == k]
-            if g.empty: g = named[named.b == base(k)]
-            return None if g.empty else g.geometry.union_all()
+            for k in [norm(name)] + route(name):
+                g = named[named.k == k]
+                if g.empty: g = named[named.b == base(k)]
+                if not g.empty: return g.geometry.union_all()
+            return None
         rep = collections.Counter(); bad = []; feats = []
         for r in T['rows'](raw):
             s, c = lines(r['street']), lines(r['cross'])
@@ -61,7 +91,7 @@ def main():
             x = s.intersection(c); pts = [g for g in getattr(x, 'geoms', [x]) if g.geom_type == 'Point'] if not x.is_empty else []
             if not pts:
                 pa, pb = nearest_points(s, c)
-                if pa.distance(pb) < 25: pts = [pa]
+                if pa.distance(pb) < 40: pts = [pa]
             spread = max((p.distance(q) for p in pts for q in pts), default=0)
             if not pts: rep['no_corner'] += 1; bad.append([r['street'], r['cross'], 'streets do not meet']); continue
             if spread > 250: rep['corner_ambiguous'] += 1; bad.append([r['street'], r['cross'], f'meet in {len(pts)} places']); continue
@@ -87,7 +117,7 @@ def main():
             geo = gpd.GeoSeries([line], crs=3310).to_crs(4326).iloc[0]
             side = {'n': 'North', 's': 'South', 'e': 'East', 'w': 'West'}[r['side']]
             props = {'uid': r['id'], 'metric': 'ADT', 'location': f"{r['street']}, {side} of {r['cross']}", 'street': r['street'],
-                     'from_limit': r['cross'], 'to_limit': None, 'city': T['city'], 'county': T['county'], 'agency': T['agency'],
+                     'from_limit': r['cross'], 'to_limit': None, 'city': T['city'] or 'Unincorporated', 'county': T['county'], 'agency': T['agency'],
                      'volume': r['volume'], 'truck_aadt': None, 'truck_pct': None, 'p85_mph': None, 'posted_mph': None, 'direction': None,
                      'year': r['year'], 'date': r['date'], 'source_layer': T['id'], 'source_name': T['name'], 'source_doc': None,
                      'source_page': None, 'source_url': T['url'], 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],

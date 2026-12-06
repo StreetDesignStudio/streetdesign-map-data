@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q geopandas pyogrio shapely pandas
+      - run: pip install -q geopandas pyogrio shapely pandas && sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Inputs
         run: |
           mkdir -p /tmp/in && cd /tmp/in
           T=https://www2.census.gov/geo/tiger/TIGER2025
-          for c in 071; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
+          for c in 071 111; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
           curl -sfO $T/PLACE/tl_2025_06_place.zip
           git clone -q --depth 1 -b data/socal-counts-raw "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/raw
       - run: python3 pipeline/counts/text_counts.py /tmp/raw /tmp/in /tmp/text
