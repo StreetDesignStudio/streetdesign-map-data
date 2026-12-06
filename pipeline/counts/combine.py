@@ -1,6 +1,7 @@
 """Combine SoCal traffic count and 85th percentile speed layers into one schema.
 
-Usage: python3 combine.py SRC_DIR OUT_DIR
+Usage: python3 combine.py SRC_DIR OUT_DIR [PORTAL_DIR]
+PORTAL_DIR holds fetch.py output (already in the combined schema).
 SRC_DIR holds the published GeoJSON of each source layer (file name = layer id).
 Writes socal_counts_speeds.geojson and combine-report.json (counts in, merges,
 duplicates removed with reasons, counts out by metric, county and source).
@@ -19,6 +20,7 @@ Nothing is geocoded or estimated here; geometry and values come from the source 
 import collections, json, math, pathlib, sys
 
 SRC, OUT = map(pathlib.Path, sys.argv[1:3])
+PORTAL = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else None
 LAYERS = {
     'lacity_adt': ('LADOT 24-hour counts', 'City of Los Angeles public records'),
     'lacounty_adt': ('LA County Public Works traffic counts', 'LA County public records'),
@@ -138,6 +140,11 @@ def main():
                 kw['city'] = p.get('city') or {'lacity_adt': 'Los Angeles', 'lacity_speeds': 'Los Angeles', 'glendale_adt': 'Glendale'}.get(layer)
             out.append(rec(layer, f, **kw))
 
+    if PORTAL:
+        for p in sorted(PORTAL.glob('*.geojson')):
+            fs = json.loads(p.read_text())['features']; rep['inputs'][p.stem] = len(fs)
+            for f in fs:
+                f['properties']['also_in'] = list(f['properties'].get('also_in') or []); out.append(f)
     # D5 generic near-identical duplicates across sources
     grid = collections.defaultdict(list); keep = []
     for f in out:
