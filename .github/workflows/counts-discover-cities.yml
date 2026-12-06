@@ -1,0 +1,18 @@
+name: SoCal counts city discovery
+# Searches ArcGIS Online city by city for count and speed layers. Prints the hits to the log only.
+on:
+  push:
+    branches: ['feat/socal-counts-*']
+    paths: ['pipeline/counts/discover_cities.py', 'pipeline/counts/cities-batch*.txt', '.github/workflows/counts-discover-cities.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 pipeline/counts/discover_cities.py pipeline/counts/cities-batch2.txt /tmp/cities.json

@@ -1,0 +1,185 @@
+Riverside|Riverside
+Long Beach|Los Angeles
+Irvine|Orange
+Anaheim|Orange
+Lancaster|Los Angeles
+San Bernardino|San Bernardino
+Apple Valley|San Bernardino
+Victorville|San Bernardino
+Santa Clarita|Los Angeles
+Palmdale|Los Angeles
+Hesperia|San Bernardino
+Thousand Oaks|Ventura
+Huntington Beach|Orange
+Ontario|San Bernardino
+Oceanside|San Diego
+Fontana|San Bernardino
+Moreno Valley|Riverside
+Menifee|Riverside
+Corona|Riverside
+Carlsbad|San Diego
+Simi Valley|Ventura
+Oxnard|Ventura
+San Buenaventura (Ventura)|Ventura
+Torrance|Los Angeles
+Adelanto|San Bernardino
+Escondido|San Diego
+Newport Beach|Orange
+Murrieta|Riverside
+Jurupa Valley|Riverside
+Indio|Riverside
+Temecula|Riverside
+Pasadena|Los Angeles
+Fullerton|Orange
+Palm Springs|Riverside
+Garden Grove|Orange
+Redlands|San Bernardino
+Twentynine Palms|San Bernardino
+Mission Viejo|Orange
+Carson|Los Angeles
+Palm Desert|Riverside
+Camarillo|Ventura
+Yucca Valley|San Bernardino
+Burbank|Los Angeles
+Chino Hills|San Bernardino
+West Covina|Los Angeles
+Chino|San Bernardino
+Rialto|San Bernardino
+Yorba Linda|Orange
+La Quinta|Riverside
+Barstow|San Bernardino
+Downey|Los Angeles
+Perris|Riverside
+San Marcos|San Diego
+Whittier|Los Angeles
+San Clemente|Orange
+Upland|San Bernardino
+Lake Forest|Orange
+Vista|San Diego
+Norwalk|Los Angeles
+Encinitas|San Diego
+Poway|San Diego
+Santa Monica|Los Angeles
+Yucaipa|San Bernardino
+Beaumont|Riverside
+Laguna Niguel|Orange
+Buena Park|Orange
+Westminster|Orange
+Glendora|Los Angeles
+Cathedral City|Riverside
+Inglewood|Los Angeles
+El Cajon|San Diego
+Tustin|Orange
+San Jacinto|Riverside
+Desert Hot Springs|Riverside
+Rancho Mirage|Riverside
+Rancho Palos Verdes|Los Angeles
+Compton|Los Angeles
+Colton|San Bernardino
+Brea|Orange
+Lakewood|Los Angeles
+Wildomar|Riverside
+Eastvale|Riverside
+Coachella|Riverside
+San Dimas|Los Angeles
+Claremont|Los Angeles
+Fountain Valley|Orange
+Highland|San Bernardino
+El Monte|Los Angeles
+Banning|Riverside
+Pico Rivera|Los Angeles
+San Juan Capistrano|Orange
+Santee|San Diego
+Alhambra|Los Angeles
+Dana Point|Orange
+Montebello|Los Angeles
+La Mesa|San Diego
+Rancho Santa Margarita|Orange
+Arcadia|Los Angeles
+La Mirada|Los Angeles
+El Centro|Imperial
+Azusa|Los Angeles
+Covina|Los Angeles
+South Gate|Los Angeles
+Blythe|Riverside
+La Habra|Orange
+Laguna Beach|Orange
+Placentia|Orange
+Monterey Park|Los Angeles
+Seal Beach|Orange
+Calexico|Imperial
+La Verne|Los Angeles
+Aliso Viejo|Orange
+Beverly Hills|Los Angeles
+Lynwood|Los Angeles
+Bellflower|Los Angeles
+Santa Fe Springs|Los Angeles
+Calabasas|Los Angeles
+Cypress|Orange
+Redondo Beach|Los Angeles
+Gardena|Los Angeles
+Monrovia|Los Angeles
+Walnut|Los Angeles
+Needles|San Bernardino
+Brawley|Imperial
+Laguna Hills|Orange
+Paramount|Los Angeles
+Norco|Riverside
+Big Bear Lake|San Bernardino
+Agoura Hills|Los Angeles
+Imperial|Imperial
+Santa Paula|Ventura
+Montclair|San Bernardino
+Loma Linda|San Bernardino
+Indian Wells|Riverside
+Port Hueneme|Ventura
+San Gabriel|Los Angeles
+Lemon Grove|San Diego
+Temple City|Los Angeles
+Huntington Park|Los Angeles
+Palos Verdes Estates|Los Angeles
+La Puente|Los Angeles
+South Pasadena|Los Angeles
+Calimesa|Riverside
+Stanton|Orange
+Duarte|Los Angeles
+San Marino|Los Angeles
+Bell|Los Angeles
+Westlake Village|Los Angeles
+El Segundo|Los Angeles
+Fillmore|Ventura
+Solana Beach|San Diego
+Bell Gardens|Los Angeles
+Laguna Woods|Orange
+Imperial Beach|San Diego
+La Habra Heights|Los Angeles
+Hermosa Beach|Los Angeles
+Vernon|Los Angeles
+San Fernando|Los Angeles
+Rolling Hills Estates|Los Angeles
+Los Alamitos|Orange
+Signal Hill|Los Angeles
+Grand Terrace|San Bernardino
+West Hollywood|Los Angeles
+Lomita|Los Angeles
+Sierra Madre|Los Angeles
+La Palma|Orange
+Canyon Lake|Riverside
+Calipatria|Imperial
+Villa Park|Orange
+Cudahy|Los Angeles
+Artesia|Los Angeles
+Del Mar|San Diego
+Maywood|Los Angeles
+Holtville|Imperial
+Rolling Hills|Los Angeles
+Los Angeles County|Los Angeles
+Riverside County|Riverside
+San Bernardino County|San Bernardino
+Ventura County|Ventura
+Imperial County|Imperial
+Orange County|Orange
+Long Beach|Los Angeles
+Pasadena|Los Angeles
+Irvine|Orange
+Anaheim|Orange
