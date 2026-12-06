@@ -16,7 +16,6 @@ COUNTIES = {'06025': 'Imperial', '06037': 'Los Angeles', '06059': 'Orange', '060
 CLASS = {'S1100': 'Freeway / primary', 'S1200': 'Highway / secondary', 'S1400': 'City and county streets'}
 src, tiger, out = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
 pts = gpd.read_file(src).to_crs(3310)
-pts['kind2'] = pts['kind'].map(lambda k: 'speed' if 'speed' in k else 'count')
 roads = []
 for fips, name in COUNTIES.items():
     r = gpd.read_file(tiger / f'tl_2025_{fips}_roads.zip')
@@ -31,7 +30,7 @@ city = gpd.sjoin(mid, places, how='left', predicate='within')[['rid', 'NAME']].d
 roads = roads.merge(city, on='rid', how='left').rename(columns={'NAME': 'city'})
 roads['city'] = roads['city'].fillna('Unincorporated')
 for k in ['count', 'speed', 'any']:
-    sel = pts if k == 'any' else pts[pts.kind2 == k]
+    sel = pts if k == 'any' else pts[pts['volume'].notna()] if k == 'count' else pts[pts['p85_mph'].notna()]
     hit = gpd.sjoin(roads[['rid', 'geometry']], gpd.GeoDataFrame(geometry=sel.buffer(30), crs=3310), how='inner', predicate='intersects')
     roads['cov_' + k] = roads.rid.isin(set(hit.rid))
 
