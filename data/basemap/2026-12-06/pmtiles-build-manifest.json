@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T06:08:21Z",
+  "generated_at": "2026-12-06T11:17:06Z",
   "elapsed_sec": 383.2,
   "cells_processed": 261,
   "feature_counts": {
@@ -66,9 +66,9 @@
     "physical_assets": {
       "file": "citywide_physical_assets.pmtiles",
       "layer": "physical_assets",
-      "bytes": 5807333,
-      "sha256": "8616c71bbe7206c129af56c57527aab45325bb427489a52c23da9ae7f999d741",
-      "gitBlobSha": "fa525f6a07ccf3c4829cde2b8f67d052bc3716e3",
+      "bytes": 5798032,
+      "sha256": "bfdaa268420f73ae6eebd60ad3e1533adb540982042dda165fe51335c05b5e8d",
+      "gitBlobSha": "0f5ae1e00ef32f550061da84f59b276df913cadc",
       "minzoom": 15,
       "maxzoom": 16
     }
