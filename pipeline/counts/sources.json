@@ -119,6 +119,24 @@
    "src_id": "OBJECTID",
    "scale": 1000,
    "scale_note": "Corona publishes ADT in thousands with one decimal (7.7 = 7,700)"
+  },
+  {
+   "id": "carson_speeds",
+   "agency": "City of Carson",
+   "county": "Los Angeles",
+   "city": "Carson",
+   "url": "https://services1.arcgis.com/D9ezssdp37tr9wbT/arcgis/rest/services/Speed_Limit_Analysis/FeatureServer/0",
+   "name": "City of Carson Speed Limit Analysis, Speed Survey Results (City of Carson ArcGIS Online)",
+   "license": "City of Carson public GIS data",
+   "metric": "85th percentile speed",
+   "p85": "Percent_85",
+   "posted": "Exist_Limi",
+   "date": "CreationDate",
+   "date_note": "date the city published the survey results (2025-09-03); survey dates are not published",
+   "street": "StreetName",
+   "from": "Street_From",
+   "to": "Street_To",
+   "src_id": "OBJECTID"
   }
  ]
 }
