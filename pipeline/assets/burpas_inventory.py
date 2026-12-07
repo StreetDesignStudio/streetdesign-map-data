@@ -19,6 +19,26 @@ ROOTS = {  # service directories crawled in full (layer names are matched to ass
     'LA County ArcGIS Online': 'https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services',
     'LA Metro (ArcGIS Online)': 'https://services1.arcgis.com/JYgTGbqfzEGMxWdK/arcgis/rest/services',
     'Caltrans GIS': 'https://caltrans-gis.dot.ca.gov/arcgis/rest/services',
+    'City of Burbank (ArcGIS Online)': 'https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services',
+    'City of Burbank (webgis)': 'http://gis.burbankca.gov/webgis/rest/services',
+    'City of Burbank (burgis)': 'https://mobilegis.burbankca.gov/burgis/rest/services',
+}
+STRICT = {  # matched against the layer name only (service name is used only when the service has one layer)
+    'curb_line': r'\bcurbs?\b(?!.*(mark|ramp|paint|zone))|edge.?of.?pav|curb.?(face|line)|gutter', 'curb_marking': r'curb.?(mark|paint|zone|color)|red.?curb|loading.?zone',
+    'sidewalk': r'sidewalk', 'pavement_area': r'pavement(?!.*(mark|condition|manage))|planimetr|road.?(poly|edge|area)|impervious', 'driveway': r'drivew|apron',
+    'curb_ramp': r'curb.?ramp|ada.?ramp|access.?ramp|ped(estrian)?.?ramp', 'pavement_marking': r'pavement.?mark|strip(e|ing)|crosswalk|stop.?bar|limit.?line|legend(?!s?$)',
+    'bike_lane': r'bik(e|eway)s?.?(lane|route|path|way|network|facilit|class)|bikeway|bicycle', 'bus_lane': r'bus.?(only|lane)|transit.?lane', 'median': r'\bmedian',
+    'speed_hump': r'speed.?(hump|bump|cushion|table)|traffic.?calming|traffic.?circle|roundabout', 'signal': r'traffic.?signal|signal(ized)?.?(intersection|location)|^signals?$',
+    'stop_yield': r'stop.?sign|all.?way.?stop|\byield|stop.?control|intersection.?control', 'sign': r'(traffic|street|parking|regulatory|warning).?signs?\b|sign.?(inventory|support|post)|^signs?$',
+    'street_light': r'street.?lights?|streetlight|luminaire|light.?pole', 'speed_limit': r'speed.?(limit|zone)|posted.?speed', 'parking_restriction': r'parking.?(restrict|regulat|zone|sign)|no.?parking|no.?stopping|time.?limit',
+    'parking_meter': r'meter|pay.?station', 'permit_parking': r'(permit|preferential).?parking|parking.?(permit|district)', 'street_sweeping': r'sweep',
+    'transit': r'bus.?(stop|route|line)|transit.?(stop|route|line)|rail.?(line|station)|metro.?(stop|station|line|rail|bus)', 'bus_shelter': r'shelter|bench',
+    'centerline': r'center.?line|^streets?$|^roads?$|street.?(segment|network)|cams', 'lane': r'number.?of.?lanes|lane.?(config|count)|street.?width|roadway.?width',
+    'parcel': r'^parcels?$|assessor.?parcel|parcel(s)?.?(poly|bound)|^land.?parcels?$', 'street_tree': r'street.?tree|tree.?inventory|^trees?$|row.?tree',
+    'walk_bike_count': r'(bik|bicycl|ped).*count|count.*(bik|ped)', 'turning_count': r'turning|\btmc\b', 'traffic_count': r'traffic.?(count|volume)|\ba?adt\b|daily.?traffic',
+    'speed_survey': r'speed.?(survey|study)|85th|e&ts|engineering.?and.?traffic', 'collision': r'collision|crash',
+    'imagery': r'lariac|ortho|imagery|aerial|oblique', 'lidar': r'lidar|\bdem\b|\bdsm\b|elevation|contour|point.?cloud', 'utility_power': r'power.?pole|utility.?pole|\bpoles?$',
+    'row': r'right.?of.?way|\brow\b|street.?easement', 'intersection': r'intersection', 'address': r'address.?point|^addresses$',
 }
 ORG_SEARCH = ['City of Burbank', 'Burbank Water and Power', 'Burbank', 'Pasadena Water and Power', 'Pasadena', 'LARIAC', 'LA County LiDAR']
 
@@ -67,10 +87,7 @@ def agol(city, box):
             if start == -1: start = None
     return out
 
-ALLRX = {a: re.compile(rx, re.I) for a, (_, rx) in ASSETS.items()}
-EXTRA = {'imagery': re.compile(r'lariac|ortho|imagery|aerial|oblique', re.I), 'lidar': re.compile(r'lidar|dem\b|dsm\b|elevation|contour|point.?cloud', re.I),
-         'utility_power': re.compile(r'pole|electric|power|bwp|pwp', re.I)}
-ALLRX.update(EXTRA)
+ALLRX = {a: re.compile(rx, re.I) for a, rx in STRICT.items()}
 
 def assets_of(name):
     return [a for a, rx in ALLRX.items() if rx.search(name or '')]
@@ -85,12 +102,12 @@ def read(svc):
             return [dict(svc, layer=None, error=d['_error'])]
         if svc.get('stype') in ('ImageServer', 'Image Service'):
             return [dict(svc, layer=d.get('name') or svc['service'], geom='Raster', wkid=(d.get('spatialReference') or {}).get('latestWkid') or (d.get('spatialReference') or {}).get('wkid'),
-                         pixel=d.get('pixelSizeX'), assets=assets_of(str(svc['service']) + ' ' + str(d.get('description') or '')[:200]) or ['imagery'])]
+                         pixel=d.get('pixelSizeX'), assets=assets_of(str(svc['service']).replace('_', ' ')) or ['imagery'], edited=None, count=None)]
         ids = [(l['id'], l.get('name')) for l in (d.get('layers') or [])[:40]]
         svc.setdefault('license', (d.get('copyrightText') or '')[:160])
     for lid, name in ids:
-        nm = f"{svc.get('service')} {name or ''}"
-        ast = assets_of(nm)
+        nm = (name or '') if (name and len(ids) > 1) else f"{svc.get('service') or ''} {name or ''}".replace('_', ' ')
+        ast = assets_of(nm.replace('_', ' '))
         if not ast: continue
         m = get(f'{u}/{lid}?f=json', tries=1)
         if m.get('type') == 'Group Layer': continue
