@@ -1,0 +1,1397 @@
+{
+ "ontario_adt": {
+  "placed": 233,
+  "no_corner": 16,
+  "too_short": 11,
+  "street_not_found": 3,
+  "corner_ambiguous": 2,
+  "unplaced": [
+   [
+    "Archibald Avenue",
+    "Ontario Ranch Road",
+    "streets do not meet"
+   ],
+   [
+    "Barrington Avenue",
+    "Fourth Street",
+    "streets do not meet"
+   ],
+   [
+    "Boulder Avenue",
+    "Fourth Street",
+    "street ends at corner"
+   ],
+   [
+    "Commerce Parkway",
+    "Airport Drive",
+    "streets do not meet"
+   ],
+   [
+    "Convention Center Way",
+    "Vinyard Avenue",
+    "name not in TIGER"
+   ],
+   [
+    "Concours Street",
+    "Haven Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Concours Street",
+    "Milliken Avenue",
+    "streets do not meet"
+   ],
+   [
+    "Cucamonga Avenue",
+    "\"G\" Street",
+    "street ends at corner"
+   ],
+   [
+    "Dupont Street",
+    "Airport Drive",
+    "streets do not meet"
+   ],
+   [
+    "Eucalyptus Avenue",
+    "Mill Creek Avenue",
+    "streets do not meet"
+   ],
+   [
+    "Etiwanda Avenue",
+    "Airport Street",
+    "streets do not meet"
+   ],
+   [
+    "\"F\" Street",
+    "Vine Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Fifth Street",
+    "Grove Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Guasti Road",
+    "Holt Boulevard",
+    "streets do not meet"
+   ],
+   [
+    "Guasti Road",
+    "Haven Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Hamner Avenue",
+    "Ontario Rancho Road",
+    "streets do not meet"
+   ],
+   [
+    "Holt Boulevard",
+    "Vineyard Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Inland Empire Blv",
+    "Milliken Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Ketterling Avenue",
+    "McNamara Street",
+    "name not in TIGER"
+   ],
+   [
+    "Mail Drive",
+    "Milliken Avenue",
+    "name not in TIGER"
+   ],
+   [
+    "Milliken Avenue",
+    "Ontario Mills Parkway",
+    "streets do not meet"
+   ],
+   [
+    "Mills Circle",
+    "Franklin Avenue",
+    "meet in 2 places"
+   ],
+   [
+    "Mills Circle",
+    "Franklin Avenue",
+    "meet in 2 places"
+   ],
+   [
+    "Ontario Mills Parkway",
+    "Milliken Avenue",
+    "streets do not meet"
+   ],
+   [
+    "Ontario Mills Parkway",
+    "Rockefeller Avenue",
+    "streets do not meet"
+   ],
+   [
+    "Ontario Mills Parkway",
+    "Fourth Street",
+    "streets do not meet"
+   ],
+   [
+    "Ontario Ranch Road",
+    "Archibald Avenue",
+    "streets do not meet"
+   ],
+   [
+    "Ontario Ranch Road",
+    "Haven Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Philadelphia Street",
+    "Milliken Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Rochester Avenue",
+    "Ontario Mills Parkway",
+    "streets do not meet"
+   ],
+   [
+    "State Street",
+    "Campus Avenue",
+    "street ends at corner"
+   ],
+   [
+    "Turner Avenue",
+    "SR-60",
+    "streets do not meet"
+   ]
+  ]
+ },
+ "venturacounty_adt": {
+  "placed": 108,
+  "corner_ambiguous": 8,
+  "no_corner": 6,
+  "street_not_found": 7,
+  "unplaced": [
+   [
+    "Bennett Rd",
+    "Tapo Canyon Rd",
+    "meet in 2 places"
+   ],
+   [
+    "Bristol Rd",
+    "Montgomery Ave",
+    "streets do not meet"
+   ],
+   [
+    "Calle Yucca",
+    "Camino Manzanas",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Dos Rios",
+    "Lynn Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Center School Rd",
+    "Telegraph Rd (SR126)",
+    "streets do not meet"
+   ],
+   [
+    "Central Ave",
+    "Santa Clara Ave",
+    "meet in 2 places"
+   ],
+   [
+    "Donlon Rd",
+    "L.A. Ave (SR118)",
+    "streets do not meet"
+   ],
+   [
+    "Howe Rd",
+    "Torrey Rd",
+    "meet in 2 places"
+   ],
+   [
+    "Kanan Rd",
+    "Hollytree Dr / Oak Hills Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Lockwood Valley Rd",
+    "Kern County Line",
+    "name not in TIGER"
+   ],
+   [
+    "Lomita Ave",
+    "Telegraph Rd (SR126)",
+    "streets do not meet"
+   ],
+   [
+    "Lomita Ave",
+    "Reeves Rd",
+    "streets do not meet"
+   ],
+   [
+    "Panama Dr",
+    "Lake Shore Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Pleasant Valley Rd",
+    "E Fifth St (SR34)",
+    "meet in 2 places"
+   ],
+   [
+    "Potrero Rd",
+    "Lake Sherwood Dr (E)",
+    "meet in 4 places"
+   ],
+   [
+    "Rice Ave",
+    "Lomita Ave",
+    "streets do not meet"
+   ],
+   [
+    "Sespe St",
+    "South Mountain Rd",
+    "meet in 2 places"
+   ],
+   [
+    "South Mountain Rd",
+    "Santa Clara River",
+    "name not in TIGER"
+   ],
+   [
+    "Tapo Canyon Rd",
+    "Bennett Rd",
+    "meet in 2 places"
+   ],
+   [
+    "Valley Vista Dr",
+    "Calle Aurora",
+    "name not in TIGER"
+   ],
+   [
+    "Villanova Rd",
+    "Ventura Ave (SR33)",
+    "meet in 4 places"
+   ]
+  ]
+ },
+ "hemet_ets": {
+  "placed": 134,
+  "street_not_found": 7,
+  "split_street": 1,
+  "no_corner": 1,
+  "unplaced": [
+   [
+    "Acacia Avenue",
+    "State",
+    "East City Limit",
+    "name not in TIGER"
+   ],
+   [
+    "Devonshire Avenue",
+    "Old Warren",
+    "Cawston",
+    "street broken between limits"
+   ],
+   [
+    "Garland Way",
+    "Kirby",
+    "Johnston",
+    "limits not found on street"
+   ],
+   [
+    "Rexford Drive",
+    "Dusty",
+    "Mustang",
+    "name not in TIGER"
+   ],
+   [
+    "Santa Fe Street",
+    "NCL",
+    "Oakland",
+    "name not in TIGER"
+   ],
+   [
+    "Seven Hills Drive",
+    "Stetson",
+    "South End",
+    "name not in TIGER"
+   ],
+   [
+    "Ranch Rd",
+    "Domenigoni",
+    "Newport",
+    "name not in TIGER"
+   ],
+   [
+    "Florida Avenue - Sanderson Avenue",
+    "15",
+    "0",
+    "name not in TIGER"
+   ],
+   [
+    "Sanderson Avenue - Kirby Street",
+    "15",
+    "0",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "sanmarcos_ets": {
+  "placed": 53,
+  "street_not_found": 23,
+  "split_street": 2,
+  "no_corner": 7,
+  "unplaced": [
+   [
+    "Barham Drive",
+    "EB SR",
+    "78 Off Ramp to Woodland Pkwy",
+    "name not in TIGER"
+   ],
+   [
+    "Barham Drive",
+    "EB SR",
+    "78 On Ramp to Eastern City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "Barham Lane",
+    "La Moree Rd",
+    "Shelly Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Borden Road",
+    "Las Posas Rd",
+    "Camino Magnifico",
+    "name not in TIGER"
+   ],
+   [
+    "Borden Road",
+    "Camino Magnifico",
+    "Comet Cir",
+    "name not in TIGER"
+   ],
+   [
+    "Borden Road",
+    "Twin Oaks Valley Rd",
+    "Vineyard Rd",
+    "street broken between limits"
+   ],
+   [
+    "Boulderidge Drive",
+    "Rancho Santa Fe Rd",
+    "Melrose Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Cassou Road",
+    "Western City Limits",
+    "Twin Oaks Valley Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Deer Springs Road",
+    "Northern City Limits",
+    "Twin Oaks Valley Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Descanso Avenue",
+    "Alamitos Wy",
+    "Las Flores Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Double Peak Drive",
+    "Double Peak Park Entrance",
+    "San Elijo Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Elfin Forest Road",
+    "Windemere Dr",
+    "Archer Rd",
+    "limits not found on street"
+   ],
+   [
+    "Elfin Forest Road",
+    "Calistoga Wy",
+    "Southern City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "Knoll Road",
+    "Mission Rd",
+    "San Marcos Blvd",
+    "limits not found on street"
+   ],
+   [
+    "La Mirada Drive",
+    "Western City Limits",
+    "Las Flores Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Las Posas Road",
+    "Avenida Leon (prev. N. Terminus)",
+    "Mission Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Linda Vista Drive",
+    "Western City Limits",
+    "W Linda Vista Drive",
+    "name not in TIGER"
+   ],
+   [
+    "Los Vallecitos Boulevard",
+    "Las Posas Rd",
+    "Knoll Rd",
+    "limits not found on street"
+   ],
+   [
+    "Mission Road",
+    "Las Posas Rd",
+    "Knoll Rd",
+    "limits not found on street"
+   ],
+   [
+    "Mission Road",
+    "Knoll Rd",
+    "San Marcos Blvd",
+    "limits not found on street"
+   ],
+   [
+    "Mission Road",
+    "Woodland Pkwy",
+    "Eastern City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "Montiel Road",
+    "Nordahl Rd",
+    "Eastern City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "Pacific Street",
+    "Linda Vista Dr",
+    "San Marcos Blvd",
+    "street broken between limits"
+   ],
+   [
+    "Questhaven Road",
+    "San Elijo Rd",
+    "Southern City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "San Elijo Road",
+    "Rancho Santa Fe Rd",
+    "800' S/O Baker St.",
+    "name not in TIGER"
+   ],
+   [
+    "San Elijo Road",
+    "WB Elfin Forest",
+    "Stephanie Ct",
+    "name not in TIGER"
+   ],
+   [
+    "San Elijo Road",
+    "Stephanie Ct",
+    "Questhaven Rd",
+    "limits not found on street"
+   ],
+   [
+    "San Elijo Road",
+    "Double Peak Dr",
+    "Ridgeline Trailhead Park",
+    "name not in TIGER"
+   ],
+   [
+    "San Marcos Boulevard",
+    "Business Park Dr",
+    "Viewpoint Dr",
+    "name not in TIGER"
+   ],
+   [
+    "South Santa Fe Avenue",
+    "Smilax Rd",
+    "Rancho Santa Fe Rd",
+    "limits not found on street"
+   ],
+   [
+    "Twin Oaks Valley Road",
+    "La Cienega Rd",
+    "Windy Wy",
+    "name not in TIGER"
+   ],
+   [
+    "Twin Oaks Valley Road",
+    "Windy Wy",
+    "San Marcos Blvd",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "pomona_ets": {
+  "placed": 50,
+  "street_not_found": 28,
+  "no_corner": 2,
+  "unplaced": [
+   [
+    "Arrow Highway",
+    "ECL",
+    "Garey Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Arrow Highway",
+    "Garey Ave",
+    "WCL",
+    "name not in TIGER"
+   ],
+   [
+    "Bonita Avenue",
+    "ECL",
+    "Garey Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Bonita Avenue",
+    "Garey Ave",
+    "WCL",
+    "name not in TIGER"
+   ],
+   [
+    "County Road",
+    "ECL",
+    "Garey Ave",
+    "name not in TIGER"
+   ],
+   [
+    "East End Avenue",
+    "Mission Blvd",
+    "SCL",
+    "name not in TIGER"
+   ],
+   [
+    "Fairplex Drive",
+    "NCL",
+    "McKinley Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Fairplex Drive",
+    "McKinley Ave",
+    "W McKinley",
+    "name not in TIGER"
+   ],
+   [
+    "Fairplex Drive",
+    "Murchison Ave",
+    "Holt Ave",
+    "limits not found on street"
+   ],
+   [
+    "First Street",
+    "ECL",
+    "Towne Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Franklin Avenue",
+    "ECL",
+    "Reservoir St",
+    "name not in TIGER"
+   ],
+   [
+    "Garey Avenue",
+    "NCL",
+    "Bonita Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Garey Avenue",
+    "County Rd",
+    "SCL",
+    "name not in TIGER"
+   ],
+   [
+    "Grand Avenue",
+    "ECL",
+    "Reservoir St",
+    "name not in TIGER"
+   ],
+   [
+    "Grove Street",
+    "Garey Ave",
+    "WCL",
+    "name not in TIGER"
+   ],
+   [
+    "Holt Avenue",
+    "Mills Ave",
+    "San Antonio Ave",
+    "limits not found on street"
+   ],
+   [
+    "Kingsley Avenue",
+    "ECL",
+    "San Antonio Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Lexington Avenue",
+    "ECL",
+    "Reservoir St",
+    "name not in TIGER"
+   ],
+   [
+    "Lincoln Avenue",
+    "ECL",
+    "San Antonio Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Mission Boulevard",
+    "ECL",
+    "San Antonio Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Mission Boulevard",
+    "Dudley St",
+    "Humane Wy",
+    "name not in TIGER"
+   ],
+   [
+    "Mission Boulevard",
+    "Humane Wy",
+    "Temple Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Ninth Street",
+    "ECL",
+    "Reservoir St",
+    "name not in TIGER"
+   ],
+   [
+    "North Ranch Road",
+    "Route 71",
+    "Village Loop Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Old Pomona Road",
+    "Route 71",
+    "Village Loop Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Phillips Boulevard",
+    "ECL",
+    "Reservoir St",
+    "name not in TIGER"
+   ],
+   [
+    "Reservoir Street",
+    "Franklin Ave",
+    "SCL",
+    "name not in TIGER"
+   ],
+   [
+    "Rio Rancho Road",
+    "Garey Ave",
+    "Route 71 SB",
+    "name not in TIGER"
+   ],
+   [
+    "Rio Rancho Road",
+    "Route 71 SB",
+    "Phillips Ranch Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Riverside Drive",
+    "ECL",
+    "WCL",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "culvercity_ets": {
+  "placed": 44,
+  "street_not_found": 16,
+  "no_corner": 2,
+  "unplaced": [
+   [
+    "Centinela Avenue",
+    "City Limit Near Washington Boulevard",
+    "City Limit Near Washington Place",
+    "name not in TIGER"
+   ],
+   [
+    "Culver Boulevard",
+    "City Limit Near Sawtelle Boulevard",
+    "Elenda Street",
+    "name not in TIGER"
+   ],
+   [
+    "Duquesne Avenue",
+    "Washington Boulevard",
+    "City Limit Near Jefferson Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Fairfax Avenue",
+    "City Limit Near Washington Boulevard",
+    "City Limit At La Cienega Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Grand View Boulevard",
+    "City Limit At Mitchell Avenue",
+    "City Limit Near Washington Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Hayden Avenue",
+    "National Boulevard",
+    "Higuera Street",
+    "limits not found on street"
+   ],
+   [
+    "Higuera Street",
+    "Lucerne Avenue",
+    "Hayden Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Higuera Street",
+    "Hayden Avenue",
+    "City Limit Near Jefferson Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "La Cienega Boulevard",
+    "City Limit Near Fairfax Avenue",
+    "City Limit Near Washington Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Mclaughlin Avenue",
+    "City Limit At Washington Place",
+    "City Limit Near Washington Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "National Boulevard",
+    "City Limit Near Washington Boulevard",
+    "City Limit At Jefferson Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Sawtelle Boulevard",
+    "Sepulveda Boulevard",
+    "City Limit At Ballona Creek Bridge",
+    "name not in TIGER"
+   ],
+   [
+    "Sawtelle Boulevard",
+    "City Limit Near 405 Freeway Bridge",
+    "Washington Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Sepulveda Boulevard",
+    "City Limit Near Centinela Avenue",
+    "Sawtelle Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Sepulveda Boulevard",
+    "Sawtelle Boulevard",
+    "City Limit At Ballona Creek Bridge",
+    "name not in TIGER"
+   ],
+   [
+    "Sepulveda Boulevard",
+    "City Limit Near Greenlawn Avenue",
+    "Culver Boulevard",
+    "name not in TIGER"
+   ],
+   [
+    "Slauson Avenue",
+    "Jefferson Boulevard",
+    "Marina Freeway Ramps",
+    "name not in TIGER"
+   ],
+   [
+    "Slauson Avenue",
+    "Marina Freeway Ramps",
+    "City Limit Near Shenandoah Avenue",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "malibu_ets": {
+  "placed": 10,
+  "street_not_found": 15,
+  "unplaced": [
+   [
+    "Fronting residential; Prima Facie speed limit",
+    "7",
+    "Busch Drive Calpine Drive Merritt Drive",
+    "name not in TIGER"
+   ],
+   [
+    "Carbon Mesa",
+    "End of road",
+    "Carbon Canyon Road",
+    "name not in TIGER"
+   ],
+   [
+    "Corral Canyon Rd",
+    "North City Limit",
+    "Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Encinal Canyon",
+    "Rd",
+    "North City Limit Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Kanan Dume Road",
+    "North City Limit",
+    "Galahad Drive",
+    "name not in TIGER"
+   ],
+   [
+    "Las Flores Canyon",
+    "Road",
+    "North City Limit Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Latigo Canyon",
+    "Road",
+    "North City Limit Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Malibu Canyon",
+    "Road",
+    "North City Limit Malibu Knolls Road",
+    "name not in TIGER"
+   ],
+   [
+    "Malibu Canyon",
+    "Road",
+    "Malibu Knolls Road Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Morning View",
+    "Drive",
+    "Guernsey Avenue Via Cabrillo",
+    "name not in TIGER"
+   ],
+   [
+    "Morning View",
+    "Drive",
+    "Via Cabrillo Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Phillip Avenue",
+    "Morning View Drive",
+    "Cuthbert Road",
+    "name not in TIGER"
+   ],
+   [
+    "Trancas Canyon",
+    "Road",
+    "North City Limit Pacific Coast Highway",
+    "name not in TIGER"
+   ],
+   [
+    "Westward Beach",
+    "Road",
+    "Pacific Coast Highway Birdview",
+    "name not in TIGER"
+   ],
+   [
+    "Rambla Pacifico",
+    "Pacific Coast Highway",
+    "750' North of PCH/to private gate",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "longbeach_ab645": {
+  "placed": 17,
+  "street_not_found": 5,
+  "unplaced": [
+   [
+    "Orange Del Blvd",
+    "Amo",
+    "South",
+    "name not in TIGER"
+   ],
+   [
+    "Atlantic LA Blvd",
+    "River",
+    "Harding",
+    "name not in TIGER"
+   ],
+   [
+    "Carson Blvd",
+    "LCD",
+    "I 605",
+    "name not in TIGER"
+   ],
+   [
+    "Bellflower Blvd",
+    "LCD",
+    "Stearns",
+    "name not in TIGER"
+   ],
+   [
+    "Pacific Blvd",
+    "Willow",
+    "PCH",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "gardengrove_ets": {
+  "no_corner": 18,
+  "placed": 123,
+  "street_not_found": 2,
+  "unplaced": [
+   [
+    "Brookhurst Street",
+    "Hazard Avenue",
+    "Westminster Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Brookhurst Street",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Euclid Street",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Harbor Boulevard",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Knott Street",
+    "Garden Grove Boulevard",
+    "Lampson Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Magnolia Street",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Newhope Street",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Newland Street",
+    "Westminster Avenue",
+    "Trask Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Page 13",
+    "Harbor Boulevard",
+    "Haster Street",
+    "name not in TIGER"
+   ],
+   [
+    "Page 13",
+    "Haster Street",
+    "Lewis Street",
+    "name not in TIGER"
+   ],
+   [
+    "Garden Grove Boulevard",
+    "Knott Street",
+    "Western Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Newland Street",
+    "Magnolia Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Magnolia Street",
+    "Bushard Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Bushard Street",
+    "Brookhurst Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Brookhurst Street",
+    "Bowen Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Bowen Street",
+    "Euclid Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Euclid Street",
+    "Newhope Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Newhope Street",
+    "Harbor Boulevard",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Harbor Boulevard",
+    "Clinton Street",
+    "limits not found on street"
+   ],
+   [
+    "Westminster Avenue",
+    "Clinton Street",
+    "Buena Street",
+    "limits not found on street"
+   ]
+  ]
+ },
+ "tustin_ets": {
+  "placed": 110,
+  "no_corner": 2,
+  "split_street": 2,
+  "unplaced": [
+   [
+    "Pasadena Avenue",
+    "McFadden Avenue",
+    "Sycamore Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Tustin Ranch Road",
+    "Victory Road",
+    "Warner Avenue",
+    "street broken between limits"
+   ],
+   [
+    "Victory Road",
+    "Red Hill Avenue",
+    "Armstrong Avenue",
+    "limits not found on street"
+   ],
+   [
+    "Warner Avenue",
+    "Tustin Ranch Road",
+    "Park Avenue",
+    "street broken between limits"
+   ]
+  ]
+ },
+ "lakeelsinore_ets": {
+  "placed": 1,
+  "street_not_found": 1,
+  "unplaced": [
+   [
+    "Nichols Road",
+    "Lake Street and Terra Cotta Road",
+    "approximately 9",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "oxnard_ets": {
+  "placed": 130,
+  "street_not_found": 35,
+  "split_street": 1,
+  "unplaced": [
+   [
+    "Auto Center Dr",
+    "Rose Ave",
+    "Paseo Mercado",
+    "name not in TIGER"
+   ],
+   [
+    "Auto Center Dr",
+    "Paseo Mercado",
+    "Santa Clara",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Del Sol",
+    "Entrada Dr",
+    "Rose Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Del Sol",
+    "Rose Ave",
+    "Lombard St",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Del Sol",
+    "Lombard St",
+    "Rice Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Del Sol",
+    "Rice Ave",
+    "Kinetic Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Camino Del Sol",
+    "Kinetic Dr",
+    "Del Norte Blvd",
+    "name not in TIGER"
+   ],
+   [
+    "Del Norte Blvd",
+    "Fifth St",
+    "Camino Del Sol",
+    "name not in TIGER"
+   ],
+   [
+    "Del Norte Blvd",
+    "Camino Del Sol",
+    "Lunar Ct",
+    "name not in TIGER"
+   ],
+   [
+    "Del Norte Blvd",
+    "Lunar Ct",
+    "Highway 101",
+    "name not in TIGER"
+   ],
+   [
+    "Fifth Street",
+    "Oxnard Blvd",
+    "RR Tracks",
+    "name not in TIGER"
+   ],
+   [
+    "Fifth Street",
+    "RR Tracks",
+    "Richmond Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Lockwood St",
+    "Rose Ave",
+    "Eastern Terminal",
+    "name not in TIGER"
+   ],
+   [
+    "Lombard St",
+    "Gonzales Rd",
+    "150' n/o Posada Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Lombard St",
+    "Eastman Ave",
+    "Camino Del Sol",
+    "name not in TIGER"
+   ],
+   [
+    "Oxnard Blvd",
+    "Wooley Rd",
+    "RR Tracks",
+    "name not in TIGER"
+   ],
+   [
+    "Oxnard Blvd",
+    "RR Tracks",
+    "Rose Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Oxnard Blvd",
+    "Rose Ave",
+    "Channel Islands Overpass",
+    "name not in TIGER"
+   ],
+   [
+    "Oxnard Blvd",
+    "Channel Islands Overpass",
+    "Pleasant Valley Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Peninsula Rd",
+    "So Terminal",
+    "Channel Islands",
+    "name not in TIGER"
+   ],
+   [
+    "Rice Ave",
+    "Fifth St",
+    "Camino Del Sol",
+    "name not in TIGER"
+   ],
+   [
+    "Rice Ave",
+    "Camino Del Sol",
+    "Latigo Ave",
+    "name not in TIGER"
+   ],
+   [
+    "Rice Ave",
+    "Gonzales Rd",
+    "101 S/B",
+    "name not in TIGER"
+   ],
+   [
+    "Rice Ave",
+    "101 S/B",
+    "City Limits",
+    "name not in TIGER"
+   ],
+   [
+    "Rose Ave",
+    "Fifth St",
+    "Camino Del Sol",
+    "name not in TIGER"
+   ],
+   [
+    "Rose Ave",
+    "Camino Del Sol",
+    "Gonzales Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Rose Ave",
+    "Gonzales Rd",
+    "Highway 101",
+    "name not in TIGER"
+   ],
+   [
+    "Rose Ave",
+    "Highway 101",
+    "Collins St",
+    "name not in TIGER"
+   ],
+   [
+    "Sturgis Rd",
+    "Lombard St",
+    "Elevard St",
+    "name not in TIGER"
+   ],
+   [
+    "Sturgis Rd",
+    "Elevard St",
+    "Del Norte Blvd",
+    "name not in TIGER"
+   ],
+   [
+    "Ventura Blvd",
+    "Auto Center Dr",
+    "Santa Clara Ave",
+    "street broken between limits"
+   ],
+   [
+    "Ventura Rd",
+    "Vineyard Ave",
+    "RR Crossing",
+    "name not in TIGER"
+   ],
+   [
+    "Ventura Rd",
+    "RR Crossing",
+    "Town Center Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Victoria Ave",
+    "Santa Clara River Bridge",
+    "Gonzales Rd",
+    "name not in TIGER"
+   ],
+   [
+    "Victoria Ave",
+    "Curlew Way",
+    "Lake Shore Dr",
+    "name not in TIGER"
+   ],
+   [
+    "Vineyard Ave",
+    "City Limits",
+    "Forest Park Blvd",
+    "name not in TIGER"
+   ]
+  ]
+ },
+ "placentia_ets": {
+  "placed": 44,
+  "detour": 1,
+  "unplaced": [
+   [
+    "Bastanchury Rd",
+    "Kraemer Blvd",
+    "Valencia Ave",
+    "path between limits is not direct"
+   ]
+  ]
+ },
+ "burbank_npp": {
+  "street_not_found": 1,
+  "placed": 1,
+  "unplaced": [
+   [
+    "Parrish Place",
+    "Olive Avenue",
+    "Oak Street",
+    "name not in TIGER"
+   ]
+  ]
+ }
+}

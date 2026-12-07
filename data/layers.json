@@ -1,2036 +1,2691 @@
 {
-  "version": 1,
-  "since": "2021-01-01",
-  "rules": {
-    "observed": "Counts, surveys and photos: every record dated 2021-01-01 or later; older or undated records are dropped.",
-    "inventory": "Current agency inventories and rules: kept when the agency's last update is 2021 or later; where the agency publishes no update date, the download date shows instead."
+ "version": 1,
+ "since": "2021-01-01",
+ "rules": {
+  "observed": "Counts, surveys and photos: every record dated 2021-01-01 or later; older or undated records are dropped.",
+  "inventory": "Current agency inventories and rules: kept when the agency's last update is 2021 or later; where the agency publishes no update date, the download date shows instead."
+ },
+ "groups": [
+  {
+   "id": "volumes",
+   "title": "Traffic volumes",
+   "color": "#00574A"
   },
-  "groups": [
-    {
-      "id": "volumes",
-      "title": "Traffic volumes",
-      "color": "#00574A"
-    },
-    {
-      "id": "tmc",
-      "title": "Turning movement counts",
-      "color": "#00242E"
-    },
-    {
-      "id": "speeds",
-      "title": "85th percentile speeds",
-      "color": "#FF6622"
-    },
-    {
-      "id": "active",
-      "title": "Walk and bike counts",
-      "color": "#1B795A"
-    },
-    {
-      "id": "control",
-      "title": "Intersection control",
-      "color": "#B0322C"
-    },
-    {
-      "id": "transit",
-      "title": "Transit",
-      "color": "#7A4FA0"
-    },
-    {
-      "id": "parking",
-      "title": "Parking",
-      "color": "#568CBB"
-    },
-    {
-      "id": "count_sources",
-      "title": "Count and speed sources (one layer per source)",
-      "color": "#5B6770"
+  {
+   "id": "tmc",
+   "title": "Turning movement counts",
+   "color": "#00242E"
+  },
+  {
+   "id": "speeds",
+   "title": "85th percentile speeds",
+   "color": "#FF6622"
+  },
+  {
+   "id": "active",
+   "title": "Walk and bike counts",
+   "color": "#1B795A"
+  },
+  {
+   "id": "control",
+   "title": "Intersection control",
+   "color": "#B0322C"
+  },
+  {
+   "id": "transit",
+   "title": "Transit",
+   "color": "#7A4FA0"
+  },
+  {
+   "id": "parking",
+   "title": "Parking",
+   "color": "#568CBB"
+  },
+  {
+   "id": "count_sources",
+   "title": "Count and speed sources (one layer per source)",
+   "color": "#5B6770"
+  },
+  {
+   "id": "network",
+   "title": "Street network",
+   "color": "#3D4A52"
+  },
+  {
+   "id": "inventory",
+   "title": "Street inventory",
+   "color": "#8A5A2B"
+  },
+  {
+   "id": "bikeways",
+   "title": "Bikeways",
+   "color": "#3F8F3A"
+  }
+ ],
+ "layers": [
+  {
+   "id": "socal_counts_combined",
+   "group": "volumes",
+   "title": "All traffic counts, combined (ADT, AADT, ramp)",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
+    "agency": "Multiple SoCal agencies (listed per record)",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
+    "license": "Per record (see license field); public records and open data"
+   },
+   "style": {
+    "metric": "volume",
+    "stops": [
+     [
+      0,
+      2.5
+     ],
+     [
+      15000,
+      4.5
+     ],
+     [
+      100000,
+      8
+     ]
+    ],
+    "label": "{label}",
+    "colorBy": "count_type",
+    "colors": {
+     "ADT": "#00574A",
+     "AADT": "#1F6FB2",
+     "Ramp ADT": "#8A5CC2",
+     "ADT (speed survey)": "#B5832A"
     }
-  ],
-  "layers": [
-    {
-      "id": "socal_counts_combined",
-      "group": "volumes",
-      "title": "All traffic counts, combined (ADT, AADT, ramp)",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
-        "agency": "Multiple SoCal agencies (listed per record)",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
-        "license": "Per record (see license field); public records and open data"
-      },
-      "style": {
-        "metric": "volume",
-        "stops": [
-          [
-            0,
-            2.5
-          ],
-          [
-            15000,
-            4.5
-          ],
-          [
-            100000,
-            8
-          ]
-        ],
-        "label": "{label}",
-        "colorBy": "count_type",
-        "colors": {
-          "ADT": "#00574A",
-          "AADT": "#1F6FB2",
-          "Ramp ADT": "#8A5CC2",
-          "ADT (speed survey)": "#B5832A"
-        }
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{agency} · {county} County",
-        "fields": [
-          [
-            "Count type",
-            "count_type",
-            "text"
-          ],
-          [
-            "Volume",
-            "volume",
-            "num"
-          ],
-          [
-            "Truck AADT",
-            "truck_aadt",
-            "num"
-          ],
-          [
-            "85th percentile speed",
-            "p85_mph",
-            "mph"
-          ],
-          [
-            "Posted limit",
-            "posted_mph",
-            "mph"
-          ],
-          [
-            "Direction",
-            "direction",
-            "text"
-          ],
-          [
-            "Date",
-            "date",
-            "text"
-          ],
-          [
-            "Agency",
-            "agency",
-            "text"
-          ],
-          [
-            "Source dataset",
-            "source_name",
-            "text"
-          ],
-          [
-            "Source document",
-            "source_doc",
-            "text"
-          ],
-          [
-            "Page",
-            "source_page",
-            "text"
-          ],
-          [
-            "Prior AADT",
-            "prior_volume",
-            "num"
-          ],
-          [
-            "Prior year",
-            "prior_year",
-            "text"
-          ],
-          [
-            "Also reported in",
-            "also_in",
-            "text"
-          ],
-          [
-            "License",
-            "license",
-            "text"
-          ]
-        ],
-        "note": "One record per count location and date. AADT only where Caltrans publishes AADT; all other volumes are 24-hour ADT. Duplicates across source layers are merged; see Also reported in."
-      }
-    },
-    {
-      "id": "socal_speeds_combined",
-      "group": "speeds",
-      "title": "All 85th percentile speeds, combined",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "Combined from 12 published SoCal count and speed layers (Caltrans, county and city counts, E&TS reports); duplicates removed by rules D1-D5",
-        "agency": "Multiple SoCal agencies (listed per record)",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06/combine-report.json",
-        "license": "Per record (see license field); public records and open data"
-      },
-      "style": {
-        "metric": "p85_mph",
-        "stops": [
-          [
-            20,
-            2
-          ],
-          [
-            35,
-            3.5
-          ],
-          [
-            55,
-            6
-          ]
-        ],
-        "label": "{p85_mph} mph"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{agency} · {county} County",
-        "fields": [
-          [
-            "85th percentile speed",
-            "p85_mph",
-            "mph"
-          ],
-          [
-            "Posted limit",
-            "posted_mph",
-            "mph"
-          ],
-          [
-            "Volume",
-            "volume",
-            "num"
-          ],
-          [
-            "Direction",
-            "direction",
-            "text"
-          ],
-          [
-            "Date",
-            "date",
-            "text"
-          ],
-          [
-            "Agency",
-            "agency",
-            "text"
-          ],
-          [
-            "Source dataset",
-            "source_name",
-            "text"
-          ],
-          [
-            "Source document",
-            "source_doc",
-            "text"
-          ],
-          [
-            "Page",
-            "source_page",
-            "text"
-          ],
-          [
-            "Also reported in",
-            "also_in",
-            "text"
-          ],
-          [
-            "License",
-            "license",
-            "text"
-          ]
-        ],
-        "note": "Observed 85th percentile speeds from E&TS reports and speed studies (2021+). Never posted limits."
-      }
-    },
-    {
-      "id": "caltrans_aadt",
-      "group": "count_sources",
-      "title": "State highway AADT (Caltrans)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "Caltrans Traffic Census, Traffic Volumes AADT",
-        "agency": "Caltrans",
-        "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0",
-        "license": "Public, State of California"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0",
-        "where": "CNTY='LA'"
-      },
-      "date": {
-        "fixed": "2023"
-      },
-      "map": {
-        "route": "RTE",
-        "pm": "PM",
-        "desc": "DESCRIPTION",
-        "aadt_back": "BACK_AADT",
-        "aadt_ahead": "AHEAD_AADT",
-        "peak_hour_back": "BACK_PEAK_HOUR",
-        "peak_hour_ahead": "AHEAD_PEAK_HOUR",
-        "peak_month_back": "BACK_PEAK_MADT",
-        "peak_month_ahead": "AHEAD_PEAK_MADT"
-      },
-      "hook": "caltrans_aadt",
-      "style": {
-        "metric": "aadt",
-        "stops": [
-          [
-            0,
-            3
-          ],
-          [
-            50000,
-            5
-          ],
-          [
-            300000,
-            9
-          ]
-        ],
-        "label": "{aadt_k}"
-      },
-      "card": {
-        "title": "Route {route} at PM {pm}",
-        "sub": "{desc}",
-        "fields": [
-          [
-            "AADT, back leg",
-            "aadt_back",
-            "num"
-          ],
-          [
-            "AADT, ahead leg",
-            "aadt_ahead",
-            "num"
-          ],
-          [
-            "Peak hour, back / ahead",
-            "peak_hour",
-            "text"
-          ],
-          [
-            "Peak month ADT, back / ahead",
-            "peak_month",
-            "text"
-          ],
-          [
-            "Count year",
-            "year",
-            "text"
-          ]
-        ],
-        "note": "Annual average daily traffic, both directions. Back leg is usually south or west of the point, ahead leg north or east. No weekday or weekend split is published."
-      }
-    },
-    {
-      "id": "lacounty_adt",
-      "group": "count_sources",
-      "title": "County traffic counts (LA County Public Works)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "LA County Traffic Count (PW Open Data)",
-        "agency": "LA County Public Works",
-        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Open_Data/MapServer/59",
-        "license": "LA County open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Open_Data/MapServer/59",
-        "where": "1=1"
-      },
-      "hook": "lacounty_adt",
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            3
-          ],
-          [
-            10000,
-            5
-          ],
-          [
-            60000,
-            9
-          ]
-        ],
-        "label": "{adt_k}"
-      },
-      "card": {
-        "title": "{street}",
-        "sub": "{location}",
-        "fields": [
-          [
-            "24-hour ADT",
-            "adt",
-            "num"
-          ],
-          [
-            "Weekday or weekend",
-            "daytype",
-            "text"
-          ],
-          [
-            "AM peak",
-            "am_peak",
-            "num"
-          ],
-          [
-            "PM peak",
-            "pm_peak",
-            "num"
-          ],
-          [
-            "Count date",
-            "date",
-            "text"
-          ]
-        ],
-        "note": "24-hour count on the date shown; not seasonally adjusted."
-      }
-    },
-    {
-      "id": "glendale_adt",
-      "group": "count_sources",
-      "title": "Glendale ADT, 2024 existing",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "Glendale ADT Segments (existing 2024 column only)",
-        "agency": "City of Glendale (consultant-published)",
-        "url": "https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Glendale_ADT_Segments/FeatureServer/15",
-        "license": "Public ArcGIS layer"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Glendale_ADT_Segments/FeatureServer/15",
-        "where": "1=1"
-      },
-      "date": {
-        "fixed": "2024"
-      },
-      "map": {
-        "street": "Corridor",
-        "from": "From_",
-        "to": "To_",
-        "class": "Class",
-        "adt": "Existing2024"
-      },
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            1.5
-          ],
-          [
-            10000,
-            3
-          ],
-          [
-            40000,
-            6
-          ]
-        ],
-        "label": "{adt_k}"
-      },
-      "card": {
-        "title": "{street}",
-        "sub": "{from} to {to}",
-        "fields": [
-          [
-            "ADT, 2024",
-            "adt",
-            "num"
-          ],
-          [
-            "Street class",
-            "class",
-            "text"
-          ]
-        ],
-        "note": "Existing 2024 daily volume. The layer's 2034 and 2045 forecasts are left out."
-      }
-    },
-    {
-      "id": "lacity_adt",
-      "group": "count_sources",
-      "title": "City of LA 24-hour counts (LADOT)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Traffic Data (NavigateLA count reports)",
-        "agency": "LADOT",
-        "url": "https://navigatela.lacity.org/navigatela/",
-        "license": "City of Los Angeles public records"
-      },
-      "hook": "lacity_adt",
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            3
-          ],
-          [
-            10000,
-            5
-          ],
-          [
-            50000,
-            9
-          ]
-        ],
-        "label": "{adt_k}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{intersection}",
-        "fields": [
-          [
-            "24-hour volume, both directions",
-            "adt",
-            "num"
-          ],
-          [
-            "NB or WB / SB or EB",
-            "dirs",
-            "text"
-          ],
-          [
-            "Counted street",
-            "direction",
-            "text"
-          ],
-          [
-            "AM peak hour",
-            "am_peak",
-            "text"
-          ],
-          [
-            "PM peak hour",
-            "pm_peak",
-            "text"
-          ],
-          [
-            "Day",
-            "daytype",
-            "text"
-          ],
-          [
-            "Count date",
-            "date",
-            "text"
-          ]
-        ],
-        "pdf": "pdf",
-        "note": "One 24-hour machine count on the date shown; not seasonally adjusted."
-      }
-    },
-    {
-      "id": "lacity_tmc",
-      "group": "tmc",
-      "title": "City of LA turning movement counts (LADOT)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Traffic Data (NavigateLA count reports)",
-        "agency": "LADOT",
-        "url": "https://navigatela.lacity.org/navigatela/",
-        "license": "City of Los Angeles public records"
-      },
-      "hook": "lacity_tmc",
-      "style": {
-        "metric": "total",
-        "stops": [
-          [
-            0,
-            4
-          ],
-          [
-            8000,
-            6
-          ],
-          [
-            25000,
-            10
-          ]
-        ],
-        "label": "{total_k}"
-      },
-      "card": {
-        "title": "{ns_street} and {ew_street}",
-        "sub": "Turning movement count, {hours}",
-        "tmc": true,
-        "fields": [
-          [
-            "Vehicles entering, all count hours",
-            "total",
-            "num"
-          ],
-          [
-            "AM peak hour",
-            "am_peak",
-            "text"
-          ],
-          [
-            "PM peak hour",
-            "pm_peak",
-            "text"
-          ],
-          [
-            "Pedestrian crossings",
-            "peds",
-            "num"
-          ],
-          [
-            "Bikes",
-            "bikes",
-            "num"
-          ],
-          [
-            "Day",
-            "daytype",
-            "text"
-          ],
-          [
-            "Count date",
-            "date",
-            "text"
-          ]
-        ],
-        "pdf": "pdf"
-      }
-    },
-    {
-      "id": "speed_surveys",
-      "group": "count_sources",
-      "title": "85th percentile speeds (E&TS reports)",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "City Engineering and Traffic Survey reports",
-        "agency": "Each city (listed per record)",
-        "url": "data/sources/speed_surveys.json",
-        "license": "Public records"
-      },
-      "hook": "speed_surveys",
-      "style": {
-        "metric": "p85",
-        "stops": [
-          [
-            20,
-            2
-          ],
-          [
-            35,
-            3.5
-          ],
-          [
-            55,
-            6
-          ]
-        ],
-        "label": "{p85} mph"
-      },
-      "card": {
-        "title": "{street}",
-        "sub": "{from} to {to}",
-        "fields": [
-          [
-            "85th percentile",
-            "p85",
-            "mph"
-          ],
-          [
-            "50th percentile",
-            "p50",
-            "mph"
-          ],
-          [
-            "Posted limit",
-            "posted",
-            "mph"
-          ],
-          [
-            "Daily volume",
-            "adt",
-            "num"
-          ],
-          [
-            "Survey",
-            "report",
-            "text"
-          ],
-          [
-            "Year",
-            "year",
-            "text"
-          ]
-        ],
-        "note": "Read from the report's summary table; page {page}. Location matched by street and limits ({how})."
-      }
-    },
-    {
-      "id": "lacity_speeds",
-      "group": "count_sources",
-      "title": "City of LA speed studies (LADOT)",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "LADOT Traffic Data (NavigateLA count reports)",
-        "agency": "LADOT",
-        "url": "https://navigatela.lacity.org/navigatela/",
-        "license": "City of Los Angeles public records"
-      },
-      "hook": "lacity_speeds",
-      "style": {
-        "metric": "p85",
-        "stops": [
-          [
-            20,
-            2
-          ],
-          [
-            35,
-            3.5
-          ],
-          [
-            55,
-            6
-          ]
-        ],
-        "label": "{p85} mph"
-      },
-      "card": {
-        "title": "{street} {at}",
-        "sub": "{segment}",
-        "fields": [
-          [
-            "85th percentile",
-            "p85",
-            "mph"
-          ],
-          [
-            "Average speed",
-            "avg",
-            "mph"
-          ],
-          [
-            "Posted limit",
-            "posted",
-            "mph"
-          ],
-          [
-            "24-hour volume, this lane",
-            "volume",
-            "num"
-          ],
-          [
-            "Day",
-            "daytype",
-            "text"
-          ],
-          [
-            "Study date",
-            "date",
-            "text"
-          ]
-        ],
-        "pdf": "pdf",
-        "note": "24-hour radar study of one lane and direction, applied to the whole segment between arterials (block where no arterial is near)."
-      }
-    },
-    {
-      "id": "ladot_walkbike",
-      "group": "active",
-      "title": "LADOT Walk & Bike Count",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Walk & Bike Count 2021, 2023, 2025",
-        "agency": "LADOT",
-        "url": "https://data.lacity.org/d/hiwe-xzrt",
-        "license": "Los Angeles Open Data"
-      },
-      "hook": "ladot_walkbike",
-      "style": {
-        "metric": "total",
-        "stops": [
-          [
-            0,
-            4
-          ],
-          [
-            1000,
-            6
-          ],
-          [
-            8000,
-            11
-          ]
-        ],
-        "label": "{total}"
-      },
-      "card": {
-        "title": "{street}",
-        "sub": "{from} to {to}",
-        "fields": [
-          [
-            "Walking, weekday",
-            "ped_weekday",
-            "num"
-          ],
-          [
-            "Walking, weekend",
-            "ped_weekend",
-            "num"
-          ],
-          [
-            "Biking, weekday",
-            "bike_weekday",
-            "num"
-          ],
-          [
-            "Biking, weekend",
-            "bike_weekend",
-            "num"
-          ],
-          [
-            "Scooter, weekday / weekend",
-            "scooter",
-            "text"
-          ],
-          [
-            "Facility",
-            "facility",
-            "text"
-          ],
-          [
-            "Count year",
-            "year",
-            "text"
-          ]
-        ],
-        "note": "Fall count over the count periods of one weekday and one weekend day. Location matched by street and limits ({how})."
-      }
-    },
-    {
-      "id": "osm_control",
-      "group": "control",
-      "title": "Signals, stops and yields, countywide (OpenStreetMap)",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "OpenStreetMap highway=traffic_signals, stop, give_way, mini_roundabout",
-        "agency": "OpenStreetMap contributors",
-        "url": "https://www.openstreetmap.org/",
-        "license": "ODbL"
-      },
-      "hook": "osm_control",
-      "style": {
-        "minzoom": 11,
-        "stops": [
-          [
-            0,
-            3.5
-          ]
-        ],
-        "colorBy": "control",
-        "colors": {
-          "Signal": "#B0322C",
-          "Pedestrian signal": "#FF6622",
-          "Flashing or emergency signal": "#E89A3C",
-          "All-way stop": "#00242E",
-          "Stop": "#5B7278",
-          "Yield": "#C9A227",
-          "Mini roundabout": "#1B795A"
-        }
-      },
-      "card": {
-        "title": "{control}",
-        "sub": "OpenStreetMap node {osm_id}",
-        "fields": [
-          [
-            "Applies to direction",
-            "direction",
-            "text"
-          ],
-          [
-            "Map date",
-            "date",
-            "text"
-          ]
-        ],
-        "note": "Mapped by volunteers; a stop is tagged where it applies, an all-way stop where every approach stops."
-      }
-    },
-    {
-      "id": "ladot_signals",
-      "group": "control",
-      "title": "Traffic signals, City of LA (LADOT)",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Signal Locations",
-        "agency": "LADOT",
-        "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
-        "license": "City of Los Angeles open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
-        "where": "1=1"
-      },
-      "date": {
-        "live": true
-      },
-      "map": {
-        "sid": "ID",
-        "st1": "ST1",
-        "st2": "ST2",
-        "st3": "ST3"
-      },
-      "hook": "ladot_signals",
-      "style": {
-        "minzoom": 11,
-        "stops": [
-          [
-            0,
-            4
-          ]
-        ]
-      },
-      "card": {
-        "title": "{name}",
-        "sub": "Signal {sid}",
-        "fields": [
-          [
-            "List date",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "ladot_stop_yield",
-      "group": "control",
-      "title": "Stop and yield signs, City of LA (LADOT)",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Stop and Yield Signs",
-        "agency": "LADOT",
-        "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
-        "license": "City of Los Angeles open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
-        "where": "1=1"
-      },
-      "date": {
-        "live": true
-      },
-      "map": {
-        "oid": "OBJECTID",
-        "sign_type": "SIGN_TYPE",
-        "facing": "FACE_DIREC",
-        "tooltip": "TOOLTIP"
-      },
-      "hook": "ladot_stop_yield",
-      "style": {
-        "minzoom": 13,
-        "stops": [
-          [
-            0,
-            3.5
-          ]
-        ],
-        "colorBy": "control",
-        "colors": {
-          "Stop": "#B0322C",
-          "Yield": "#C9A227"
-        }
-      },
-      "card": {
-        "title": "{control} sign",
-        "sub": "{street} at {cross}",
-        "fields": [
-          [
-            "Faces traffic going",
-            "faces",
-            "text"
-          ],
-          [
-            "List date",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "county_signals",
-      "group": "control",
-      "title": "Traffic signals, county maintained (LA County Public Works)",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "PW Jurisdiction Locator, signals",
-        "agency": "LA County Public Works",
-        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Jurisdiction_Locator/MapServer/16",
-        "license": "LA County open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Jurisdiction_Locator/MapServer/16",
-        "where": "1=1"
-      },
-      "date": {
-        "live": true
-      },
-      "style": {
-        "minzoom": 11,
-        "stops": [
-          [
-            0,
-            4
-          ]
-        ]
-      },
-      "card": {
-        "title": "County signal",
-        "sub": "",
-        "fields": [
-          [
-            "List date",
-            "date",
-            "text"
-          ]
-        ],
-        "raw": true
-      }
-    },
-    {
-      "id": "transit_routes",
-      "group": "transit",
-      "title": "Transit routes, every operator (GTFS)",
-      "kind": "inventory",
-      "geom": "line",
-      "source": {
-        "name": "Each operator's GTFS feed, found through the Mobility Database catalog",
-        "agency": "Transit operators (listed per route)",
-        "url": "https://mobilitydatabase.org/",
-        "license": "Each operator's GTFS terms"
-      },
-      "hook": "transit_routes",
-      "style": {
-        "minzoom": 9,
-        "metric": "w",
-        "stops": [
-          [
-            1.6,
-            1.4
-          ],
-          [
-            4,
-            3.6
-          ]
-        ],
-        "colorField": "color",
-        "label": "{route}"
-      },
-      "card": {
-        "title": "{operator} {route}",
-        "sub": "{name}",
-        "fields": [
-          [
-            "Mode",
-            "mode",
-            "text"
-          ],
-          [
-            "Schedule runs to",
-            "service_to",
-            "text"
-          ],
-          [
-            "Feed read",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "transit_stops",
-      "group": "transit",
-      "title": "Transit stops",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "Each operator's GTFS feed",
-        "agency": "Transit operators (listed per stop)",
-        "url": "https://mobilitydatabase.org/",
-        "license": "Each operator's GTFS terms"
-      },
-      "hook": "transit_stops",
-      "style": {
-        "minzoom": 14,
-        "stops": [
-          [
-            0,
-            3
-          ]
-        ]
-      },
-      "card": {
-        "title": "{stop}",
-        "sub": "{operator}",
-        "fields": [
-          [
-            "Stop code",
-            "code",
-            "text"
-          ],
-          [
-            "Feed read",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "ladot_meters",
-      "group": "parking",
-      "title": "Metered spaces, City of LA",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "LADOT Metered Parking Inventory & Policies",
-        "agency": "LADOT",
-        "url": "https://data.lacity.org/d/s49e-q6j2",
-        "license": "Los Angeles Open Data"
-      },
-      "fetch": {
-        "type": "socrata",
-        "domain": "data.lacity.org",
-        "id": "s49e-q6j2"
-      },
-      "hook": "ladot_meters",
-      "style": {
-        "minzoom": 13,
-        "stops": [
-          [
-            0,
-            3.5
-          ]
-        ],
-        "label": "{rate}"
-      },
-      "card": {
-        "title": "{blockface}",
-        "sub": "Space {space}",
-        "fields": [
-          [
-            "Rate",
-            "rate",
-            "text"
-          ],
-          [
-            "Rate type",
-            "ratetype",
-            "text"
-          ],
-          [
-            "Time limit",
-            "timelimit",
-            "text"
-          ],
-          [
-            "Meter",
-            "metertype",
-            "text"
-          ],
-          [
-            "Inventory date",
-            "date",
-            "text"
-          ]
-        ],
-        "live": "ladot_occupancy",
-        "note": "Posted signs govern where they differ from this inventory."
-      }
-    },
-    {
-      "id": "smgov_meters",
-      "group": "parking",
-      "title": "Parking meters, Santa Monica",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "Parking Meters Updates 2026",
-        "agency": "City of Santa Monica",
-        "url": "https://gis.santamonica.gov/server/rest/services/Parking_Meters_Updates_2026/MapServer/1",
-        "license": "Santa Monica open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://gis.santamonica.gov/server/rest/services/Parking_Meters_Updates_2026/MapServer/1",
-        "where": "1=1"
-      },
-      "date": {
-        "fixed": "2026"
-      },
-      "map": {
-        "pole": "pole",
-        "zone": "zone",
-        "area": "area_pm",
-        "meter_type": "meter_type",
-        "status": "pole_status",
-        "address": "street_address",
-        "side": "street_side"
-      },
-      "style": {
-        "minzoom": 13,
-        "stops": [
-          [
-            0,
-            3.5
-          ]
-        ]
-      },
-      "card": {
-        "title": "{address}",
-        "sub": "Pole {pole}",
-        "fields": [
-          [
-            "Zone",
-            "zone",
-            "text"
-          ],
-          [
-            "Area",
-            "area",
-            "text"
-          ],
-          [
-            "Meter",
-            "meter_type",
-            "text"
-          ],
-          [
-            "Status",
-            "status",
-            "text"
-          ],
-          [
-            "Side",
-            "side",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "pasadena_meters",
-      "group": "parking",
-      "title": "Parking meters, Pasadena",
-      "kind": "inventory",
-      "geom": "point",
-      "source": {
-        "name": "Parking Meters",
-        "agency": "City of Pasadena",
-        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meters/FeatureServer/0",
-        "license": "Pasadena open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meters/FeatureServer/0",
-        "where": "1=1"
-      },
-      "date": {
-        "field": "last_edited_date",
-        "fmt": "epoch_ms"
-      },
-      "map": {
-        "meter": "METER_NUMBER",
-        "district": "DISTRICT",
-        "days": "DAYS_OF_OPERATION",
-        "rate": "HOURLY_RATE",
-        "max_hr": "MAX_TIME",
-        "hours": "HOURS_OF_OPERATION",
-        "meter_type": "TYPE_OF_METER",
-        "spaces": "TOTAL_SPACES",
-        "status": "Meter_Status"
-      },
-      "style": {
-        "minzoom": 13,
-        "stops": [
-          [
-            0,
-            3.5
-          ]
-        ]
-      },
-      "card": {
-        "title": "Meter {meter}",
-        "sub": "District {district}",
-        "fields": [
-          [
-            "Rate per hour",
-            "rate",
-            "money"
-          ],
-          [
-            "Time limit, hours",
-            "max_hr",
-            "text"
-          ],
-          [
-            "Days",
-            "days",
-            "text"
-          ],
-          [
-            "Hours",
-            "hours",
-            "text"
-          ],
-          [
-            "Spaces",
-            "spaces",
-            "text"
-          ],
-          [
-            "Meter",
-            "meter_type",
-            "text"
-          ],
-          [
-            "Last update",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "pasadena_meter_districts",
-      "group": "parking",
-      "title": "Meter districts, Pasadena",
-      "kind": "inventory",
-      "geom": "polygon",
-      "source": {
-        "name": "Parking Meter Districts",
-        "agency": "City of Pasadena",
-        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meter_Districts/FeatureServer/1",
-        "license": "Pasadena open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meter_Districts/FeatureServer/1",
-        "where": "1=1"
-      },
-      "date": {
-        "edit": true
-      },
-      "map": {
-        "name": "Parking_Meter_District",
-        "hours": "Hours_of_Operation",
-        "rate": "Rate",
-        "limits": "Time_Limits"
-      },
-      "style": {},
-      "card": {
-        "title": "{name}",
-        "sub": "Meter district",
-        "fields": [
-          [
-            "Hours",
-            "hours",
-            "text"
-          ],
-          [
-            "Rate",
-            "rate",
-            "text"
-          ],
-          [
-            "Time limits",
-            "limits",
-            "text"
-          ],
-          [
-            "Last update",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "smgov_preferential",
-      "group": "parking",
-      "title": "Preferential parking, Santa Monica",
-      "kind": "inventory",
-      "geom": "line",
-      "source": {
-        "name": "Preferential Parking",
-        "agency": "City of Santa Monica",
-        "url": "https://gis.santamonica.gov/server/rest/services/Preferential_Parking/MapServer/0",
-        "license": "Santa Monica open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://gis.santamonica.gov/server/rest/services/Preferential_Parking/MapServer/0",
-        "where": "1=1"
-      },
-      "date": {
-        "field": "editdate",
-        "fmt": "epoch_ms",
-        "layer_max": true
-      },
-      "map": {
-        "street": "fullname",
-        "from": "st_from",
-        "to": "st_to",
-        "status": "status",
-        "zone": "zone",
-        "rule": "rule_",
-        "adopted": "adpt_date",
-        "enforced": "enf_date"
-      },
-      "style": {},
-      "card": {
-        "title": "{street}",
-        "sub": "{from} to {to}",
-        "fields": [
-          [
-            "Zone",
-            "zone",
-            "text"
-          ],
-          [
-            "Rule",
-            "rule",
-            "text"
-          ],
-          [
-            "Status",
-            "status",
-            "text"
-          ],
-          [
-            "Adopted",
-            "adopted",
-            "date"
-          ],
-          [
-            "Enforced",
-            "enforced",
-            "date"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "sweeping_la",
-      "group": "parking",
-      "title": "Posted street sweeping, City of LA",
-      "kind": "inventory",
-      "geom": "polygon",
-      "source": {
-        "name": "Posted Street Sweeping Routes",
-        "agency": "LA Sanitation",
-        "url": "https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0",
-        "license": "Public ArcGIS layer"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0",
-        "where": "1=1"
-      },
-      "date": {
-        "edit": true
-      },
-      "map": {
-        "route": "Route",
-        "time": "Posted_Time",
-        "day": "Posted_Day",
-        "weeks": "Weeks_Number",
-        "bounds": "Boundaries"
-      },
-      "style": {},
-      "card": {
-        "title": "Sweeping {day}, {time}",
-        "sub": "Route {route}",
-        "fields": [
-          [
-            "Weeks",
-            "weeks",
-            "text"
-          ],
-          [
-            "Route limits",
-            "bounds",
-            "text"
-          ],
-          [
-            "Last update",
-            "date",
-            "text"
-          ]
-        ],
-        "note": "No parking during the posted time on the posted days."
-      }
-    },
-    {
-      "id": "sweeping_county",
-      "group": "parking",
-      "title": "Street sweeping, unincorporated county",
-      "kind": "inventory",
-      "geom": "line",
-      "source": {
-        "name": "Road Maintenance Division Street Sweeping Routes",
-        "agency": "LA County Public Works",
-        "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0",
-        "license": "LA County open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0",
-        "where": "1=1"
-      },
-      "date": {
-        "edit": true
-      },
-      "map": {
-        "day": "SCHEDULE",
-        "time": "TIME",
-        "posted": "POSTED",
-        "freq": "FREQUENCY",
-        "street_type": "STREET_TYPE",
-        "route": "ROUTE_NUMBER"
-      },
-      "style": {
-        "minzoom": 12
-      },
-      "card": {
-        "title": "Sweeping {day}, {time}",
-        "sub": "{freq}",
-        "fields": [
-          [
-            "Posted",
-            "posted",
-            "text"
-          ],
-          [
-            "Street type",
-            "street_type",
-            "text"
-          ],
-          [
-            "Route",
-            "route",
-            "text"
-          ],
-          [
-            "Last update",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "sweeping_longbeach",
-      "group": "parking",
-      "title": "Street sweeping, Long Beach",
-      "kind": "inventory",
-      "geom": "polygon",
-      "source": {
-        "name": "Street Sweeping",
-        "agency": "City of Long Beach",
-        "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
-        "license": "Long Beach open data"
-      },
-      "fetch": {
-        "type": "arcgis",
-        "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
-        "where": "1=1"
-      },
-      "date": {
-        "edit": true
-      },
-      "map": {
-        "time": "HOUR",
-        "day": "DAYS"
-      },
-      "style": {},
-      "card": {
-        "title": "Sweeping {day}, {time}",
-        "sub": "Long Beach",
-        "fields": [
-          [
-            "Last update",
-            "date",
-            "text"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "socal_caltrans_aadt",
-      "group": "count_sources",
-      "title": "SoCal state highway AADT (Caltrans 6-county, 2024)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "Caltrans Traffic Census, 2024 AADT Workbook + Official GIS (LA, Orange, Ventura, Riverside, San Bernardino, San Diego)",
-        "agency": "Caltrans",
-        "url": "https://dot.ca.gov/programs/traffic-operations/census",
-        "license": "Public, State of California"
-      },
-      "style": {
-        "metric": "aadt",
-        "stops": [
-          [
-            0,
-            3
-          ],
-          [
-            50000,
-            5
-          ],
-          [
-            300000,
-            9
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{county} County · {agency}",
-        "fields": [
-          [
-            "AADT (both directions)",
-            "aadt",
-            "num"
-          ],
-          [
-            "State route",
-            "route",
-            "text"
-          ],
-          [
-            "Postmile",
-            "postmile",
-            "text"
-          ],
-          [
-            "Count year",
-            "year",
-            "text"
-          ],
-          [
-            "Source",
-            "source",
-            "text"
-          ]
-        ],
-        "note": "Observed Caltrans annual average daily traffic (AADT) across all six Southern California counties."
-      }
-    },
-    {
-      "id": "socal_caltrans_truck_aadt",
-      "group": "count_sources",
-      "title": "SoCal highway truck AADT (Caltrans 6-county, 2024)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "Caltrans Traffic Census, 2024 Truck Volumes Workbook + Official GIS (6 SoCal counties)",
-        "agency": "Caltrans",
-        "url": "https://dot.ca.gov/programs/traffic-operations/census",
-        "license": "Public, State of California"
-      },
-      "style": {
-        "metric": "aadt",
-        "stops": [
-          [
-            0,
-            3
-          ],
-          [
-            5000,
-            5
-          ],
-          [
-            30000,
-            9
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{county} County · Truck AADT",
-        "fields": [
-          [
-            "Truck AADT",
-            "aadt",
-            "num"
-          ],
-          [
-            "Truck share (%)",
-            "truck_pct",
-            "text"
-          ],
-          [
-            "Total vehicle AADT",
-            "vehicle_aadt",
-            "num"
-          ],
-          [
-            "Count year",
-            "year",
-            "text"
-          ],
-          [
-            "Source",
-            "source",
-            "text"
-          ]
-        ],
-        "note": "Observed Caltrans commercial truck annual average daily traffic (AADT), 2021 or newer."
-      }
-    },
-    {
-      "id": "socal_caltrans_ramp_adt",
-      "group": "count_sources",
-      "title": "SoCal freeway ramp ADT (Caltrans D7/D8/D11/D12)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "Caltrans Districts 7, 8, 11 & 12 Freeway Ramp Volumes (2021-2024), matched to Caltrans SHN Postmiles",
-        "agency": "Caltrans",
-        "url": "https://dot.ca.gov/programs/traffic-operations/census",
-        "license": "Public, State of California"
-      },
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            2.5
-          ],
-          [
-            10000,
-            5
-          ],
-          [
-            40000,
-            8
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{county} County · {agency}",
-        "fields": [
-          [
-            "Ramp ADT",
-            "adt",
-            "num"
-          ],
-          [
-            "State route",
-            "route",
-            "text"
-          ],
-          [
-            "Postmile",
-            "postmile",
-            "text"
-          ],
-          [
-            "Count year",
-            "year",
-            "text"
-          ],
-          [
-            "Source",
-            "source",
-            "text"
-          ]
-        ],
-        "note": "Observed freeway on-ramp and off-ramp ADT (2021-2024) matched to official Caltrans SHN postmiles."
-      }
-    },
-    {
-      "id": "sandiego_city_adt",
-      "group": "count_sources",
-      "title": "City of San Diego 24-hour counts (ADT, 2021+)",
-      "kind": "observed",
-      "geom": "point",
-      "source": {
-        "name": "City of San Diego Open Data Traffic Volumes (2021+ observed ADT)",
-        "agency": "City of San Diego",
-        "url": "https://data.sandiego.gov/datasets/traffic-volumes/",
-        "license": "Public, City of San Diego Open Data"
-      },
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            2.5
-          ],
-          [
-            15000,
-            5
-          ],
-          [
-            60000,
-            8.5
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "City of San Diego",
-        "fields": [
-          [
-            "24-hour ADT (total)",
-            "adt",
-            "num"
-          ],
-          [
-            "Direction AB",
-            "adt_ab",
-            "num"
-          ],
-          [
-            "Direction BA",
-            "adt_ba",
-            "num"
-          ],
-          [
-            "Count date",
-            "date",
-            "text"
-          ]
-        ],
-        "note": "Observed 24-hour municipal machine counts (ADT, not seasonally adjusted) from City of San Diego Open Data, 2021 or newer."
-      }
-    },
-    {
-      "id": "socal_report_adt",
-      "group": "count_sources",
-      "title": "SoCal municipal report ADT (Ventura, Orange, LA, SD)",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "Extracted from 2021-2026 public municipal traffic volume booklets and Engineering & Traffic Surveys (geocoded on 2024 Census TIGER roads)",
-        "agency": "Multiple SoCal Agencies (listed per record)",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/traffic-datasets-catalog-v1.json",
-        "license": "Public municipal engineering records"
-      },
-      "style": {
-        "metric": "adt",
-        "stops": [
-          [
-            0,
-            2
-          ],
-          [
-            15000,
-            4
-          ],
-          [
-            50000,
-            6.5
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{agency} · {county} County",
-        "fields": [
-          [
-            "Observed ADT",
-            "adt",
-            "num"
-          ],
-          [
-            "85th percentile speed",
-            "p85",
-            "mph"
-          ],
-          [
-            "Count date",
-            "date",
-            "text"
-          ],
-          [
-            "Source report",
-            "source_report",
-            "text"
-          ],
-          [
-            "Report page",
-            "source_page",
-            "text"
-          ],
-          [
-            "TIGER match",
-            "geocode_match",
-            "text"
-          ]
-        ],
-        "note": "Parsed directly from public agency traffic count booklets and E&TS reports (2021+), strictly geocoded to 2024 Census TIGER road segments."
-      }
-    },
-    {
-      "id": "socal_report_speeds_85th",
-      "group": "count_sources",
-      "title": "SoCal 85th percentile speeds (6-county E&TS reports)",
-      "kind": "observed",
-      "geom": "line",
-      "source": {
-        "name": "Extracted from 2021-2026 Engineering & Traffic Survey reports (Orange, Pomona, Culver City, Hemet, Lake Elsinore, Malibu, San Diego County TAC)",
-        "agency": "Multiple SoCal Agencies (listed per record)",
-        "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/traffic-datasets-catalog-v1.json",
-        "license": "Public municipal engineering records"
-      },
-      "style": {
-        "metric": "p85",
-        "stops": [
-          [
-            20,
-            2
-          ],
-          [
-            35,
-            3.5
-          ],
-          [
-            55,
-            6
-          ]
-        ],
-        "label": "{label}"
-      },
-      "card": {
-        "title": "{location}",
-        "sub": "{agency} · {county} County",
-        "fields": [
-          [
-            "85th percentile speed",
-            "p85",
-            "mph"
-          ],
-          [
-            "Observed ADT",
-            "adt",
-            "num"
-          ],
-          [
-            "Survey date",
-            "date",
-            "text"
-          ],
-          [
-            "Source report",
-            "source_report",
-            "text"
-          ],
-          [
-            "Report page",
-            "source_page",
-            "text"
-          ],
-          [
-            "TIGER match",
-            "geocode_match",
-            "text"
-          ]
-        ],
-        "note": "Observed 85th percentile radar speeds (never posted limits) parsed from public E&TS reports (2021+), strictly matched to 2024 Census TIGER streets."
-      }
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{agency} \u00b7 {county} County",
+    "fields": [
+     [
+      "Count type",
+      "count_type",
+      "text"
+     ],
+     [
+      "Volume",
+      "volume",
+      "num"
+     ],
+     [
+      "Truck AADT",
+      "truck_aadt",
+      "num"
+     ],
+     [
+      "85th percentile speed",
+      "p85_mph",
+      "mph"
+     ],
+     [
+      "Posted limit",
+      "posted_mph",
+      "mph"
+     ],
+     [
+      "Direction",
+      "direction",
+      "text"
+     ],
+     [
+      "Date",
+      "date",
+      "text"
+     ],
+     [
+      "Agency",
+      "agency",
+      "text"
+     ],
+     [
+      "Source dataset",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source document",
+      "source_doc",
+      "text"
+     ],
+     [
+      "Page",
+      "source_page",
+      "text"
+     ],
+     [
+      "Prior AADT",
+      "prior_volume",
+      "num"
+     ],
+     [
+      "Prior year",
+      "prior_year",
+      "text"
+     ],
+     [
+      "Also reported in",
+      "also_in",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "note": "One record per count location and date. AADT only where Caltrans publishes AADT; all other volumes are 24-hour ADT. Duplicates across source layers are merged; see Also reported in."
+   }
+  },
+  {
+   "id": "socal_speeds_combined",
+   "group": "speeds",
+   "title": "All 85th percentile speeds, combined",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "Combined from 33 published SoCal count and speed layers and tables (Caltrans, county and city counts, city open data portals, E&TS reports and speed survey PDFs placed on TIGER streets); duplicates removed by rules D1-D6",
+    "agency": "Multiple SoCal agencies (listed per record)",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-07-round3/combine-report.json",
+    "license": "Per record (see license field); public records and open data"
+   },
+   "style": {
+    "metric": "p85_mph",
+    "stops": [
+     [
+      20,
+      2
+     ],
+     [
+      35,
+      3.5
+     ],
+     [
+      55,
+      6
+     ]
+    ],
+    "label": "{p85_mph} mph"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{agency} \u00b7 {county} County",
+    "fields": [
+     [
+      "85th percentile speed",
+      "p85_mph",
+      "mph"
+     ],
+     [
+      "Posted limit",
+      "posted_mph",
+      "mph"
+     ],
+     [
+      "Volume",
+      "volume",
+      "num"
+     ],
+     [
+      "Direction",
+      "direction",
+      "text"
+     ],
+     [
+      "Date",
+      "date",
+      "text"
+     ],
+     [
+      "Agency",
+      "agency",
+      "text"
+     ],
+     [
+      "Source dataset",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source document",
+      "source_doc",
+      "text"
+     ],
+     [
+      "Page",
+      "source_page",
+      "text"
+     ],
+     [
+      "Also reported in",
+      "also_in",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "note": "Observed 85th percentile speeds from E&TS reports and speed studies (2021+). Never posted limits."
+   }
+  },
+  {
+   "id": "caltrans_aadt",
+   "group": "count_sources",
+   "title": "State highway AADT (Caltrans)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "Caltrans Traffic Census, Traffic Volumes AADT",
+    "agency": "Caltrans",
+    "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0",
+    "license": "Public, State of California"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0",
+    "where": "CNTY='LA'"
+   },
+   "date": {
+    "fixed": "2023"
+   },
+   "map": {
+    "route": "RTE",
+    "pm": "PM",
+    "desc": "DESCRIPTION",
+    "aadt_back": "BACK_AADT",
+    "aadt_ahead": "AHEAD_AADT",
+    "peak_hour_back": "BACK_PEAK_HOUR",
+    "peak_hour_ahead": "AHEAD_PEAK_HOUR",
+    "peak_month_back": "BACK_PEAK_MADT",
+    "peak_month_ahead": "AHEAD_PEAK_MADT"
+   },
+   "hook": "caltrans_aadt",
+   "style": {
+    "metric": "aadt",
+    "stops": [
+     [
+      0,
+      3
+     ],
+     [
+      50000,
+      5
+     ],
+     [
+      300000,
+      9
+     ]
+    ],
+    "label": "{aadt_k}"
+   },
+   "card": {
+    "title": "Route {route} at PM {pm}",
+    "sub": "{desc}",
+    "fields": [
+     [
+      "AADT, back leg",
+      "aadt_back",
+      "num"
+     ],
+     [
+      "AADT, ahead leg",
+      "aadt_ahead",
+      "num"
+     ],
+     [
+      "Peak hour, back / ahead",
+      "peak_hour",
+      "text"
+     ],
+     [
+      "Peak month ADT, back / ahead",
+      "peak_month",
+      "text"
+     ],
+     [
+      "Count year",
+      "year",
+      "text"
+     ]
+    ],
+    "note": "Annual average daily traffic, both directions. Back leg is usually south or west of the point, ahead leg north or east. No weekday or weekend split is published."
+   }
+  },
+  {
+   "id": "lacounty_adt",
+   "group": "count_sources",
+   "title": "County traffic counts (LA County Public Works)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "LA County Traffic Count (PW Open Data)",
+    "agency": "LA County Public Works",
+    "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Open_Data/MapServer/59",
+    "license": "LA County open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Open_Data/MapServer/59",
+    "where": "1=1"
+   },
+   "hook": "lacounty_adt",
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      3
+     ],
+     [
+      10000,
+      5
+     ],
+     [
+      60000,
+      9
+     ]
+    ],
+    "label": "{adt_k}"
+   },
+   "card": {
+    "title": "{street}",
+    "sub": "{location}",
+    "fields": [
+     [
+      "24-hour ADT",
+      "adt",
+      "num"
+     ],
+     [
+      "Weekday or weekend",
+      "daytype",
+      "text"
+     ],
+     [
+      "AM peak",
+      "am_peak",
+      "num"
+     ],
+     [
+      "PM peak",
+      "pm_peak",
+      "num"
+     ],
+     [
+      "Count date",
+      "date",
+      "text"
+     ]
+    ],
+    "note": "24-hour count on the date shown; not seasonally adjusted."
+   }
+  },
+  {
+   "id": "glendale_adt",
+   "group": "count_sources",
+   "title": "Glendale ADT, 2024 existing",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "Glendale ADT Segments (existing 2024 column only)",
+    "agency": "City of Glendale (consultant-published)",
+    "url": "https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Glendale_ADT_Segments/FeatureServer/15",
+    "license": "Public ArcGIS layer"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services.arcgis.com/4qIOeADCgonipFEW/arcgis/rest/services/Glendale_ADT_Segments/FeatureServer/15",
+    "where": "1=1"
+   },
+   "date": {
+    "fixed": "2024"
+   },
+   "map": {
+    "street": "Corridor",
+    "from": "From_",
+    "to": "To_",
+    "class": "Class",
+    "adt": "Existing2024"
+   },
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      1.5
+     ],
+     [
+      10000,
+      3
+     ],
+     [
+      40000,
+      6
+     ]
+    ],
+    "label": "{adt_k}"
+   },
+   "card": {
+    "title": "{street}",
+    "sub": "{from} to {to}",
+    "fields": [
+     [
+      "ADT, 2024",
+      "adt",
+      "num"
+     ],
+     [
+      "Street class",
+      "class",
+      "text"
+     ]
+    ],
+    "note": "Existing 2024 daily volume. The layer's 2034 and 2045 forecasts are left out."
+   }
+  },
+  {
+   "id": "lacity_adt",
+   "group": "count_sources",
+   "title": "City of LA 24-hour counts (LADOT)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Traffic Data (NavigateLA count reports)",
+    "agency": "LADOT",
+    "url": "https://navigatela.lacity.org/navigatela/",
+    "license": "City of Los Angeles public records"
+   },
+   "hook": "lacity_adt",
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      3
+     ],
+     [
+      10000,
+      5
+     ],
+     [
+      50000,
+      9
+     ]
+    ],
+    "label": "{adt_k}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{intersection}",
+    "fields": [
+     [
+      "24-hour volume, both directions",
+      "adt",
+      "num"
+     ],
+     [
+      "NB or WB / SB or EB",
+      "dirs",
+      "text"
+     ],
+     [
+      "Counted street",
+      "direction",
+      "text"
+     ],
+     [
+      "AM peak hour",
+      "am_peak",
+      "text"
+     ],
+     [
+      "PM peak hour",
+      "pm_peak",
+      "text"
+     ],
+     [
+      "Day",
+      "daytype",
+      "text"
+     ],
+     [
+      "Count date",
+      "date",
+      "text"
+     ]
+    ],
+    "pdf": "pdf",
+    "note": "One 24-hour machine count on the date shown; not seasonally adjusted."
+   }
+  },
+  {
+   "id": "lacity_tmc",
+   "group": "tmc",
+   "title": "City of LA turning movement counts (LADOT)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Traffic Data (NavigateLA count reports)",
+    "agency": "LADOT",
+    "url": "https://navigatela.lacity.org/navigatela/",
+    "license": "City of Los Angeles public records"
+   },
+   "hook": "lacity_tmc",
+   "style": {
+    "metric": "total",
+    "stops": [
+     [
+      0,
+      4
+     ],
+     [
+      8000,
+      6
+     ],
+     [
+      25000,
+      10
+     ]
+    ],
+    "label": "{total_k}"
+   },
+   "card": {
+    "title": "{ns_street} and {ew_street}",
+    "sub": "Turning movement count, {hours}",
+    "tmc": true,
+    "fields": [
+     [
+      "Vehicles entering, all count hours",
+      "total",
+      "num"
+     ],
+     [
+      "AM peak hour",
+      "am_peak",
+      "text"
+     ],
+     [
+      "PM peak hour",
+      "pm_peak",
+      "text"
+     ],
+     [
+      "Pedestrian crossings",
+      "peds",
+      "num"
+     ],
+     [
+      "Bikes",
+      "bikes",
+      "num"
+     ],
+     [
+      "Day",
+      "daytype",
+      "text"
+     ],
+     [
+      "Count date",
+      "date",
+      "text"
+     ]
+    ],
+    "pdf": "pdf"
+   }
+  },
+  {
+   "id": "speed_surveys",
+   "group": "count_sources",
+   "title": "85th percentile speeds (E&TS reports)",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "City Engineering and Traffic Survey reports",
+    "agency": "Each city (listed per record)",
+    "url": "data/sources/speed_surveys.json",
+    "license": "Public records"
+   },
+   "hook": "speed_surveys",
+   "style": {
+    "metric": "p85",
+    "stops": [
+     [
+      20,
+      2
+     ],
+     [
+      35,
+      3.5
+     ],
+     [
+      55,
+      6
+     ]
+    ],
+    "label": "{p85} mph"
+   },
+   "card": {
+    "title": "{street}",
+    "sub": "{from} to {to}",
+    "fields": [
+     [
+      "85th percentile",
+      "p85",
+      "mph"
+     ],
+     [
+      "50th percentile",
+      "p50",
+      "mph"
+     ],
+     [
+      "Posted limit",
+      "posted",
+      "mph"
+     ],
+     [
+      "Daily volume",
+      "adt",
+      "num"
+     ],
+     [
+      "Survey",
+      "report",
+      "text"
+     ],
+     [
+      "Year",
+      "year",
+      "text"
+     ]
+    ],
+    "note": "Read from the report's summary table; page {page}. Location matched by street and limits ({how})."
+   }
+  },
+  {
+   "id": "lacity_speeds",
+   "group": "count_sources",
+   "title": "City of LA speed studies (LADOT)",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "LADOT Traffic Data (NavigateLA count reports)",
+    "agency": "LADOT",
+    "url": "https://navigatela.lacity.org/navigatela/",
+    "license": "City of Los Angeles public records"
+   },
+   "hook": "lacity_speeds",
+   "style": {
+    "metric": "p85",
+    "stops": [
+     [
+      20,
+      2
+     ],
+     [
+      35,
+      3.5
+     ],
+     [
+      55,
+      6
+     ]
+    ],
+    "label": "{p85} mph"
+   },
+   "card": {
+    "title": "{street} {at}",
+    "sub": "{segment}",
+    "fields": [
+     [
+      "85th percentile",
+      "p85",
+      "mph"
+     ],
+     [
+      "Average speed",
+      "avg",
+      "mph"
+     ],
+     [
+      "Posted limit",
+      "posted",
+      "mph"
+     ],
+     [
+      "24-hour volume, this lane",
+      "volume",
+      "num"
+     ],
+     [
+      "Day",
+      "daytype",
+      "text"
+     ],
+     [
+      "Study date",
+      "date",
+      "text"
+     ]
+    ],
+    "pdf": "pdf",
+    "note": "24-hour radar study of one lane and direction, applied to the whole segment between arterials (block where no arterial is near)."
+   }
+  },
+  {
+   "id": "ladot_walkbike",
+   "group": "active",
+   "title": "LADOT Walk & Bike Count",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Walk & Bike Count 2021, 2023, 2025",
+    "agency": "LADOT",
+    "url": "https://data.lacity.org/d/hiwe-xzrt",
+    "license": "Los Angeles Open Data"
+   },
+   "hook": "ladot_walkbike",
+   "style": {
+    "metric": "total",
+    "stops": [
+     [
+      0,
+      4
+     ],
+     [
+      1000,
+      6
+     ],
+     [
+      8000,
+      11
+     ]
+    ],
+    "label": "{total}"
+   },
+   "card": {
+    "title": "{street}",
+    "sub": "{from} to {to}",
+    "fields": [
+     [
+      "Walking, weekday",
+      "ped_weekday",
+      "num"
+     ],
+     [
+      "Walking, weekend",
+      "ped_weekend",
+      "num"
+     ],
+     [
+      "Biking, weekday",
+      "bike_weekday",
+      "num"
+     ],
+     [
+      "Biking, weekend",
+      "bike_weekend",
+      "num"
+     ],
+     [
+      "Scooter, weekday / weekend",
+      "scooter",
+      "text"
+     ],
+     [
+      "Facility",
+      "facility",
+      "text"
+     ],
+     [
+      "Count year",
+      "year",
+      "text"
+     ]
+    ],
+    "note": "Fall count over the count periods of one weekday and one weekend day. Location matched by street and limits ({how})."
+   }
+  },
+  {
+   "id": "osm_control",
+   "group": "control",
+   "title": "Signals, stops and yields, countywide (OpenStreetMap)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "OpenStreetMap highway=traffic_signals, stop, give_way, mini_roundabout",
+    "agency": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/",
+    "license": "ODbL"
+   },
+   "hook": "osm_control",
+   "style": {
+    "minzoom": 11,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ],
+    "colorBy": "control",
+    "colors": {
+     "Signal": "#B0322C",
+     "Pedestrian signal": "#FF6622",
+     "Flashing or emergency signal": "#E89A3C",
+     "All-way stop": "#00242E",
+     "Stop": "#5B7278",
+     "Yield": "#C9A227",
+     "Mini roundabout": "#1B795A"
     }
-  ],
-  "left_out": [
-    {
-      "name": "LADOT Traffic Counts Summary (data.lacity.org 94wu-3ps3)",
-      "why": "Last updated November 2020, before the date limit. Newer City of LA counts are only in NavigateLA."
-    },
-    {
-      "name": "LADOT 2019 Walk & Bike Count",
-      "why": "2019, before the date limit."
-    },
-    {
-      "name": "LADOT Preferential and Overnight Parking Districts (2015 maps)",
-      "why": "Last updated 2015."
-    },
-    {
-      "name": "Pasadena Parking Signs, Pasadena street sweeping",
-      "why": "Last updated 2019 and 2018."
-    },
-    {
-      "name": "Santa Monica posted speed limits, Glendale 2034 and 2045 forecasts",
-      "why": "Not 85th percentile speeds or existing counts."
-    },
-    {
-      "name": "LADOT Parking Meter Occupancy archive",
-      "why": "Monthly files over 300 MB each; live occupancy is shown on each LADOT meter card instead."
-    },
-    {
-      "name": "\"Parking Permit\" layer found under Lancaster",
-      "why": "It maps Lancaster, Pennsylvania; the build's county-boundary check caught it."
-    },
-    {
-      "name": "Pasadena traffic counts (24-hour and turning movement counts)",
-      "why": "Held in the city's MS2 Traffic Count Database, which refuses automated downloads; the city's last published count summary is from 2019."
-    },
-    {
-      "name": "Pasadena traffic signals layer",
-      "why": "Last updated 2019; OpenStreetMap covers Pasadena signals."
-    },
-    {
-      "name": "LADOT count reports dated before 2021 or with no date in the file name",
-      "why": "Before the date limit, or the date can't be confirmed."
+   },
+   "card": {
+    "title": "{control}",
+    "sub": "OpenStreetMap node {osm_id}",
+    "fields": [
+     [
+      "Applies to direction",
+      "direction",
+      "text"
+     ],
+     [
+      "Map date",
+      "date",
+      "text"
+     ]
+    ],
+    "note": "Mapped by volunteers; a stop is tagged where it applies, an all-way stop where every approach stops."
+   }
+  },
+  {
+   "id": "ladot_signals",
+   "group": "control",
+   "title": "Traffic signals, City of LA (LADOT)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Signal Locations",
+    "agency": "LADOT",
+    "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
+    "license": "City of Los Angeles open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
+    "where": "1=1"
+   },
+   "date": {
+    "live": true
+   },
+   "map": {
+    "sid": "ID",
+    "st1": "ST1",
+    "st2": "ST2",
+    "st3": "ST3"
+   },
+   "hook": "ladot_signals",
+   "style": {
+    "minzoom": 11,
+    "stops": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "card": {
+    "title": "{name}",
+    "sub": "Signal {sid}",
+    "fields": [
+     [
+      "List date",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ladot_stop_yield",
+   "group": "control",
+   "title": "Stop and yield signs, City of LA (LADOT)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Stop and Yield Signs",
+    "agency": "LADOT",
+    "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
+    "license": "City of Los Angeles open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
+    "where": "1=1"
+   },
+   "date": {
+    "live": true
+   },
+   "map": {
+    "oid": "OBJECTID",
+    "sign_type": "SIGN_TYPE",
+    "facing": "FACE_DIREC",
+    "tooltip": "TOOLTIP"
+   },
+   "hook": "ladot_stop_yield",
+   "style": {
+    "minzoom": 13,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ],
+    "colorBy": "control",
+    "colors": {
+     "Stop": "#B0322C",
+     "Yield": "#C9A227"
     }
-  ]
+   },
+   "card": {
+    "title": "{control} sign",
+    "sub": "{street} at {cross}",
+    "fields": [
+     [
+      "Faces traffic going",
+      "faces",
+      "text"
+     ],
+     [
+      "List date",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "county_signals",
+   "group": "control",
+   "title": "Traffic signals, county maintained (LA County Public Works)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "PW Jurisdiction Locator, signals",
+    "agency": "LA County Public Works",
+    "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Jurisdiction_Locator/MapServer/16",
+    "license": "LA County open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/PW_Jurisdiction_Locator/MapServer/16",
+    "where": "1=1"
+   },
+   "date": {
+    "live": true
+   },
+   "style": {
+    "minzoom": 11,
+    "stops": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "card": {
+    "title": "County signal",
+    "sub": "",
+    "fields": [
+     [
+      "List date",
+      "date",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "transit_routes",
+   "group": "transit",
+   "title": "Transit routes, every operator (GTFS)",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "Each operator's GTFS feed, found through the Mobility Database catalog",
+    "agency": "Transit operators (listed per route)",
+    "url": "https://mobilitydatabase.org/",
+    "license": "Each operator's GTFS terms"
+   },
+   "hook": "transit_routes",
+   "style": {
+    "minzoom": 9,
+    "metric": "w",
+    "stops": [
+     [
+      1.6,
+      1.4
+     ],
+     [
+      4,
+      3.6
+     ]
+    ],
+    "colorField": "color",
+    "label": "{route}"
+   },
+   "card": {
+    "title": "{operator} {route}",
+    "sub": "{name}",
+    "fields": [
+     [
+      "Mode",
+      "mode",
+      "text"
+     ],
+     [
+      "Schedule runs to",
+      "service_to",
+      "text"
+     ],
+     [
+      "Feed read",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "transit_stops",
+   "group": "transit",
+   "title": "Transit stops",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "Each operator's GTFS feed",
+    "agency": "Transit operators (listed per stop)",
+    "url": "https://mobilitydatabase.org/",
+    "license": "Each operator's GTFS terms"
+   },
+   "hook": "transit_stops",
+   "style": {
+    "minzoom": 14,
+    "stops": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "card": {
+    "title": "{stop}",
+    "sub": "{operator}",
+    "fields": [
+     [
+      "Stop code",
+      "code",
+      "text"
+     ],
+     [
+      "Feed read",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ladot_meters",
+   "group": "parking",
+   "title": "Metered spaces, City of LA",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "LADOT Metered Parking Inventory & Policies",
+    "agency": "LADOT",
+    "url": "https://data.lacity.org/d/s49e-q6j2",
+    "license": "Los Angeles Open Data"
+   },
+   "fetch": {
+    "type": "socrata",
+    "domain": "data.lacity.org",
+    "id": "s49e-q6j2"
+   },
+   "hook": "ladot_meters",
+   "style": {
+    "minzoom": 13,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ],
+    "label": "{rate}"
+   },
+   "card": {
+    "title": "{blockface}",
+    "sub": "Space {space}",
+    "fields": [
+     [
+      "Rate",
+      "rate",
+      "text"
+     ],
+     [
+      "Rate type",
+      "ratetype",
+      "text"
+     ],
+     [
+      "Time limit",
+      "timelimit",
+      "text"
+     ],
+     [
+      "Meter",
+      "metertype",
+      "text"
+     ],
+     [
+      "Inventory date",
+      "date",
+      "text"
+     ]
+    ],
+    "live": "ladot_occupancy",
+    "note": "Posted signs govern where they differ from this inventory."
+   }
+  },
+  {
+   "id": "smgov_meters",
+   "group": "parking",
+   "title": "Parking meters, Santa Monica",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "Parking Meters Updates 2026",
+    "agency": "City of Santa Monica",
+    "url": "https://gis.santamonica.gov/server/rest/services/Parking_Meters_Updates_2026/MapServer/1",
+    "license": "Santa Monica open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://gis.santamonica.gov/server/rest/services/Parking_Meters_Updates_2026/MapServer/1",
+    "where": "1=1"
+   },
+   "date": {
+    "fixed": "2026"
+   },
+   "map": {
+    "pole": "pole",
+    "zone": "zone",
+    "area": "area_pm",
+    "meter_type": "meter_type",
+    "status": "pole_status",
+    "address": "street_address",
+    "side": "street_side"
+   },
+   "style": {
+    "minzoom": 13,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ]
+   },
+   "card": {
+    "title": "{address}",
+    "sub": "Pole {pole}",
+    "fields": [
+     [
+      "Zone",
+      "zone",
+      "text"
+     ],
+     [
+      "Area",
+      "area",
+      "text"
+     ],
+     [
+      "Meter",
+      "meter_type",
+      "text"
+     ],
+     [
+      "Status",
+      "status",
+      "text"
+     ],
+     [
+      "Side",
+      "side",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pasadena_meters",
+   "group": "parking",
+   "title": "Parking meters, Pasadena",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "Parking Meters",
+    "agency": "City of Pasadena",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meters/FeatureServer/0",
+    "license": "Pasadena open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meters/FeatureServer/0",
+    "where": "1=1"
+   },
+   "date": {
+    "field": "last_edited_date",
+    "fmt": "epoch_ms"
+   },
+   "map": {
+    "meter": "METER_NUMBER",
+    "district": "DISTRICT",
+    "days": "DAYS_OF_OPERATION",
+    "rate": "HOURLY_RATE",
+    "max_hr": "MAX_TIME",
+    "hours": "HOURS_OF_OPERATION",
+    "meter_type": "TYPE_OF_METER",
+    "spaces": "TOTAL_SPACES",
+    "status": "Meter_Status"
+   },
+   "style": {
+    "minzoom": 13,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ]
+   },
+   "card": {
+    "title": "Meter {meter}",
+    "sub": "District {district}",
+    "fields": [
+     [
+      "Rate per hour",
+      "rate",
+      "money"
+     ],
+     [
+      "Time limit, hours",
+      "max_hr",
+      "text"
+     ],
+     [
+      "Days",
+      "days",
+      "text"
+     ],
+     [
+      "Hours",
+      "hours",
+      "text"
+     ],
+     [
+      "Spaces",
+      "spaces",
+      "text"
+     ],
+     [
+      "Meter",
+      "meter_type",
+      "text"
+     ],
+     [
+      "Last update",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pasadena_meter_districts",
+   "group": "parking",
+   "title": "Meter districts, Pasadena",
+   "kind": "inventory",
+   "geom": "polygon",
+   "source": {
+    "name": "Parking Meter Districts",
+    "agency": "City of Pasadena",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meter_Districts/FeatureServer/1",
+    "license": "Pasadena open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meter_Districts/FeatureServer/1",
+    "where": "1=1"
+   },
+   "date": {
+    "edit": true
+   },
+   "map": {
+    "name": "Parking_Meter_District",
+    "hours": "Hours_of_Operation",
+    "rate": "Rate",
+    "limits": "Time_Limits"
+   },
+   "style": {},
+   "card": {
+    "title": "{name}",
+    "sub": "Meter district",
+    "fields": [
+     [
+      "Hours",
+      "hours",
+      "text"
+     ],
+     [
+      "Rate",
+      "rate",
+      "text"
+     ],
+     [
+      "Time limits",
+      "limits",
+      "text"
+     ],
+     [
+      "Last update",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "smgov_preferential",
+   "group": "parking",
+   "title": "Preferential parking, Santa Monica",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "Preferential Parking",
+    "agency": "City of Santa Monica",
+    "url": "https://gis.santamonica.gov/server/rest/services/Preferential_Parking/MapServer/0",
+    "license": "Santa Monica open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://gis.santamonica.gov/server/rest/services/Preferential_Parking/MapServer/0",
+    "where": "1=1"
+   },
+   "date": {
+    "field": "editdate",
+    "fmt": "epoch_ms",
+    "layer_max": true
+   },
+   "map": {
+    "street": "fullname",
+    "from": "st_from",
+    "to": "st_to",
+    "status": "status",
+    "zone": "zone",
+    "rule": "rule_",
+    "adopted": "adpt_date",
+    "enforced": "enf_date"
+   },
+   "style": {},
+   "card": {
+    "title": "{street}",
+    "sub": "{from} to {to}",
+    "fields": [
+     [
+      "Zone",
+      "zone",
+      "text"
+     ],
+     [
+      "Rule",
+      "rule",
+      "text"
+     ],
+     [
+      "Status",
+      "status",
+      "text"
+     ],
+     [
+      "Adopted",
+      "adopted",
+      "date"
+     ],
+     [
+      "Enforced",
+      "enforced",
+      "date"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sweeping_la",
+   "group": "parking",
+   "title": "Posted street sweeping, City of LA",
+   "kind": "inventory",
+   "geom": "polygon",
+   "source": {
+    "name": "Posted Street Sweeping Routes",
+    "agency": "LA Sanitation",
+    "url": "https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0",
+    "license": "Public ArcGIS layer"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0",
+    "where": "1=1"
+   },
+   "date": {
+    "edit": true
+   },
+   "map": {
+    "route": "Route",
+    "time": "Posted_Time",
+    "day": "Posted_Day",
+    "weeks": "Weeks_Number",
+    "bounds": "Boundaries"
+   },
+   "style": {},
+   "card": {
+    "title": "Sweeping {day}, {time}",
+    "sub": "Route {route}",
+    "fields": [
+     [
+      "Weeks",
+      "weeks",
+      "text"
+     ],
+     [
+      "Route limits",
+      "bounds",
+      "text"
+     ],
+     [
+      "Last update",
+      "date",
+      "text"
+     ]
+    ],
+    "note": "No parking during the posted time on the posted days."
+   }
+  },
+  {
+   "id": "sweeping_county",
+   "group": "parking",
+   "title": "Street sweeping, unincorporated county",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "Road Maintenance Division Street Sweeping Routes",
+    "agency": "LA County Public Works",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0",
+    "license": "LA County open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0",
+    "where": "1=1"
+   },
+   "date": {
+    "edit": true
+   },
+   "map": {
+    "day": "SCHEDULE",
+    "time": "TIME",
+    "posted": "POSTED",
+    "freq": "FREQUENCY",
+    "street_type": "STREET_TYPE",
+    "route": "ROUTE_NUMBER"
+   },
+   "style": {
+    "minzoom": 12
+   },
+   "card": {
+    "title": "Sweeping {day}, {time}",
+    "sub": "{freq}",
+    "fields": [
+     [
+      "Posted",
+      "posted",
+      "text"
+     ],
+     [
+      "Street type",
+      "street_type",
+      "text"
+     ],
+     [
+      "Route",
+      "route",
+      "text"
+     ],
+     [
+      "Last update",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sweeping_longbeach",
+   "group": "parking",
+   "title": "Street sweeping, Long Beach",
+   "kind": "inventory",
+   "geom": "polygon",
+   "source": {
+    "name": "Street Sweeping",
+    "agency": "City of Long Beach",
+    "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+    "license": "Long Beach open data"
+   },
+   "fetch": {
+    "type": "arcgis",
+    "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+    "where": "1=1"
+   },
+   "date": {
+    "edit": true
+   },
+   "map": {
+    "time": "HOUR",
+    "day": "DAYS"
+   },
+   "style": {},
+   "card": {
+    "title": "Sweeping {day}, {time}",
+    "sub": "Long Beach",
+    "fields": [
+     [
+      "Last update",
+      "date",
+      "text"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "socal_caltrans_aadt",
+   "group": "count_sources",
+   "title": "SoCal state highway AADT (Caltrans 6-county, 2024)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "Caltrans Traffic Census, 2024 AADT Workbook + Official GIS (LA, Orange, Ventura, Riverside, San Bernardino, San Diego)",
+    "agency": "Caltrans",
+    "url": "https://dot.ca.gov/programs/traffic-operations/census",
+    "license": "Public, State of California"
+   },
+   "style": {
+    "metric": "aadt",
+    "stops": [
+     [
+      0,
+      3
+     ],
+     [
+      50000,
+      5
+     ],
+     [
+      300000,
+      9
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{county} County \u00b7 {agency}",
+    "fields": [
+     [
+      "AADT (both directions)",
+      "aadt",
+      "num"
+     ],
+     [
+      "State route",
+      "route",
+      "text"
+     ],
+     [
+      "Postmile",
+      "postmile",
+      "text"
+     ],
+     [
+      "Count year",
+      "year",
+      "text"
+     ],
+     [
+      "Source",
+      "source",
+      "text"
+     ]
+    ],
+    "note": "Observed Caltrans annual average daily traffic (AADT) across all six Southern California counties."
+   }
+  },
+  {
+   "id": "socal_caltrans_truck_aadt",
+   "group": "count_sources",
+   "title": "SoCal highway truck AADT (Caltrans 6-county, 2024)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "Caltrans Traffic Census, 2024 Truck Volumes Workbook + Official GIS (6 SoCal counties)",
+    "agency": "Caltrans",
+    "url": "https://dot.ca.gov/programs/traffic-operations/census",
+    "license": "Public, State of California"
+   },
+   "style": {
+    "metric": "aadt",
+    "stops": [
+     [
+      0,
+      3
+     ],
+     [
+      5000,
+      5
+     ],
+     [
+      30000,
+      9
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{county} County \u00b7 Truck AADT",
+    "fields": [
+     [
+      "Truck AADT",
+      "aadt",
+      "num"
+     ],
+     [
+      "Truck share (%)",
+      "truck_pct",
+      "text"
+     ],
+     [
+      "Total vehicle AADT",
+      "vehicle_aadt",
+      "num"
+     ],
+     [
+      "Count year",
+      "year",
+      "text"
+     ],
+     [
+      "Source",
+      "source",
+      "text"
+     ]
+    ],
+    "note": "Observed Caltrans commercial truck annual average daily traffic (AADT), 2021 or newer."
+   }
+  },
+  {
+   "id": "socal_caltrans_ramp_adt",
+   "group": "count_sources",
+   "title": "SoCal freeway ramp ADT (Caltrans D7/D8/D11/D12)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "Caltrans Districts 7, 8, 11 & 12 Freeway Ramp Volumes (2021-2024), matched to Caltrans SHN Postmiles",
+    "agency": "Caltrans",
+    "url": "https://dot.ca.gov/programs/traffic-operations/census",
+    "license": "Public, State of California"
+   },
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      2.5
+     ],
+     [
+      10000,
+      5
+     ],
+     [
+      40000,
+      8
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{county} County \u00b7 {agency}",
+    "fields": [
+     [
+      "Ramp ADT",
+      "adt",
+      "num"
+     ],
+     [
+      "State route",
+      "route",
+      "text"
+     ],
+     [
+      "Postmile",
+      "postmile",
+      "text"
+     ],
+     [
+      "Count year",
+      "year",
+      "text"
+     ],
+     [
+      "Source",
+      "source",
+      "text"
+     ]
+    ],
+    "note": "Observed freeway on-ramp and off-ramp ADT (2021-2024) matched to official Caltrans SHN postmiles."
+   }
+  },
+  {
+   "id": "sandiego_city_adt",
+   "group": "count_sources",
+   "title": "City of San Diego 24-hour counts (ADT, 2021+)",
+   "kind": "observed",
+   "geom": "point",
+   "source": {
+    "name": "City of San Diego Open Data Traffic Volumes (2021+ observed ADT)",
+    "agency": "City of San Diego",
+    "url": "https://data.sandiego.gov/datasets/traffic-volumes/",
+    "license": "Public, City of San Diego Open Data"
+   },
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      2.5
+     ],
+     [
+      15000,
+      5
+     ],
+     [
+      60000,
+      8.5
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "City of San Diego",
+    "fields": [
+     [
+      "24-hour ADT (total)",
+      "adt",
+      "num"
+     ],
+     [
+      "Direction AB",
+      "adt_ab",
+      "num"
+     ],
+     [
+      "Direction BA",
+      "adt_ba",
+      "num"
+     ],
+     [
+      "Count date",
+      "date",
+      "text"
+     ]
+    ],
+    "note": "Observed 24-hour municipal machine counts (ADT, not seasonally adjusted) from City of San Diego Open Data, 2021 or newer."
+   }
+  },
+  {
+   "id": "socal_report_adt",
+   "group": "count_sources",
+   "title": "SoCal municipal report ADT (Ventura, Orange, LA, SD)",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "Extracted from 2021-2026 public municipal traffic volume booklets and Engineering & Traffic Surveys (geocoded on 2024 Census TIGER roads)",
+    "agency": "Multiple SoCal Agencies (listed per record)",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/traffic-datasets-catalog-v1.json",
+    "license": "Public municipal engineering records"
+   },
+   "style": {
+    "metric": "adt",
+    "stops": [
+     [
+      0,
+      2
+     ],
+     [
+      15000,
+      4
+     ],
+     [
+      50000,
+      6.5
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{agency} \u00b7 {county} County",
+    "fields": [
+     [
+      "Observed ADT",
+      "adt",
+      "num"
+     ],
+     [
+      "85th percentile speed",
+      "p85",
+      "mph"
+     ],
+     [
+      "Count date",
+      "date",
+      "text"
+     ],
+     [
+      "Source report",
+      "source_report",
+      "text"
+     ],
+     [
+      "Report page",
+      "source_page",
+      "text"
+     ],
+     [
+      "TIGER match",
+      "geocode_match",
+      "text"
+     ]
+    ],
+    "note": "Parsed directly from public agency traffic count booklets and E&TS reports (2021+), strictly geocoded to 2024 Census TIGER road segments."
+   }
+  },
+  {
+   "id": "socal_report_speeds_85th",
+   "group": "count_sources",
+   "title": "SoCal 85th percentile speeds (6-county E&TS reports)",
+   "kind": "observed",
+   "geom": "line",
+   "source": {
+    "name": "Extracted from 2021-2026 Engineering & Traffic Survey reports (Orange, Pomona, Culver City, Hemet, Lake Elsinore, Malibu, San Diego County TAC)",
+    "agency": "Multiple SoCal Agencies (listed per record)",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-traffic-2026-12-05/traffic-datasets-catalog-v1.json",
+    "license": "Public municipal engineering records"
+   },
+   "style": {
+    "metric": "p85",
+    "stops": [
+     [
+      20,
+      2
+     ],
+     [
+      35,
+      3.5
+     ],
+     [
+      55,
+      6
+     ]
+    ],
+    "label": "{label}"
+   },
+   "card": {
+    "title": "{location}",
+    "sub": "{agency} \u00b7 {county} County",
+    "fields": [
+     [
+      "85th percentile speed",
+      "p85",
+      "mph"
+     ],
+     [
+      "Observed ADT",
+      "adt",
+      "num"
+     ],
+     [
+      "Survey date",
+      "date",
+      "text"
+     ],
+     [
+      "Source report",
+      "source_report",
+      "text"
+     ],
+     [
+      "Report page",
+      "source_page",
+      "text"
+     ],
+     [
+      "TIGER match",
+      "geocode_match",
+      "text"
+     ]
+    ],
+    "note": "Observed 85th percentile radar speeds (never posted limits) parsed from public E&TS reports (2021+), strictly matched to 2024 Census TIGER streets."
+   }
+  },
+  {
+   "id": "socal_intersection_control",
+   "group": "control",
+   "title": "Intersection control, SoCal (signals, stops, yields, roundabouts)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "13 source layers, listed with counts in the build summary",
+    "agency": "Chula Vista GIS, City of Inglewood, California, City of Menifee, City of Palm Desert, CA, City of Pasadena, City of Riverside, CA, City of Santa Monica, LA County Public Works, LADOT, Monterey Park, OpenStreetMap contributors",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_intersection_control.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 11,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ],
+    "colorBy": "control",
+    "colors": {
+     "Signal": "#B0322C",
+     "Pedestrian signal": "#FF6622",
+     "Flashing or emergency signal": "#E89A3C",
+     "All-way stop": "#00242E",
+     "Two-way stop": "#3D6A78",
+     "Stop": "#5B7278",
+     "Yield": "#C9A227",
+     "Roundabout": "#1B795A",
+     "Mini roundabout": "#6FB08E"
+    }
+   },
+   "card": {
+    "title": "{control}",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "Agency or fill",
+      "source_type",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true,
+    "note": "Agency records first; OpenStreetMap fills where no agency record is within 45 m (signals) or 20 m (stops and yields). A plain Stop means the source does not say all-way or two-way."
+   }
+  },
+  {
+   "id": "socal_centerlines",
+   "group": "network",
+   "title": "Street centerlines, SoCal (agency, Census fill)",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "7 source layers, listed with counts in the build summary",
+    "agency": "LA County eGIS (CAMS), SANDAG and SanGIS, San Bernardino County, U.S. Census Bureau",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_centerlines.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 12
+   },
+   "card": {
+    "title": "{name}",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Class as published",
+      "class",
+      "text"
+     ],
+     [
+      "Jurisdiction",
+      "jurisdiction",
+      "text"
+     ],
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Agency or fill",
+      "source_type",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "note": "County agency centerlines where read (Los Angeles, San Bernardino, San Diego); Census TIGER/Line 2025 fills Imperial, Orange, Riverside and Ventura."
+   }
+  },
+  {
+   "id": "socal_street_trees",
+   "group": "inventory",
+   "title": "Street trees (agency inventories)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "1 source layers, listed with counts in the build summary",
+    "agency": "City of Pasadena",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_street_trees.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 14,
+    "stops": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "card": {
+    "title": "Street trees",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_signs",
+   "group": "inventory",
+   "title": "Sign inventory (agency inventories)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "1 source layers, listed with counts in the build summary",
+    "agency": "LA County Public Works",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_signs.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 14,
+    "stops": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "card": {
+    "title": "Sign inventory",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_street_lights",
+   "group": "inventory",
+   "title": "Street lights (agency inventories)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "1 source layers, listed with counts in the build summary",
+    "agency": "LA County Public Works",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_street_lights.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 14,
+    "stops": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "card": {
+    "title": "Street lights",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_bus_shelters",
+   "group": "transit",
+   "title": "Bus shelters (agency inventories)",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "1 source layers, listed with counts in the build summary",
+    "agency": "LA County Public Works",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_bus_shelters.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 11,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ]
+   },
+   "card": {
+    "title": "Bus shelters",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_transit_stops_agency",
+   "group": "transit",
+   "title": "Bus stops, city inventories",
+   "kind": "inventory",
+   "geom": "point",
+   "source": {
+    "name": "6 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank, City of Pasadena",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_transit_stops_agency.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 12,
+    "stops": [
+     [
+      0,
+      3.5
+     ]
+    ]
+   },
+   "card": {
+    "title": "Bus stops, city inventories",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_transit_routes_agency",
+   "group": "transit",
+   "title": "Bus routes, city inventories",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "2 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank, City of Pasadena",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_transit_routes_agency.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 9
+   },
+   "card": {
+    "title": "Bus routes, city inventories",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_bikeways",
+   "group": "bikeways",
+   "title": "Bikeways (agency inventories)",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "4 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank, City of Pasadena, LA County Public Works (Bicycle Master Plan, existing network)",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_bikeways.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 10
+   },
+   "card": {
+    "title": "Bikeways",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_parking_restrictions",
+   "group": "parking",
+   "title": "Parking restrictions and permit zones (agency)",
+   "kind": "inventory",
+   "geom": "line",
+   "source": {
+    "name": "2 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parking_restrictions.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 12
+   },
+   "card": {
+    "title": "Parking restrictions and permit zones",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_parking_zones",
+   "group": "parking",
+   "title": "Parking zones and sweeping zones (agency)",
+   "kind": "inventory",
+   "geom": "polygon",
+   "source": {
+    "name": "1 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parking_zones.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 10
+   },
+   "card": {
+    "title": "Parking zones and sweeping zones",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  },
+  {
+   "id": "socal_parcels",
+   "group": "inventory",
+   "title": "Parcels (agency)",
+   "kind": "inventory",
+   "geom": "polygon",
+   "source": {
+    "name": "2 source layers, listed with counts in the build summary",
+    "agency": "City of Burbank, City of Pasadena",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parcels.json",
+    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
+   },
+   "style": {
+    "minzoom": 14
+   },
+   "card": {
+    "title": "Parcels",
+    "sub": "{agency} \u00b7 {city}",
+    "fields": [
+     [
+      "Source",
+      "source_name",
+      "text"
+     ],
+     [
+      "Source record",
+      "source_id",
+      "text"
+     ],
+     [
+      "Source date",
+      "source_date",
+      "text"
+     ],
+     [
+      "Date basis",
+      "source_date_basis",
+      "text"
+     ],
+     [
+      "License",
+      "license",
+      "text"
+     ]
+    ],
+    "raw": true
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "name": "LADOT Traffic Counts Summary (data.lacity.org 94wu-3ps3)",
+   "why": "Last updated November 2020, before the date limit. Newer City of LA counts are only in NavigateLA."
+  },
+  {
+   "name": "LADOT 2019 Walk & Bike Count",
+   "why": "2019, before the date limit."
+  },
+  {
+   "name": "LADOT Preferential and Overnight Parking Districts (2015 maps)",
+   "why": "Last updated 2015."
+  },
+  {
+   "name": "Pasadena Parking Signs, Pasadena street sweeping",
+   "why": "Last updated 2019 and 2018."
+  },
+  {
+   "name": "Santa Monica posted speed limits, Glendale 2034 and 2045 forecasts",
+   "why": "Not 85th percentile speeds or existing counts."
+  },
+  {
+   "name": "LADOT Parking Meter Occupancy archive",
+   "why": "Monthly files over 300 MB each; live occupancy is shown on each LADOT meter card instead."
+  },
+  {
+   "name": "\"Parking Permit\" layer found under Lancaster",
+   "why": "It maps Lancaster, Pennsylvania; the build's county-boundary check caught it."
+  },
+  {
+   "name": "Pasadena traffic counts (24-hour and turning movement counts)",
+   "why": "Held in the city's MS2 Traffic Count Database, which refuses automated downloads; the city's last published count summary is from 2019."
+  },
+  {
+   "name": "Pasadena traffic signals layer",
+   "why": "Last updated 2019; OpenStreetMap covers Pasadena signals."
+  },
+  {
+   "name": "LADOT count reports dated before 2021 or with no date in the file name",
+   "why": "Before the date limit, or the date can't be confirmed."
+  }
+ ]
 }
