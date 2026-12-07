@@ -4,8 +4,8 @@
   "cells_processed": 261,
   "feature_counts": {
     "back_sidewalk_polylines": 918219,
-    "driveways_90deg_lines": 914660,
-    "driveways_90deg_openings": 228665,
+    "driveways_90deg_lines": 1091902,
+    "driveways_90deg_openings": 545951,
     "curb_ramps_lines": 240558,
     "curb_ramps_standardized": 80186,
     "pavement_markings": {
@@ -39,9 +39,9 @@
     "driveways_90deg": {
       "file": "driveways_90deg.pmtiles",
       "layer": "driveways_90deg",
-      "bytes": 11442320,
-      "sha256": "4db819b67d1d6155b1ac1bf1c00d0b6654daf9a9c913520ad4e7a47f92235826",
-      "gitBlobSha": "d9f0760359614a25838d1f852e46421df27236e1",
+      "bytes": 26625858,
+      "sha256": "228e69ceb71e08dfb7456334ad5b5e8e57ebc40b0227621acdbedee8238c8310",
+      "gitBlobSha": "72b32221bf38de757d9dd579373c15108068cc1d",
       "minzoom": 15,
       "maxzoom": 16
     },
