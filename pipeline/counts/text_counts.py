@@ -79,6 +79,32 @@ def planlib(agency_prefix):
                'posted': o.get('posted_mph'), 'year': int(o['year']), 'date': str(o['year']), 'doc': o['document_title'], 'page': o.get('page_number'),
                'record': o.get('record_id'), 'quote': o.get('verbatim_evidence'), 'metric': 'ADT' if vol else '85th percentile speed'}
 
+def aga_ets(raw, fname, doc, page):
+    """AGA Engineers E&TS 'Segment Spot Speed Survey' table with a text layer (Garden Grove 2021)."""
+    import subprocess
+    txt = subprocess.run(['pdftotext', '-layout', str(raw / fname), '-'], capture_output=True, text=True).stdout
+    tail = r'\s{2,}(.+?)\s{2,}([NSEW]/[NSEW])\s+(\d{1,2})/(\d{1,2})/(\d{4})\s+\d+-\d+\s+\d+\s+\d+\s+(\d+)\s+(\d+)'
+    street = None
+    for line in txt.split('\n'):
+        m = re.match(r'^\s{0,14}(\S.*?)\s{2,}(\d{1,3})' + tail, line) or re.match(r'^\s{15,}()(\d{1,3})' + tail, line)
+        if not m: continue
+        if m.group(1): street = m.group(1)
+        no, loc, d, mo, dy, yr, p85, posted = m.groups()[1:]
+        lim = re.split(r'\s+to\s+', re.sub(r'\(.*?\)', '', loc), maxsplit=1)
+        if len(lim) != 2: continue
+        yield {'id': f'{fname.split("_")[0]}:{no}', 'street': street, 'from': lim[0].strip(), 'to': lim[1].strip(), 'p85': int(p85), 'volume': None,
+               'posted': int(posted), 'year': int(yr), 'date': f'{int(yr):04d}-{int(mo):02d}-{int(dy):02d}', 'doc': doc, 'page': page, 'record': f'segment {no}',
+               'quote': f'{street} {loc}: 85th {p85} mph, posted {posted} mph, {mo}/{dy}/{yr}', 'metric': '85th percentile speed'}
+
+def tsv_ets(raw, fname, doc, page):
+    """Checked transcription of an E&TS table whose text is drawn as graphics (inputs/<fname>)."""
+    rows = (pathlib.Path(__file__).parent / 'inputs' / fname).read_text().strip().split('\n')
+    for line in rows[1:]:
+        no, street, a, b, d, date, p85, posted = line.split('\t')
+        yield {'id': f'{fname.split("_")[0]}:{no}', 'street': street, 'from': a, 'to': b, 'p85': int(p85), 'volume': None, 'posted': int(posted),
+               'year': int(date[:4]), 'date': date, 'doc': doc, 'page': page, 'record': f'segment {no}',
+               'quote': f'{street}, {a} to {b}: 85th {p85} mph, posted {posted} mph, {date} (transcribed from the table image)', 'metric': '85th percentile speed'}
+
 def planlib_table(tid, prefix, city, county, fips):
     return {'id': tid, 'rows': lambda raw, p=prefix: planlib(p), 'mode': 'between', 'city': city, 'county': county, 'fips': fips,
             'agency': None, 'name': 'Agency E&TS and count reports, read by the SDS plan library', 'url': None,
@@ -97,6 +123,12 @@ TABLES = [{'id': 'ontario_adt', 'rows': ontario, 'city': 'Ontario', 'county': 'S
           planlib_table('culvercity_ets', 'City of Culver City', 'Culver City', 'Los Angeles', '037'),
           planlib_table('malibu_ets', 'City of Malibu', 'Malibu', 'Los Angeles', '037'),
           planlib_table('longbeach_ab645', 'City of Long Beach', 'Long Beach', 'Los Angeles', '037'),
+          {'id': 'gardengrove_ets', 'rows': lambda raw: aga_ets(raw, 'gardengrove_ets_2021.pdf', '2021 Garden Grove Citywide Engineering and Traffic Survey (Dec 2021), Table 2', 12),
+           'mode': 'between', 'city': 'Garden Grove', 'county': 'Orange', 'fips': '059', 'agency': 'City of Garden Grove', 'license': 'Public record (agency report)',
+           'url': 'https://ggcity.org/records_request/requests/7815/correspondences/32697/download/2021_Garden_Grove_Engineering_and_Traffic_Survey_Report_12-20-2021.pdf'},
+          {'id': 'tustin_ets', 'rows': lambda raw: tsv_ets(raw, 'tustin_ets_2025_table2.tsv', '2025 City of Tustin Engineering & Traffic Survey (Jan 2025), Table 2', 11),
+           'mode': 'between', 'city': 'Tustin', 'county': 'Orange', 'fips': '059', 'agency': 'City of Tustin', 'license': 'Public record (agency report)',
+           'url': 'https://www.tustinca.org/DocumentCenter/View/16394/-2025-Citywide-Engineering-and-Traffic-Study'},
           planlib_table('lakeelsinore_ets', 'City of Lake Elsinore', 'Lake Elsinore', 'Riverside', '065')]
 
 def main():
@@ -145,7 +177,7 @@ def main():
                          'from_limit': r['from'], 'to_limit': r['to'], 'city': T['city'], 'county': T['county'], 'agency': agency,
                          'volume': r['volume'], 'truck_aadt': None, 'truck_pct': None, 'p85_mph': r['p85'], 'posted_mph': r['posted'], 'direction': None,
                          'year': r['year'], 'date': r['date'], 'source_layer': T['id'], 'source_name': r['doc'], 'source_doc': r['record'],
-                         'source_page': r['page'], 'source_url': None, 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
+                         'source_page': r['page'], 'source_url': T.get('url'), 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
                          'location_method': 'Placed from report limits: street between its corners with both limit streets (TIGER 2025)',
                          'note': 'Report line: ' + (r['quote'] or '')[:200]}
                 feats.append({'type': 'Feature', 'geometry': geo.__geo_interface__, 'properties': props}); rep['placed'] += 1

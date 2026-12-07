@@ -1,0 +1,115 @@
+no	street	from	to	dir	date	p85	posted
+1	Armstrong Avenue	Barranca Parkway	Valencia Avenue	N/S	2024-09-17	48	45
+2	Auto Center Drive	El Camino Real	Auto Center Drive	N/S	2024-09-12	29	30
+5	Browning Avenue	Bryan Avenue	El Camino Real	E/W	2024-09-16	40	40
+6	Browning Avenue	Nisson Road	Walnut Avenue	E/W	2024-09-10	35	30
+7	Bryan Avenue	Newport Avenue	Main Street	N/S	2024-09-09	37	35
+8	Bryan Avenue	Main Street	Red Hill Avenue	N/S	2024-09-09	42	40
+9	Bryan Avenue	Red Hill Avenue	Farmington Road	N/S	2024-09-10	48	45
+10	Bryan Avenue	Farmington Road	Browning Avenue	N/S	2024-09-10	46	45
+11	Bryan Avenue	Browning Avenue	Myford Road	N/S	2024-09-11	44	45
+12	Bryan Avenue	Myford Road	Jamboree Road	N/S	2024-09-11	48	45
+13	Centennial Way	First Street	Main Street	N/S	2024-09-09	34	30
+14	Chambers Road	Michelle Drive	Franklin Avenue	N/S	2024-09-19	34	35
+15	Del Amo Avenue	Edinger Avenue	Newport Avenue	N/S	2024-09-09	38	40
+16	Dow Avenue	Franklin Avenue	Myford Road	N/S	2024-10-02	39	40
+18	Edinger Avenue	Red Hill Avenue	Kensington Park Drive	E/W	2024-09-17	51	50
+20	Edinger Avenue	Kensington Park Drive	Jamboree Road	E/W	2024-09-02	54	55
+21	Edinger Avenue	Jamboree Road	Harvard Avenue	E/W	2024-09-10	51	50
+22	El Camino Real	First Street	Main Street	N/S	2024-09-11	23	25
+23	El Camino Real	Main Street	Newport Avenue	N/S	2024-09-11	28	30
+24	El Camino Real	Newport Avenue	Red Hill Avenue	N/S	2024-09-11	42	40
+25	El Camino Real	Red Hill Avenue	Browning Avenue	N/S	2024-09-09	46	40
+26	El Camino Real	Browning Avenue	Tustin Ranch Road	N/S	2024-09-23	41	40
+27	El Camino Real	Tustin Ranch Road	Myford Road	N/S	2024-09-11	40	40
+28	El Camino Real	Myford Road	Jamboree Road	N/S	2024-09-12	37	35
+30	First Street	El Camino Real	Centennial Way	E/W	2024-09-11	36	35
+31	First Street	Centennial Way	Newport Avenue	E/W	2024-09-09	39	35
+32	First Street	Newport Avenue	Charloma Drive	E/W	2024-09-10	35	30
+33	Franklin Avenue	Michelle Drive	Walnut Avenue	E/W	2024-09-18	38	35
+34	Franklin Avenue	Walnut Avenue	Dow Avenue	E/W	2024-09-18	38	35
+35	Heritage Way	Tustin Ranch Road	Myford Road	N/S	2024-09-09	34	35
+36	Heritage Way	Myford Road	Bryan Avenue	N/S	2024-09-12	33	35
+38	Holt Avenue	Irvine Boulevard	Newport Avenue	N/S	2024-11-14	30	30
+40	Irvine Boulevard	Prospect Avenue	Newport Avenue	E/W	2024-09-09	42	40
+41	Irvine Boulevard	Newport Avenue	Charloma Drive	E/W	2024-09-09	41	40
+42	Irvine Boulevard	Charloma Drive	Red Hill Avenue	E/W	2024-09-09	42	40
+43	Irvine Boulevard	Browning Avenue	Tustin Ranch Road	E/W	2024-10-02	45	45
+44	Irvine Boulevard	Tustin Ranch Road	Jamboree Road	E/W	2024-09-09	46	45
+46	Jamboree Road	Pioneer Road	Patriot Way	N/S	2024-09-18	56	55
+47	Jamboree Road	Patriot Way	Tustin Ranch Road	N/S	2024-09-17	55	55
+48	Jamboree Road	Tustin Ranch Road	Champion Way	N/S	2024-09-18	51	50
+49	Jamboree Road	Champion Way	Irvine Boulevard	N/S	2024-09-12	50	50
+50	Jamboree Road	Irvine Boulevard	Bryan Avenue	N/S	2024-09-12	47	45
+53	Keller Drive	Robinson Drive	Jamboree Road	N/S	2024-09-11	31	30
+54	Kensington Park Drive	Valencia Avenue	Edinger Avenue	E/W	2024-09-17	38	40
+55	Legacy Road	Warner Avenue	Tustin Ranch Road	N/S	2024-09-09	33	35
+57	Main Street	Williams Street	Myrtle Avenue	E/W	2024-09-11	40	35
+58	Main Street	Myrtle Avenue	Prospect Avenue	E/W	2024-12-11	36	30
+59	Main Street	Prospect Avenue	Newport Avenue	E/W	2024-11-14	38	35
+60	Main Street	Newport Avenue	Bryan Avenue	E/W	2024-11-14	40	35
+63	Michelle Drive	Chambers Road	Franklin Avenue	N/S	2024-09-10	40	40
+65	Mitchell Avenue	Newport Avenue	Red Hill Avenue	N/S	2024-09-11	31	30
+66	Mitchell Avenue	Red Hill Avenue	Browning Avenue	N/S	2024-09-16	31	30
+67	Myford Road	Irvine Boulevard	Bryan Avenue	N/S	2024-09-09	42	40
+68	Myford Road	Bryan Avenue	El Camino Real	N/S	2024-09-12	35	35
+69	Myford Road	Michelle Drive	Dow Avenue	N/S	2024-10-02	45	40
+71	Newport Avenue	Old Irvine Boulevard	Bryan Avenue	N/S	2024-09-09	36	35
+72	Newport Avenue	Bryan Avenue	El Camino Real	N/S	2024-09-11	38	35
+73	Newport Avenue	El Camino Real	Sycamore Avenue	N/S	2024-09-12	39	35
+78	Nisson Road	Newport Avenue	Red Hill Avenue	N/S	2024-09-11	37	35
+79	Nisson Road	Red Hill Avenue	Browning Avenue	N/S	2024-09-10	40	35
+80	Old Irvine Boulevard	Newport Avenue	Irvine Boulevard	E/W	2024-09-09	34	35
+81	Park Avenue	Moffett Drive	Warner Avenue	E/W	2024-09-10	40	40
+82	Park Avenue	Warner Avenue	District Drive	E/W	2024-09-09	29	30
+83	Park Avenue	District Drive	Tustin Ranch Road	E/W	2024-09-09	30	30
+84	Parkcenter Lane	Tustin Ranch Road	Bryan Avenue	E/W	2024-09-12	35	35
+85	Parkcenter Lane	Bryan Avenue	El Camino Real	E/W	2024-09-23	30	30
+86	Pasadena Avenue	McFadden Avenue	Sycamore Avenue	N/S	2024-09-11	37	35
+87	Patriot Way	Pioneer Road	Jamboree Road	N/S	2024-09-18	34	35
+88	Pioneer Road	Jamboree Road	Patriot Way	N/S	2024-09-18	43	40
+89	Pioneer Road	Patriot Way	Peters Canyon Road	N/S	2024-09-18	41	40
+90	Pioneer Road	Peters Canyon Road	Pioneer Way	N/S	2024-09-18	38	35
+91	Pioneer Way	Tustin Ranch Road	Pioneer Road	N/S	2024-09-18	32	30
+92	Portola Parkway	Tustin Ranch Road	Jamboree Road	N/S	2024-09-18	42	40
+94	Prospect Avenue	17th Street	Amaganset Way	N/S	2024-09-09	41	40
+95	Prospect Avenue	Amaganset Way	Irvine Boulevard	N/S	2024-09-09	39	40
+96	Prospect Avenue	Irvine Boulevard	First Street	N/S	2024-09-11	36	35
+97	Prospect Avenue	First Street	Main Street	N/S	2024-10-02	31	30
+99	Red Hill Avenue	Bryan Avenue	El Camino Real	N/S	2024-09-10	44	40
+100	Red Hill Avenue	El Camino Real	Mitchell Avenue	N/S	2024-09-11	44	40
+101	Red Hill Avenue	Mitchell Avenue	Walnut Avenue	N/S	2024-09-11	43	40
+102	Red Hill Avenue	Walnut Avenue	Sycamore Avenue	N/S	2024-09-11	42	40
+103	Red Hill Avenue	Sycamore Avenue	Edinger Avenue	N/S	2024-09-11	41	40
+104	Red Hill Avenue	Edinger Avenue	Valencia Avenue	N/S	2024-09-17	48	45
+105	Red Hill Avenue	Valencia Avenue	Warner Avenue	N/S	2024-09-17	50	50
+106	Red Hill Avenue	Warner Avenue	Barranca Parkway	N/S	2024-09-10	50	50
+107	Robinson Drive	Irvine Boulevard	Jamboree Road	E/W	2024-10-02	38	35
+108	San Juan Street	Newport Avenue	Red Hill Avenue	E/W	2024-09-10	33	30
+109	San Juan Street	Red Hill Avenue	Browning Avenue	E/W	2024-09-10	34	30
+112	Sycamore Avenue	Newport Avenue	Red Hill Avenue	E/W	2024-09-09	34	30
+113	Tustin Ranch Road	Jamboree Road	Rawlings Way	E/W	2024-09-18	48	50
+114	Tustin Ranch Road	Rawlings Way	La Colina Drive	E/W	2024-09-12	50	50
+115	Tustin Ranch Road	La Colina Drive	Irvine Boulevard	E/W	2024-09-12	49	50
+116	Tustin Ranch Road	Irvine Boulevard	Bryan Avenue	E/W	2024-09-11	50	50
+119	Tustin Ranch Road	Walnut Avenue	Valencia Avenue	E/W	2024-09-19	50	50
+120	Tustin Ranch Road	Valencia Avenue	Victory Road	E/W	2024-09-10	54	50
+121	Tustin Ranch Road	Victory Road	Warner Avenue	E/W	2024-09-09	45	45
+122	Tustin Ranch Road	Warner Avenue	Park Avenue	E/W	2024-09-09	44	45
+123	Tustin Ranch Road	Park Avenue	Barranca Parkway	E/W	2024-09-09	45	45
+124	Valencia Avenue	Newport Avenue	Red Hill Avenue	N/S	2024-09-09	42	45
+127	Valencia Avenue	Kensington Park Drive	Tustin Ranch Road	N/S	2024-10-02	45	45
+128	Vandenberg Lane	Yorba Street	Prospect Avenue	E/W	2024-11-14	31	35
+129	Victory Road	Tustin Ranch Road	Park Avenue	E/W	2024-09-10	38	40
+130	Victory Road	Red Hill Avenue	Armstrong Avenue	E/W	2024-09-10	45	45
+131	Walnut Avenue	Newport Avenue	Red Hill Avenue	N/S	2024-09-12	42	40
+132	Walnut Avenue	Red Hill Avenue	Browning Avenue	N/S	2024-09-16	43	40
+133	Walnut Avenue	Browning Avenue	Tustin Ranch Road	N/S	2024-09-16	42	40
+134	Walnut Avenue	Tustin Ranch Road	Myford Road	N/S	2024-09-18	43	40
+135	Warner Avenue	Red Hill Avenue	Tustin Ranch Road	N/S	2024-09-10	49	50
+136	Warner Avenue	Tustin Ranch Road	Park Avenue	N/S	2024-09-09	30	35
+137	Williams Street	Main Street	McFadden Avenue	N/S	2024-10-02	29	25
+139	Yorba Street	17th Street	Jacaranda Avenue	N/S	2024-09-11	41	40
+140	Yorba Street	Jacaranda Avenue	Amaganset Way	N/S	2024-09-11	42	40
+141	Yorba Street	Amaganset Way	Irvine Boulevard	N/S	2024-09-11	38	40
+142	Yorba Street	Irvine Boulevard	First Street	N/S	2024-09-11	36	35

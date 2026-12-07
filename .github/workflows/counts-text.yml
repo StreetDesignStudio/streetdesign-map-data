@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p /tmp/in && cd /tmp/in
           T=https://www2.census.gov/geo/tiger/TIGER2025
-          for c in 037 065 071 073 111; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
+          for c in 037 059 065 071 073 111; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
           curl -sfO $T/PLACE/tl_2025_06_place.zip
           git clone -q --depth 1 -b data/socal-counts-raw "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/raw
       - run: python3 pipeline/counts/text_counts.py /tmp/raw /tmp/in /tmp/text
