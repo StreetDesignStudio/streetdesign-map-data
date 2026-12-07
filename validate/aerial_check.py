@@ -137,86 +137,125 @@ def main():
     offs_abs, signed, no_edge, no_img = [], [], 0, 0
     dy_seen = dy_tot = xw_seen = xw_tot = 0
     recs, dy_recs, xw_recs = [], [], []
+    ctl = {"dy_tot": 0, "dy_seen": 0, "xw_tot": 0, "xw_seen": 0}
     for (tx, ty) in tiles:
         cl = [(ln, p) for g, p, _ in curb.features_at(tx, ty) for ln in lines_of(g) if ln.length > 40]
         ml = mk.features_at(tx, ty) if mk else []
         tname = names.get((tx, ty), f"16/{tx}/{ty}")
-        # ---- V-A1 curb offset on straight runs (stations at least 25 ft from any return)
-        k = 0
+        # ---- V-A1 curb offset per straight run: stations every 10 ft, median and spread per run
+        nruns = 0
         for ln, p in cl:
+            if nruns >= 14:
+                break
             co = list(ln.coords)
             rets = [ln.project(Point(co[(i + j) // 2])) for i, j, _ in find_returns(co)]
-            st = 30.0
-            while st < ln.length - 30 and k < 60:
+            st, run = 30.0, []
+            while st < ln.length - 30 and len(run) < 14:
                 if all(abs(st - r) > 25 for r in rets):
                     p0, p1 = ln.interpolate(st - 3), ln.interpolate(st + 3)
-                    tx_, ty_ = p1.x - p0.x, p1.y - p0.y
-                    L = math.hypot(tx_, ty_)
+                    L = math.hypot(p1.x - p0.x, p1.y - p0.y)
                     if L > 1:
-                        tan = (tx_ / L, ty_ / L)
+                        tan = ((p1.x - p0.x) / L, (p1.y - p0.y) / L)
                         nor = (-tan[1], tan[0])
                         c = ln.interpolate(st)
-                        offs, prof = profile((c.x, c.y), nor, tan)
+                        offs, prof = profile((c.x, c.y), nor, tan, half=6.0, along=(-3, -1.5, 0, 1.5, 3))
                         if prof is None:
                             no_img += 1
                         else:
-                            gray = prof.mean(axis=1)
-                            grad = np.abs(np.gradient(gray))
-                            grad[:2] = grad[-2:] = 0
-                            pk = int(grad.argmax())
-                            if grad[pk] < 4.0 or grad[pk] < 2.5 * np.median(grad[grad > 0] if (grad > 0).any() else grad + 1):
-                                no_edge += 1
-                            else:
-                                o = float(offs[pk])
-                                offs_abs.append(abs(o))
-                                signed.append(o)
-                                recs.append((abs(o), tname, (c.x, c.y)))
-                        k += 1
-                st += 55.0
-        # ---- V-A2 / V-A3 claimed markings visible in the image
+                            d = np.linalg.norm(np.gradient(prof, axis=0), axis=1)  # colour change per step
+                            d[:2] = d[-2:] = 0
+                            pk = int(d.argmax())
+                            if d[pk] >= 6.0:
+                                run.append((float(offs[pk]), (c.x, c.y)))
+                st += 10.0
+            if len(run) >= 5:
+                nruns += 1
+                o = np.asarray([r[0] for r in run])
+                med = float(np.median(o))
+                iqr = float(np.quantile(o, 0.75) - np.quantile(o, 0.25))
+                mid = run[len(run) // 2][1]
+                if iqr <= 1.5:
+                    offs_abs.append(abs(med))
+                    signed.append(med)
+                    recs.append((abs(med), tname, mid))
+                else:
+                    no_edge += 1
+        # ---- V-A2 published centre lines: yellow stripe visible. Control: same line shifted 9 ft sideways.
+        def yellow_hits(ln, shift):
+            hits = tot = 0
+            for f in (0.2, 0.35, 0.5, 0.65, 0.8):
+                c = ln.interpolate(f, normalized=True)
+                p0, p1 = ln.interpolate(max(0, f - 0.05), normalized=True), ln.interpolate(min(1, f + 0.05), normalized=True)
+                L = math.hypot(p1.x - p0.x, p1.y - p0.y)
+                if L < 0.5:
+                    continue
+                tan = ((p1.x - p0.x) / L, (p1.y - p0.y) / L)
+                nor = (-tan[1], tan[0])
+                offs, prof = profile((c.x + nor[0] * shift, c.y + nor[1] * shift), nor, tan, half=6.0, along=(-2, 0, 2))
+                if prof is None:
+                    continue
+                tot += 1
+                yel = prof[:, 0] + prof[:, 1] - 2 * prof[:, 2]
+                near, far = np.abs(offs) <= 2.4, np.abs(offs) >= 3.6
+                if yel[near].max() - np.median(yel[far]) > 14:
+                    hits += 1
+            return hits, tot
+
+        def white_share(poly, dx=0.0, dy=0.0):
+            minx, miny, maxx, maxy = poly.bounds
+            vals, ring = [], []
+            for xx in np.arange(minx - 8, maxx + 8, 1.2):
+                for yy in np.arange(miny - 8, maxy + 8, 1.2):
+                    pt = Point(xx, yy)
+                    inside = poly.contains(pt)
+                    if not inside and poly.distance(pt) < 3:
+                        continue
+                    v = sample(xx + dx, yy + dy)
+                    if v is None:
+                        continue
+                    (vals if inside else ring).append(float(v.mean()))
+            if len(vals) < 20 or len(ring) < 20:
+                return None
+            return float((np.asarray(vals) > np.median(ring) + 40).mean())
+
+        nd = nx = 0
         for g, p, _ in ml:
             kind = str(p.get("kind", ""))
-            if kind not in ("double_yellow", "crosswalk"):
-                continue
-            for ln in lines_of(g)[:4]:
-                if ln.length < 12:
-                    continue
-                hits = tot = 0
-                for f in (0.25, 0.5, 0.75):
-                    c = ln.interpolate(f, normalized=True)
-                    p0, p1 = ln.interpolate(max(0, f - 0.05), normalized=True), ln.interpolate(min(1, f + 0.05), normalized=True)
-                    L = math.hypot(p1.x - p0.x, p1.y - p0.y)
-                    if L < 0.5:
+            mid = g.centroid
+            if kind == "double_yellow" and nd < 40:
+                for ln in lines_of(g)[:2]:
+                    if ln.length < 40:
                         continue
-                    tan = ((p1.x - p0.x) / L, (p1.y - p0.y) / L)
-                    nor = (-tan[1], tan[0])
-                    offs, prof = profile((c.x, c.y), nor, tan, half=6.0, along=(-2, 0, 2))
-                    if prof is None:
-                        continue
-                    tot += 1
-                    near = np.abs(offs) <= 1.6
-                    far = np.abs(offs) >= 3.2
-                    if kind == "double_yellow":
-                        yel = prof[:, 0] + prof[:, 1] - 2 * prof[:, 2]  # yellowness
-                        if yel[near].max() - np.median(yel[far]) > 22:
-                            hits += 1
-                    else:
-                        br = prof.mean(axis=1)
-                        if br[near].max() - np.median(br[far]) > 28:
-                            hits += 1
-                if tot:
-                    ok = hits >= max(1, tot - 1)
-                    mid = ln.interpolate(0.5, normalized=True)
-                    if kind == "double_yellow":
+                    h, t = yellow_hits(ln, 0.0)
+                    hc, tc = yellow_hits(ln, 9.0)
+                    if t >= 3:
+                        nd += 1
                         dy_tot += 1
+                        ok = h >= 0.6 * t
                         dy_seen += ok
+                        if tc >= 3:
+                            ctl["dy_tot"] += 1
+                            ctl["dy_seen"] += hc >= 0.6 * tc
                         if not ok:
-                            dy_recs.append((tname, (mid.x, mid.y), str(p.get("provenance", ""))))
-                    else:
-                        xw_tot += 1
-                        xw_seen += ok
-                        if not ok:
-                            xw_recs.append((tname, (mid.x, mid.y), str(p.get("provenance", ""))))
+                            m2 = ln.interpolate(0.5, normalized=True)
+                            dy_recs.append((tname, (m2.x, m2.y), str(p.get("provenance", ""))))
+            elif kind == "crosswalk" and nx < 25:
+                hull = g.convex_hull.buffer(1.0)
+                if hull.area < 60 or hull.area > 9000:
+                    continue
+                w = white_share(hull)
+                wc = white_share(hull, 35.0, 35.0)
+                if w is None:
+                    continue
+                nx += 1
+                xw_tot += 1
+                ok = w >= 0.06
+                xw_seen += ok
+                if wc is not None:
+                    ctl["xw_tot"] += 1
+                    ctl["xw_seen"] += wc >= 0.06
+                if not ok:
+                    xw_recs.append((tname, (mid.x, mid.y), str(p.get("provenance", ""))))
 
     # ---- crops: worst curb offsets, a random set, and unseen markings
     colors = {"curb": (0, 255, 255), "double_yellow": (255, 160, 0), "crosswalk": (255, 0, 255), "other": (0, 255, 0)}
@@ -247,15 +286,17 @@ def main():
             index.append({"file": fn, "tag": tag, "tile": tname, "lon": round(lon, 6), "lat": round(lat, 6), "note": note})
         except Exception as ex:
             index.append({"file": fn, "error": repr(ex)})
-    tot = len(offs_abs) + no_edge + no_img
-    R = {"imagery": "LARIAC6 2020 winter, web mercator zoom 20 (about 0.4 ft per pixel)", "tiles": len(tiles),
+        R = {"imagery": "LARIAC6 2020 winter, web mercator zoom 20 (about 0.4 ft per pixel)", "tiles": len(tiles),
          "V-A1 curb offset from strongest image edge": {
-             "stations": tot, "no_imagery_pct": pct(no_img, tot), "no_clear_edge_pct": pct(no_edge, tot),
+             "straight_runs_measured": len(offs_abs), "runs_with_unstable_edge_not_scored": no_edge, "stations_without_imagery": no_img,
              "abs_offset_ft": quant(offs_abs), "signed_offset_ft_median": round(float(np.median(signed)), 2) if signed else None,
              "over_1ft_pct": pct(sum(o > 1.0 for o in offs_abs), len(offs_abs)), "over_2ft_pct": pct(sum(o > 2.0 for o in offs_abs), len(offs_abs)),
-             "caution": "the strongest edge can be a gutter lip, a shadow or a parked vehicle. Read the distribution and the crops, not single stations"},
-         "V-A2 published double-yellow lines with a yellow stripe visible": {"lines": dy_tot, "visible_pct": pct(dy_seen, dy_tot)},
-         "V-A3 published crosswalk lines with white paint visible": {"lines": xw_tot, "visible_pct": pct(xw_seen, xw_tot)},
+             "method": "per straight run, median over 5 to 14 stations of the strongest colour edge within 6 ft of the published line. Runs whose stations disagree by more than 1.5 ft (IQR) are not scored",
+             "caution": "screening only. The edge can be the gutter lip or a shadow line. Confirm on the crops"},
+         "V-A2 published double-yellow lines with a yellow stripe visible": {"lines": dy_tot, "visible_pct": pct(dy_seen, dy_tot),
+             "control_same_lines_shifted_9ft_visible_pct": pct(ctl["dy_seen"], ctl["dy_tot"]), "note": "the control is the detector false-positive rate"},
+         "V-A3 published crosswalks with white paint visible": {"crosswalks": xw_tot, "visible_pct": pct(xw_seen, xw_tot),
+             "control_same_shape_shifted_50ft_visible_pct": pct(ctl["xw_seen"], ctl["xw_tot"])},
          "crops": index}
     Path(a.out).write_text(json.dumps(R, indent=1))
     print(json.dumps(R, indent=1))
