@@ -6,3 +6,8 @@ riverside_city_volume.pdf|https://riversideca.gov/pdf2/traffic-volume-count.pdf
 venturacounty_booklet_2023.html|https://publicworks.venturacounty.gov/2023-traffic-volume-booklet
 victorville_counts.html|https://www.victorvilleca.gov/government/city-departments/engineering/traffic-division/traffic-counts
 morenovalley_counts_2023.pdf|https://www.morenovalleybusiness.com/wp-content/uploads/2023/07/Traffic-Counts-2023.pdf
+octa_trafficflow_adt_2024.pdf|https://octa.net/pdf/TrafficFlow-ADT-2024.pdf
+orange_city_doc2080.pdf|https://www.cityoforange.org/home/showpublisheddocument/2080/637708760808130000
+wildomar_counts.pdf|https://wildomar.gov/DocumentCenter/View/368/Traffic-Counts-Existing-AD-Ts-and-LOS-PDF
+tustin_ets_2025.pdf|https://www.tustinca.org/DocumentCenter/View/16394/-2025-Citywide-Engineering-and-Traffic-Study
+gardengrove_ets_2021.pdf|https://ggcity.org/records_request/requests/7815/correspondences/32697/download/2021_Garden_Grove_Engineering_and_Traffic_Survey_Report_12-20-2021.pdf
