@@ -216,7 +216,8 @@
      "agency": "Orange County Public Works (OC Survey)",
      "covers": [
       "Orange"
-     ]
+     ],
+     "chunk": 150
     },
     {
      "url": "https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Roads/FeatureServer/0",
@@ -287,7 +288,7 @@
     "Z": 12,
     "z": 15
    },
-   "drop": "^(mx|cw_|pm|wo|lead|crew|cost|budget|warranty|vendor)",
+   "drop": "^(mx|cw_|pm|wo|lead|crew|cost|budget|warranty|vendor|sce_acct|comments)",
    "sources": [
     {
      "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd/FeatureServer/2",

@@ -311,6 +311,7 @@ def build(layer, out, places, tiger_dir):
         if not county:
             summ['outside_region'] += 1; return False
         props.update(county=county, city=city or 'Unincorporated ' + county + ' County')
+        props['year'] = int(TODAY[:4])     # inventory as read on the build date; the map's year filter needs it
         props.update(src)
         w.write(json.dumps({'type': 'Feature', 'properties': props, 'geometry': {'type': geom['type'], 'coordinates': rnd(geom['coordinates'])}}, separators=(',', ':')) + '\n')
         summ['count'] += 1; summ['by_county'][county] += 1; summ['by_city'][props['city']] += 1
@@ -328,7 +329,7 @@ def build(layer, out, places, tiger_dir):
                 try:
                     name = jget(url + '?f=json').get('name') or ''
                     if s.get('layer_match') and not re.search(s['layer_match'], name, re.I): continue
-                    info, feats, edited, total = arcgis_fetch(url, s.get('where', '1=1'), s.get('bbox'))
+                    info, feats, edited, total = arcgis_fetch(url, s.get('where', '1=1'), s.get('bbox'), s.get('chunk'))
                 except Exception as e:
                     summ['left_out'].append({'url': url, 'reason': 'not reachable: %s' % str(e)[:120]}); print('  FAIL', url, e, flush=True); continue
                 if edited and edited < SINCE and not s.get('keep_old'):
