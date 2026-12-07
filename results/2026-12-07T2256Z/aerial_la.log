@@ -1,0 +1,190 @@
+{
+ "imagery": "LARIAC6 2020 winter, web mercator zoom 20 (about 0.4 ft per pixel)",
+ "tiles": 35,
+ "V-A1 curb offset from strongest image edge": {
+  "stations": 1986,
+  "no_imagery_pct": 0.0,
+  "no_clear_edge_pct": 0.86,
+  "abs_offset_ft": {
+   "p50": 3.6,
+   "p90": 6.0,
+   "p99": 7.2,
+   "n": 1969,
+   "max": 7.2
+  },
+  "signed_offset_ft_median": 2.0,
+  "over_1ft_pct": 91.21,
+  "over_2ft_pct": 78.36,
+  "caution": "the strongest edge can be a gutter lip, a shadow or a parked vehicle. Read the distribution and the crops, not single stations"
+ },
+ "V-A2 published double-yellow lines with a yellow stripe visible": {
+  "lines": 852,
+  "visible_pct": 22.65
+ },
+ "V-A3 published crosswalk lines with white paint visible": {
+  "lines": 0,
+  "visible_pct": null
+ },
+ "crops": [
+  {
+   "file": "00_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Wilshire & Western",
+   "lon": -118.309889,
+   "lat": 34.060731,
+   "note": "7.2ft"
+  },
+  {
+   "file": "01_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Wilshire & Western",
+   "lon": -118.310252,
+   "lat": 34.060732,
+   "note": "7.2ft"
+  },
+  {
+   "file": "02_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Wilshire & Western",
+   "lon": -118.310433,
+   "lat": 34.060732,
+   "note": "7.2ft"
+  },
+  {
+   "file": "03_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Wilshire & Western",
+   "lon": -118.310617,
+   "lat": 34.06179,
+   "note": "7.2ft"
+  },
+  {
+   "file": "04_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Sunset & Vermont",
+   "lon": -118.292935,
+   "lat": 34.096527,
+   "note": "7.2ft"
+  },
+  {
+   "file": "05_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Sunset & Vermont",
+   "lon": -118.294986,
+   "lat": 34.097431,
+   "note": "7.2ft"
+  },
+  {
+   "file": "06_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Reseda & Nordhoff",
+   "lon": -118.53556,
+   "lat": 34.239073,
+   "note": "7.2ft"
+  },
+  {
+   "file": "07_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Reseda & Nordhoff",
+   "lon": -118.53556,
+   "lat": 34.237258,
+   "note": "7.2ft"
+  },
+  {
+   "file": "08_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11188/26142",
+   "lon": -118.541954,
+   "lat": 34.169427,
+   "note": "2.8ft"
+  },
+  {
+   "file": "09_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11205/26180",
+   "lon": -118.448662,
+   "lat": 33.996086,
+   "note": "3.6ft"
+  },
+  {
+   "file": "10_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11216/26167",
+   "lon": -118.386898,
+   "lat": 34.057049,
+   "note": "4.8ft"
+  },
+  {
+   "file": "11_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11216/26167",
+   "lon": -118.387751,
+   "lat": 34.056669,
+   "note": "4.0ft"
+  },
+  {
+   "file": "12_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11220/26141",
+   "lon": -118.364781,
+   "lat": 34.175415,
+   "note": "6.0ft"
+  },
+  {
+   "file": "13_random_curb.png",
+   "tag": "random_curb",
+   "tile": "Reseda & Nordhoff",
+   "lon": -118.536222,
+   "lat": 34.238003,
+   "note": "1.6ft"
+  },
+  {
+   "file": "14_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11216/26167",
+   "lon": -118.387868,
+   "lat": 34.055825,
+   "note": "2.8ft"
+  },
+  {
+   "file": "15_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11216/26167",
+   "lon": -118.387851,
+   "lat": 34.05703,
+   "note": "1.6ft"
+  },
+  {
+   "file": "16_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11205/26180",
+   "lon": -118.445244,
+   "lat": 33.99766,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "17_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "Santa Monica & Westwood",
+   "lon": -118.437487,
+   "lat": 34.04583,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "18_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11205/26180",
+   "lon": -118.446772,
+   "lat": 33.996896,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "19_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11251/26148",
+   "lon": -118.193561,
+   "lat": 34.14125,
+   "note": "reconstructed_from_arterial_co"
+  }
+ ]
+}
