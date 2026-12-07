@@ -60,13 +60,44 @@ def ventura_county(raw):
         elif re.match(r'^[A-Z0-9][A-Z0-9 .\'&()/-]+$', line.strip()) and not re.search(r'\d{4}|ADT|LOCATION|TRAFFIC', line):
             street = line.strip().title()
 
+PLANLIB = pathlib.Path(__file__).parent / 'inputs' / 'sds-plan-library_traffic-observations.v1.json'
+SKIP_AGENCY = ('Caltrans', 'California Transportation Commission', 'Los Angeles County Public Works', 'County of San Diego')
+
+def planlib(agency_prefix):
+    """E&TS and count tables already read from agency PDFs by the SDS plan library (record_id, page and quoted line kept).
+    Caltrans rows are left to the official Caltrans GIS layers. ATP application rows and San Diego County TAC rows are left out:
+    the first are secondary, and the TAC table's 85th percentile column is not clear in the quoted line."""
+    d = json.loads(PLANLIB.read_text())
+    for o in d['observations']:
+        if not o['agency'].startswith(agency_prefix) or o['agency'].startswith(SKIP_AGENCY): continue
+        lim = re.split(r'\s+to\s+|\s*-\s*', o.get('limits') or '', maxsplit=1, flags=re.I)
+        if len(lim) != 2: continue
+        p85 = o.get('p85_mph') if o['metric_type'] == '85th_percentile_speed' else None
+        vol = o.get('volume') if o['metric_type'] in ('ADT', 'AADT') else None
+        if p85 is None and vol is None: continue
+        yield {'id': f"planlib:{o['id']}", 'street': o['street'], 'from': lim[0].strip(), 'to': lim[1].strip(), 'p85': p85, 'volume': vol,
+               'posted': o.get('posted_mph'), 'year': int(o['year']), 'date': str(o['year']), 'doc': o['document_title'], 'page': o.get('page_number'),
+               'record': o.get('record_id'), 'quote': o.get('verbatim_evidence'), 'metric': 'ADT' if vol else '85th percentile speed'}
+
+def planlib_table(tid, prefix, city, county, fips):
+    return {'id': tid, 'rows': lambda raw, p=prefix: planlib(p), 'mode': 'between', 'city': city, 'county': county, 'fips': fips,
+            'agency': None, 'name': 'Agency E&TS and count reports, read by the SDS plan library', 'url': None,
+            'license': 'Public record (agency report)'}
+
 TABLES = [{'id': 'ontario_adt', 'rows': ontario, 'city': 'Ontario', 'county': 'San Bernardino', 'fips': '071', 'agency': 'City of Ontario',
            'name': 'City of Ontario Traffic Counts 2024 (Public Works, Engineering)',
            'url': 'https://www.ontarioca.gov/government/public-works/engineering/traffic-transportation/traffic-counts',
            'license': 'Public record, City of Ontario website'},
           {'id': 'venturacounty_adt', 'rows': ventura_county, 'city': None, 'county': 'Ventura', 'fips': '111', 'agency': 'County of Ventura',
            'name': '2023 Traffic Volumes of Ventura County Roadways (Public Works Agency, Roads and Transportation)',
-           'url': 'https://publicworks.venturacounty.gov/2023-traffic-volume-booklet', 'license': 'Public record, County of Ventura'}]
+           'url': 'https://publicworks.venturacounty.gov/2023-traffic-volume-booklet', 'license': 'Public record, County of Ventura'},
+          planlib_table('hemet_ets', 'City of Hemet', 'Hemet', 'Riverside', '065'),
+          planlib_table('sanmarcos_ets', 'City of San Marcos', 'San Marcos', 'San Diego', '073'),
+          planlib_table('pomona_ets', 'City of Pomona', 'Pomona', 'Los Angeles', '037'),
+          planlib_table('culvercity_ets', 'City of Culver City', 'Culver City', 'Los Angeles', '037'),
+          planlib_table('malibu_ets', 'City of Malibu', 'Malibu', 'Los Angeles', '037'),
+          planlib_table('longbeach_ab645', 'City of Long Beach', 'Long Beach', 'Los Angeles', '037'),
+          planlib_table('lakeelsinore_ets', 'City of Lake Elsinore', 'Lake Elsinore', 'Riverside', '065')]
 
 def main():
     raw, tiger, out = (pathlib.Path(a) for a in sys.argv[1:4]); out.mkdir(parents=True, exist_ok=True)
@@ -85,7 +116,40 @@ def main():
                 if not g.empty: return g.geometry.union_all()
             return None
         rep = collections.Counter(); bad = []; feats = []
+        def corners(a, b):
+            x = a.intersection(b); pts = [g for g in getattr(x, 'geoms', [x]) if g.geom_type == 'Point'] if not x.is_empty else []
+            if not pts:
+                pa, pb = nearest_points(a, b)
+                if pa.distance(pb) < 40: pts = [pa]
+            return pts
         for r in T['rows'](raw):
+            if T.get('mode') == 'between':
+                s, a, b = lines(r['street']), lines(r['from']), lines(r['to'])
+                if s is None or a is None or b is None:
+                    rep['street_not_found'] += 1; bad.append([r['street'], r['from'], r['to'], 'name not in TIGER']); continue
+                best = None
+                for p in corners(s, a):
+                    for q in corners(s, b):
+                        d = p.distance(q)
+                        if 30 < d < 8000 and (best is None or d < best[0]): best = (d, p, q)
+                if not best: rep['no_corner'] += 1; bad.append([r['street'], r['from'], r['to'], 'limits not found on street']); continue
+                _, p, q = best; m = linemerge(s) if s.geom_type == 'MultiLineString' else s
+                part = [g for g in getattr(m, 'geoms', [m]) if g.distance(p) < 15 and g.distance(q) < 15]
+                if not part: rep['split_street'] += 1; bad.append([r['street'], r['from'], r['to'], 'street broken between limits']); continue
+                g = min(part, key=lambda g: g.length); t1, t2 = sorted((g.project(p), g.project(q)))
+                line = substring(g, t1, t2)
+                if line.length > 1.6 * p.distance(q) + 200: rep['detour'] += 1; bad.append([r['street'], r['from'], r['to'], 'path between limits is not direct']); continue
+                geo = gpd.GeoSeries([line], crs=3310).to_crs(4326).iloc[0]
+                agency = re.sub(r',.*', '', T['agency'] or ('City of ' + T['city']))
+                props = {'uid': r['id'], 'metric': r['metric'], 'location': f"{r['street']}, {r['from']} to {r['to']}", 'street': r['street'],
+                         'from_limit': r['from'], 'to_limit': r['to'], 'city': T['city'], 'county': T['county'], 'agency': agency,
+                         'volume': r['volume'], 'truck_aadt': None, 'truck_pct': None, 'p85_mph': r['p85'], 'posted_mph': r['posted'], 'direction': None,
+                         'year': r['year'], 'date': r['date'], 'source_layer': T['id'], 'source_name': r['doc'], 'source_doc': r['record'],
+                         'source_page': r['page'], 'source_url': None, 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
+                         'location_method': 'Placed from report limits: street between its corners with both limit streets (TIGER 2025)',
+                         'note': 'Report line: ' + (r['quote'] or '')[:200]}
+                feats.append({'type': 'Feature', 'geometry': geo.__geo_interface__, 'properties': props}); rep['placed'] += 1
+                continue
             s, c = lines(r['street']), lines(r['cross'])
             if s is None or c is None: rep['street_not_found'] += 1; bad.append([r['street'], r['cross'], 'name not in TIGER']); continue
             x = s.intersection(c); pts = [g for g in getattr(x, 'geoms', [x]) if g.geom_type == 'Point'] if not x.is_empty else []
