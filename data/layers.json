@@ -2014,7 +2014,7 @@
    "source": {
     "name": "13 source layers, listed with counts in the build summary",
     "agency": "Chula Vista GIS, City of Inglewood, California, City of Menifee, City of Palm Desert, CA, City of Pasadena, City of Riverside, CA, City of Santa Monica, LA County Public Works, LADOT, Monterey Park, OpenStreetMap contributors",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_intersection_control.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_intersection_control.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2085,8 +2085,8 @@
    "geom": "line",
    "source": {
     "name": "7 source layers, listed with counts in the build summary",
-    "agency": "LA County eGIS (CAMS), SANDAG and SanGIS, San Bernardino County, U.S. Census Bureau",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_centerlines.json",
+    "agency": "LA County eGIS (CAMS), Orange County Public Works (OC Survey), SANDAG and SanGIS, San Bernardino County, U.S. Census Bureau",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_centerlines.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2132,7 +2132,7 @@
       "text"
      ]
     ],
-    "note": "County agency centerlines where read (Los Angeles, San Bernardino, San Diego); Census TIGER/Line 2025 fills Imperial, Orange, Riverside and Ventura."
+    "note": "County agency centerlines where read (Los Angeles, Orange, San Bernardino, San Diego); Census TIGER/Line 2025 fills Imperial, Riverside and Ventura."
    }
   },
   {
@@ -2144,7 +2144,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_street_trees.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_trees.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2198,7 +2198,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_signs.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_signs.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2252,7 +2252,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_street_lights.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_lights.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2306,7 +2306,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_bus_shelters.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bus_shelters.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2360,7 +2360,7 @@
    "source": {
     "name": "6 source layers, listed with counts in the build summary",
     "agency": "City of Burbank, City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_transit_stops_agency.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_transit_stops_agency.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2414,7 +2414,7 @@
    "source": {
     "name": "2 source layers, listed with counts in the build summary",
     "agency": "City of Burbank, City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_transit_routes_agency.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_transit_routes_agency.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2462,7 +2462,7 @@
    "source": {
     "name": "4 source layers, listed with counts in the build summary",
     "agency": "City of Burbank, City of Pasadena, LA County Public Works (Bicycle Master Plan, existing network)",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_bikeways.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bikeways.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2510,7 +2510,7 @@
    "source": {
     "name": "2 source layers, listed with counts in the build summary",
     "agency": "City of Burbank",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parking_restrictions.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_parking_restrictions.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2558,7 +2558,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "City of Burbank",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parking_zones.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_parking_zones.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -2606,7 +2606,7 @@
    "source": {
     "name": "2 source layers, listed with counts in the build summary",
     "agency": "City of Burbank, City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07/socal_parcels.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_parcels.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
