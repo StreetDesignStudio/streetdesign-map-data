@@ -1,0 +1,26 @@
+name: Burbank and Pasadena source inventory
+# Reads every candidate source layer for Burbank and Pasadena (pipeline/assets/burpas_inventory.py)
+# and pushes inventory.csv to branch data/bur-pas-sources. Read-only against agencies; no gh-pages change.
+on:
+  push:
+    branches: ['feat/socal-assets-*']
+    paths: ['pipeline/assets/burpas_inventory.py', '.github/workflows/assets-burpas.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: mkdir -p /tmp/inv && python3 pipeline/assets/burpas_inventory.py /tmp/inv
+      - name: Push inventory
+        run: |
+          cd /tmp/inv
+          git init -q -b data/bur-pas-sources
+          git config user.name "assets-inventory-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "Burbank and Pasadena source inventory (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data/bur-pas-sources
