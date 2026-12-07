@@ -12,7 +12,7 @@ import geopandas as gpd
 from shapely.geometry import Point, LineString
 from shapely.ops import linemerge, substring, nearest_points
 
-SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'blv': 'blvd', 'canyon': 'cyn', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
+SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'blv': 'blvd', 'bl': 'blvd', 'canyon': 'cyn', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
        'court': 'ct', 'parkway': 'pkwy', 'highway': 'hwy', 'way': 'way', 'circle': 'cir', 'trail': 'trl'}
 ORD = {'first': '1st', 'second': '2nd', 'third': '3rd', 'fourth': '4th', 'fifth': '5th', 'sixth': '6th', 'seventh': '7th', 'eighth': '8th', 'ninth': '9th'}
 DIRS = {'n', 's', 'e', 'w', 'north', 'south', 'east', 'west'}
