@@ -1,0 +1,75 @@
+asset,city,status,agency_layers,third_party_layers,osm_features,largest_agency_source,layer,records_in_city_box,layer_edited,url
+curb_line,Burbank,third-party copy only,0,1,,,,,,
+curb_line,Pasadena,agency source,2,1,,LA County Public Works,cityworks/cityworks_osd / Tuff Curb,5,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd/FeatureServer/19
+sidewalk,Burbank,agency source,5,2,,LA County ArcGIS Online,Los_Angeles_County_Sidewalk_CPR_2025_Event_WFL1 / SidewalkParticipants2025,3,2025-04-08,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Los_Angeles_County_Sidewalk_CPR_2025_Event_WFL1/FeatureServer/1
+sidewalk,Pasadena,agency source,5,2,,LA County ArcGIS Online,Los_Angeles_County_Sidewalk_CPR_2025_Event_WFL1 / SidewalkParticipants2025,2,2025-04-08,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Los_Angeles_County_Sidewalk_CPR_2025_Event_WFL1/FeatureServer/1
+pavement_area,Burbank,third-party copy only,0,1,,,,,,
+pavement_area,Pasadena,third-party copy only,0,1,,,,,,
+driveway,Burbank,third-party copy only,0,1,1244,,,,,
+driveway,Pasadena,third-party copy only,0,1,,,,,,
+curb_ramp,Burbank,agency source,1,1,,LA County Public Works,WaterResources / Access Ramps,5,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/WaterResources/MapServer/36
+curb_ramp,Pasadena,agency source,1,1,,LA County Public Works,WaterResources / Access Ramps,3,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/WaterResources/MapServer/36
+median,Burbank,agency source,15,0,,DNiraula@isd.lacounty.gov_lacounty,Census 2020 SRR and Demographic Charcateristics / Median Household Income,66,2023-12-27,https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Census_2020_SRR/FeatureServer/10
+median,Pasadena,agency source,15,0,,DNiraula@isd.lacounty.gov_lacounty,Census 2020 SRR and Demographic Charcateristics / Median Household Income,78,2023-12-27,https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Census_2020_SRR/FeatureServer/10
+pavement_marking,Burbank,none found,0,0,,,,,,
+pavement_marking,Pasadena,agency source,1,0,,City of Pasadena (ArcGIS Online),Suggested_School_Routes / Marked Crosswalk (Paso Peatonal),759,2024-11-13,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Suggested_School_Routes/FeatureServer/4
+curb_marking,Burbank,none found,0,0,,,,,,
+curb_marking,Pasadena,agency source,3,0,,City of Pasadena (ArcGIS Online),CurbMarking / Existing Curb Marking,280,2020-11-19,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CurbMarking/FeatureServer/0
+bike_lane,Burbank,agency source,25,4,,LA County ArcGIS Online,Proposed_BMP_Network_07252025 / main.existing_bike_network_20250725,639,2025-08-05,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Proposed_BMP_Network_07252025/FeatureServer/0
+bike_lane,Pasadena,agency source,29,4,,LA County ArcGIS Online,Proposed_BMP_Network_07252025 / main.existing_bike_network_20250725,2738,2025-08-05,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Proposed_BMP_Network_07252025/FeatureServer/0
+bus_lane,Burbank,none found,0,0,,,,,,
+bus_lane,Pasadena,none found,0,0,,,,,,
+speed_hump,Burbank,none found,0,0,,,,,,
+speed_hump,Pasadena,none found,0,0,,,,,,
+signal,Burbank,agency source,1,0,,LA County Public Works,PIW_PROJECTS_GOVSUBDISTRICT / DPW.Traffic_Signal_Synchronization,1,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/PIW_PROJECTS_GOVSUBDISTRICT/MapServer/0
+signal,Pasadena,agency source,16,0,,City of Pasadena (ArcGIS Online),Traffic_Signals / Traffic Signals,359,2019-08-12,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Traffic_Signals/FeatureServer/0
+stop_yield,Burbank,OpenStreetMap only,0,0,1424,,,,,
+stop_yield,Pasadena,agency source,1,1,,City of Pasadena (ArcGIS Online),Suggested_School_Routes / All Way Stop (Señal de Alto en 4 Direcciones),105,2024-11-13,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Suggested_School_Routes/FeatureServer/2
+sign,Burbank,none found,0,0,,,,,,
+sign,Pasadena,agency source,5,0,,LA County Public Works,cityworks/cityworks_osd_traffic_signs_offline / Traffic Signs,8583,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd_traffic_signs_offline/FeatureServer/0
+street_light,Burbank,none found,0,0,,,,,,
+street_light,Pasadena,agency source,14,0,,LA County Public Works,cityworks/cityworks_osd_offline / Street Lights,5482,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd_offline/FeatureServer/2
+speed_limit,Burbank,none found,0,0,,,,,,
+speed_limit,Pasadena,none found,0,0,,,,,,
+parking_restriction,Burbank,agency source,6,0,,City of Burbank (ArcGIS Online),Portal_Transportation / AB_68_No_Parking,21047,2026-05-21,https://services1.arcgis.com/CijXhfQhHrc77J4u/ArcGIS/rest/services/Portal_Transportation/FeatureServer/12
+parking_restriction,Pasadena,agency source,4,0,,City of Pasadena (ArcGIS Online),Parking_Signs / Parking_Signs,1543,2019-10-04,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Signs/FeatureServer/0
+parking_meter,Burbank,agency source,15,0,,LA County ArcGIS Online,COB_Locations_April_2025_Fire_Perimeter_Info / COB_Locations__F_SpatialJoin,755,2025-05-06,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/COB_Locations_April_2025_Fire_Perimeter_Info/FeatureServer/0
+parking_meter,Pasadena,agency source,26,18,,LA County ArcGIS Online,2025_Parcels_with_DINS_data / ASSR_Parcels_with_DINS_data_As_FirePerimeter,11210,2026-09-16,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/2025_Parcels_with_DINS_data/FeatureServer/5
+permit_parking,Burbank,agency source,2,0,,City of Burbank (ArcGIS Online),Portal_Transportation / Residential Parking Permit Parcels,3406,2026-05-21,https://services1.arcgis.com/CijXhfQhHrc77J4u/ArcGIS/rest/services/Portal_Transportation/FeatureServer/8
+permit_parking,Pasadena,agency source,2,0,,City of Pasadena (ArcGIS Online),NeighAssocCommunityResources / Parking Permit Kiosks,5,2014-06-03,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NeighAssocCommunityResources/FeatureServer/9
+street_sweeping,Burbank,none found,0,0,,,,,,
+street_sweeping,Pasadena,agency source,4,0,,LA County ArcGIS Online,Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes / DPW_RMD.Street_Sweeping_Route,2239,2026-11-05,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0
+transit,Burbank,agency source,35,11,,LA County ArcGIS Online,2024_Public_Transit_Lines / MetroBus_Stops,461,2024-09-04,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/2024_Public_Transit_Lines/FeatureServer/0
+transit,Pasadena,agency source,53,30,,Caltrans GIS,CHrailroad/CA_Transit_Stops / CA Transit Stops,956,1970-01-01,https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHrailroad/CA_Transit_Stops/FeatureServer/0
+bus_shelter,Burbank,agency source,1,1,,City of Burbank (ArcGIS Online),Benchmarks1995_Final / Benchmarks1995_Final,93,2020-07-08,https://services1.arcgis.com/CijXhfQhHrc77J4u/ArcGIS/rest/services/Benchmarks1995_Final/FeatureServer/0
+bus_shelter,Pasadena,agency source,10,2,,HCHANG@dpw.lacounty.gov_lacounty,LA County Benchmarks / Benchmark,245,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/landrecords/MapServer/3
+centerline,Burbank,agency source,29,13,4018,LA County ArcGIS Online,eGIS_Addressing_ADDRESS_POINTSv2 / CAMS_ADDRESS_POINTS,50610,2026-12-07,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/eGIS_Addressing_ADDRESS_POINTSv2/FeatureServer/0
+centerline,Pasadena,agency source,29,6,,LA County ArcGIS Online,eGIS_Addressing_ADDRESS_POINTSv2 / CAMS_ADDRESS_POINTS,116805,2026-12-07,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/eGIS_Addressing_ADDRESS_POINTSv2/FeatureServer/0
+lane,Burbank,none found,0,0,,,,,,
+lane,Pasadena,none found,0,0,,,,,,
+parcel,Burbank,agency source,14,2,,LA County Public Works,ECF_SWIMS / Parcel,45901,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/ECF_SWIMS/MapServer/1
+parcel,Pasadena,agency source,12,7,,LA County Public Works,GIS_Web_Services / Parcel Boundaries,76608,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/2
+street_tree,Burbank,agency source,1,0,,LA County Public Works,GIS_Web_Services / Trees,5,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/3
+street_tree,Pasadena,agency source,7,5,,City of Pasadena (ArcGIS Online),Street_ROW_Trees / Street Trees,57070,2023-03-14,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_ROW_Trees/FeatureServer/0
+traffic_count,Burbank,agency source,4,1,,Caltrans GIS,CHhighway/Traffic_AADT / Annual Average Daily Traffic (AADT),39,1970-01-01,https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0
+traffic_count,Pasadena,agency source,4,1,,Caltrans GIS,CHhighway/Traffic_AADT / Annual Average Daily Traffic (AADT),68,1970-01-01,https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/Traffic_AADT/FeatureServer/0
+speed_survey,Burbank,agency source,3,0,,LA County Public Works,"hydrologygis_temp / Final 85th Percentile, 24-hr Rainfall",2,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/hydrologygis_temp/MapServer/3
+speed_survey,Pasadena,agency source,3,0,,LA County Public Works,"hydrologygis_temp / Final 85th Percentile, 24-hr Rainfall",6,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/hydrologygis_temp/MapServer/3
+walk_bike_count,Burbank,agency source,5,0,,LA County Public Works,LA_County_Bikeways / Proposed Bike Route - LA County Bicycle Master Plan,1,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/LA_County_Bikeways/MapServer/16
+walk_bike_count,Pasadena,agency source,6,0,,LA County Public Works,LA_County_Bikeways / Proposed Bike Route - LA County Bicycle Master Plan,24,1970-01-01,https://dpw.gis.lacounty.gov/dpw/rest/services/LA_County_Bikeways/MapServer/16
+turning_count,Burbank,none found,0,0,,,,,,
+turning_count,Pasadena,none found,0,0,,,,,,
+imagery,Burbank,agency source,29,13,,LA County ArcGIS Online,Tree_Canopy_Tops_2023 / eGIS_Environmental.EGIS.LARIAC_TREES_CANOPY_TOPS_2023,492071,2025-12-03,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Tree_Canopy_Tops_2023/FeatureServer/0
+imagery,Pasadena,agency source,31,18,,LA County ArcGIS Online,Tree_Canopy_Tops_2023 / eGIS_Environmental.EGIS.LARIAC_TREES_CANOPY_TOPS_2023,1482455,2025-12-03,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Tree_Canopy_Tops_2023/FeatureServer/0
+lidar,Burbank,agency source,5,3,,LA County eGIS (public),LACounty_Dynamic/Elevation / LARIAC Contours 10ft,8204,1970-01-01,https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/Elevation/MapServer/3
+lidar,Pasadena,agency source,4,3,,LA County eGIS (public),LACounty_Dynamic/Elevation / LARIAC Contours 10ft,24460,1970-01-01,https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/Elevation/MapServer/3
+row,Burbank,agency source,3,1,,LA County ArcGIS Online,LACFCD_RW_Parcels / LACFCD_right_of_way_parcels,582,2023-03-14,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/LACFCD_RW_Parcels/FeatureServer/1
+row,Pasadena,agency source,4,0,,City of Pasadena (ArcGIS Online),Street_ROW_Trees / Street Trees,57070,2023-03-14,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_ROW_Trees/FeatureServer/0
+intersection,Burbank,none found,0,0,,,,,,
+intersection,Pasadena,agency source,5,2,,City of Pasadena (ArcGIS Online),Street_Intersections / Street_Intersections,4513,2026-04-24,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Intersections/FeatureServer/0
+collision,Burbank,agency source,4,4,,JRuben@isd.lacounty.gov_lacounty,Burbank_Collisions_View / tmp1hpu13qz,55,2026-08-17,https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Burbank_Collisions_View/FeatureServer/0
+collision,Pasadena,agency source,13,34,,City of Pasadena (ArcGIS Online),Traffic_Collisions / Collisions,27661,2026-01-15,https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Traffic_Collisions/FeatureServer/0
+address,Burbank,agency source,5,0,,City of Burbank (ArcGIS Online),OpenGov_Landbase / Addresses,62669,2026-10-06,https://services1.arcgis.com/CijXhfQhHrc77J4u/ArcGIS/rest/services/OpenGov_Landbase/FeatureServer/31
+address,Pasadena,agency source,4,0,,LA County ArcGIS Online,eGIS_Addressing_ADDRESS_POINTSv2 / CAMS_ADDRESS_POINTS,116805,2026-12-07,https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/eGIS_Addressing_ADDRESS_POINTSv2/FeatureServer/0
+utility_power,Burbank,none found,0,0,,,,,,
+utility_power,Pasadena,none found,0,0,,,,,,
