@@ -11,3 +11,26 @@ orange_city_doc2080.pdf|https://www.cityoforange.org/home/showpublisheddocument/
 wildomar_counts.pdf|https://wildomar.gov/DocumentCenter/View/368/Traffic-Counts-Existing-AD-Ts-and-LOS-PDF
 tustin_ets_2025.pdf|https://www.tustinca.org/DocumentCenter/View/16394/-2025-Citywide-Engineering-and-Traffic-Study
 gardengrove_ets_2021.pdf|https://ggcity.org/records_request/requests/7815/correspondences/32697/download/2021_Garden_Grove_Engineering_and_Traffic_Survey_Report_12-20-2021.pdf
+# round 3: speed surveys (E&TS) found by web search 2026-12-07
+ets_glendale.pdf|https://glendaleca.gov/home/showpublisheddocument/76606/638648511703870000
+ets_sanclemente.pdf|https://san-clemente.org/home/showpublisheddocument/84587/638544053931130000
+ets_costamesa.pdf|https://costamesaca.gov/home/showpublisheddocument/58538/638652127301900000
+ets_oxnard_2022.pdf|https://oxnard.gov/wp-content/uploads/Exhibit-A-2022-Engineering-and-Traffic-Survey.pdf
+ets_redlands_2024.pdf|https://cityofredlands.org/sites/main/files/file-attachments/12192024_draft_2024_ets.pdf
+ets_perris.pdf|https://cityofperris.org/home/showpublisheddocument/17816/638430017352070000
+ets_escondido.pdf|https://mccmeetingspublic.blob.core.usgovcloudapi.net/escondidca-meet-2b25c303f1e94f05828ae2c7a74c60ff/ITEM-Attachment-001-3e342619c68e4734b2f7479f924ede7c.pdf
+ets_burbank_appF_2022.pdf|https://www.burbankca.gov/documents/d/community-development/10032023-appendix-f_average-daily-traffic-and-speeds-intermediate-2022-001-1-pdf
+ets_southpasadena_2025.pdf|https://www.southpasadenaca.gov/files/assets/public/v/1/boards-and-commissions/documents/public-works-infrastructure-commission/20250520-item-4-2025-ets-presentation-additional-document.pdf
+ets_southpasadena_2026_packet.pdf|https://www.southpasadenaca.gov/files/assets/public/v/1/boards-and-commissions/documents/public-works-infrastructure-commission/00-20260211-pwic-agenda-packet.pdf
+ets_westhollywood.pdf|https://weho.org/home/showpublisheddocument/58052/638360696003470000
+ets_placentia.pdf|https://www.placentia.org/ArchiveCenter/ViewFile/Item/6508
+ets_fullerton.pdf|https://www.cityoffullerton.com/home/showpublisheddocument/5252/637653301061670000
+ets_lagunahills.pdf|https://www.lagunahillsca.gov/DocumentCenter/View/9361
+ets_laquinta.pdf|https://laquintaca.gov/home/showpublisheddocument/48655/638247766791000000
+ets_victorville_a.pdf|https://www.victorvilleca.gov/home/showpublisheddocument/14027/638254699604070000
+ets_victorville_b.pdf|https://www.victorvilleca.gov/home/showpublisheddocument/16438/638660747763330000
+ets_lacounty_bos_185169.pdf|https://file.lacounty.gov/SDSInter/bos/supdocs/185169.pdf
+ets_rivco_2022.pdf|https://media.rivcocob.org/proceeds/2022/p2022_01_11_files/03.36001.pdf
+ets_rivco_2023.pdf|https://media.rivcocob.org/proceeds/2023/p2023_02_07_files/19.01001.pdf
+ets_longbeach_ord.pdf|https://www.longbeach.gov/globalassets/city-clerk/media-library/documents/public-notices/ordinances/ord-26-0015
+ets_oxnard_presentation.pdf|https://oxnard.gov/wp-content/uploads/Recommended-Speed-Limits-Presentation.pdf
