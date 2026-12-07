@@ -17,8 +17,9 @@ jobs:
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/pipeline/counts/raw-urls.txt" -o /tmp/urls.txt
           grep -v '^#' /tmp/urls.txt | while IFS='|' read -r name url; do
             [ -z "$name" ] && continue
-            code=$(curl -sL -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' -o "$name" -w '%{http_code}' -m 90 "$url" || echo ERR)
+            code=$(curl -sL -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' -o "$name" -w '%{http_code}' -m 240 "$url" || echo ERR)
             echo "$name $code $(stat -c %s "$name" 2>/dev/null)" | tee -a fetch-log.txt
+            [ "$(stat -c %s "$name" 2>/dev/null || echo 0)" -gt 95000000 ] && rm -f "$name" && echo "$name removed: over 95 MB" | tee -a fetch-log.txt || true
           done
       - name: Push to data branch
         run: |
