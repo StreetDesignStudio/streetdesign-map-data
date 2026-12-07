@@ -36,7 +36,7 @@ jobs:
           cfg = json.load(open(os.environ['GITHUB_WORKSPACE'] + '/pipeline/assets/layer_sources.json'))
           for l in cfg['layers']:
               f = l['id'] + '.geojsonl'
-              if not os.path.exists(f) or os.path.getsize(f) == 0: continue
+              if not os.path.exists(f) or os.path.getsize(f) == 0 or not os.path.exists(l['id'] + '.json'): continue
               t = l['tile']
               for z in (t['z'], t['z'] - 1, t['z'] - 2):
                   cmd = ['/tmp/tc/tippecanoe', '-q', '-f', '-P', '-o', l['id'] + '.pmtiles', '-l', l['id'], '-Z%d' % t['Z'], '-z%d' % z,

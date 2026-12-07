@@ -23,15 +23,15 @@
     {
      "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
      "agency": "LADOT",
-     "control_from": "SIGN_TYPE|TOOLTIP",
+     "control_from": "SIGN_TYPE",
      "control_map": [
       [
-       "yield|R1-2",
-       "Yield"
+       "^1(\\.0)?$",
+       "Stop"
       ],
       [
-       "stop|R1-1",
-       "Stop"
+       "^2(\\.0)?$",
+       "Yield"
       ]
      ]
     },
@@ -96,12 +96,6 @@
      }
     },
     {
-     "url": "https://services3.arcgis.com/ivgOteCWSY7ZTRyd/arcgis/rest/services/CC_Stop_Signs/FeatureServer/0",
-     "set": {
-      "control": "All-way stop"
-     }
-    },
-    {
      "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Traffic_Signals/FeatureServer/0",
      "set": {
       "control": "Signal"
@@ -109,30 +103,6 @@
     },
     {
      "url": "https://services.arcgis.com/RjTKod25O4b8SbZx/arcgis/rest/services/TrafficSignals_090922/FeatureServer/0",
-     "set": {
-      "control": "Signal"
-     }
-    },
-    {
-     "url": "https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/arcgis/rest/services/Simi_Valley_Traffic_Signal_Fieldwork_WFL1/FeatureServer/0",
-     "set": {
-      "control": "Signal"
-     }
-    },
-    {
-     "url": "https://services8.arcgis.com/WunV6yKxvEXfsV4W/arcgis/rest/services/traffic_signals/FeatureServer/0",
-     "set": {
-      "control": "Signal"
-     }
-    },
-    {
-     "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/ROAD_TRAFFIC_SIGNALS/FeatureServer/0",
-     "set": {
-      "control": "Signal"
-     }
-    },
-    {
-     "url": "https://services5.arcgis.com/HsWup310bJE1lcGa/arcgis/rest/services/Traffic_Signal_Map_view/FeatureServer/0",
      "set": {
       "control": "Signal"
      }
@@ -158,7 +128,7 @@
      "url": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/5BM_Roadways/FeatureServer/1",
      "layer": "Intersection Control",
      "records": 5578,
-     "reason": "control codes published without a key and publisher not confirmed as an agency"
+     "reason": "SANDAG layer; control codes published without a key, so not classified by guess"
     },
     {
      "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/County_Signals_and_Flashers/FeatureServer/0",
@@ -171,6 +141,26 @@
      "layer": "stopsigns061318",
      "records": 1254,
      "reason": "agency last edit 2018-06-13 is before 2021-01-01"
+    },
+    {
+     "url": "https://services3.arcgis.com/ivgOteCWSY7ZTRyd/arcgis/rest/services/CC_Stop_Signs/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/arcgis/rest/services/Simi_Valley_Traffic_Signal_Fieldwork_WFL1/FeatureServer/0",
+     "reason": "publisher is a university account, not the agency"
+    },
+    {
+     "url": "https://services8.arcgis.com/WunV6yKxvEXfsV4W/arcgis/rest/services/traffic_signals/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/ROAD_TRAFFIC_SIGNALS/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services5.arcgis.com/HsWup310bJE1lcGa/arcgis/rest/services/Traffic_Signal_Map_view/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
     }
    ]
   },
@@ -229,16 +219,18 @@
      ]
     },
     {
-     "url": "https://services8.arcgis.com/TPipKvv5Psb7t7of/arcgis/rest/services/SBC_Road_Centerlines/FeatureServer/1",
+     "url": "https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Roads/FeatureServer/0",
      "covers": [
       "San Bernardino"
-     ]
+     ],
+     "agency": "San Bernardino County"
     },
     {
-     "url": "https://services1.arcgis.com/SIYkiqjmENweC50g/arcgis/rest/services/Road_All/FeatureServer/0",
+     "url": "https://geo.sandag.org/server/rest/services/Hosted/Roads_All/FeatureServer/0",
      "covers": [
       "San Diego"
-     ]
+     ],
+     "agency": "SANDAG and SanGIS"
     },
     {
      "type": "tiger_fill"

@@ -191,7 +191,9 @@ def arcgis_fetch(url, where='1=1', bbox=None, chunk=None, out_fields='*'):
     feats = []
     with ThreadPoolExecutor(6) as ex:
         for part in ex.map(one, chunks): feats.extend(part)
-    edit = (info.get('editingInfo') or {}).get('dataLastEditDate') or (info.get('editingInfo') or {}).get('lastEditDate')
+    # the agency's last update of the layer: the later of its data edit and its layer edit
+    ei = info.get('editingInfo') or {}
+    edit = max([v for v in (ei.get('dataLastEditDate'), ei.get('lastEditDate')) if v] or [0])
     edited = datetime.datetime.utcfromtimestamp(edit / 1000).date().isoformat() if edit else ''
     return info, feats, edited, len(ids)
 
@@ -249,8 +251,8 @@ def osm_control(pbf, work):
         line = line.strip('\x1e\n ')
         if not line: continue
         f = json.loads(line); p = f['properties']; g = f['geometry']
-        date = (p.get('@timestamp') or '')[:10]
-        if isinstance(p.get('@timestamp'), (int, float)): date = datetime.datetime.utcfromtimestamp(p['@timestamp']).date().isoformat()
+        ts = p.get('@timestamp')
+        date = datetime.datetime.utcfromtimestamp(ts).date().isoformat() if isinstance(ts, (int, float)) else str(ts or '')[:10]
         if g['type'] == 'Point':
             h = p.get('highway')
             if h == 'traffic_signals':
@@ -358,6 +360,11 @@ def build(layer, out, places, tiger_dir):
                         pending.append((idx, x, y, p['control']))
                     if emit(p, g, src): kept += 1
                 for idx, x, y, c in pending: idx.add(x, y, c)
+                if total and not kept and not near_dup:
+                    g0 = feats[0][2] if feats else None
+                    summ['left_out'].append({'url': url, 'layer': name, 'records': total, 'reason': 'no record could be placed inside the region (%d returned with geometry)' % len(feats)})
+                    print('  NONE', name, 'features', len(feats), 'first geometry', json.dumps(g0)[:160], flush=True)
+                    continue
                 summ['sources'].append({'agency': agency, 'layer': name, 'url': url, 'edited': edited or 'not published', 'records_at_source': total, 'kept': kept,
                                         **({'dropped_near_higher_priority_agency_record': near_dup} if near_dup else {})})
                 for c in s.get('covers', []): covered_counties.add(c)
