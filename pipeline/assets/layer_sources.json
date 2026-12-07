@@ -1,0 +1,460 @@
+{
+ "version": 1,
+ "since": "2021-01-01",
+ "layers": [
+  {
+   "id": "socal_intersection_control",
+   "title": "Intersection control, SoCal (signals, stops, yields, roundabouts)",
+   "group": "control",
+   "geom": "point",
+   "tile": {
+    "Z": 9,
+    "z": 14
+   },
+   "keep": "street|xstreet|location|intersection|name|type|status|address|st1|st2|st3|tooltip|face|sign_type|^id$",
+   "sources": [
+    {
+     "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/30",
+     "agency": "LADOT",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://maps.lacity.org/lahub/rest/services/LADOT/MapServer/19",
+     "agency": "LADOT",
+     "control_from": "SIGN_TYPE",
+     "control_map": [
+      [
+       "^1(\\.0)?$",
+       "Stop"
+      ],
+      [
+       "^2(\\.0)?$",
+       "Yield"
+      ]
+     ]
+    },
+    {
+     "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Traffic_Signal/FeatureServer/0",
+     "agency": "LA County Public Works",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Suggested_School_Routes/FeatureServer/3",
+     "agency": "City of Pasadena",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Suggested_School_Routes/FeatureServer/2",
+     "agency": "City of Pasadena",
+     "set": {
+      "control": "All-way stop"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Traffic_Signals/FeatureServer/0",
+     "agency": "City of Pasadena",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://gis.santamonica.gov/server/rest/services/Traffic_Signals/FeatureServer/0",
+     "agency": "City of Santa Monica",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services9.arcgis.com/ivAMP6vRMPA12GAA/arcgis/rest/services/traffic_signals/FeatureServer/0",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/Traffic_Signal/FeatureServer/1",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://gisweb.sbcity.org/arcgis/rest/services/PublicWorks/TrafficSignals/MapServer/0",
+     "agency": "City of San Bernardino",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/2nV1ORz8qFa0iiF2/arcgis/rest/services/Chula_Vista_Traffic_Signal_Data/FeatureServer/4",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/i4mrGZu1Isvl0rWt/arcgis/rest/services/Traffic_Signals/FeatureServer/0",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services.arcgis.com/RjTKod25O4b8SbZx/arcgis/rest/services/TrafficSignals_090922/FeatureServer/0",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "url": "https://services.arcgis.com/YkFgoL8JnWkLrVRi/arcgis/rest/services/SignalizedIntersection/FeatureServer/0",
+     "set": {
+      "control": "Signal"
+     }
+    },
+    {
+     "type": "osm_control_fill"
+    }
+   ],
+   "left_out": [
+    {
+     "url": "https://services3.arcgis.com/ivgOteCWSY7ZTRyd/arcgis/rest/services/Signals/FeatureServer/0",
+     "layer": "RC_Traffic_Signals",
+     "records": 1176,
+     "reason": "record meaning unclear (far more points than signalized intersections in the city); not placed by guess"
+    },
+    {
+     "url": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/5BM_Roadways/FeatureServer/1",
+     "layer": "Intersection Control",
+     "records": 5578,
+     "reason": "SANDAG layer; control codes published without a key, so not classified by guess"
+    },
+    {
+     "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/County_Signals_and_Flashers/FeatureServer/0",
+     "layer": "County_Signals_and_Flashers",
+     "records": 150,
+     "reason": "agency last edit 2020-04-14 is before 2021-01-01"
+    },
+    {
+     "url": "https://services7.arcgis.com/nSZffRgjBDuTMleo/arcgis/rest/services/stopsigns/FeatureServer/0",
+     "layer": "stopsigns061318",
+     "records": 1254,
+     "reason": "agency last edit 2018-06-13 is before 2021-01-01"
+    },
+    {
+     "url": "https://services3.arcgis.com/ivgOteCWSY7ZTRyd/arcgis/rest/services/CC_Stop_Signs/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services1.arcgis.com/7uJv7I3kgh2y7Pe0/arcgis/rest/services/Simi_Valley_Traffic_Signal_Fieldwork_WFL1/FeatureServer/0",
+     "reason": "publisher is a university account, not the agency"
+    },
+    {
+     "url": "https://services8.arcgis.com/WunV6yKxvEXfsV4W/arcgis/rest/services/traffic_signals/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/ROAD_TRAFFIC_SIGNALS/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    },
+    {
+     "url": "https://services5.arcgis.com/HsWup310bJE1lcGa/arcgis/rest/services/Traffic_Signal_Map_view/FeatureServer/0",
+     "reason": "publisher not confirmed as an agency"
+    }
+   ]
+  },
+  {
+   "id": "socal_centerlines",
+   "title": "Street centerlines, SoCal (agency, Census fill)",
+   "group": "network",
+   "geom": "line",
+   "tile": {
+    "Z": 10,
+    "z": 13
+   },
+   "pick": {
+    "name": [
+     "FullName",
+     "FULLNAME",
+     "FULL_NAME",
+     "StreetNameFull",
+     "RD30FULL",
+     "RD20FULL",
+     "STREETNAME",
+     "STREET_NAME",
+     "ST_NAME",
+     "STNAME",
+     "LABEL",
+     "NAME"
+    ],
+    "class": [
+     "Type",
+     "ROADCLASS",
+     "FUNCLASS",
+     "SEGCLASS",
+     "CityLineType",
+     "CLASS",
+     "CARTO"
+    ],
+    "jurisdiction": [
+     "Jurisdiction",
+     "LJURISDIC",
+     "MUNILEFT"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0",
+     "agency": "LA County eGIS (CAMS)",
+     "covers": [
+      "Los Angeles"
+     ]
+    },
+    {
+     "url": "https://www.ocgis.com/arcpub/rest/services/Map_Layers/Street_Centerlines_With_Labels/MapServer/2",
+     "agency": "Orange County Public Works (OC Survey)",
+     "covers": [
+      "Orange"
+     ],
+     "chunk": 150
+    },
+    {
+     "url": "https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Roads/FeatureServer/0",
+     "covers": [
+      "San Bernardino"
+     ],
+     "agency": "San Bernardino County"
+    },
+    {
+     "url": "https://geo.sandag.org/server/rest/services/Hosted/Roads_All/FeatureServer/0",
+     "covers": [
+      "San Diego"
+     ],
+     "agency": "SANDAG and SanGIS"
+    },
+    {
+     "type": "tiger_fill"
+    }
+   ]
+  },
+  {
+   "id": "socal_street_trees",
+   "title": "Street trees (agency inventories)",
+   "group": "inventory",
+   "geom": "point",
+   "tile": {
+    "Z": 12,
+    "z": 15
+   },
+   "sources": [
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_ROW_Trees/FeatureServer/0",
+     "agency": "City of Pasadena"
+    }
+   ]
+  },
+  {
+   "id": "socal_signs",
+   "title": "Sign inventory (agency inventories)",
+   "group": "inventory",
+   "geom": "point",
+   "tile": {
+    "Z": 12,
+    "z": 15
+   },
+   "drop": "^(mx|cw_|pm|wo|lead|crew|cost|budget|warranty|vendor)",
+   "sources": [
+    {
+     "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd/FeatureServer/0",
+     "agency": "LA County Public Works"
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/SpeedFeedbackSigns/FeatureServer/0",
+     "agency": "City of Pasadena"
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Signs/FeatureServer/0",
+     "agency": "City of Pasadena"
+    }
+   ]
+  },
+  {
+   "id": "socal_street_lights",
+   "title": "Street lights (agency inventories)",
+   "group": "inventory",
+   "geom": "point",
+   "tile": {
+    "Z": 12,
+    "z": 15
+   },
+   "drop": "^(mx|cw_|pm|wo|lead|crew|cost|budget|warranty|vendor|sce_acct|comments)",
+   "sources": [
+    {
+     "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd/FeatureServer/2",
+     "agency": "LA County Public Works"
+    }
+   ]
+  },
+  {
+   "id": "socal_bus_shelters",
+   "title": "Bus shelters (agency inventories)",
+   "group": "transit",
+   "geom": "point",
+   "tile": {
+    "Z": 10,
+    "z": 14
+   },
+   "sources": [
+    {
+     "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/Bus_Stops_View/MapServer/3",
+     "agency": "LA County Public Works"
+    }
+   ]
+  },
+  {
+   "id": "socal_transit_stops_agency",
+   "title": "Bus stops, city inventories",
+   "group": "transit",
+   "geom": "point",
+   "tile": {
+    "Z": 10,
+    "z": 14
+   },
+   "sources": [
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_CounterMap/FeatureServer/4",
+     "agency": "City of Burbank"
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Stops/FeatureServer",
+     "agency": "City of Pasadena"
+    }
+   ]
+  },
+  {
+   "id": "socal_transit_routes_agency",
+   "title": "Bus routes, city inventories",
+   "group": "transit",
+   "geom": "line",
+   "tile": {
+    "Z": 8,
+    "z": 13
+   },
+   "sources": [
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/2",
+     "agency": "City of Burbank"
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Routes/FeatureServer/1",
+     "agency": "City of Pasadena"
+    }
+   ]
+  },
+  {
+   "id": "socal_bikeways",
+   "title": "Bikeways (agency inventories)",
+   "group": "bikeways",
+   "geom": "line",
+   "tile": {
+    "Z": 8,
+    "z": 13
+   },
+   "sources": [
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Pasadena_CA_Bike_Routes/FeatureServer/0",
+     "agency": "City of Pasadena"
+    },
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/burbank_bikeways/FeatureServer",
+     "agency": "City of Burbank"
+    },
+    {
+     "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Proposed_BMP_Network_07252025/FeatureServer/0",
+     "agency": "LA County Public Works (Bicycle Master Plan, existing network)"
+    }
+   ]
+  },
+  {
+   "id": "socal_parking_restrictions",
+   "title": "Parking restrictions and permit zones (agency)",
+   "group": "parking",
+   "geom": "line",
+   "tile": {
+    "Z": 11,
+    "z": 14
+   },
+   "sources": [
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Operational/FeatureServer/5",
+     "agency": "City of Burbank",
+     "set": {
+      "kind": "Parking restriction"
+     }
+    },
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/9",
+     "agency": "City of Burbank",
+     "set": {
+      "kind": "Residential permit parking zone"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/RedFlagParkingRestrictions/FeatureServer/0",
+     "agency": "City of Pasadena",
+     "set": {
+      "kind": "Red flag day parking restriction"
+     }
+    }
+   ]
+  },
+  {
+   "id": "socal_parking_zones",
+   "title": "Parking zones and sweeping zones (agency)",
+   "group": "parking",
+   "geom": "polygon",
+   "tile": {
+    "Z": 9,
+    "z": 13
+   },
+   "sources": [
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Operational/FeatureServer/6",
+     "agency": "City of Burbank",
+     "set": {
+      "kind": "Parking zone"
+     }
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+     "agency": "City of Pasadena",
+     "set": {
+      "kind": "Street sweeping zone"
+     }
+    }
+   ]
+  },
+  {
+   "id": "socal_parcels",
+   "title": "Parcels (agency)",
+   "group": "inventory",
+   "geom": "polygon",
+   "tile": {
+    "Z": 13,
+    "z": 15
+   },
+   "keep": "apn|ain|address|situs|usecode|use_|zone|zoning|lot|tract|block|acre|area",
+   "sources": [
+    {
+     "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Public_Landbase/FeatureServer/17",
+     "agency": "City of Burbank"
+    },
+    {
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parcels/FeatureServer/0",
+     "agency": "City of Pasadena"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+name: SoCal assets discovery
+# Searches ArcGIS Online for agency layers of every street asset class in the 7 SoCal counties
+# (pipeline/assets/discover_assets.py) and pushes the ledger to branch data/socal-assets-discovery.
+# Read-only against the agencies; does not touch gh-pages.
+on:
+  push:
+    branches: ['feat/socal-assets-*']
+    paths: ['pipeline/assets/discover_assets.py', '.github/workflows/assets-discover.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: mkdir -p /tmp/disc && python3 pipeline/assets/discover_assets.py /tmp/disc
+      - name: Push ledger for review
+        run: |
+          cd /tmp/disc
+          git init -q -b data/socal-assets-discovery
+          git config user.name "assets-discovery-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "Asset discovery ledger (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data/socal-assets-discovery
