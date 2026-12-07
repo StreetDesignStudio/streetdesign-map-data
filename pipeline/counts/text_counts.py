@@ -116,6 +116,81 @@ def tsv_ets(raw, fname, doc, page):
                'year': int(date[:4]), 'date': date, 'doc': doc, 'page': page, 'record': f'segment {no}',
                'quote': f'{street}, {a} to {b}: 85th {p85} mph, posted {posted} mph, {date} (transcribed from the table image)', 'metric': '85th percentile speed'}
 
+def _pdftext(raw, fname):
+    import subprocess
+    return subprocess.run(['pdftotext', '-layout', str(raw / fname), '-'], capture_output=True, text=True).stdout
+
+MON = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
+def oxnard_ets(raw):
+    """City of Oxnard 2022 E&TS, 'Spot Speed Data Calculations Summary' (segment, street, from, to, date, pace, 50th, 85th, posted)."""
+    doc = 'City of Oxnard 2022 Engineering and Traffic Survey, Exhibit A, Spot Speed Data Calculations Summary'
+    for line in _pdftext(raw, 'ets_oxnard_2022.pdf').split('\n'):
+        m = re.match(r'^\s+(\d{1,3})\s(\S.*?)\s{2,}(\S.*?)\s{2,}(\S.*?)\s{2,}(\S+)\s+\d\d-\d\d\s+[\d.]+%\s+(\d\d)\s+(\d\d)\s+(\d\d)\s*$', line)
+        if not m: continue
+        no, street, a, b, d, p50, p85, posted = m.groups()
+        dm = re.fullmatch(r'(\d{1,2})-([A-Za-z]{3})', d)
+        date = f'2022-{MON[dm.group(2).lower()]:02d}-{int(dm.group(1)):02d}' if dm and dm.group(2).lower() in MON else '2022'
+        yield {'id': f'oxnard_ets:{no}', 'street': street, 'from': a, 'to': b, 'p85': int(p85), 'volume': None, 'posted': int(posted), 'year': 2022, 'date': date,
+               'doc': doc, 'page': None, 'record': f'segment {no}', 'quote': f'{street}, {a} to {b}: 85th {p85} mph, posted {posted} mph, surveyed {d} 2022',
+               'metric': '85th percentile speed'}
+
+def placentia_ets(raw):
+    """City of Placentia 2023 E&TS (LIN Consulting, 3/13/2024), Table 1-1. Cells wrap: the line above and the line below a
+    numbered row carry the rest of its street, from and to cells (columns read by position)."""
+    doc = 'City of Placentia 2023 Engineering and Traffic Survey (3/13/2024), Table 1-1 Speed Zone Recommendations'
+    L = _pdftext(raw, 'ets_placentia.pdf').split('\n')
+    try: a0 = next(i for i, l in enumerate(L) if 'Table 1-1. Speed Zone Recommendations' in l and '....' not in l)
+    except StopIteration: return
+    num = re.compile(r'^\s{0,4}(\d{1,2})\s(.*?)\s(\d\d)\s+(\d\d\.\d)\s+(\d\d)\s+(\d\d)(\s|$)')
+    def cells(line, end):
+        """Split the left part of a line into (start column, text) runs separated by 2+ spaces."""
+        return [(m.start(), m.group().strip()) for m in re.finditer(r'\S+(?: \S+)*', line[:end])]
+    rows = [i for i in range(a0, len(L)) if num.match(L[i])]
+    for k, i in enumerate(rows):
+        m = num.match(L[i]); end = m.start(3)
+        if int(m.group(1)) != k + 1: break                      # table ended
+        parts = cells(L[i], end)[1:]                             # drop the row number
+        for j in (i - 1, i + 1):
+            if 0 <= j < len(L) and not num.match(L[j]) and 'Table 1-1' not in L[j] and 'Page |' not in L[j] and 'LIN Consulting' not in L[j]:
+                parts += [(c, t) for c, t in cells(L[j], end)]
+        col = {0: [], 1: [], 2: []}
+        for c, t in sorted(parts, key=lambda ct: 0):            # keep reading order: above, row, below
+            col[0 if c < 22 else 1 if c < 38 else 2].append(t)
+        # reading order is above, on the row, below
+        def order(ci):
+            above = [t for c, t in cells(L[i - 1], end) if (0 if c < 22 else 1 if c < 38 else 2) == ci] if not num.match(L[i - 1]) else []
+            on = [t for c, t in cells(L[i], end)[1:] if (0 if c < 22 else 1 if c < 38 else 2) == ci]
+            below = [t for c, t in cells(L[i + 1], end) if (0 if c < 22 else 1 if c < 38 else 2) == ci] if i + 1 < len(L) and not num.match(L[i + 1]) else []
+            return ' '.join(above + on + below).strip()
+        street, a, b = order(0), order(1), order(2)
+        if not (street and a and b) or re.search(r'Posted|Speed|Limit|\(mph\)|No\.', street + a + b): continue
+        no, posted, p85 = m.group(1), m.group(3), m.group(4)
+        yield {'id': f'placentia_ets:{no}', 'street': street, 'from': a, 'to': b, 'p85': float(p85), 'volume': None, 'posted': int(posted), 'year': 2023, 'date': '2023',
+               'doc': doc, 'page': None, 'record': f'segment {no}', 'quote': f'{street}, {a} to {b}: 85th {p85} mph, posted {posted} mph, surveyed October to November 2023',
+               'metric': '85th percentile speed'}
+
+def burbank_npp(raw):
+    """City of Burbank, Rancho Providencia Neighborhood Protection Plan, Appendix F: 24 hour directional speed surveys
+    (Counts Unlimited, November 2022). One record per location: the first survey day, both directions combined; the other
+    days are quoted."""
+    doc = 'City of Burbank, Rancho Providencia Neighborhood Protection Plan, Appendix F: Average Daily Traffic and Speeds, Intermediate Data 2022'
+    seen = collections.OrderedDict()
+    for pn, pg in enumerate(_pdftext(raw, 'ets_burbank_appF_2022.pdf').split('\f')):
+        L = pg.split('\n')
+        k = next((j for j, l in enumerate(L) if l.startswith('City of Burbank')), None)
+        if k is None or k + 4 >= len(L): continue
+        street, lim, dirs = L[k + 1][:60].strip(), L[k + 2][:60].strip(), L[k + 4].strip()[:40].strip()
+        d = re.search(r'^\s*(\d\d)/(\d\d)/(\d\d)\s', pg, re.M); v = re.search(r'85th Percentile :\s+(\d+) MPH', pg)
+        mm = re.match(r'B/\s*(.+?)\s+-\s+(.+)$', lim)
+        if not (d and v and mm and ',' in dirs): continue
+        seen.setdefault((street, mm.group(1), mm.group(2)), []).append((f'20{d.group(3)}-{d.group(1)}-{d.group(2)}', int(v.group(1)), pn + 1))
+    for n, ((street, a, b), days) in enumerate(seen.items()):
+        date, p85, page = days[0]
+        yield {'id': f'burbank_npp:{n + 1}', 'street': street, 'from': a, 'to': b, 'p85': p85, 'volume': None, 'posted': None, 'year': int(date[:4]), 'date': date,
+               'doc': doc, 'page': page, 'record': f'{street} between {a} and {b}',
+               'quote': f'{street} between {a} and {b}, both directions, 24 hour 85th percentile by day: ' + ', '.join(f'{dd} {vv} mph' for dd, vv, _ in days),
+               'metric': '85th percentile speed'}
+
 def planlib_table(tid, prefix, city, county, fips):
     return {'id': tid, 'rows': lambda raw, p=prefix: planlib(p), 'mode': 'between', 'city': city, 'county': county, 'fips': fips,
             'agency': None, 'name': 'Agency E&TS and count reports, read by the SDS plan library', 'url': None,
@@ -140,7 +215,14 @@ TABLES = [{'id': 'ontario_adt', 'rows': ontario, 'city': 'Ontario', 'county': 'S
           {'id': 'tustin_ets', 'rows': lambda raw: tsv_ets(raw, 'tustin_ets_2025_table2.tsv', '2025 City of Tustin Engineering & Traffic Survey (Jan 2025), Table 2', 11),
            'mode': 'between', 'city': 'Tustin', 'county': 'Orange', 'fips': '059', 'agency': 'City of Tustin', 'license': 'Public record (agency report)',
            'url': 'https://www.tustinca.org/DocumentCenter/View/16394/-2025-Citywide-Engineering-and-Traffic-Study'},
-          planlib_table('lakeelsinore_ets', 'City of Lake Elsinore', 'Lake Elsinore', 'Riverside', '065')]
+          planlib_table('lakeelsinore_ets', 'City of Lake Elsinore', 'Lake Elsinore', 'Riverside', '065'),
+          {'id': 'oxnard_ets', 'rows': oxnard_ets, 'mode': 'between', 'city': 'Oxnard', 'county': 'Ventura', 'fips': '111', 'agency': 'City of Oxnard',
+           'license': 'Public record (agency report)', 'url': 'https://oxnard.gov/wp-content/uploads/Exhibit-A-2022-Engineering-and-Traffic-Survey.pdf'},
+          {'id': 'placentia_ets', 'rows': placentia_ets, 'mode': 'between', 'city': 'Placentia', 'county': 'Orange', 'fips': '059', 'agency': 'City of Placentia',
+           'license': 'Public record (agency report)', 'url': 'https://www.placentia.org/ArchiveCenter/ViewFile/Item/6508'},
+          {'id': 'burbank_npp', 'rows': burbank_npp, 'mode': 'between', 'city': 'Burbank', 'county': 'Los Angeles', 'fips': '037', 'agency': 'City of Burbank',
+           'license': 'Public record (agency report)',
+           'url': 'https://www.burbankca.gov/documents/d/community-development/10032023-appendix-f_average-daily-traffic-and-speeds-intermediate-2022-001-1-pdf'}]
 
 def main():
     raw, tiger, out = (pathlib.Path(a) for a in sys.argv[1:4]); out.mkdir(parents=True, exist_ok=True)
