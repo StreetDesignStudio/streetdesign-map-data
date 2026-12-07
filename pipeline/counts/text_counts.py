@@ -9,7 +9,7 @@ record carries location_method; the count values are observed.
 """
 import html, json, pathlib, re, sys, zipfile, collections
 import geopandas as gpd
-from shapely.geometry import Point
+from shapely.geometry import Point, LineString
 from shapely.ops import linemerge, substring, nearest_points
 
 SUF = {'avenue': 'ave', 'av': 'ave', 'street': 'st', 'boulevard': 'blvd', 'blv': 'blvd', 'canyon': 'cyn', 'drive': 'dr', 'road': 'rd', 'place': 'pl', 'lane': 'ln',
@@ -156,7 +156,9 @@ def main():
             return pts
         for r in T['rows'](raw):
             if T.get('mode') == 'between':
-                s, a, b = lines(r['street']), lines(r['from']), lines(r['to'])
+                ends = [re.sub(r'^(north|south|east|west|n|s|e|w)?\s*(ern)?\s*city\s+limits?\s*(at|@)?\s*', '', x.strip(), flags=re.I) for x in (r['from'], r['to'])]
+                ends = [re.sub(r'\s*\(.*?\)', '', x).split('/')[0].strip() for x in ends]
+                s, a, b = lines(r['street']), (lines(ends[0]) if ends[0] else None), (lines(ends[1]) if ends[1] else None)
                 if s is None or a is None or b is None:
                     rep['street_not_found'] += 1; bad.append([r['street'], r['from'], r['to'], 'name not in TIGER']); continue
                 best = None
@@ -167,10 +169,16 @@ def main():
                 if not best: rep['no_corner'] += 1; bad.append([r['street'], r['from'], r['to'], 'limits not found on street']); continue
                 _, p, q = best; m = linemerge(s) if s.geom_type == 'MultiLineString' else s
                 part = [g for g in getattr(m, 'geoms', [m]) if g.distance(p) < 15 and g.distance(q) < 15]
-                if not part: rep['split_street'] += 1; bad.append([r['street'], r['from'], r['to'], 'street broken between limits']); continue
-                g = min(part, key=lambda g: g.length); t1, t2 = sorted((g.project(p), g.project(q)))
-                line = substring(g, t1, t2)
-                if line.length > 1.6 * p.distance(q) + 200: rep['detour'] += 1; bad.append([r['street'], r['from'], r['to'], 'path between limits is not direct']); continue
+                if part:
+                    g = min(part, key=lambda g: g.length); t1, t2 = sorted((g.project(p), g.project(q)))
+                    line = substring(g, t1, t2)
+                else:                                   # divided road or broken linework: take the street inside a corridor between the corners
+                    d = p.distance(q); clip = s.intersection(LineString([p, q]).buffer(max(60, 0.15 * d), cap_style=2))
+                    clip = linemerge(clip) if clip.geom_type == 'MultiLineString' else clip
+                    if clip.is_empty or not (0.8 * d < clip.length < 2.3 * d + 200):
+                        rep['split_street'] += 1; bad.append([r['street'], r['from'], r['to'], 'street broken between limits']); continue
+                    line = clip
+                if line.length > 2.3 * p.distance(q) + 200: rep['detour'] += 1; bad.append([r['street'], r['from'], r['to'], 'path between limits is not direct']); continue
                 geo = gpd.GeoSeries([line], crs=3310).to_crs(4326).iloc[0]
                 agency = re.sub(r',.*', '', T['agency'] or ('City of ' + T['city']))
                 props = {'uid': r['id'], 'metric': r['metric'], 'location': f"{r['street']}, {r['from']} to {r['to']}", 'street': r['street'],
