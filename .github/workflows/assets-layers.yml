@@ -1,0 +1,64 @@
+# Builds SoCal asset layers (pipeline/assets/build_layers.py) and pushes tiles, summaries and
+# downloads to branch data/socal-assets-layers. Read-only against agencies; no gh-pages change.
+on:
+  push:
+    branches: ['feat/socal-assets-*']
+    paths: ['pipeline/assets/build_layers.py', 'pipeline/assets/layer_sources.json', '.github/workflows/assets-layers.yml']
+  workflow_dispatch:
+    inputs:
+      layers: {description: 'layer ids, space separated (empty = all)', required: false, default: ''}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pyshp shapely
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool libsqlite3-dev zlib1g-dev >/dev/null
+          git clone -q --depth 1 https://github.com/felt/tippecanoe /tmp/tc && make -s -C /tmp/tc -j4 tippecanoe >/dev/null 2>&1
+          /tmp/tc/tippecanoe --version
+      - name: OSM extract
+        run: curl -sSfL -o /tmp/socal.osm.pbf https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf && ls -la /tmp/socal.osm.pbf
+      - name: Build
+        env: {OSM_PBF: /tmp/socal.osm.pbf}
+        run: mkdir -p /tmp/out && python3 pipeline/assets/build_layers.py /tmp/out ${{ github.event.inputs.layers }}
+      - name: Tiles
+        run: |
+          cd /tmp/out
+          python3 - <<'PY'
+          import json, os, subprocess
+          cfg = json.load(open(os.environ['GITHUB_WORKSPACE'] + '/pipeline/assets/layer_sources.json'))
+          for l in cfg['layers']:
+              f = l['id'] + '.geojsonl'
+              if not os.path.exists(f) or os.path.getsize(f) == 0: continue
+              t = l['tile']
+              for z in (t['z'], t['z'] - 1, t['z'] - 2):
+                  cmd = ['/tmp/tc/tippecanoe', '-q', '-f', '-P', '-o', l['id'] + '.pmtiles', '-l', l['id'], '-Z%d' % t['Z'], '-z%d' % z,
+                         '--drop-densest-as-needed', '--no-tiny-polygon-reduction', '--simplification=4', f]
+                  if l['geom'] == 'point': cmd[1:1] = ['-r1']
+                  subprocess.run(cmd, check=True)
+                  mb = os.path.getsize(l['id'] + '.pmtiles') / 1e6
+                  print(l['id'], 'maxzoom', z, '%.1f MB' % mb, flush=True)
+                  if mb < 95: break
+              else:
+                  os.remove(l['id'] + '.pmtiles'); print(l['id'], 'tiles over 95 MB at every zoom tried: not pushed')
+              s = json.load(open(l['id'] + '.json')); s['tiles_maxzoom'] = z; s['tiles_mb'] = round(mb, 1)
+              json.dump(s, open(l['id'] + '.json', 'w'), indent=1)
+              subprocess.run(['gzip', '-9', '-f', f], check=True)
+              if os.path.getsize(f + '.gz') > 90e6:
+                  os.remove(f + '.gz'); print(l['id'], 'download over 90 MB: not pushed')
+          PY
+          rm -f *.osm.pbf *.geojsonseq; ls -la
+      - name: Push
+        run: |
+          cd /tmp/out
+          git init -q -b data/socal-assets-layers
+          git config user.name "assets-layers-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "SoCal asset layers (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/data/socal-assets-layers
