@@ -6,8 +6,8 @@
     "back_sidewalk_polylines": 970272,
     "driveways_90deg_lines": 1014238,
     "driveways_90deg_openings": 507119,
-    "curb_ramps_lines": 388744,
-    "curb_ramps_standardized": 97186,
+    "curb_ramps_lines": 371632,
+    "curb_ramps_standardized": 92908,
     "pavement_markings": {
       "crosswalk": 22361,
       "limit_line": 34075,
@@ -48,27 +48,27 @@
     "curb_ramps": {
       "file": "curb_ramps_standardized.pmtiles",
       "layer": "curb_ramps",
-      "bytes": 10329683,
-      "sha256": "222a1a47b8315614fe99ca9bf0247eda5e8c71fec31c3406ae03ae97f0aa1724",
-      "gitBlobSha": "e94b460053db43f0b082a86831117b5af0c5f460",
+      "bytes": 12535423,
+      "sha256": "5723181c211a242310f6e1cd0cec888aac26d388bbeeaa4b605cf011e1a0a6f5",
+      "gitBlobSha": "e29efeb14b46caf7394c330e7549da1a8d23b5fa",
       "minzoom": 14,
       "maxzoom": 16
     },
     "pavement_markings": {
       "file": "pavement_markings.pmtiles",
       "layer": "pavement_markings",
-      "bytes": 25033001,
-      "sha256": "f6fafe21ad9f978ffd520dcd9682d12d0495a2eb77f240388eb1917da51206cb",
-      "gitBlobSha": "7fa9f2015236be632cafbc702aa829e3a805f9b4",
+      "bytes": 25044853,
+      "sha256": "409cbe9534b0befd12689e55ec604e0087e8257adb20471637051c881955a6d4",
+      "gitBlobSha": "08d4ecfb0d45b0de710fe7ed19e9ca456eee1598",
       "minzoom": 14,
       "maxzoom": 16
     },
     "physical_assets": {
       "file": "citywide_physical_assets.pmtiles",
       "layer": "physical_assets",
-      "bytes": 16822336,
-      "sha256": "8e51906f0f60f3431979f6b90642d4195664b0055e00e929dce7f6807ad9c1d5",
-      "gitBlobSha": "f6c2d0ccb9828e3e8616728362281373e7b4e45c",
+      "bytes": 16707130,
+      "sha256": "e1f24d8d9bbf778d869b1a72ae8b00403e72afde00119c2d78a8d9ed5d92fe9e",
+      "gitBlobSha": "aa0a40e4b46e96fbddba875b3a7ba1cddf92d496",
       "minzoom": 15,
       "maxzoom": 16
     }
