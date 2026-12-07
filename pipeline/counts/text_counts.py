@@ -19,6 +19,17 @@ DIRS = {'n', 's', 'e', 'w', 'north', 'south', 'east', 'west'}
 FIX = {'misson': 'mission', 'eucalytus': 'eucalyptus', 'rancho': 'ranch'}
 ALIAS = {'la ave': 'los angeles ave'}
 
+
+def lines_only(g):
+    """Keep only the line parts of a clip result (a clip can return stray points)."""
+    if g['type'] != 'GeometryCollection':
+        return g
+    parts = []
+    for x in g['geometries']:
+        if x['type'] == 'LineString': parts.append(x['coordinates'])
+        elif x['type'] == 'MultiLineString': parts.extend(x['coordinates'])
+    return {'type': 'LineString', 'coordinates': parts[0]} if len(parts) == 1 else {'type': 'MultiLineString', 'coordinates': parts}
+
 def norm(s):
     s = re.sub(r'\(.*?\)', ' ', str(s or '').lower()); s = re.sub(r'["\'.,]', '', s); w = [FIX.get(x, ORD.get(x, x)) for x in s.split()]
     while len(w) > 2 and w[0] in DIRS: w = w[1:]            # keep lettered streets: "E St"
@@ -188,7 +199,7 @@ def main():
                          'source_page': r['page'], 'source_url': T.get('url'), 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
                          'location_method': 'Placed from report limits: street between its corners with both limit streets (TIGER 2025)',
                          'note': 'Report line: ' + (r['quote'] or '')[:200]}
-                feats.append({'type': 'Feature', 'geometry': geo.__geo_interface__, 'properties': props}); rep['placed'] += 1
+                feats.append({'type': 'Feature', 'geometry': lines_only(geo.__geo_interface__), 'properties': props}); rep['placed'] += 1
                 continue
             s, c = lines(r['street']), lines(r['cross'])
             if s is None or c is None: rep['street_not_found'] += 1; bad.append([r['street'], r['cross'], 'name not in TIGER']); continue
@@ -227,7 +238,7 @@ def main():
                      'source_page': None, 'source_url': T['url'], 'license': T['license'], 'observed_or_inferred': 'observed', 'also_in': [],
                      'location_method': f'Placed from agency text: street from its corner with {r["cross"]} to the next crossing road (TIGER 2025)',
                      'note': r.get('note')}
-            feats.append({'type': 'Feature', 'geometry': geo.__geo_interface__, 'properties': props}); rep['placed'] += 1
+            feats.append({'type': 'Feature', 'geometry': lines_only(geo.__geo_interface__), 'properties': props}); rep['placed'] += 1
         (out / f"{T['id']}.geojson").write_text(json.dumps({'type': 'FeatureCollection', 'features': feats}))
         report[T['id']] = dict(rep, unplaced=bad); print(T['id'], dict(rep)); [print('  UNPLACED', b) for b in bad]
     (out / 'text-counts-report.json').write_text(json.dumps(report, indent=1))

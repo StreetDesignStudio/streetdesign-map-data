@@ -15,6 +15,9 @@ Duplicate rules (each removal is listed in the report):
      page and location): one record with both ADT and 85th percentile speed.
   D5 Two records of the same metric, year, direction and value within 30 m, from different
      source layers or with the same location text (distinct Caltrans postmiles are kept).
+  D6 A report row read twice (earlier report layers and the plan library tables): same metric,
+     city, street, first limit word, year and value. The earlier record stays; the later one is
+     listed in its also_in.
 Nothing is geocoded or estimated here; geometry and values come from the source layers.
 """
 import collections, json, math, pathlib, sys
@@ -145,6 +148,23 @@ def main():
             fs = json.loads(p.read_text())['features']; rep['inputs'][p.stem] = len(fs)
             for f in fs:
                 f['properties']['also_in'] = list(f['properties'].get('also_in') or []); out.append(f)
+    # D6 same report row read into two text tables
+    def key(p):
+        w = lambda t: ''.join(ch for ch in (t or '').lower() if ch.isalnum() or ch == ' ').split()
+        st = [x for x in w(p.get('street')) if x not in ('street', 'st', 'avenue', 'ave', 'road', 'rd', 'boulevard', 'blvd', 'drive', 'dr')]
+        val = p['volume'] if p['metric'] != '85th percentile speed' else p['p85_mph']
+        fl = w(p.get('from_limit'))
+        return (p['metric'], (p.get('city') or '').lower(), ' '.join(st), (fl or [''])[0], str(p.get('year')), val)
+    seen, dd = {}, []
+    for f in out:
+        p = f['properties']
+        if p.get('street') and p.get('city'):
+            k = key(p)
+            if k in seen and seen[k]['properties']['source_layer'] != p['source_layer']:
+                seen[k]['properties']['also_in'].append(p['uid']); drop('D6', f"{p['uid']} = {seen[k]['properties']['uid']}"); continue
+            seen.setdefault(k, f)
+        dd.append(f)
+    out = dd
     # D5 generic near-identical duplicates across sources
     grid = collections.defaultdict(list); keep = []
     for f in out:

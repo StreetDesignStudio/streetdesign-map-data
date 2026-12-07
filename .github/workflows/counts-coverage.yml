@@ -23,7 +23,7 @@ jobs:
           T=https://www2.census.gov/geo/tiger/TIGER2025
           for c in 025 037 059 065 071 073 111; do curl -sfO $T/ROADS/tl_2025_06${c}_roads.zip; done
           curl -sfO $T/PLACE/tl_2025_06_place.zip
-          curl -sfo /tmp/combined.geojson https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-06-batch2/socal_counts_speeds.geojson
+          curl -sfo /tmp/combined.geojson https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-counts-combined-2026-12-07-round2/socal_counts_speeds.geojson
           ls -la /tmp/in /tmp/combined.geojson
       - name: Coverage
         run: python3 pipeline/counts/coverage.py /tmp/combined.geojson /tmp/in /tmp/coverage
