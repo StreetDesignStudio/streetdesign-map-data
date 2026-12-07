@@ -1,0 +1,39 @@
+{
+ "id": "socal_transit_routes_agency",
+ "title": "Bus routes, city inventories",
+ "built": "2026-12-07T23:46Z",
+ "count": 27,
+ "sources": [
+  {
+   "agency": "City of Burbank",
+   "layer": "Burbank Local Bus Routes",
+   "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/2",
+   "edited": "2026-05-21",
+   "records_at_source": 4,
+   "kept": 4
+  },
+  {
+   "agency": "City of Pasadena",
+   "layer": "Bus Routes",
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Routes/FeatureServer/1",
+   "edited": "2026-08-03",
+   "records_at_source": 23,
+   "kept": 23
+  }
+ ],
+ "left_out": [],
+ "by_county": {
+  "Los Angeles": 27
+ },
+ "by_city": {
+  "Pasadena": 18,
+  "Burbank": 4,
+  "South Pasadena": 2,
+  "San Gabriel": 1,
+  "Rosemead": 1,
+  "Arcadia": 1
+ },
+ "outside_region": 0,
+ "tiles_maxzoom": 13,
+ "tiles_mb": 0.1
+}
