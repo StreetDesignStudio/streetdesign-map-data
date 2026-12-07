@@ -1,0 +1,92 @@
+{
+ "chulavista_adt": {
+  "status": "ok",
+  "publisher_org": "Chula Vista GIS",
+  "downloaded": 260,
+  "before_since": 139,
+  "undated": 1,
+  "kept": 120,
+  "years": {
+   "2022": 55,
+   "2025": 13,
+   "2024": 14,
+   "2023": 29,
+   "2021": 7,
+   "2026": 2
+  }
+ },
+ "santaana_adt": {
+  "status": "ok",
+  "publisher_org": " City of Santa Ana - GIS",
+  "downloaded": 272,
+  "kept": 272,
+  "years": {
+   "2025": 272
+  }
+ },
+ "sandiego_ted_speeds": {
+  "status": "ok",
+  "publisher_org": null,
+  "downloaded": 1446,
+  "before_since": 984,
+  "kept": 462,
+  "years": {
+   "2021": 209,
+   "2022": 147,
+   "2023": 94,
+   "2024": 12
+  }
+ },
+ "sandiego_viewer_adt": {
+  "status": "ok",
+  "publisher_org": null,
+  "downloaded": 7395,
+  "no_value": 4,
+  "undated": 9,
+  "before_since": 1276,
+  "no_geometry": 3,
+  "kept": 6103,
+  "years": {
+   "2022": 1436,
+   "2021": 1404,
+   "2023": 1282,
+   "2024": 1270,
+   "2025": 525,
+   "2026": 186
+  }
+ },
+ "ranchocucamonga_speeds": {
+  "status": "ok",
+  "publisher_org": "Rancho Cucamonga Enterprise GIS",
+  "downloaded": 306,
+  "before_since": 232,
+  "future_date": 2,
+  "undated": 3,
+  "kept": 138,
+  "years": {
+   "2025": 134,
+   "2024": 4
+  }
+ },
+ "corona_adt": {
+  "status": "ok",
+  "publisher_org": null,
+  "downloaded": 514,
+  "kept": 514,
+  "years": {
+   "2025": 248,
+   "2024": 113,
+   "2023": 150,
+   "2026": 3
+  }
+ },
+ "carson_speeds": {
+  "status": "ok",
+  "publisher_org": "City of Carson",
+  "downloaded": 95,
+  "kept": 95,
+  "years": {
+   "2025": 95
+  }
+ }
+}
