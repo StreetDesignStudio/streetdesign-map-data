@@ -1,0 +1,138 @@
+{
+ "schema": "sds.basemap-release.v2",
+ "edition": "2026-12-08-redcurb-r1",
+ "generated_at": "2026-12-08T22:45:00Z",
+ "baseUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-redcurb-r1",
+ "method": "Each red curb record is cut from the curb line drawn on the map (linear referencing): the nearest parallel curb line within 15 ft is chosen by vote along the record, both ends are projected onto it and the curb line between them is published. Records with no curb line within 15 ft go to the review file and are not drawn.",
+ "inputs": {
+  "red_curb_records": "drzkid96/streetdesign-map-data feat/la-basemap-20261208-la-r1 820e06d data/basemap/2026-12-08-la-r1/red_curbs_la.pmtiles (sha256 0783881f...0028)",
+  "curb_line_la": "data/basemap/2026-11-30/curb_face.pmtiles (the curb line the map draws for the City of LA)",
+  "curb_line_pasadena": "data/basemap/2026-12-08-burpas-r3/curb_recon.pmtiles",
+  "pasadena_records": "data/basemap/2026-11-30/pasadena_curb_markings.pmtiles"
+ },
+ "archives": {
+  "red_curb": {
+   "file": "red_curbs_la_curbline.pmtiles",
+   "bytes": 18491184,
+   "sha256": "4d0d4a1b549dc82eddc9d3ac190f66abcd2c1251b2fc3dcc1df2e12c9af7d934",
+   "minzoom": 15,
+   "maxzoom": 16,
+   "layer": "red_curb",
+   "kinds": {
+    "red_curb_hydrant": 49396,
+    "red_curb_cited": 227959,
+    "red_curb_bus": 9344
+   },
+   "miles": {
+    "red_curb_hydrant": 266.45,
+    "red_curb_cited": 1942.6,
+    "red_curb_bus": 108.16
+   },
+   "bounds": [
+    -118.668823,
+    33.701493,
+    -118.152466,
+    34.334364
+   ]
+  },
+  "red_curb_review": {
+   "file": "red_curbs_la_review.pmtiles",
+   "bytes": 1273178,
+   "sha256": "4176b681c802bad89f7712f8109dee75932d656c98cf5109584ebf36ecafae12",
+   "minzoom": 15,
+   "maxzoom": 16,
+   "layer": "red_curb_review",
+   "miles": {
+    "red_curb_cited": 32.21,
+    "red_curb_hydrant": 0.04,
+    "red_curb_bus": 0.04
+   },
+   "drawn": false
+  },
+  "pasadena_curb_markings": {
+   "file": "pasadena_curb_markings_curbline.pmtiles",
+   "bytes": 35695,
+   "sha256": "aefd72cc90f64e14f22e5e6b2f3991f32e9a25f259222e3dd8b6a5054ad7f558",
+   "minzoom": 15,
+   "maxzoom": 16,
+   "layer": "pasadena_curb_markings",
+   "miles": {
+    "green": 0.758,
+    "white": 0.36,
+    "yellow": 0.625,
+    "blue": 0.098
+   },
+   "bounds": [
+    -118.163452,
+    34.125448,
+    -118.075562,
+    34.184542
+   ]
+  }
+ },
+ "qa": {
+  "g1_coverage_70_tiles_vs_2026-12-06": {
+   "red_curb_hydrant": {
+    "old_ft": 21330,
+    "new_ft": 21704,
+    "delta_pct": 1.8,
+    "pass": true
+   },
+   "red_curb_cited": {
+    "old_ft": 173857,
+    "new_ft": 175184,
+    "delta_pct": 0.8,
+    "pass": true
+   },
+   "red_curb_bus": {
+    "old_ft": 1269,
+    "new_ft": 7172,
+    "delta_pct": 465.1,
+    "pass": true
+   }
+  },
+  "citywide_miles_vs_2026-12-06": {
+   "red_curb_cited": [
+    1919.84,
+    1943.16
+   ],
+   "red_curb_hydrant": [
+    261.84,
+    266.6
+   ],
+   "red_curb_bus": [
+    14.53,
+    108.2
+   ]
+  },
+  "on_curb_line_70_tiles": {
+   "before_within_1ft_pct": 26.1,
+   "after_within_1ft_pct": 97.3,
+   "after_median_ft": 0.08,
+   "tiles_median_over_2ft_after": "0 of 70"
+  },
+  "pasadena_on_curb_line": {
+   "before_within_1ft_pct": 8.7,
+   "after_within_1ft_pct": 100.0
+  },
+  "moved_ft": {
+   "red_curb_hydrant": {
+    "median": 2.82,
+    "p90": 3.62
+   },
+   "red_curb_cited": {
+    "median": 8.51,
+    "p90": 11.41
+   },
+   "red_curb_bus": {
+    "median": 2.39,
+    "p90": 3.46
+   }
+  }
+ },
+ "basis": {
+  "red_curb_cited": "agency_record (LADOT red curb records)",
+  "red_curb_hydrant": "estimated (CVC 22514 rule at hydrant points, not paint)",
+  "red_curb_bus": "estimated (bus zone rule at stops, not paint)"
+ }
+}
