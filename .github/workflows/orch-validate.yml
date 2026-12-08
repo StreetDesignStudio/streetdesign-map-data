@@ -46,6 +46,14 @@ jobs:
             extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
             python3 validate/aerial_check.py --root ghp --config $cfg --tiles 25 $extra --out out/aerial_$n.json --crops out/crops_$n > out/aerial_$n.log 2>&1 || { tail -30 out/aerial_$n.log; echo "aerial $n FAILED TO RUN"; }
           done
+      - name: Review sheets (aerial, aerial + published lines, published lines)
+        run: |
+          for cfg in validate/layers.*.json; do
+            n=$(basename $cfg .json | sed 's/layers\.//')
+            extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
+            python3 validate/review_sheets.py --root ghp --config $cfg $extra --random 24 --size 300 --out out/review_$n > out/review_$n.log 2>&1 || { tail -30 out/review_$n.log; echo "review sheets $n FAILED TO RUN"; }
+            tail -40 out/review_$n.log
+          done
       - name: Summary
         run: |
           for f in out/*.json; do echo "=== $f"; python3 -c "import json,sys; d=json.load(open('$f')); d.pop('crops',None); print(json.dumps(d,indent=1)[:12000])"; done

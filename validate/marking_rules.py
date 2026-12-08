@@ -32,6 +32,9 @@ from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).parent))
 from sds_validate import Archive, tile_bounds, lonlat_tile, TO_FT  # noqa: E402
+import re
+
+SIGN_CODE = re.compile(r"^(R|W|S|SW|SR|SG|D|G|M|E|OM|I|C)\d+[A-Z]?(-\d+[A-Z]?)?(\s?\(CA\))?", re.I)
 
 TO_LL = Transformer.from_crs(2229, 4326, always_xy=True)
 ROT_KEYS = ("rot", "rotation", "angle", "bearing", "heading", "azimuth")
@@ -273,6 +276,31 @@ def main():
                         d = d_to(curb_tree, curbs, Point(end))
                         R["M4c two-line crosswalk end lands on the curb (within 1.5 ft)"].add(d is None or d > 1.5, end, f"{d:.1f} ft" if d is not None else None)
 
+        # ---------------- M4d crosswalk reaches a curb ramp at both ends of its run
+        rk4 = cfg.get("ramps")
+        if rk4 in L:
+            ramp_g = [unary_union(parts(g)) for g, _, _ in L[rk4] if parts(g)]
+            ramp_tree = STRtree(ramp_g) if ramp_g else None
+            for g, p in by.get("crosswalk", []) + by.get("crosswalk_std", []):
+                c = g.centroid
+                if not inner.contains(c) or g.length < 20:
+                    continue
+                rect = g.minimum_rotated_rectangle
+                if rect.geom_type != "Polygon":
+                    continue
+                rc = list(rect.exterior.coords)[:4]
+                edges = [LineString([rc[i], rc[(i + 1) % 4]]) for i in range(4)]
+                short = sorted(edges, key=lambda e: e.length)[:2]
+                run = max(e.length for e in edges)
+                if run < 18:
+                    continue
+                for e in short:
+                    d = min((ramp_g[i].distance(e) for i in ramp_tree.query(e.buffer(12))), default=None) if ramp_tree is not None else None
+                    R["M4d crosswalk end has a curb ramp within 6 ft"].add(d is None or d > 6.0, e.centroid.coords[0],
+                                                                         "no ramp within 12 ft" if d is None else f"{d:.1f} ft")
+                    if d is not None:
+                        hist["crosswalk end to ramp ft"][min(12, round(d))] += 1
+
         # ---------------- M5 stop bars
         for ln in stops:
             c = ln.centroid
@@ -390,6 +418,14 @@ def main():
                 rad = 40.0 if kind == "railroad_crossing" else 6.0
                 dup = any(j != i and pts[j].distance(pt) <= rad for j in tree.query(pt.buffer(rad)))
                 R[f"M9a no second {kind} within {rad:.0f} ft"].add(dup, (pt.x, pt.y))
+        # ---------------- M10 sign posts carry a sign code
+        for g, p in assets:
+            if p.get("asset_type") != "mutcd_sign" or not inner.contains(g):
+                continue
+            lab = str(p.get("label") or p.get("mutcd") or p.get("code") or "").strip()
+            coded = bool(SIGN_CODE.match(lab))
+            R["M10a sign post carries a sign code (R1-1, W11-2, R30A(CA) ...)"].add(not coded, (g.x, g.y), lab or "no label")
+            hist["sign label"][lab if coded else f"not a code: {lab[:24] or 'blank'}"] += 1
         polys = [g for g, _ in arrows]
         if polys:
             tree = STRtree(polys)
