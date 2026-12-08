@@ -1,0 +1,22 @@
+{"anchor":"la_assets",
+ "layers":{
+  "la_assets":{"path":"data/basemap/2026-12-06/citywide_physical_assets.pmtiles","type_field":"asset_type","code_field":"label"},
+  "la_trees":{"path":"data/basemap/2026-12-06/street_trees_la.pmtiles","type_field":null},
+  "socal_signs":{"path":"data/layers/socal_signs.pmtiles","type_field":null,"code_field":"sgn_code"},
+  "socal_street_lights":{"path":"data/layers/socal_street_lights.pmtiles","type_field":null},
+  "socal_street_trees":{"path":"data/layers/socal_street_trees.pmtiles","type_field":null},
+  "socal_bus_shelters":{"path":"data/layers/socal_bus_shelters.pmtiles","type_field":null},
+  "socal_transit_stops":{"path":"data/layers/socal_transit_stops.pmtiles","type_field":null},
+  "socal_parking_meters":{"path":"data/layers/socal_parking_meters.pmtiles","type_field":null},
+  "socal_intersection_control":{"path":"data/layers/socal_intersection_control.pmtiles","type_field":"control"}
+ },
+ "pairs":[
+  ["la_assets","mutcd_sign","socal_signs",null,15],
+  ["la_assets","streetlight","socal_street_lights",null,10],
+  ["la_trees",null,"socal_street_trees",null,8],
+  ["la_assets","parking_meter","socal_parking_meters",null,6],
+  ["la_assets","bus_shelter","socal_bus_shelters",null,25],
+  ["la_assets","bus_stop","socal_transit_stops",null,25],
+  ["la_assets","bus_bench","socal_transit_stops",null,25],
+  ["socal_bus_shelters",null,"socal_transit_stops",null,25]
+ ]}
