@@ -1,0 +1,309 @@
+{
+ "schema": "sds.basemap-release.v2",
+ "edition": "2026-12-08-burpas-r4",
+ "generated_at": "2026-12-08T23:50:23Z",
+ "baseUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r4",
+ "jurisdictions_included": [
+  "burbank",
+  "pasadena"
+ ],
+ "previous_edition": "2026-12-08-burpas-r3",
+ "inputs": {
+  "r3": "data/basemap/2026-12-08-burpas-r3/ (all layers outside the CAD corridors, unchanged)",
+  "cad": {
+   "name": "Street Design Studio CAD base map X-3714 (downtown Burbank)",
+   "file": "X-3714-BASEMAP.dwg (not published)",
+   "crs": "EPSG:2229 US ft",
+   "registration_ft": {
+    "dx_east": 3.3,
+    "dy_north": 1.7,
+    "reference": "LARIAC6 2020 aerial (map imagery)",
+    "method": "curb and stripe overlay, both corridor ends, Chrome"
+   }
+  },
+  "pasadena_signals": {
+   "source": "City of Pasadena Traffic Signals, ArcGIS Online services2.arcgis.com/zNjnZafDYCAJAbN0 Traffic_Signals/0",
+   "record_date": "2019-08",
+   "count": 359
+  }
+ },
+ "method": {
+  "cad_area": "Inside the CAD corridors the drawn CAD replaces the aerial reads: curb (returns as arcs with radius), back of sidewalk, driveways, curb ramps, striping, crosswalks, stop bars, arrows, legends and bike symbols (true-size block outlines), red curb, signals with mast arms, hydrants, street lights, utility poles. Aerial reads in that area are removed or clipped where they overlap the CAD.",
+  "red_curb": "Every Burbank and Pasadena red curb and curb paint piece (CAD and aerial) is cut from the nearest parallel curb line and set 0.75 ft into the sidewalk (side away from the street centre line). Pieces with no curb line within 15 ft go to review_recon (red_curb_review).",
+  "held_for_review": "Aerial-read arrows and legends (r3) are held in review_recon (markings_recon_review): position not verified against the lane. CAD sign posts carry no sign code and are held in review_recon (sign_posts_unread)."
+ },
+ "replaced_in_cad_area": {
+  "curb_recon": {
+   "kept": 27635,
+   "clipped": 109,
+   "dropped_inside_cad_area": 172
+  },
+  "medians_recon": {
+   "kept": 659,
+   "clipped": 0,
+   "dropped_inside_cad_area": 0
+  },
+  "markings_recon": {
+   "kept": 7517,
+   "clipped": 57,
+   "dropped_inside_cad_area": 72
+  },
+  "ramps_recon": {
+   "kept": 5606,
+   "clipped": 0,
+   "dropped_inside_cad_area": 95
+  },
+  "driveways_recon": {
+   "kept": 7534,
+   "clipped": 3,
+   "dropped_inside_cad_area": 61
+  },
+  "back_sidewalk_recon": {
+   "kept": 9736,
+   "clipped": 56,
+   "dropped_inside_cad_area": 60
+  }
+ },
+ "red_curb": {
+  "burbank_no_curb_within_15ft": 52,
+  "pasadena_drawn": 244,
+  "pasadena_no_curb_within_15ft": 13,
+  "burbank_drawn": 475
+ },
+ "r3_symbols": {
+  "held_pavement_legend": 95,
+  "held_mutcd_arrow": 281
+ },
+ "archives": {
+  "curb_recon": {
+   "file": "curb_recon.pmtiles",
+   "layers": [
+    "curb_recon"
+   ],
+   "features": {
+    "curb_recon": 28155
+   },
+   "kinds": {
+    "curb_recon": {
+     "curb_face": 19085,
+     "curb_return": 9070
+    }
+   },
+   "bytes": 21914623,
+   "sha256": "b3b86978364e9fe8691bfa56ccf393f9edde2cdf395afed4704f4abc6052bd50",
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.239054
+   ],
+   "maxzoom": 16,
+   "tiles": 711,
+   "minzoom": 12
+  },
+  "medians_recon": {
+   "file": "medians_recon.pmtiles",
+   "layers": [
+    "medians_recon"
+   ],
+   "features": {
+    "medians_recon": 659
+   },
+   "kinds": {
+    "medians_recon": {
+     "median": 470,
+     "island": 189
+    }
+   },
+   "bytes": 385526,
+   "sha256": "68a16c94ebdb99bd0dab54e9ce1fad9fbe836b063c28b221ac478b5d89034d2c",
+   "bounds": [
+    -118.361206,
+    34.129995,
+    -118.081055,
+    34.202716
+   ],
+   "maxzoom": 16,
+   "tiles": 75,
+   "minzoom": 13
+  },
+  "markings_recon": {
+   "file": "markings_recon.pmtiles",
+   "layers": [
+    "markings_recon"
+   ],
+   "features": {
+    "markings_recon": 9423
+   },
+   "kinds": {
+    "markings_recon": {
+     "double_yellow": 1457,
+     "dashed_yellow": 55,
+     "lane_line": 4822,
+     "limit_line": 356,
+     "crosswalk": 1045,
+     "bike_lane": 273,
+     "solid_yellow": 22,
+     "pavement_symbol": 674,
+     "red_curb": 671,
+     "curb_paint": 48
+    }
+   },
+   "bytes": 2578059,
+   "sha256": "94fac5b143f208dd38f8681f91812cde844d472cefa4861c9908324ca8480428",
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "maxzoom": 16,
+   "tiles": 608,
+   "minzoom": 13
+  },
+  "ramps_recon": {
+   "file": "ramps_recon.pmtiles",
+   "layers": [
+    "ramps_recon"
+   ],
+   "features": {
+    "ramps_recon": 5962
+   },
+   "kinds": {
+    "ramps_recon": {
+     "curb_ramp": 5962
+    }
+   },
+   "bytes": 1326611,
+   "sha256": "af568a9493de35745cb19d133cbe53623a4053b63ecf74ced86115d1b8f56b5d",
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.216345
+   ],
+   "maxzoom": 16,
+   "tiles": 536,
+   "minzoom": 14
+  },
+  "driveways_recon": {
+   "file": "driveways_recon.pmtiles",
+   "layers": [
+    "driveways_recon"
+   ],
+   "features": {
+    "driveways_recon": 7869
+   },
+   "kinds": {
+    "driveways_recon": {
+     "driveway": 7869
+    }
+   },
+   "bytes": 881586,
+   "sha256": "d1d7e53073f3f1e8929355f88c368d6ef8bbfd9d619834bdb0804353ca6d7b7d",
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "maxzoom": 16,
+   "tiles": 601,
+   "minzoom": 14
+  },
+  "back_sidewalk_recon": {
+   "file": "back_sidewalk_recon.pmtiles",
+   "layers": [
+    "back_sidewalk_recon"
+   ],
+   "features": {
+    "back_sidewalk_recon": 9876
+   },
+   "kinds": {
+    "back_sidewalk_recon": {
+     "back_sidewalk": 9792,
+     "back_of_sidewalk": 84
+    }
+   },
+   "bytes": 1575133,
+   "sha256": "576ce38ca48be6b3c481e44d2a3b7af625a05871dfd6caa91fcdca9aa9b4b992",
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "maxzoom": 16,
+   "tiles": 626,
+   "minzoom": 13
+  },
+  "assets_recon": {
+   "file": "assets_recon.pmtiles",
+   "layers": [
+    "physical_assets",
+    "signal_arms"
+   ],
+   "features": {
+    "physical_assets": 709,
+    "signal_arms": 53
+   },
+   "kinds": {
+    "physical_assets": {
+     "asset": 709
+    },
+    "signal_arms": {
+     "mast_arm": 53
+    }
+   },
+   "bytes": 109411,
+   "sha256": "666570048e4282af3a4ce65ae85294bb84b3f0b2540d29cd2fafffc3f43efd17",
+   "bounds": [
+    -118.322754,
+    34.116352,
+    -118.064575,
+    34.198173
+   ],
+   "maxzoom": 16,
+   "tiles": 219,
+   "minzoom": 15
+  },
+  "review_recon": {
+   "file": "review_recon.pmtiles",
+   "layers": [
+    "markings_recon_review",
+    "red_curb_review",
+    "sign_posts_unread"
+   ],
+   "features": {
+    "markings_recon_review": 376,
+    "red_curb_review": 65,
+    "sign_posts_unread": 42
+   },
+   "kinds": {
+    "markings_recon_review": {
+     "pavement_legend": 95,
+     "mutcd_arrow": 281
+    },
+    "red_curb_review": {
+     "red_curb": 63,
+     "curb_paint": 2
+    },
+    "sign_posts_unread": {
+     "sign_post": 42
+    }
+   },
+   "bytes": 177804,
+   "sha256": "07e6d8301f47f1108227f462b64f4ecb1ffde661a0e8068ce6495c76983c2c31",
+   "bounds": [
+    -118.361206,
+    34.125448,
+    -118.064575,
+    34.207259
+   ],
+   "maxzoom": 16,
+   "tiles": 223,
+   "minzoom": 15
+  }
+ },
+ "total_pmtiles_bytes": 28947798
+}
