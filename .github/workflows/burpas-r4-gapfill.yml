@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}
+      matrix: {part: [0, 1, 2, 3]}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install shapely numpy pillow
+      - run: pip install shapely numpy pillow pyproj
       - run: |
           read LO HI < gap/run.txt
-          N=$(( (HI-LO+7)/8 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
+          N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
           mkdir -p gapout && python3 gap/gapfill.py gap/gaps.json $A $B gapout/part-${{ matrix.part }}-$A-$B.json
       - uses: actions/upload-artifact@v4
         with: {name: 'gap-${{ matrix.part }}', path: gapout/}
