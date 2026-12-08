@@ -2,11 +2,15 @@ name: burpas-r4-fetch
 on:
   push:
     branches: [work/burpas-r4-fetch]
+    paths: [fetch/**, .github/workflows/burpas-r4-fetch.yml]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 fetch/fetch.py
-      - uses: actions/upload-artifact@v4
-        with: {name: fetch-out, path: out/}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out && git commit -m "fetch results" && git push
