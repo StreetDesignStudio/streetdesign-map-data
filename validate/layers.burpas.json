@@ -7,25 +7,25 @@
  "control": "control",
  "layers": {
   "curb": {
-   "file": "data/basemap/2026-12-08-burpas-r1/curb_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/curb_recon.pmtiles"
   },
   "markings": {
-   "file": "data/basemap/2026-12-08-burpas-r1/markings_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/markings_recon.pmtiles"
   },
   "markings_inferred": {
-   "file": "data/basemap/2026-12-08-burpas-r1/markings_recon_inferred.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/markings_recon_inferred.pmtiles"
   },
   "ramps": {
-   "file": "data/basemap/2026-12-08-burpas-r1/ramps_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/ramps_recon.pmtiles"
   },
   "driveways": {
-   "file": "data/basemap/2026-12-08-burpas-r1/driveways_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/driveways_recon.pmtiles"
   },
   "back_sidewalk": {
-   "file": "data/basemap/2026-12-08-burpas-r1/back_sidewalk_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/back_sidewalk_recon.pmtiles"
   },
   "medians": {
-   "file": "data/basemap/2026-12-08-burpas-r1/medians_recon.pmtiles"
+   "file": "data/basemap/2026-12-08-burpas-r2/medians_recon.pmtiles"
   },
   "control": {
    "file": "data/layers/socal_intersection_control.pmtiles"

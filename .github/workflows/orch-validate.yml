@@ -20,11 +20,15 @@ jobs:
       - name: Published layers (gh-pages, basemap only)
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch gh-pages "https://github.com/${{ github.repository }}" ghp
-          cd ghp && git sparse-checkout set --no-cone '/data/basemap/' '/data/layers/socal_intersection_control.pmtiles' && git log -1 --format='gh-pages %H %cd' && find data/basemap -name '*.pmtiles' | sort
+          cd ghp && git sparse-checkout set --no-cone '/data/basemap/' '/data/layers/socal_intersection_control.pmtiles' && git log -1 --format='gh-pages %H %cd'
+          # Unmerged edition under test: validate/candidate.txt = "<pull number> <data/basemap/folder>"
+          if [ -f ../validate/candidate.txt ]; then read pr dir < ../validate/candidate.txt; git fetch -q --filter=blob:none origin "pull/$pr/head" && git checkout FETCH_HEAD -- "$dir" && echo "candidate PR $pr $(git rev-parse FETCH_HEAD) $dir"; fi
+          find data/basemap -name '*.pmtiles' | sort
+          cd ..; ONLY=$(cat validate/only.txt 2>/dev/null || echo '*'); echo "ONLY=$ONLY" >> $GITHUB_ENV; SEED=$(cat validate/seed.txt 2>/dev/null || echo 20261208); echo "SEED=$SEED" >> $GITHUB_ENV; echo "configs $ONLY seed $SEED"
       - name: Structure checks
         run: |
           mkdir -p out
-          for cfg in validate/layers.*.json; do
+          for cfg in validate/layers.${ONLY}.json; do
             n=$(basename $cfg .json | sed 's/layers\.//')
             extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
             [ -f validate/args.$n.txt ] && extra="$extra $(cat validate/args.$n.txt)"
@@ -32,7 +36,7 @@ jobs:
           done
       - name: Marking relationship rules
         run: |
-          for cfg in validate/layers.*.json; do
+          for cfg in validate/layers.${ONLY}.json; do
             n=$(basename $cfg .json | sed 's/layers\.//')
             extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
             python3 validate/marking_rules.py --root ghp --config $cfg --tiles 150 $extra --out out/marking_rules_$n.json > out/marking_rules_$n.log 2>&1 || { tail -30 out/marking_rules_$n.log; echo "marking rules $n FAILED TO RUN"; }
@@ -41,17 +45,17 @@ jobs:
       - name: Aerial checks (LARIAC6)
         run: |
           curl -s -o /dev/null -w 'LARIAC reachability %{http_code}\n' "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer?f=json" || true
-          for cfg in validate/layers.*.json; do
+          for cfg in validate/layers.${ONLY}.json; do
             n=$(basename $cfg .json | sed 's/layers\.//')
             extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
             python3 validate/aerial_check.py --root ghp --config $cfg --tiles 25 $extra --out out/aerial_$n.json --crops out/crops_$n > out/aerial_$n.log 2>&1 || { tail -30 out/aerial_$n.log; echo "aerial $n FAILED TO RUN"; }
           done
       - name: Review sheets (aerial, aerial + published lines, published lines)
         run: |
-          for cfg in validate/layers.*.json; do
+          for cfg in validate/layers.${ONLY}.json; do
             n=$(basename $cfg .json | sed 's/layers\.//')
             extra=""; [ -f validate/sites.$n.json ] && extra="--sites validate/sites.$n.json"
-            python3 validate/review_sheets.py --root ghp --config $cfg $extra --random 24 --size 300 --out out/review_$n > out/review_$n.log 2>&1 || { tail -30 out/review_$n.log; echo "review sheets $n FAILED TO RUN"; }
+            python3 validate/review_sheets.py --root ghp --config $cfg $extra --random 10 --seed $SEED --size 300 --out out/review_$n > out/review_$n.log 2>&1 || { tail -30 out/review_$n.log; echo "review sheets $n FAILED TO RUN"; }
             tail -40 out/review_$n.log
           done
       - name: Summary
