@@ -73,11 +73,13 @@ def main():
     ids = sorted({(x >> (mk.maxz - 16), y >> (mk.maxz - 16)) for _, x, y in mk.tile_ids()})
     rnd = random.Random(a.seed)
     tries, want = 0, len(picks) + a.random
-    while len(picks) < want and tries < a.random * 20:
+    while len(picks) < want and tries < a.random * 200:
         tries += 1
         tx, ty = rnd.choice(ids)
-        lim = [g for g, p, _ in mk.features_at(tx, ty) if p.get("kind") == "limit_line"]
-        if len(lim) < 4:
+        # Intersections are found from painted crossings (stop bars or crosswalks), so a
+        # layer that misses stop bars still yields a random sample of intersections.
+        lim = [g for g, p, _ in mk.features_at(tx, ty) if p.get("kind") in ("limit_line", "crosswalk")]
+        if len(lim) < 3:
             continue
         g = rnd.choice(lim)
         near = [h for h in lim if h.distance(g) < 120]
@@ -85,6 +87,8 @@ def main():
             continue
         cx = sum(h.centroid.x for h in near) / len(near)
         cy = sum(h.centroid.y for h in near) / len(near)
+        if any(math.hypot(cx - q[0], cy - q[1]) < 300 for _, q in picks):
+            continue
         picks.append((f"random 16/{tx}/{ty}", (cx, cy)))
     s = 2.5
     w = int(a.size * s)
