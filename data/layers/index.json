@@ -1996,12 +1996,12 @@
    "outside_region": 144,
    "sources_left_out": 0
   },
-  "built": "2026-12-07T23:35Z",
-  "as_of": "2026-12-07",
+  "built": "2026-12-08T00:26Z",
+  "as_of": "2026-12-08",
   "source": {
    "name": "7 source layers, listed with counts in the build summary",
    "agency": "LA County eGIS (CAMS), Orange County Public Works (OC Survey), SANDAG and SanGIS, San Bernardino County, U.S. Census Bureau",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_centerlines.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_centerlines.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2024,7 +2024,17 @@
   },
   "tiles": "data/layers/socal_centerlines.pmtiles",
   "files": {
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_centerlines.json"
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_centerlines.json"
+  },
+  "by_road_class": {
+   "minor": 665286,
+   "private": 142071,
+   "major": 125442,
+   "other": 40055,
+   "alley": 26703,
+   "freeway": 24817,
+   "ramp": 14370,
+   "not published": 40
   }
  },
  "socal_street_trees": {
@@ -2038,12 +2048,12 @@
    "outside_region": 0,
    "sources_left_out": 0
   },
-  "built": "2026-12-07T23:44Z",
-  "as_of": "2026-12-07",
+  "built": "2026-12-08T00:34Z",
+  "as_of": "2026-12-08",
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "City of Pasadena",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_trees.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2054,8 +2064,8 @@
   },
   "tiles": "data/layers/socal_street_trees.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_trees.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_trees.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json"
   }
  },
  "socal_signs": {
@@ -2064,17 +2074,17 @@
   "group": "inventory",
   "geom": "point",
   "kind": "inventory",
-  "count": 159825,
+  "count": 159841,
   "dropped": {
    "outside_region": 23,
    "sources_left_out": 2
   },
-  "built": "2026-12-07T23:44Z",
-  "as_of": "2026-12-07",
+  "built": "2026-12-08T00:34Z",
+  "as_of": "2026-12-08",
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_signs.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2083,14 +2093,14 @@
    "Orange"
   ],
   "by_county": {
-   "Los Angeles": 159810,
+   "Los Angeles": 159826,
    "San Bernardino": 9,
    "Orange": 6
   },
   "tiles": "data/layers/socal_signs.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_signs.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_signs.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json"
   }
  },
  "socal_street_lights": {
@@ -2104,12 +2114,12 @@
    "outside_region": 9,
    "sources_left_out": 0
   },
-  "built": "2026-12-07T23:45Z",
-  "as_of": "2026-12-07",
+  "built": "2026-12-08T00:34Z",
+  "as_of": "2026-12-08",
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_lights.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2122,8 +2132,8 @@
   },
   "tiles": "data/layers/socal_street_lights.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_lights.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_lights.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json"
   }
  },
  "socal_bus_shelters": {
@@ -2137,12 +2147,12 @@
    "outside_region": 9,
    "sources_left_out": 0
   },
-  "built": "2026-12-07T23:46Z",
-  "as_of": "2026-12-07",
+  "built": "2026-12-08T00:35Z",
+  "as_of": "2026-12-08",
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bus_shelters.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2153,8 +2163,8 @@
   },
   "tiles": "data/layers/socal_bus_shelters.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bus_shelters.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bus_shelters.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json"
   }
  },
  "socal_transit_stops_agency": {

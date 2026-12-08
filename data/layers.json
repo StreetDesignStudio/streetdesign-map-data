@@ -502,7 +502,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_bus_shelters.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -961,7 +961,7 @@
    "source": {
     "name": "7 source layers, listed with counts in the build summary",
     "agency": "LA County eGIS (CAMS), Orange County Public Works (OC Survey), SANDAG and SanGIS, San Bernardino County, U.S. Census Bureau",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_centerlines.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_centerlines.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -971,6 +971,11 @@
     "title": "{name}",
     "sub": "{agency} \u00b7 {city}",
     "fields": [
+     [
+      "Class",
+      "road_class",
+      "text"
+     ],
      [
       "Class as published",
       "class",
@@ -1007,7 +1012,7 @@
       "text"
      ]
     ],
-    "note": "County agency centerlines where read (Los Angeles, Orange, San Bernardino, San Diego); Census TIGER/Line 2025 fills Imperial, Riverside and Ventura."
+    "note": "County agency centerlines where read (Los Angeles, Orange, San Bernardino, San Diego); Census TIGER/Line 2025 fills Imperial, Riverside and Ventura. Class is normalized from the class each source publishes: freeway, ramp, major, minor, alley, private, other."
    }
   },
   {
@@ -1019,7 +1024,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_trees.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -1073,7 +1078,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_signs.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -1127,7 +1132,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_street_lights.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
