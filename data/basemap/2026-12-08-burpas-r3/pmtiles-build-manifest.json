@@ -1,0 +1,207 @@
+{
+  "schema": "sds.basemap-release.v2",
+  "edition": "2026-12-08-burpas-r3",
+  "generated_at": "2026-12-08T19:01:31Z",
+  "baseUrl": "https://streetdesignstudio.github.io/streetdesign-map-data/data/basemap/2026-12-08-burpas-r3",
+  "jurisdictions_included": [
+    "burbank",
+    "pasadena"
+  ],
+  "imagery": {
+    "primary": "LARIAC6_2020_Winter_WebMercator_RGB",
+    "primary_date": "2020-02",
+    "landcover_prior": "LARIAC7_LANDCOVER_2023_FOUR_INCH",
+    "landcover_prior_date": "2023-02",
+    "street_level": "Mapillary Graph API v4 (CC BY-SA) + targeted Google Street View confirmation",
+    "google_streetview_confirmed_features": 0
+  },
+  "total_pmtiles_bytes": 44619854,
+  "archives": {
+    "curb_recon": {
+      "file": "curb_recon.pmtiles",
+      "layer": "curb_recon",
+      "features": 27939,
+      "by_jurisdiction": {
+        "burbank": 11078,
+        "pasadena": 16861
+      },
+      "bytes": 29820869,
+      "sha256": "e110e881dbf161d96b9677d3f8c1de25e2c55d2b5310b090b7057f8d5a41ec49",
+      "gitBlobSha": "efdfe115f9584a6c5f2ce3fcedb73355968bcc9e",
+      "minzoom": 12,
+      "maxzoom": 16,
+      "bounds": [
+        -118.370465,
+        34.11724,
+        -118.066061,
+        34.236576
+      ]
+    },
+    "markings_recon": {
+      "file": "markings_recon.pmtiles",
+      "layer": "markings_recon",
+      "features": 8761,
+      "by_jurisdiction": {
+        "burbank": 4386,
+        "pasadena": 4375
+      },
+      "bytes": 3200071,
+      "sha256": "1fac57b3eadb6601654e707cbe991a1ac7d3e79ad48c855c43f08da25c446ef9",
+      "gitBlobSha": "ca3729185e8fdc6a1a7b8f10086e8b82ea000d18",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.37043,
+        34.117269,
+        -118.067854,
+        34.221746
+      ]
+    },
+    "markings_recon_inferred": {
+      "file": "markings_recon_inferred.pmtiles",
+      "layer": "markings_recon_inferred",
+      "features": 3318,
+      "by_jurisdiction": {
+        "burbank": 1247,
+        "pasadena": 2071
+      },
+      "bytes": 1792021,
+      "sha256": "9386fa134e6f2f97a13eebdc60a556f672ff6b8088e7db396362e84a4024ea5e",
+      "gitBlobSha": "35b1f486ee73597b967fffc5f3103cc30ed62c0c",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.362757,
+        34.117566,
+        -118.066191,
+        34.213654
+      ]
+    },
+    "ramps_recon": {
+      "file": "ramps_recon.pmtiles",
+      "layer": "ramps_recon",
+      "features": 5701,
+      "by_jurisdiction": {
+        "burbank": 2618,
+        "pasadena": 3083
+      },
+      "bytes": 1745235,
+      "sha256": "75f19a37275b38738b0b83733535f458bae316dfd8539b656dc598b06d981ca5",
+      "gitBlobSha": "5e2faa490288f4f91c22209ac8d1ac61fbace138",
+      "minzoom": 14,
+      "maxzoom": 16,
+      "bounds": [
+        -118.370195,
+        34.117897,
+        -118.066197,
+        34.216272
+      ]
+    },
+    "driveways_recon": {
+      "file": "driveways_recon.pmtiles",
+      "layer": "driveways_recon",
+      "features": 7598,
+      "by_jurisdiction": {
+        "burbank": 4285,
+        "pasadena": 3313
+      },
+      "bytes": 1163358,
+      "sha256": "efa4c557696d28f9e4fdbd2415e561e9f3e94be8f0306879aad4ee6d81b48770",
+      "gitBlobSha": "0a0638ba4c41ef7a7909bf2085ce35c74d2862ae",
+      "minzoom": 14,
+      "maxzoom": 16,
+      "bounds": [
+        -118.37048,
+        34.117417,
+        -118.066364,
+        34.221707
+      ]
+    },
+    "back_sidewalk_recon": {
+      "file": "back_sidewalk_recon.pmtiles",
+      "layer": "back_sidewalk_recon",
+      "features": 9852,
+      "by_jurisdiction": {
+        "burbank": 4594,
+        "pasadena": 5258
+      },
+      "bytes": 2013901,
+      "sha256": "ba0f7426294094c88e286d39e841373c3d162fc8cd1a4b00b874bf8234179981",
+      "gitBlobSha": "3f3650c335de15302862ad639eb46645f3b4bfa1",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.370505,
+        34.117368,
+        -118.066044,
+        34.221788
+      ]
+    },
+    "medians_recon": {
+      "file": "medians_recon.pmtiles",
+      "layer": "medians_recon",
+      "features": 659,
+      "by_jurisdiction": {
+        "burbank": 71,
+        "pasadena": 588
+      },
+      "bytes": 517371,
+      "sha256": "fddc3ba2c5c0a5ff2a6d8f9ca836ba76fe1b879da2a100ce70681a0405972016",
+      "gitBlobSha": "8acf843b495cf4ca1609ac3a874f511acdf5b897",
+      "minzoom": 13,
+      "maxzoom": 16,
+      "bounds": [
+        -118.356043,
+        34.13119,
+        -118.081354,
+        34.198153
+      ]
+    },
+    "coverage_recon": {
+      "file": "coverage_recon.pmtiles",
+      "layer": "coverage_recon",
+      "features": 6861,
+      "by_jurisdiction": {
+        "burbank": 2713,
+        "pasadena": 4148
+      },
+      "bytes": 3765660,
+      "sha256": "29bb246d4b6c33c8618c1b711bf5796ccf38d51090f6477c967efbdd7494cf52",
+      "gitBlobSha": "72b6fb34f880e5c4fedb8e6ee419078c410709dc",
+      "minzoom": 12,
+      "maxzoom": 16,
+      "bounds": [
+        -118.370508,
+        34.117217,
+        -118.066103,
+        34.236583
+      ]
+    },
+    "intersection_qa": {
+      "file": "intersection_qa.pmtiles",
+      "layer": "intersection_qa",
+      "features": 3610,
+      "by_jurisdiction": {
+        "burbank": 1357,
+        "pasadena": 2253
+      },
+      "bytes": 601368,
+      "sha256": "2c331a47e80ec36177360879dba42726138a0082073a9856ba45a29e56657d89",
+      "gitBlobSha": "c5a4fdd709c7e63c4402b6829ab737f34da84812",
+      "minzoom": 12,
+      "maxzoom": 16,
+      "bounds": [
+        -118.370303,
+        34.117946,
+        -118.066111,
+        34.221416
+      ]
+    }
+  },
+  "reports": {
+    "coverage_json": "coverage_report.json",
+    "coverage_md": "coverage_report.md",
+    "qc_json": "qc_report.json",
+    "benchmark_json": "benchmark_report.json"
+  }
+}
