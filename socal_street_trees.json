@@ -1,0 +1,30 @@
+{
+ "id": "socal_street_trees",
+ "title": "Street trees (agency inventories)",
+ "built": "2026-12-08T00:34Z",
+ "count": 57070,
+ "sources": [
+  {
+   "agency": "City of Pasadena",
+   "layer": "Street Trees",
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_ROW_Trees/FeatureServer/0",
+   "edited": "2023-03-14",
+   "records_at_source": 57070,
+   "kept": 57070
+  }
+ ],
+ "left_out": [],
+ "by_county": {
+  "Los Angeles": 57070
+ },
+ "by_city": {
+  "Pasadena": 56993,
+  "Unincorporated Los Angeles County": 59,
+  "La Ca\u00f1ada Flintridge": 12,
+  "San Marino": 5,
+  "Los Angeles": 1
+ },
+ "outside_region": 0,
+ "tiles_maxzoom": 15,
+ "tiles_mb": 6.3
+}
