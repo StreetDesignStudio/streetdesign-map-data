@@ -1,0 +1,56 @@
+{
+ "id": "socal_bus_shelters",
+ "title": "Bus shelters (agency inventories)",
+ "built": "2026-12-08T00:35Z",
+ "count": 2130,
+ "sources": [
+  {
+   "agency": "LA County Public Works",
+   "layer": "Existing Bus Shelters",
+   "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/Bus_Stops_View/MapServer/3",
+   "edited": "not published",
+   "records_at_source": 2150,
+   "kept": 2139
+  }
+ ],
+ "left_out": [],
+ "by_county": {
+  "Los Angeles": 2130
+ },
+ "by_city": {
+  "Unincorporated Los Angeles County": 2049,
+  "Los Angeles": 27,
+  "Glendora": 6,
+  "Industry": 6,
+  "Covina": 5,
+  "Santa Fe Springs": 5,
+  "West Covina": 4,
+  "Hawthorne": 3,
+  "Compton": 3,
+  "Whittier": 3,
+  "Commerce": 3,
+  "Carson": 2,
+  "Gardena": 2,
+  "Azusa": 2,
+  "La Puente": 2,
+  "Rosemead": 2,
+  "San Marino": 2,
+  "San Gabriel": 1,
+  "Pasadena": 1,
+  "Long Beach": 1,
+  "Walnut": 1
+ },
+ "outside_region": 9,
+ "tiles_maxzoom": 14,
+ "tiles_mb": 0.9,
+ "duplicates": {
+  "records_in": 2139,
+  "merged_away": 9,
+  "assets_with_merged_records": 9,
+  "merge_rule": "within 3.0 ft and any record of the layer",
+  "kept_but_marked_colocated_within_3ft": 0,
+  "of_those_within_0.5ft": 0,
+  "share_within_3ft_after": 0.0,
+  "share_within_0.5ft_after": 0.0
+ }
+}

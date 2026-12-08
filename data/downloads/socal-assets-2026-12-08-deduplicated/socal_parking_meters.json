@@ -1,0 +1,69 @@
+{
+ "id": "socal_parking_meters",
+ "title": "Parking meters",
+ "built": "2026-12-08T00:22Z",
+ "count": 40457,
+ "folded_from": [
+  "ladot_meters",
+  "smgov_meters",
+  "pasadena_meters"
+ ],
+ "sources": [
+  {
+   "folded_from": "ladot_meters",
+   "agency": "LADOT",
+   "layer": "LADOT Metered Parking Inventory & Policies",
+   "url": "https://data.lacity.org/d/s49e-q6j2",
+   "kept": 35042
+  },
+  {
+   "folded_from": "smgov_meters",
+   "agency": "City of Santa Monica",
+   "layer": "Parking Meters Updates 2026",
+   "url": "https://gis.santamonica.gov/server/rest/services/Parking_Meters_Updates_2026/MapServer/1",
+   "kept": 5710
+  },
+  {
+   "folded_from": "pasadena_meters",
+   "agency": "City of Pasadena",
+   "layer": "Parking Meters",
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meters/FeatureServer/0",
+   "kept": 897
+  }
+ ],
+ "left_out": [],
+ "by_county": {
+  "Los Angeles": 40457
+ },
+ "by_agency": {
+  "LADOT": 35042,
+  "City of Santa Monica": 5710,
+  "City of Pasadena": 897
+ },
+ "by_year": {
+  "2026": 40752,
+  "2023": 897
+ },
+ "geometry": {
+  "Point": 41649
+ },
+ "no_county": 0,
+ "tile": {
+  "Z": 11,
+  "z": 15
+ },
+ "group": "parking",
+ "geom": "point",
+ "tiles_maxzoom": 15,
+ "tiles_mb": 4.0,
+ "duplicates": {
+  "records_in": 41649,
+  "merged_away": 1192,
+  "assets_with_merged_records": 559,
+  "merge_rule": "within 3.0 ft and any record of the layer",
+  "kept_but_marked_colocated_within_3ft": 0,
+  "of_those_within_0.5ft": 0,
+  "share_within_3ft_after": 0.0,
+  "share_within_0.5ft_after": 0.0
+ }
+}

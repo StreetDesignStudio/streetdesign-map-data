@@ -1948,17 +1948,17 @@
   "group": "control",
   "geom": "point",
   "kind": "inventory",
-  "count": 210765,
+  "count": 210490,
   "dropped": {
    "outside_region": 10277,
    "sources_left_out": 11
   },
   "built": "2026-12-07T23:34Z",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "source": {
    "name": "13 source layers, listed with counts in the build summary",
    "agency": "Chula Vista GIS, City of Inglewood, California, City of Menifee, City of Palm Desert, CA, City of Pasadena, City of Riverside, CA, City of Santa Monica, LA County Public Works, LADOT, Monterey Park, OpenStreetMap contributors",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_intersection_control.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_intersection_control.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -1971,18 +1971,28 @@
    "Imperial"
   ],
   "by_county": {
-   "Los Angeles": 110503,
+   "Los Angeles": 110235,
    "San Diego": 33211,
-   "Riverside": 21405,
-   "Orange": 20693,
-   "San Bernardino": 15936,
+   "Riverside": 21403,
+   "Orange": 20690,
+   "San Bernardino": 15934,
    "Ventura": 7899,
    "Imperial": 1118
   },
   "tiles": "data/layers/socal_intersection_control.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_intersection_control.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_intersection_control.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_intersection_control.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_intersection_control.json"
+  },
+  "duplicates": {
+   "records_in": 210765,
+   "merged_away": 275,
+   "assets_with_merged_records": 170,
+   "merge_rule": "within 3.0 ft and same asset key",
+   "kept_but_marked_colocated_within_3ft": 22,
+   "of_those_within_0.5ft": 2,
+   "share_within_3ft_after": 0.0001,
+   "share_within_0.5ft_after": 0.0
   }
  },
  "socal_centerlines": {
@@ -2043,7 +2053,7 @@
   "group": "inventory",
   "geom": "point",
   "kind": "inventory",
-  "count": 57070,
+  "count": 57035,
   "dropped": {
    "outside_region": 0,
    "sources_left_out": 0
@@ -2053,19 +2063,29 @@
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "City of Pasadena",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_trees.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
    "Los Angeles"
   ],
   "by_county": {
-   "Los Angeles": 57070
+   "Los Angeles": 57035
   },
   "tiles": "data/layers/socal_street_trees.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_trees.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_trees.json"
+  },
+  "duplicates": {
+   "records_in": 57070,
+   "merged_away": 35,
+   "assets_with_merged_records": 33,
+   "merge_rule": "within 0.5 ft and same asset key",
+   "kept_but_marked_colocated_within_3ft": 1592,
+   "of_those_within_0.5ft": 35,
+   "share_within_3ft_after": 0.0279,
+   "share_within_0.5ft_after": 0.0006
   }
  },
  "socal_signs": {
@@ -2074,7 +2094,7 @@
   "group": "inventory",
   "geom": "point",
   "kind": "inventory",
-  "count": 159841,
+  "count": 158166,
   "dropped": {
    "outside_region": 23,
    "sources_left_out": 2
@@ -2084,7 +2104,7 @@
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_signs.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2093,14 +2113,24 @@
    "Orange"
   ],
   "by_county": {
-   "Los Angeles": 159826,
+   "Los Angeles": 158151,
    "San Bernardino": 9,
    "Orange": 6
   },
   "tiles": "data/layers/socal_signs.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_signs.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_signs.json"
+  },
+  "duplicates": {
+   "records_in": 159841,
+   "merged_away": 1675,
+   "assets_with_merged_records": 1622,
+   "merge_rule": "within 3.0 ft and same asset key",
+   "kept_but_marked_colocated_within_3ft": 98544,
+   "of_those_within_0.5ft": 94851,
+   "share_within_3ft_after": 0.623,
+   "share_within_0.5ft_after": 0.5997
   }
  },
  "socal_street_lights": {
@@ -2109,7 +2139,7 @@
   "group": "inventory",
   "geom": "point",
   "kind": "inventory",
-  "count": 132297,
+  "count": 132256,
   "dropped": {
    "outside_region": 9,
    "sources_left_out": 0
@@ -2119,7 +2149,7 @@
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_lights.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
@@ -2127,13 +2157,23 @@
    "Orange"
   ],
   "by_county": {
-   "Los Angeles": 132283,
+   "Los Angeles": 132242,
    "Orange": 14
   },
   "tiles": "data/layers/socal_street_lights.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_lights.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_lights.json"
+  },
+  "duplicates": {
+   "records_in": 132297,
+   "merged_away": 41,
+   "assets_with_merged_records": 11,
+   "merge_rule": "within 0.5 ft and same asset key",
+   "kept_but_marked_colocated_within_3ft": 958,
+   "of_those_within_0.5ft": 58,
+   "share_within_3ft_after": 0.0072,
+   "share_within_0.5ft_after": 0.0004
   }
  },
  "socal_bus_shelters": {
@@ -2142,7 +2182,7 @@
   "group": "transit",
   "geom": "point",
   "kind": "inventory",
-  "count": 2139,
+  "count": 2130,
   "dropped": {
    "outside_region": 9,
    "sources_left_out": 0
@@ -2152,19 +2192,29 @@
   "source": {
    "name": "1 source layers, listed with counts in the build summary",
    "agency": "LA County Public Works",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_bus_shelters.json",
    "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
   },
   "counties": [
    "Los Angeles"
   ],
   "by_county": {
-   "Los Angeles": 2139
+   "Los Angeles": 2130
   },
   "tiles": "data/layers/socal_bus_shelters.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_bus_shelters.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_bus_shelters.json"
+  },
+  "duplicates": {
+   "records_in": 2139,
+   "merged_away": 9,
+   "assets_with_merged_records": 9,
+   "merge_rule": "within 3.0 ft and any record of the layer",
+   "kept_but_marked_colocated_within_3ft": 0,
+   "of_those_within_0.5ft": 0,
+   "share_within_3ft_after": 0.0,
+   "share_within_0.5ft_after": 0.0
   }
  },
  "socal_transit_stops_agency": {
@@ -2365,7 +2415,7 @@
   "group": "transit",
   "geom": "point",
   "kind": "inventory",
-  "count": 30106,
+  "count": 29240,
   "dropped": {
    "sources_left_out": 0
   },
@@ -2374,7 +2424,7 @@
   "source": {
    "name": "7 source layers folded into one, listed with counts in the build summary",
    "agency": "Arcadia Transit, Baldwin Park Transit, Beach Cities Transit, Bell Gardens Trolley, Bellflower Bus, Big Blue Bus, BurbankBus, City of Bell (La Campana), City of Burbank, City of Pasadena, Commerce Municipal Bus Lines, Compton Renaissance, Cudahy Area Rapid Transit, Culver City Bus, DowneyLINK, Easter and others",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_transit_stops.json",
    "license": "Per record (license field)"
   },
   "years": {
@@ -2387,10 +2437,10 @@
    "San Bernardino"
   ],
   "by_county": {
-   "Los Angeles": 26003,
-   "Orange": 3402,
+   "Los Angeles": 25152,
+   "Orange": 3400,
    "Ventura": 342,
-   "San Bernardino": 337,
+   "San Bernardino": 324,
    "not placed in a county": 22
   },
   "folded_from": [
@@ -2399,8 +2449,18 @@
   ],
   "tiles": "data/layers/socal_transit_stops.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_transit_stops.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_transit_stops.json"
+  },
+  "duplicates": {
+   "records_in": 30106,
+   "merged_away": 866,
+   "assets_with_merged_records": 805,
+   "merge_rule": "within 3.0 ft and any record of the layer",
+   "kept_but_marked_colocated_within_3ft": 0,
+   "of_those_within_0.5ft": 0,
+   "share_within_3ft_after": 0.0,
+   "share_within_0.5ft_after": 0.0
   }
  },
  "socal_transit_routes": {
@@ -2455,7 +2515,7 @@
   "group": "parking",
   "geom": "point",
   "kind": "inventory",
-  "count": 41649,
+  "count": 40457,
   "dropped": {
    "sources_left_out": 0
   },
@@ -2464,7 +2524,7 @@
   "source": {
    "name": "3 source layers folded into one, listed with counts in the build summary",
    "agency": "City of Pasadena, City of Santa Monica, LADOT",
-   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.json",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_parking_meters.json",
    "license": "Per record (license field)"
   },
   "years": {
@@ -2475,7 +2535,7 @@
    "Los Angeles"
   ],
   "by_county": {
-   "Los Angeles": 41649
+   "Los Angeles": 40457
   },
   "folded_from": [
    "ladot_meters",
@@ -2484,8 +2544,18 @@
   ],
   "tiles": "data/layers/socal_parking_meters.pmtiles",
   "files": {
-   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.geojsonl.gz",
-   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.json"
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_parking_meters.geojsonl.gz",
+   "Build summary (sources, counts, duplicates merged)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_parking_meters.json"
+  },
+  "duplicates": {
+   "records_in": 41649,
+   "merged_away": 1192,
+   "assets_with_merged_records": 559,
+   "merge_rule": "within 3.0 ft and any record of the layer",
+   "kept_but_marked_colocated_within_3ft": 0,
+   "of_those_within_0.5ft": 0,
+   "share_within_3ft_after": 0.0,
+   "share_within_0.5ft_after": 0.0
   }
  },
  "socal_street_sweeping": {
