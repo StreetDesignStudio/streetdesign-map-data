@@ -1,0 +1,746 @@
+{
+  "schema": "sds.curb-recon.coverage.v2",
+  "generated_at": "2026-12-08T19:00:59Z",
+  "google_streetview_confirmed_features": 0,
+  "google_ledger_summary": {
+    "running_total_usd": 23.954,
+    "hard_cap_usd": 45.0,
+    "stop_cap_usd": 40.0,
+    "total_metadata_calls": 1389,
+    "total_static_sv_calls": 3422,
+    "unit_price_per_1k": 7.0,
+    "stats": {
+      "cache_only": true,
+      "metadata_calls_new": 0,
+      "metadata_cache_hits": 0,
+      "static_sv_calls_new": 0,
+      "static_sv_cache_hits": 0,
+      "signalized_intersections_checked": 0,
+      "ramps_confirmed_streetview": 0,
+      "crosswalks_confirmed_streetview": 0,
+      "curb_paint_confirmed_streetview": 0,
+      "inferred_promoted_to_observed": 0,
+      "stopped_at_budget_cap": false,
+      "h_enrichment": {
+        "demoted_uncontrolled_stop_bars": 0,
+        "demoted_detached_stop_bars": 0,
+        "dropped_longitudinal_crossing_curb_or_stop": 0,
+        "pattern_set": 0,
+        "basis_set": 8780,
+        "topology": {
+          "ramps_m7a_fixed": 9,
+          "ramps_m7a_dropped": 4,
+          "driveways_detached_dropped": 0,
+          "crosswalk_two_line_snapped": 341,
+          "crosswalk_degenerate_demoted": 6,
+          "stop_bars_squared": 27,
+          "stop_bars_snapped_centerline_or_curb": 326,
+          "stop_bars_deduped_or_uncontrolled": 2,
+          "lines_clipped_at_driveways": 58,
+          "curb_paint_clipped_at_driveways": 28,
+          "lines_clipped_at_crosswalk_or_stop": 999,
+          "lines_snapped_to_stop_or_crosswalk": 209,
+          "lines_bridged_midblock_splits": 24,
+          "arrows_legends_kept": 389,
+          "arrows_legends_dropped_qa": 2,
+          "crosswalks_with_ramp_gap": 323,
+          "dy_weak_promoted_m8f": 1
+        }
+      }
+    }
+  },
+  "jurisdictions": {
+    "burbank": {
+      "jurisdiction": "burbank",
+      "imagery": {
+        "primary_aerial": "LARIAC6_2020_Winter_WebMercator_RGB",
+        "primary_aerial_date": "2020-02",
+        "landcover_prior": "LARIAC7_LANDCOVER_2023_FOUR_INCH",
+        "landcover_prior_date": "2023-02",
+        "street_level_source": "Mapillary Graph API v4 (CC BY-SA) + targeted Google Street View confirmation (ORCH_RULES v2)"
+      },
+      "street_miles": {
+        "total_miles": 263.24,
+        "reviewed_miles": 263.24,
+        "coverage_pct": 100.0
+      },
+      "road_segments": {
+        "total": 2713,
+        "reviewed": 2713,
+        "coverage_pct": 100.0,
+        "mean_visible_road_pct": 0.707,
+        "mean_tree_canopy_pct": 0.161,
+        "mapillary_cell_covered": 0,
+        "curb_states": {
+          "confirmed_present": 2633,
+          "confirmed_absent": 0,
+          "probable": 0,
+          "obstructed": 4,
+          "insufficient_imagery": 76,
+          "conflicting": 0
+        },
+        "pavement_marking_states": {
+          "confirmed_present": 1649,
+          "confirmed_absent": 624,
+          "probable": 0,
+          "obstructed": 440,
+          "insufficient_imagery": 0,
+          "conflicting": 0
+        },
+        "sidewalk_states": {
+          "confirmed_present": 2445,
+          "confirmed_absent": 24,
+          "probable": 0,
+          "obstructed": 152,
+          "insufficient_imagery": 92,
+          "conflicting": 0
+        }
+      },
+      "intersections": {
+        "total": 1357,
+        "reviewed": 1357,
+        "coverage_pct": 100.0,
+        "divided_merged": 62,
+        "crosswalk_states": {
+          "confirmed_present": 294,
+          "confirmed_absent": 837,
+          "probable": 0,
+          "obstructed": 196,
+          "insufficient_imagery": 30,
+          "conflicting": 0
+        },
+        "stop_bar_states": {
+          "confirmed_present": 449,
+          "confirmed_absent": 825,
+          "probable": 0,
+          "obstructed": 82,
+          "insufficient_imagery": 1,
+          "conflicting": 0
+        }
+      },
+      "layers_by_g4_verification": {
+        "curb_recon": {
+          "total": 11078,
+          "by_verification": {
+            "observed_aerial": 11078,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "medians_recon": {
+          "total": 71,
+          "by_verification": {
+            "observed_aerial": 71,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "markings_recon": {
+          "total": 4386,
+          "by_verification": {
+            "observed_aerial": 4304,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 82,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "markings_recon_inferred": {
+          "total": 1247,
+          "by_verification": {
+            "observed_aerial": 633,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 340,
+            "rule_inferred": 0,
+            "not_visible": 274,
+            "conflict": 0
+          }
+        },
+        "ramps_recon": {
+          "total": 2618,
+          "by_verification": {
+            "observed_aerial": 2567,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 51,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "driveways_recon": {
+          "total": 4285,
+          "by_verification": {
+            "observed_aerial": 4285,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "back_sidewalk_recon": {
+          "total": 4594,
+          "by_verification": {
+            "observed_aerial": 4594,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        }
+      },
+      "asset_categories": {
+        "curb_geometry": {
+          "total_primitives": 11078,
+          "by_class": {
+            "curb_face": 7452,
+            "curb_return": 3626
+          },
+          "by_qc_status": {
+            "auto_pass": 6044,
+            "flagged": 5034
+          }
+        },
+        "medians_islands": {
+          "total_primitives": 71
+        },
+        "pavement_markings": {
+          "total_features": 4386,
+          "inferred_reference_features": 1247,
+          "by_kind": {
+            "crosswalk": 372,
+            "limit_line": 139,
+            "lane_line": 2363,
+            "double_yellow": 668,
+            "dashed_yellow": 5,
+            "bike_lane": 82,
+            "red_curb": 493,
+            "pavement_legend": 48,
+            "mutcd_arrow": 216
+          },
+          "by_verification_state": {
+            "confirmed_present": 4306,
+            "confirmed_absent": 0,
+            "probable": 80,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "driveway_openings": {
+          "total_features": 4285,
+          "by_verification_state": {
+            "confirmed_present": 2670,
+            "confirmed_absent": 0,
+            "probable": 1615,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "curb_ramps": {
+          "total_features": 2618,
+          "by_verification_state": {
+            "confirmed_present": 1623,
+            "confirmed_absent": 0,
+            "probable": 995,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "sidewalks_back_of_sidewalk": {
+          "total_features": 4594,
+          "by_verification_state": {
+            "confirmed_present": 4594,
+            "confirmed_absent": 0,
+            "probable": 0,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        }
+      },
+      "open_gaps": [
+        "440 road segments have >45% tree/shadow/vehicle occlusion blocking aerial marking verification (state=obstructed)",
+        "5034 curb primitives have RMS > 1.0 ft and remain flagged low_confidence for visual/field review",
+        "128 observed crosswalks lack observed receiving curb ramps on one or both ends",
+        "All geometry is imagery_derived (LARIAC6 Winter 2020 + LARIAC7 2023 prior), NOT survey grade; field verification required before construction"
+      ]
+    },
+    "pasadena": {
+      "jurisdiction": "pasadena",
+      "imagery": {
+        "primary_aerial": "LARIAC6_2020_Winter_WebMercator_RGB",
+        "primary_aerial_date": "2020-02",
+        "landcover_prior": "LARIAC7_LANDCOVER_2023_FOUR_INCH",
+        "landcover_prior_date": "2023-02",
+        "street_level_source": "Mapillary Graph API v4 (CC BY-SA) + targeted Google Street View confirmation (ORCH_RULES v2)"
+      },
+      "street_miles": {
+        "total_miles": 397.89,
+        "reviewed_miles": 397.89,
+        "coverage_pct": 100.0
+      },
+      "road_segments": {
+        "total": 4148,
+        "reviewed": 4148,
+        "coverage_pct": 100.0,
+        "mean_visible_road_pct": 0.626,
+        "mean_tree_canopy_pct": 0.292,
+        "mapillary_cell_covered": 0,
+        "curb_states": {
+          "confirmed_present": 4126,
+          "confirmed_absent": 0,
+          "probable": 0,
+          "obstructed": 14,
+          "insufficient_imagery": 8,
+          "conflicting": 0
+        },
+        "pavement_marking_states": {
+          "confirmed_present": 2128,
+          "confirmed_absent": 750,
+          "probable": 0,
+          "obstructed": 1270,
+          "insufficient_imagery": 0,
+          "conflicting": 0
+        },
+        "sidewalk_states": {
+          "confirmed_present": 3337,
+          "confirmed_absent": 31,
+          "probable": 0,
+          "obstructed": 738,
+          "insufficient_imagery": 42,
+          "conflicting": 0
+        }
+      },
+      "intersections": {
+        "total": 2254,
+        "reviewed": 2253,
+        "coverage_pct": 99.96,
+        "divided_merged": 31,
+        "crosswalk_states": {
+          "confirmed_present": 389,
+          "confirmed_absent": 819,
+          "probable": 0,
+          "obstructed": 822,
+          "insufficient_imagery": 8,
+          "conflicting": 216
+        },
+        "stop_bar_states": {
+          "confirmed_present": 554,
+          "confirmed_absent": 1453,
+          "probable": 0,
+          "obstructed": 246,
+          "insufficient_imagery": 1,
+          "conflicting": 0
+        }
+      },
+      "layers_by_g4_verification": {
+        "curb_recon": {
+          "total": 16861,
+          "by_verification": {
+            "observed_aerial": 16861,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "medians_recon": {
+          "total": 588,
+          "by_verification": {
+            "observed_aerial": 588,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "markings_recon": {
+          "total": 4375,
+          "by_verification": {
+            "observed_aerial": 3977,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 398,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "markings_recon_inferred": {
+          "total": 2071,
+          "by_verification": {
+            "observed_aerial": 584,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 79,
+            "agency_record": 574,
+            "rule_inferred": 0,
+            "not_visible": 367,
+            "conflict": 467
+          }
+        },
+        "ramps_recon": {
+          "total": 3083,
+          "by_verification": {
+            "observed_aerial": 3083,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "driveways_recon": {
+          "total": 3313,
+          "by_verification": {
+            "observed_aerial": 3313,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        },
+        "back_sidewalk_recon": {
+          "total": 5258,
+          "by_verification": {
+            "observed_aerial": 5258,
+            "observed_streetview": 0,
+            "agency_record_confirmed": 0,
+            "agency_record": 0,
+            "rule_inferred": 0,
+            "not_visible": 0,
+            "conflict": 0
+          }
+        }
+      },
+      "asset_categories": {
+        "curb_geometry": {
+          "total_primitives": 16861,
+          "by_class": {
+            "curb_face": 11447,
+            "curb_return": 5414
+          },
+          "by_qc_status": {
+            "auto_pass": 9197,
+            "flagged": 7664
+          }
+        },
+        "medians_islands": {
+          "total_primitives": 588
+        },
+        "pavement_markings": {
+          "total_features": 4375,
+          "inferred_reference_features": 2071,
+          "by_kind": {
+            "crosswalk": 482,
+            "limit_line": 182,
+            "double_yellow": 755,
+            "lane_line": 2361,
+            "bike_lane": 191,
+            "dashed_yellow": 25,
+            "red_curb": 207,
+            "curb_paint": 47,
+            "pavement_legend": 48,
+            "mutcd_arrow": 77
+          },
+          "by_verification_state": {
+            "confirmed_present": 4279,
+            "confirmed_absent": 0,
+            "probable": 96,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "driveway_openings": {
+          "total_features": 3313,
+          "by_verification_state": {
+            "confirmed_present": 2529,
+            "confirmed_absent": 0,
+            "probable": 784,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "curb_ramps": {
+          "total_features": 3083,
+          "by_verification_state": {
+            "confirmed_present": 2334,
+            "confirmed_absent": 0,
+            "probable": 749,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        },
+        "sidewalks_back_of_sidewalk": {
+          "total_features": 5258,
+          "by_verification_state": {
+            "confirmed_present": 5258,
+            "confirmed_absent": 0,
+            "probable": 0,
+            "obstructed": 0,
+            "insufficient_imagery": 0,
+            "conflicting": 0
+          }
+        }
+      },
+      "open_gaps": [
+        "1270 road segments have >45% tree/shadow/vehicle occlusion blocking aerial marking verification (state=obstructed)",
+        "216 intersections have crosswalk conflict between agency GIS and LARIAC6 2020 aerial (placed in markings_recon_inferred)",
+        "7664 curb primitives have RMS > 1.0 ft and remain flagged low_confidence for visual/field review",
+        "195 observed crosswalks lack observed receiving curb ramps on one or both ends",
+        "All geometry is imagery_derived (LARIAC6 Winter 2020 + LARIAC7 2023 prior), NOT survey grade; field verification required before construction"
+      ]
+    }
+  },
+  "qc_summary": {
+    "total_flags": 20198,
+    "checks": {
+      "offset_from_observed_edge": 12565,
+      "vertex_count_per_run": 0,
+      "radius_and_tangency": 4122,
+      "artificial_breaks": 1043,
+      "overlaps": 134,
+      "gaps": 46,
+      "self_intersections": 0,
+      "corner_geometry_at_intersection": 380,
+      "missing_medians_and_islands": 93,
+      "missing_driveway_openings": 1469,
+      "shadow_gutter_sidewalk_confusion": 141,
+      "georeferencing_shift_between_dates": 205
+    },
+    "residuals": {
+      "count": 28598,
+      "median_rms_ft": 0.877,
+      "mean_rms_ft": 1.331,
+      "p75_rms_ft": 1.568,
+      "p90_rms_ft": 2.393,
+      "p95_rms_ft": 3.011,
+      "max_rms_ft": 179.675,
+      "pct_le_0_5ft": 25.3,
+      "pct_gt_1_0ft": 43.9,
+      "count_gt_1_0ft": 12565,
+      "by_feature_class": {
+        "curb_face": {
+          "count": 18899,
+          "median_rms_ft": 1.174,
+          "mean_rms_ft": 1.613,
+          "p75_rms_ft": 1.853,
+          "p90_rms_ft": 2.587,
+          "p95_rms_ft": 3.153,
+          "max_rms_ft": 179.675,
+          "pct_le_0_5ft": 11.9,
+          "pct_gt_1_0ft": 59.2,
+          "count_gt_1_0ft": 11185
+        },
+        "curb_return": {
+          "count": 9040,
+          "median_rms_ft": 0.478,
+          "mean_rms_ft": 0.779,
+          "p75_rms_ft": 0.709,
+          "p90_rms_ft": 1.282,
+          "p95_rms_ft": 2.272,
+          "max_rms_ft": 25.062,
+          "pct_le_0_5ft": 53.5,
+          "pct_gt_1_0ft": 13.7,
+          "count_gt_1_0ft": 1238
+        },
+        "island": {
+          "count": 189,
+          "median_rms_ft": 0.734,
+          "mean_rms_ft": 0.816,
+          "p75_rms_ft": 0.949,
+          "p90_rms_ft": 1.421,
+          "p95_rms_ft": 1.715,
+          "max_rms_ft": 2.576,
+          "pct_le_0_5ft": 24.3,
+          "pct_gt_1_0ft": 21.7,
+          "count_gt_1_0ft": 41
+        },
+        "median": {
+          "count": 470,
+          "median_rms_ft": 0.726,
+          "mean_rms_ft": 0.806,
+          "p75_rms_ft": 0.932,
+          "p90_rms_ft": 1.386,
+          "p95_rms_ft": 1.655,
+          "max_rms_ft": 2.745,
+          "pct_le_0_5ft": 22.6,
+          "pct_gt_1_0ft": 21.5,
+          "count_gt_1_0ft": 101
+        }
+      },
+      "by_jurisdiction": {
+        "burbank": {
+          "count": 11149,
+          "median_rms_ft": 0.89,
+          "mean_rms_ft": 1.253,
+          "p75_rms_ft": 1.527,
+          "p90_rms_ft": 2.287,
+          "p95_rms_ft": 2.806,
+          "max_rms_ft": 170.328,
+          "pct_le_0_5ft": 23.1,
+          "pct_gt_1_0ft": 44.2,
+          "count_gt_1_0ft": 4933
+        },
+        "pasadena": {
+          "count": 17449,
+          "median_rms_ft": 0.868,
+          "mean_rms_ft": 1.38,
+          "p75_rms_ft": 1.596,
+          "p90_rms_ft": 2.467,
+          "p95_rms_ft": 3.195,
+          "max_rms_ft": 179.675,
+          "pct_le_0_5ft": 26.7,
+          "pct_gt_1_0ft": 43.7,
+          "count_gt_1_0ft": 7632
+        }
+      }
+    },
+    "relation_flags": {
+      "crosswalk_missing_receiving_ramp": 326,
+      "stop_bar_uncontrolled_approach": 0,
+      "parcel_covers_travel_lane": 960,
+      "marking_source_conflict": 467
+    },
+    "reference_accuracy_check": {
+      "City of Burbank Pavement Condition 2025 (sectionwid)": {
+        "count": 6940,
+        "median_offset_ft": 3.306,
+        "mean_offset_ft": 4.644,
+        "p75_offset_ft": 5.988,
+        "p90_offset_ft": 9.488,
+        "pct_le_1_0ft": 16.9,
+        "pct_le_2_0ft": 32.6,
+        "pct_le_5_0ft": 67.7
+      },
+      "City of Burbank Streets (Portal_Transportation/6)": {
+        "count": 729,
+        "median_offset_ft": 5.8,
+        "mean_offset_ft": 8.358,
+        "p75_offset_ft": 10.0,
+        "p90_offset_ft": 15.214,
+        "pct_le_1_0ft": 9.5,
+        "pct_le_2_0ft": 16.7,
+        "pct_le_5_0ft": 42.8
+      },
+      "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Access Ramps": {
+        "count": 51,
+        "median_offset_ft": 6.51,
+        "mean_offset_ft": 7.553,
+        "p75_offset_ft": 10.309,
+        "p90_offset_ft": 15.088,
+        "pct_le_1_0ft": 3.9,
+        "pct_le_2_0ft": 11.8,
+        "pct_le_5_0ft": 43.1
+      },
+      "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Curbs": {
+        "count": 319,
+        "median_offset_ft": 1.93,
+        "mean_offset_ft": 3.201,
+        "p75_offset_ft": 4.255,
+        "p90_offset_ft": 7.878,
+        "pct_le_1_0ft": 37.0,
+        "pct_le_2_0ft": 50.5,
+        "pct_le_5_0ft": 78.7
+      },
+      "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Driveways": {
+        "count": 13,
+        "median_offset_ft": 0.342,
+        "mean_offset_ft": 3.146,
+        "p75_offset_ft": 5.846,
+        "p90_offset_ft": 9.893,
+        "pct_le_1_0ft": 61.5,
+        "pct_le_2_0ft": 69.2,
+        "pct_le_5_0ft": 69.2
+      },
+      "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Sidewalks": {
+        "count": 67,
+        "median_offset_ft": 2.144,
+        "mean_offset_ft": 2.732,
+        "p75_offset_ft": 3.174,
+        "p90_offset_ft": 5.208,
+        "pct_le_1_0ft": 17.9,
+        "pct_le_2_0ft": 44.8,
+        "pct_le_5_0ft": 86.6
+      },
+      "City of Pasadena Existing Curb Markings (CurbMarking/0)": {
+        "count": 346,
+        "median_offset_ft": 2.365,
+        "mean_offset_ft": 3.33,
+        "p75_offset_ft": 4.545,
+        "p90_offset_ft": 7.681,
+        "pct_le_1_0ft": 24.6,
+        "pct_le_2_0ft": 44.8,
+        "pct_le_5_0ft": 79.5
+      },
+      "City of Pasadena Marked Crosswalks (Suggested_School_Routes/4, 2024)": {
+        "count": 115,
+        "median_offset_ft": 16.002,
+        "mean_offset_ft": 15.008,
+        "p75_offset_ft": 20.172,
+        "p90_offset_ft": 24.132,
+        "pct_le_1_0ft": 2.6,
+        "pct_le_2_0ft": 3.5,
+        "pct_le_5_0ft": 8.7
+      },
+      "City of Pasadena Streets Centerlines": {
+        "count": 11557,
+        "median_offset_ft": 6.26,
+        "mean_offset_ft": 7.991,
+        "p75_offset_ft": 11.49,
+        "p90_offset_ft": 15.644,
+        "pct_le_1_0ft": 10.3,
+        "pct_le_2_0ft": 20.3,
+        "pct_le_5_0ft": 43.1
+      },
+      "LARIAC7_LANDCOVER_2023": {
+        "count": 8102,
+        "median_offset_ft": 1.856,
+        "mean_offset_ft": 1.858,
+        "p75_offset_ft": 2.067,
+        "p90_offset_ft": 2.349,
+        "pct_le_1_0ft": 2.0,
+        "pct_le_2_0ft": 68.8,
+        "pct_le_5_0ft": 100.0
+      },
+      "LARIAC7_LANDCOVER_2023_FOUR_INCH": {
+        "count": 659,
+        "median_offset_ft": 1.827,
+        "mean_offset_ft": 1.944,
+        "p75_offset_ft": 2.609,
+        "p90_offset_ft": 2.609,
+        "pct_le_1_0ft": 9.0,
+        "pct_le_2_0ft": 60.7,
+        "pct_le_5_0ft": 100.0
+      }
+    }
+  },
+  "benchmark_summary": {}
+}

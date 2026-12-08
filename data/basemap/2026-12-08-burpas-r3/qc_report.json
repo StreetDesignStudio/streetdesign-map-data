@@ -1,0 +1,2266 @@
+{
+  "schema": "sds.curb-recon.qc.v1",
+  "total_curb_features": 28598,
+  "required_attributes_missing": 0,
+  "total_flags": 20198,
+  "checks": {
+    "offset_from_observed_edge": 12565,
+    "vertex_count_per_run": 0,
+    "radius_and_tangency": 4122,
+    "artificial_breaks": 1043,
+    "overlaps": 134,
+    "gaps": 46,
+    "self_intersections": 0,
+    "corner_geometry_at_intersection": 380,
+    "missing_medians_and_islands": 93,
+    "missing_driveway_openings": 1469,
+    "shadow_gutter_sidewalk_confusion": 141,
+    "georeferencing_shift_between_dates": 205
+  },
+  "sample_details": {
+    "offset_from_observed_edge": [
+      {
+        "id": "burbank_seg_56903_2112_L_00",
+        "reason": "RMS 1.238 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.238
+      },
+      {
+        "id": "burbank_seg_57254_2375_L_00",
+        "reason": "RMS 1.160 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.16
+      },
+      {
+        "id": "burbank_seg_57254_2375_R_01",
+        "reason": "RMS 1.930 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.93
+      },
+      {
+        "id": "burbank_seg_57255_2376_L_00",
+        "reason": "RMS 1.126 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.126
+      },
+      {
+        "id": "burbank_seg_57255_2376_L_01",
+        "reason": "RMS 1.057 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.057
+      },
+      {
+        "id": "burbank_seg_56868_2081_L_02",
+        "reason": "RMS 1.051 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.051
+      },
+      {
+        "id": "burbank_seg_56868_2081_R_00",
+        "reason": "RMS 1.342 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.342
+      },
+      {
+        "id": "burbank_seg_56868_2081_R_01",
+        "reason": "RMS 1.048 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.048
+      },
+      {
+        "id": "burbank_seg_56867_2080_L_00",
+        "reason": "RMS 2.124 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.124
+      },
+      {
+        "id": "burbank_seg_57247_2369_L_01",
+        "reason": "RMS 1.088 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.088
+      },
+      {
+        "id": "burbank_seg_57247_2369_L_02",
+        "reason": "RMS 1.138 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.138
+      },
+      {
+        "id": "burbank_seg_57247_2369_L_03",
+        "reason": "RMS 1.335 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.335
+      },
+      {
+        "id": "burbank_seg_57247_2369_L_04",
+        "reason": "RMS 2.135 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.135
+      },
+      {
+        "id": "burbank_seg_57246_2368_R_00",
+        "reason": "RMS 1.686 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.686
+      },
+      {
+        "id": "burbank_seg_51520_1775_L_00",
+        "reason": "RMS 2.812 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.812
+      },
+      {
+        "id": "burbank_seg_51520_1775_R_00",
+        "reason": "RMS 2.173 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.173
+      },
+      {
+        "id": "burbank_seg_57248_2370_R_00",
+        "reason": "RMS 1.364 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.364
+      },
+      {
+        "id": "burbank_seg_57245_2367_L_00",
+        "reason": "RMS 2.659 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.659
+      },
+      {
+        "id": "burbank_seg_57242_2365_R_03",
+        "reason": "RMS 1.041 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.041
+      },
+      {
+        "id": "burbank_seg_57240_2363_L_00",
+        "reason": "RMS 1.866 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.866
+      },
+      {
+        "id": "burbank_seg_57240_2363_R_00",
+        "reason": "RMS 1.021 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.021
+      },
+      {
+        "id": "burbank_seg_57240_2363_R_03",
+        "reason": "RMS 1.071 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.071
+      },
+      {
+        "id": "burbank_seg_56905_2114_L_00",
+        "reason": "RMS 1.074 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.074
+      },
+      {
+        "id": "burbank_seg_56907_2116_R_00",
+        "reason": "RMS 1.445 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.445
+      },
+      {
+        "id": "burbank_seg_45679_964_R_00",
+        "reason": "RMS 1.295 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.295
+      },
+      {
+        "id": "burbank_seg_56710_1934_L_00",
+        "reason": "RMS 1.668 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.668
+      },
+      {
+        "id": "burbank_seg_56709_1933_L_01",
+        "reason": "RMS 2.548 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.548
+      },
+      {
+        "id": "burbank_seg_56706_1930_L_00",
+        "reason": "RMS 1.836 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.836
+      },
+      {
+        "id": "burbank_seg_56706_1930_R_00",
+        "reason": "RMS 1.407 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.407
+      },
+      {
+        "id": "burbank_seg_56707_1931_L_00_s0",
+        "reason": "RMS 1.857 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.857
+      },
+      {
+        "id": "burbank_seg_56707_1931_L_00_s1",
+        "reason": "RMS 1.857 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.857
+      },
+      {
+        "id": "burbank_seg_56707_1931_L_01_c1",
+        "reason": "RMS 1.308 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.308
+      },
+      {
+        "id": "burbank_seg_56707_1931_R_00_s0",
+        "reason": "RMS 1.537 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.537
+      },
+      {
+        "id": "burbank_seg_56707_1931_R_00_s1",
+        "reason": "RMS 1.537 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.537
+      },
+      {
+        "id": "burbank_seg_56707_1931_R_00_c1_s0",
+        "reason": "RMS 1.635 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.635
+      },
+      {
+        "id": "burbank_seg_56707_1931_R_00_c1_s1",
+        "reason": "RMS 1.635 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.635
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_01_s0",
+        "reason": "RMS 1.007 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.007
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_01_s1",
+        "reason": "RMS 1.007 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.007
+      },
+      {
+        "id": "burbank_seg_57239_2362_L_00",
+        "reason": "RMS 1.432 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.432
+      },
+      {
+        "id": "burbank_seg_56722_1946_L_00",
+        "reason": "RMS 1.465 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.465
+      },
+      {
+        "id": "burbank_seg_56722_1946_R_00",
+        "reason": "RMS 1.573 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.573
+      },
+      {
+        "id": "burbank_seg_56917_2126_R_00",
+        "reason": "RMS 1.057 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.057
+      },
+      {
+        "id": "burbank_seg_56924_2133_L_00",
+        "reason": "RMS 2.280 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 2.28
+      },
+      {
+        "id": "burbank_seg_56924_2133_R_00",
+        "reason": "RMS 1.104 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.104
+      },
+      {
+        "id": "burbank_seg_56927_2136_R_00",
+        "reason": "RMS 1.771 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.771
+      },
+      {
+        "id": "burbank_seg_56921_2130_R_00",
+        "reason": "RMS 1.008 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.008
+      },
+      {
+        "id": "burbank_int_01156_q0_a0",
+        "reason": "RMS 1.659 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.659
+      },
+      {
+        "id": "burbank_int_01049_q2_a0",
+        "reason": "RMS 1.585 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.585
+      },
+      {
+        "id": "burbank_int_01174_q2_a0",
+        "reason": "RMS 1.174 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.174
+      },
+      {
+        "id": "burbank_int_01257_q0_a0",
+        "reason": "RMS 1.198 ft exceeds 1.0 ft low_confidence threshold",
+        "rms_ft": 1.198
+      }
+    ],
+    "vertex_count_per_run": [],
+    "radius_and_tangency": [
+      {
+        "id": "burbank_int_01156_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 17.84
+      },
+      {
+        "id": "burbank_int_01156_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 9.28
+      },
+      {
+        "id": "burbank_int_01172_q1_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 37.43
+      },
+      {
+        "id": "burbank_int_01174_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 13.25
+      },
+      {
+        "id": "burbank_int_01174_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 16.56
+      },
+      {
+        "id": "burbank_int_01260_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 26.71
+      },
+      {
+        "id": "burbank_int_01050_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 6.25
+      },
+      {
+        "id": "burbank_int_01258_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 25.0
+      },
+      {
+        "id": "burbank_int_01257_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 21.06
+      },
+      {
+        "id": "burbank_int_01179_q1_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 35.56
+      },
+      {
+        "id": "burbank_int_01179_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 31.28
+      },
+      {
+        "id": "burbank_int_01079_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 29.58
+      },
+      {
+        "id": "burbank_int_01079_q3_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 16.22
+      },
+      {
+        "id": "burbank_int_01176_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 24.37
+      },
+      {
+        "id": "burbank_int_00935_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 22.26
+      },
+      {
+        "id": "burbank_int_00934_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 25.01
+      },
+      {
+        "id": "burbank_int_01059_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 4.85
+      },
+      {
+        "id": "burbank_int_00922_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.0
+      },
+      {
+        "id": "burbank_int_00920_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 15.13
+      },
+      {
+        "id": "burbank_int_00920_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 6.47
+      },
+      {
+        "id": "burbank_int_00914_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.53
+      },
+      {
+        "id": "burbank_int_00915_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.79
+      },
+      {
+        "id": "burbank_int_00915_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.81
+      },
+      {
+        "id": "burbank_int_00926_q0_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.24
+      },
+      {
+        "id": "burbank_int_00926_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 4.13
+      },
+      {
+        "id": "burbank_int_00926_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 40.93
+      },
+      {
+        "id": "burbank_int_01188_q0_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 5.7
+      },
+      {
+        "id": "burbank_int_01188_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 6.93
+      },
+      {
+        "id": "burbank_int_00921_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.77
+      },
+      {
+        "id": "burbank_int_00921_q1_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.52
+      },
+      {
+        "id": "burbank_int_00921_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 15.48
+      },
+      {
+        "id": "burbank_int_00921_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 5.49
+      },
+      {
+        "id": "burbank_int_00916_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.38
+      },
+      {
+        "id": "burbank_int_00917_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.79
+      },
+      {
+        "id": "burbank_int_00917_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 37.13
+      },
+      {
+        "id": "burbank_int_00917_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.28
+      },
+      {
+        "id": "burbank_int_00917_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 5.94
+      },
+      {
+        "id": "burbank_int_01189_q0_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.0
+      },
+      {
+        "id": "burbank_int_01189_q1_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.0
+      },
+      {
+        "id": "burbank_int_01189_q1_a2",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 4.97
+      },
+      {
+        "id": "burbank_int_01189_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 9.61
+      },
+      {
+        "id": "burbank_int_01189_q3_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 5.37
+      },
+      {
+        "id": "burbank_int_00923_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 4.68
+      },
+      {
+        "id": "burbank_int_00923_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 8.69
+      },
+      {
+        "id": "burbank_int_00919_q0_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 40.1
+      },
+      {
+        "id": "burbank_int_00919_q0_a2",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 19.46
+      },
+      {
+        "id": "burbank_int_00919_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 39.25
+      },
+      {
+        "id": "burbank_int_01038_q0_a1",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 28.7
+      },
+      {
+        "id": "burbank_int_01038_q1_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 5.48
+      },
+      {
+        "id": "burbank_int_01263_q2_a0",
+        "reason": "Non-tangent arc transition (>3 deg deflection preserved)",
+        "radius_ft": 3.85
+      }
+    ],
+    "artificial_breaks": [
+      {
+        "id": "burbank_seg_57254_2375_L_00+burbank_seg_57254_2375_L_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57254_2375_L_01+burbank_seg_57254_2375_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57254_2375_L_02+burbank_seg_57254_2375_L_03",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56868_2081_R_01+burbank_seg_56868_2081_R_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57242_2365_R_00+burbank_seg_57242_2365_R_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57240_2363_R_00+burbank_seg_57240_2363_R_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57240_2363_R_01+burbank_seg_57240_2363_R_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56707_1931_L_00_s0+burbank_seg_56707_1931_L_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56707_1931_L_01_s0+burbank_seg_56707_1931_L_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56707_1931_R_00_s1+burbank_seg_56707_1931_R_00_c1_s0",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_00_s0+burbank_seg_56716_1940_L_01_c1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_00_s0+burbank_seg_56716_1940_L_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_00_s1+burbank_seg_56716_1940_L_01_c1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_01_s0+burbank_seg_56716_1940_L_03",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_01_s0+burbank_seg_56716_1940_L_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56716_1940_L_01_s1+burbank_seg_56716_1940_L_03",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_51310_1771_R_01_s0+burbank_seg_51310_1771_R_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56700_1924_L_01+burbank_seg_56700_1924_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57315_2434_R_01+burbank_seg_57315_2434_R_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_49908_1686_R_00_s0+burbank_seg_49908_1686_R_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57308_2427_L_03_s0+burbank_seg_57308_2427_L_03_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_00_c1_s0+burbank_seg_57312_2431_R_01_s0",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_00_c1_s0+burbank_seg_57312_2431_R_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_00_c1_s0+burbank_seg_57312_2431_R_00_c1_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_00_c1_s1+burbank_seg_57312_2431_R_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_01_s0+burbank_seg_57312_2431_R_01_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56998_2202_R_01+burbank_seg_56998_2202_R_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56914_2123_L_00+burbank_seg_56914_2123_L_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56914_2123_L_01+burbank_seg_56914_2123_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57507_2611_R_00+burbank_seg_57507_2611_R_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56906_2115_L_01+burbank_seg_56906_2115_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57325_2444_L_01+burbank_seg_57325_2444_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57324_2443_R_00_s0+burbank_seg_57324_2443_R_00_c1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57324_2443_R_00_s0+burbank_seg_57324_2443_R_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57324_2443_R_00_s1+burbank_seg_57324_2443_R_00_c1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s0+burbank_seg_57383_2500_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s0+burbank_seg_57383_2500_L_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s1+burbank_seg_57383_2500_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s1+burbank_seg_57383_2500_L_00_s2",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s2+burbank_seg_57383_2500_L_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_R_02_s0+burbank_seg_57383_2500_R_04",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_R_02_s0+burbank_seg_57383_2500_R_02_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57383_2500_R_02_s1+burbank_seg_57383_2500_R_04",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_46371_1057_R_00+burbank_seg_46371_1057_R_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_52808_1904_R_00_s0+burbank_seg_52808_1904_R_02_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_52808_1904_R_00_s0+burbank_seg_52808_1904_R_00_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_52808_1904_R_00_s1+burbank_seg_52808_1904_R_02_s1",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57463_2574_R_01+burbank_seg_57463_2574_R_02",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_57569_2666_L_00+burbank_seg_57569_2666_L_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      },
+      {
+        "id": "burbank_seg_56768_1985_R_00+burbank_seg_56768_1985_R_01",
+        "reason": "Collinear adjacent straight curb runs (<1 deg) should be merged"
+      }
+    ],
+    "overlaps": [
+      {
+        "id": "burbank_seg_56707_1931_R_00_s1||burbank_seg_56707_1931_R_00_c1_s0",
+        "reason": "Overlapping curb primitives (4.52 ft)"
+      },
+      {
+        "id": "burbank_seg_57312_2431_R_00_c1_s0||burbank_seg_57312_2431_R_01_s1",
+        "reason": "Overlapping curb primitives (124.78 ft)"
+      },
+      {
+        "id": "burbank_seg_57324_2443_R_00_s0||burbank_seg_57324_2443_R_00_c1",
+        "reason": "Overlapping curb primitives (4.51 ft)"
+      },
+      {
+        "id": "burbank_seg_57383_2500_L_00_s1||burbank_seg_57383_2500_L_02",
+        "reason": "Overlapping curb primitives (227.07 ft)"
+      },
+      {
+        "id": "burbank_seg_52808_1904_R_00_s0||burbank_seg_52808_1904_R_02_s1",
+        "reason": "Overlapping curb primitives (81.17 ft)"
+      },
+      {
+        "id": "burbank_seg_37104_897_R_00_c1_s0||burbank_seg_37104_897_R_01_s1",
+        "reason": "Overlapping curb primitives (61.67 ft)"
+      },
+      {
+        "id": "burbank_seg_56944_2152_R_01_s0||burbank_seg_56944_2152_R_03_c1",
+        "reason": "Overlapping curb primitives (60.49 ft)"
+      },
+      {
+        "id": "burbank_seg_35685_757_R_00_s0||burbank_seg_35685_757_R_00_c1_s1",
+        "reason": "Overlapping curb primitives (388.61 ft)"
+      },
+      {
+        "id": "burbank_seg_56796_2013_R_00_s1||burbank_seg_56796_2013_R_01",
+        "reason": "Overlapping curb primitives (262.63 ft)"
+      },
+      {
+        "id": "burbank_seg_56803_2020_L_00_s1||burbank_seg_56803_2020_L_01_s0",
+        "reason": "Overlapping curb primitives (95.27 ft)"
+      },
+      {
+        "id": "burbank_seg_56803_2020_R_00_s1||burbank_seg_56803_2020_R_00_c1_s0",
+        "reason": "Overlapping curb primitives (238.14 ft)"
+      },
+      {
+        "id": "burbank_seg_51685_1789_L_02_s2||burbank_seg_51685_1789_L_03_s0",
+        "reason": "Overlapping curb primitives (12.94 ft)"
+      },
+      {
+        "id": "burbank_seg_51685_1789_R_00_c1||burbank_seg_51685_1789_R_02_s1",
+        "reason": "Overlapping curb primitives (105.18 ft)"
+      },
+      {
+        "id": "burbank_seg_50732_1737_L_00_s0||burbank_seg_50732_1737_L_01_s1",
+        "reason": "Overlapping curb primitives (15.83 ft)"
+      },
+      {
+        "id": "burbank_seg_57045_2248_L_00_c1_s0||burbank_seg_57045_2248_L_01_s1",
+        "reason": "Overlapping curb primitives (93.12 ft)"
+      },
+      {
+        "id": "burbank_seg_57045_2248_R_00_c1||burbank_seg_57045_2248_R_01_s1",
+        "reason": "Overlapping curb primitives (93.13 ft)"
+      },
+      {
+        "id": "burbank_seg_57188_2317_L_00_s1||burbank_seg_57188_2317_L_00_c1_s0",
+        "reason": "Overlapping curb primitives (378.38 ft)"
+      },
+      {
+        "id": "burbank_seg_57188_2317_R_00_s1||burbank_seg_57188_2317_R_00_c1_s0",
+        "reason": "Overlapping curb primitives (384.74 ft)"
+      },
+      {
+        "id": "burbank_seg_36383_829_R_00_s0||burbank_seg_36383_829_R_03_s1",
+        "reason": "Overlapping curb primitives (39.83 ft)"
+      },
+      {
+        "id": "burbank_seg_37249_911_R_00||burbank_seg_37249_911_R_01_s1",
+        "reason": "Overlapping curb primitives (68.48 ft)"
+      },
+      {
+        "id": "burbank_seg_48115_1363_R_00_s0||burbank_seg_48115_1363_R_00_c1_s1",
+        "reason": "Overlapping curb primitives (148.88 ft)"
+      },
+      {
+        "id": "burbank_seg_48726_1500_R_00_s0||burbank_seg_48726_1500_R_03_s1",
+        "reason": "Overlapping curb primitives (92.85 ft)"
+      },
+      {
+        "id": "burbank_seg_32701_197_L_00_s0||burbank_seg_32701_197_L_02_s1",
+        "reason": "Overlapping curb primitives (236.66 ft)"
+      },
+      {
+        "id": "burbank_seg_32701_197_R_00_s0||burbank_seg_32701_197_R_02_s1",
+        "reason": "Overlapping curb primitives (144.14 ft)"
+      },
+      {
+        "id": "burbank_seg_57206_2331_L_00||burbank_seg_57206_2331_L_01_s1",
+        "reason": "Overlapping curb primitives (21.48 ft)"
+      },
+      {
+        "id": "burbank_seg_57411_2527_L_00_s1||burbank_seg_57411_2527_L_01",
+        "reason": "Overlapping curb primitives (83.90 ft)"
+      },
+      {
+        "id": "burbank_seg_57411_2527_R_00_s0||burbank_seg_57411_2527_R_01_c1_s1",
+        "reason": "Overlapping curb primitives (62.87 ft)"
+      },
+      {
+        "id": "burbank_seg_57489_2600_L_00_c1_s0||burbank_seg_57489_2600_L_02_s1",
+        "reason": "Overlapping curb primitives (125.03 ft)"
+      },
+      {
+        "id": "burbank_seg_57489_2600_R_00_c1_s0||burbank_seg_57489_2600_R_03_s1",
+        "reason": "Overlapping curb primitives (166.72 ft)"
+      },
+      {
+        "id": "burbank_seg_57341_2460_L_00_c1_s0||burbank_seg_57341_2460_L_01_s1",
+        "reason": "Overlapping curb primitives (20.28 ft)"
+      },
+      {
+        "id": "burbank_seg_57307_2426_L_00_c1_s0||burbank_seg_57307_2426_L_02_s1",
+        "reason": "Overlapping curb primitives (44.93 ft)"
+      },
+      {
+        "id": "burbank_seg_57434_2550_R_00_s1||burbank_seg_57434_2550_R_01",
+        "reason": "Overlapping curb primitives (60.97 ft)"
+      },
+      {
+        "id": "burbank_seg_45764_973_R_00_c1_s0||burbank_seg_45764_973_R_01_s1",
+        "reason": "Overlapping curb primitives (40.28 ft)"
+      },
+      {
+        "id": "burbank_seg_47630_1287_L_00_s1||burbank_seg_47630_1287_L_01_s0",
+        "reason": "Overlapping curb primitives (24.70 ft)"
+      },
+      {
+        "id": "burbank_seg_47630_1287_L_01_s2||burbank_seg_47630_1287_L_02_s0",
+        "reason": "Overlapping curb primitives (24.83 ft)"
+      },
+      {
+        "id": "burbank_seg_57034_2237_R_00||burbank_seg_57034_2237_R_01_s1",
+        "reason": "Overlapping curb primitives (26.43 ft)"
+      },
+      {
+        "id": "burbank_seg_56749_1966_L_00||burbank_seg_56749_1966_L_02_s1",
+        "reason": "Overlapping curb primitives (53.91 ft)"
+      },
+      {
+        "id": "burbank_seg_56824_2037_L_01_s1||burbank_seg_56824_2037_L_02_s0",
+        "reason": "Overlapping curb primitives (14.87 ft)"
+      },
+      {
+        "id": "burbank_seg_57540_2637_L_00_c1||burbank_seg_57540_2637_L_01_s1",
+        "reason": "Overlapping curb primitives (77.44 ft)"
+      },
+      {
+        "id": "burbank_seg_57612_2701_R_00_c1||burbank_seg_57612_2701_R_01",
+        "reason": "Overlapping curb primitives (150.25 ft)"
+      },
+      {
+        "id": "burbank_seg_56811_2028_R_00_c1_s0||burbank_seg_56811_2028_R_01_s1",
+        "reason": "Overlapping curb primitives (91.65 ft)"
+      },
+      {
+        "id": "burbank_seg_56731_1954_L_00_c1||burbank_seg_56731_1954_L_01_s1",
+        "reason": "Overlapping curb primitives (140.44 ft)"
+      },
+      {
+        "id": "burbank_seg_49969_1691_L_00_s1||burbank_seg_49969_1691_L_00_c1_s0",
+        "reason": "Overlapping curb primitives (6.07 ft)"
+      },
+      {
+        "id": "burbank_seg_46404_1060_R_00_c2_s0||burbank_seg_46404_1060_R_01_s1",
+        "reason": "Overlapping curb primitives (165.57 ft)"
+      },
+      {
+        "id": "burbank_seg_33888_475_L_00_s1||burbank_seg_33888_475_L_01_s0",
+        "reason": "Overlapping curb primitives (53.58 ft)"
+      },
+      {
+        "id": "burbank_seg_56971_2179_R_00_s1||burbank_seg_56971_2179_R_01_s0",
+        "reason": "Overlapping curb primitives (2.52 ft)"
+      },
+      {
+        "id": "burbank_seg_56829_2042_L_00_s0||burbank_seg_56829_2042_L_04",
+        "reason": "Overlapping curb primitives (116.85 ft)"
+      },
+      {
+        "id": "burbank_seg_56829_2042_R_00_s0||burbank_seg_56829_2042_R_04",
+        "reason": "Overlapping curb primitives (121.00 ft)"
+      },
+      {
+        "id": "burbank_seg_57023_2227_L_00_c1_s0||burbank_seg_57023_2227_L_04_s1",
+        "reason": "Overlapping curb primitives (120.15 ft)"
+      },
+      {
+        "id": "burbank_seg_57023_2227_R_00_c1_s0||burbank_seg_57023_2227_R_03",
+        "reason": "Overlapping curb primitives (120.22 ft)"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "burbank_int_01306_q2_a0<->burbank_int_01306_q2_a1",
+        "reason": "Endpoint gap 1.883 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.883
+      },
+      {
+        "id": "burbank_seg_32407_147_L_01_c1_s0<->burbank_seg_32407_147_L_03",
+        "reason": "Endpoint gap 0.191 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.191
+      },
+      {
+        "id": "burbank_seg_32407_147_L_01_c1_s1<->burbank_seg_32407_147_L_03",
+        "reason": "Endpoint gap 0.191 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.191
+      },
+      {
+        "id": "burbank_seg_32407_147_L_02<->burbank_seg_32407_147_L_03",
+        "reason": "Endpoint gap 0.191 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.191
+      },
+      {
+        "id": "pasadena_seg_14199_2672_L_00_s0<->pasadena_seg_14199_2672_R_00",
+        "reason": "Endpoint gap 2.136 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.136
+      },
+      {
+        "id": "pasadena_seg_14199_2672_L_00_s1<->pasadena_seg_14199_2672_R_00",
+        "reason": "Endpoint gap 2.136 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.136
+      },
+      {
+        "id": "pasadena_seg_14199_2672_R_00<->pasadena_seg_14199_2672_R_01",
+        "reason": "Endpoint gap 2.136 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.136
+      },
+      {
+        "id": "pasadena_seg_10168_177_L_01<->pasadena_seg_10168_177_L_02",
+        "reason": "Endpoint gap 1.369 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.369
+      },
+      {
+        "id": "pasadena_seg_10168_177_L_02<->pasadena_seg_10168_177_R_02_s0",
+        "reason": "Endpoint gap 1.369 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.369
+      },
+      {
+        "id": "pasadena_seg_10168_177_L_02<->pasadena_seg_10168_177_R_02_s1",
+        "reason": "Endpoint gap 1.369 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.369
+      },
+      {
+        "id": "pasadena_int_00173_q2_a0<->pasadena_int_00173_q2_a1",
+        "reason": "Endpoint gap 1.936 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.936
+      },
+      {
+        "id": "pasadena_int_00816_q1_a1<->pasadena_int_00816_q1_a2",
+        "reason": "Endpoint gap 1.905 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.905
+      },
+      {
+        "id": "pasadena_int_00816_q1_a2<->pasadena_int_00816_q2_a0",
+        "reason": "Endpoint gap 1.905 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.905
+      },
+      {
+        "id": "pasadena_int_01036_q0_a0<->pasadena_int_01036_q1_a0",
+        "reason": "Endpoint gap 1.803 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.803
+      },
+      {
+        "id": "pasadena_int_01918_q0_a0<->pasadena_int_01918_q3_a0",
+        "reason": "Endpoint gap 1.848 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.848
+      },
+      {
+        "id": "pasadena_seg_12541_1650_L_00<->pasadena_seg_12541_1650_R_00_s1",
+        "reason": "Endpoint gap 0.817 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.817
+      },
+      {
+        "id": "pasadena_seg_12541_1650_L_00<->pasadena_seg_12541_1650_L_01",
+        "reason": "Endpoint gap 0.817 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.817
+      },
+      {
+        "id": "pasadena_seg_12541_1650_L_00<->pasadena_seg_12541_1650_R_00_s0",
+        "reason": "Endpoint gap 0.817 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 0.817
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p01<->burbank_r004_c002_median_002_p03",
+        "reason": "Endpoint gap 1.766 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.766
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p01<->burbank_r004_c002_median_002_p02",
+        "reason": "Endpoint gap 1.766 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.766
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p01<->burbank_r004_c002_median_002_p01",
+        "reason": "Endpoint gap 1.178 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.178
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p02<->burbank_r004_c002_median_002_p03",
+        "reason": "Endpoint gap 1.766 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.766
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p02<->burbank_r004_c002_median_002_p02",
+        "reason": "Endpoint gap 1.766 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.766
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p02<->burbank_r004_c002_median_002_p01",
+        "reason": "Endpoint gap 1.178 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.178
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p03<->burbank_r004_c002_median_002_p04",
+        "reason": "Endpoint gap 2.444 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.444
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p03<->burbank_r004_c002_median_002_p05",
+        "reason": "Endpoint gap 2.444 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.444
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p03<->burbank_r004_c002_median_002_p03",
+        "reason": "Endpoint gap 1.994 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.994
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p04<->burbank_r004_c002_median_002_p04",
+        "reason": "Endpoint gap 2.444 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.444
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p04<->burbank_r004_c002_median_002_p05",
+        "reason": "Endpoint gap 2.444 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.444
+      },
+      {
+        "id": "burbank_r004_c001_median_001_p04<->burbank_r004_c002_median_002_p03",
+        "reason": "Endpoint gap 1.994 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.994
+      },
+      {
+        "id": "pasadena_r004_c004_median_005_p01<->pasadena_r004_c004_median_005_p03",
+        "reason": "Endpoint gap 2.072 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.072
+      },
+      {
+        "id": "pasadena_r004_c004_median_005_p01<->pasadena_r004_c004_median_005_p02",
+        "reason": "Endpoint gap 2.072 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.072
+      },
+      {
+        "id": "pasadena_r004_c004_median_005_p02<->pasadena_r004_c004_median_005_p03",
+        "reason": "Endpoint gap 2.072 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 2.072
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p02<->pasadena_r005_c011_median_001_p18",
+        "reason": "Endpoint gap 1.667 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.667
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p02<->pasadena_r005_c011_median_001_p17",
+        "reason": "Endpoint gap 1.667 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.667
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p03<->pasadena_r005_c011_median_001_p18",
+        "reason": "Endpoint gap 1.667 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.667
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p03<->pasadena_r005_c011_median_001_p17",
+        "reason": "Endpoint gap 1.667 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.667
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p03<->pasadena_r005_c011_median_001_p19",
+        "reason": "Endpoint gap 1.650 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.65
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p04<->pasadena_r005_c011_median_001_p19",
+        "reason": "Endpoint gap 1.650 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.65
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p04<->pasadena_r005_c011_median_001_p18",
+        "reason": "Endpoint gap 1.650 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.65
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p06<->pasadena_r005_c011_median_001_p14",
+        "reason": "Endpoint gap 1.545 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.545
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p06<->pasadena_r005_c011_median_001_p13",
+        "reason": "Endpoint gap 1.545 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.545
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p07<->pasadena_r005_c011_median_001_p14",
+        "reason": "Endpoint gap 1.545 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.545
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p07<->pasadena_r005_c011_median_001_p13",
+        "reason": "Endpoint gap 1.545 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.545
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p08<->pasadena_r005_c011_median_001_p14",
+        "reason": "Endpoint gap 1.323 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.323
+      },
+      {
+        "id": "pasadena_r004_c011_median_006_p08<->pasadena_r005_c011_median_001_p13",
+        "reason": "Endpoint gap 1.323 ft exceeds 0.1 ft tolerance",
+        "gap_ft": 1.323
+      }
+    ],
+    "self_intersections": [],
+    "corner_geometry_at_intersection": [
+      {
+        "id": "burbank_int_00016",
+        "reason": "Intersection (VIA FOGGIA & VIA SALERNO) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00018",
+        "reason": "Intersection (BRACE CANYON RD & N LAMER ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00034",
+        "reason": "Intersection (N GLENOAKS BLVD & SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00035",
+        "reason": "Intersection (GRISMER AV & N GLENOAKS BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00060",
+        "reason": "Intersection (N BEL AIRE DR) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00064",
+        "reason": "Intersection (VIS GRANDE & WALNUT AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00065",
+        "reason": "Intersection (N NAOMI ST & N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00066",
+        "reason": "Intersection (FLOYD ST & N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00077",
+        "reason": "Intersection (IRVING DR & KEELER ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00083",
+        "reason": "Intersection (N SAN FERNANDO BLVD & WINONA AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00091",
+        "reason": "Intersection (N LAMER ST & WEDGEWOOD LN) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00092",
+        "reason": "Intersection (N LAMER ST & WHITNEY LN) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00100",
+        "reason": "Intersection (N MYERS ST & TULARE AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00106",
+        "reason": "Intersection (N KEYSTONE ST & TULARE AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00109",
+        "reason": "Intersection (N ONTARIO ST & N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00123",
+        "reason": "Intersection (E BURBANK BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00126",
+        "reason": "Intersection (STARLIGHT CIR & VISTA RDG) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00130",
+        "reason": "Intersection (CLYBOURN AV & COHASSET ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00152",
+        "reason": "Intersection (N MYERS ST & SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00153",
+        "reason": "Intersection (N LINCOLN ST & SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00157",
+        "reason": "Intersection (N HOLLYWOOD WY & N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00159",
+        "reason": "Intersection (N ORCHARD DR & SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00161",
+        "reason": "Intersection (N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00175",
+        "reason": "Intersection (VANOWEN PL & VANOWEN ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00180",
+        "reason": "Intersection (HAROLD CIR & SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00205",
+        "reason": "Intersection (HAVEN WY & MYSTIC VIEW PL) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00206",
+        "reason": "Intersection (HAVEN WY & REMY PL) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00215",
+        "reason": "Intersection (SCOTT RD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00224",
+        "reason": "Intersection (BRACE CANYON RD & HAVEN WY) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00225",
+        "reason": "Intersection (BRACE CANYON RD & CREST RIDGE DR) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00229",
+        "reason": "Intersection (N GLENOAKS BLVD & ROSITA AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00236",
+        "reason": "Intersection (REYNOLDS DR & VIEWCREST DR) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00244",
+        "reason": "Intersection (N GLENOAKS BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00278",
+        "reason": "Intersection (HOWARD CT & VIEWCREST DR) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00290",
+        "reason": "Intersection (N LIMA ST & N SAN FERNANDO BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00301",
+        "reason": "Intersection (N LAKE ST & VICTORY PL) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00310",
+        "reason": "Intersection (W ALAMEDA AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00311",
+        "reason": "Intersection (W ALAMEDA AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00341",
+        "reason": "Intersection (ELM CT & FLOWER ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00356",
+        "reason": "Intersection (AMHERST DR & N 3RD ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00378",
+        "reason": "Intersection (EDISON BLVD & OXNARD ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00419",
+        "reason": "Intersection (EMPIRE AV & N HOLLYWOOD WY) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00451",
+        "reason": "Intersection (EMPIRE AV & N KEYSTONE ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00458",
+        "reason": "Intersection (N NIAGARA ST & THORNTON AV) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00479",
+        "reason": "Intersection (ALLAN AV & EDISON BLVD) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00533",
+        "reason": "Intersection (UNNAMED) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00536",
+        "reason": "Intersection (KITTRIDGE ST & N LINCOLN ST) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00586",
+        "reason": "Intersection (UNNAMED) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00587",
+        "reason": "Intersection (UNNAMED) has 0 fitted corner returns"
+      },
+      {
+        "id": "burbank_int_00591",
+        "reason": "Intersection (N VARNEY ST & W MAGNOLIA BLVD) has 0 fitted corner returns"
+      }
+    ],
+    "missing_medians_and_islands": [
+      {
+        "id": "burbank_int_00019",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00021",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00135",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00141",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00142",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00143",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00184",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00204",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00231",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00297",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00308",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00309",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00315",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00316",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00325",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00367",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00388",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00389",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00392",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00393",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00408",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00409",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00467",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00483",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00484",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00519",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00520",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00549",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00604",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00607",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00613",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00619",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00620",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00623",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00624",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00625",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00640",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00643",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00658",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00659",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00660",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00661",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00713",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00714",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00731",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00734",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00754",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00767",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00768",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      },
+      {
+        "id": "burbank_int_00795",
+        "reason": "Divided intersection has no detected median or island within 180 ft"
+      }
+    ],
+    "missing_driveway_openings": [
+      {
+        "id": "burbank_seg_56871_2084",
+        "reason": "Local residential block (316 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56867_2080",
+        "reason": "Local residential block (412 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56706_1930",
+        "reason": "Local residential block (333 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56716_1940",
+        "reason": "Local residential block (335 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57239_2362",
+        "reason": "Local residential block (343 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56912_2121",
+        "reason": "Local residential block (332 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56722_1946",
+        "reason": "Local residential block (678 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56865_2078",
+        "reason": "Local residential block (426 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_37693_940",
+        "reason": "Local residential block (285 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_38064_942",
+        "reason": "Local residential block (314 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56873_2086",
+        "reason": "Local residential block (327 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56995_2199",
+        "reason": "Local residential block (857 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_55160_1923",
+        "reason": "Local residential block (463 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_37605_935",
+        "reason": "Local residential block (294 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_38288_945",
+        "reason": "Local residential block (354 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_37679_939",
+        "reason": "Local residential block (354 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_38277_944",
+        "reason": "Local residential block (286 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56869_2082",
+        "reason": "Local residential block (352 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_51310_1771",
+        "reason": "Local residential block (639 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56701_1925",
+        "reason": "Local residential block (340 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_49526_1681",
+        "reason": "Local residential block (294 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57593_2687",
+        "reason": "Local residential block (363 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57315_2434",
+        "reason": "Local residential block (845 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_49908_1686",
+        "reason": "Local residential block (264 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56988_2192",
+        "reason": "Local residential block (385 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57317_2436",
+        "reason": "Local residential block (350 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57309_2428",
+        "reason": "Local residential block (298 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57318_2437",
+        "reason": "Local residential block (373 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57316_2435",
+        "reason": "Local residential block (626 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57590_2684",
+        "reason": "Local residential block (345 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56708_1932",
+        "reason": "Local residential block (359 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56949_2157",
+        "reason": "Local residential block (351 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_37631_936",
+        "reason": "Local residential block (294 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_38305_946",
+        "reason": "Local residential block (354 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56987_2191",
+        "reason": "Local residential block (351 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_49907_1685",
+        "reason": "Local residential block (326 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56991_2195",
+        "reason": "Local residential block (424 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56998_2202",
+        "reason": "Local residential block (459 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57320_2439",
+        "reason": "Local residential block (519 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57319_2438",
+        "reason": "Local residential block (405 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56711_1935",
+        "reason": "Local residential block (451 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56994_2198",
+        "reason": "Local residential block (292 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57384_2501",
+        "reason": "Local residential block (383 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57326_2445",
+        "reason": "Local residential block (544 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57325_2444",
+        "reason": "Local residential block (345 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57382_2499",
+        "reason": "Local residential block (274 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57502_2606",
+        "reason": "Local residential block (306 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_56911_2120",
+        "reason": "Local residential block (267 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57001_2205",
+        "reason": "Local residential block (603 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      },
+      {
+        "id": "burbank_seg_57504_2608",
+        "reason": "Local residential block (322 ft) has 0 detected driveway openings (review occlusion/commercial frontage)"
+      }
+    ],
+    "shadow_gutter_sidewalk_confusion": [
+      {
+        "id": "aggregate",
+        "reason": "141 curb sides had >35% dark shadow along curb edge"
+      }
+    ],
+    "georeferencing_shift_between_dates": [
+      {
+        "id": "burbank_r000_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.66 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.665
+      },
+      {
+        "id": "burbank_r000_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.28 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.282
+      },
+      {
+        "id": "burbank_r000_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.51 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.513
+      },
+      {
+        "id": "burbank_r001_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.55 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.548
+      },
+      {
+        "id": "burbank_r001_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.23 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.229
+      },
+      {
+        "id": "burbank_r001_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.93 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.925
+      },
+      {
+        "id": "burbank_r001_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.42 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.422
+      },
+      {
+        "id": "burbank_r001_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.32 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.323
+      },
+      {
+        "id": "burbank_r002_c001",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.21 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.211
+      },
+      {
+        "id": "burbank_r002_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.86 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.856
+      },
+      {
+        "id": "burbank_r002_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.45 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.452
+      },
+      {
+        "id": "burbank_r002_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.18 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.184
+      },
+      {
+        "id": "burbank_r002_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.65 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.645
+      },
+      {
+        "id": "burbank_r002_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.61 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.607
+      },
+      {
+        "id": "burbank_r002_c007",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.83 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.826
+      },
+      {
+        "id": "burbank_r003_c001",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.07 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.069
+      },
+      {
+        "id": "burbank_r003_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.72 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.721
+      },
+      {
+        "id": "burbank_r003_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.79 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.785
+      },
+      {
+        "id": "burbank_r003_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.06 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.062
+      },
+      {
+        "id": "burbank_r003_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.80 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.8
+      },
+      {
+        "id": "burbank_r003_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.34 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.339
+      },
+      {
+        "id": "burbank_r003_c007",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.04 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.041
+      },
+      {
+        "id": "burbank_r003_c008",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.53 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.534
+      },
+      {
+        "id": "burbank_r004_c001",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.54 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.542
+      },
+      {
+        "id": "burbank_r004_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.83 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.827
+      },
+      {
+        "id": "burbank_r004_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.35 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.349
+      },
+      {
+        "id": "burbank_r004_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.68 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.684
+      },
+      {
+        "id": "burbank_r004_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.78 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.781
+      },
+      {
+        "id": "burbank_r004_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.99 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.987
+      },
+      {
+        "id": "burbank_r004_c007",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.98 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.982
+      },
+      {
+        "id": "burbank_r004_c008",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.84 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.844
+      },
+      {
+        "id": "burbank_r005_c001",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.93 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.934
+      },
+      {
+        "id": "burbank_r005_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.82 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.818
+      },
+      {
+        "id": "burbank_r005_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.56 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.563
+      },
+      {
+        "id": "burbank_r005_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.84 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.841
+      },
+      {
+        "id": "burbank_r005_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.39 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.385
+      },
+      {
+        "id": "burbank_r005_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.93 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.933
+      },
+      {
+        "id": "burbank_r005_c007",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.13 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.134
+      },
+      {
+        "id": "burbank_r005_c008",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.14 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.143
+      },
+      {
+        "id": "burbank_r005_c009",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.03 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.029
+      },
+      {
+        "id": "burbank_r005_c010",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.15 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.154
+      },
+      {
+        "id": "burbank_r006_c001",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.27 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.265
+      },
+      {
+        "id": "burbank_r006_c002",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.40 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.401
+      },
+      {
+        "id": "burbank_r006_c003",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.61 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.613
+      },
+      {
+        "id": "burbank_r006_c004",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.62 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.622
+      },
+      {
+        "id": "burbank_r006_c005",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.54 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.544
+      },
+      {
+        "id": "burbank_r006_c006",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.92 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.916
+      },
+      {
+        "id": "burbank_r006_c007",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 2.01 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 2.009
+      },
+      {
+        "id": "burbank_r006_c008",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.94 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.935
+      },
+      {
+        "id": "burbank_r006_c009",
+        "reason": "Cross-date shift LARIAC6(2020) vs LARIAC7(2023) = 1.07 ft (>1.0 ft, compensated in warp)",
+        "shift_ft": 1.07
+      }
+    ]
+  },
+  "residuals": {
+    "count": 28598,
+    "median_rms_ft": 0.877,
+    "mean_rms_ft": 1.331,
+    "p75_rms_ft": 1.568,
+    "p90_rms_ft": 2.393,
+    "p95_rms_ft": 3.011,
+    "max_rms_ft": 179.675,
+    "pct_le_0_5ft": 25.3,
+    "pct_gt_1_0ft": 43.9,
+    "count_gt_1_0ft": 12565,
+    "by_feature_class": {
+      "curb_face": {
+        "count": 18899,
+        "median_rms_ft": 1.174,
+        "mean_rms_ft": 1.613,
+        "p75_rms_ft": 1.853,
+        "p90_rms_ft": 2.587,
+        "p95_rms_ft": 3.153,
+        "max_rms_ft": 179.675,
+        "pct_le_0_5ft": 11.9,
+        "pct_gt_1_0ft": 59.2,
+        "count_gt_1_0ft": 11185
+      },
+      "curb_return": {
+        "count": 9040,
+        "median_rms_ft": 0.478,
+        "mean_rms_ft": 0.779,
+        "p75_rms_ft": 0.709,
+        "p90_rms_ft": 1.282,
+        "p95_rms_ft": 2.272,
+        "max_rms_ft": 25.062,
+        "pct_le_0_5ft": 53.5,
+        "pct_gt_1_0ft": 13.7,
+        "count_gt_1_0ft": 1238
+      },
+      "island": {
+        "count": 189,
+        "median_rms_ft": 0.734,
+        "mean_rms_ft": 0.816,
+        "p75_rms_ft": 0.949,
+        "p90_rms_ft": 1.421,
+        "p95_rms_ft": 1.715,
+        "max_rms_ft": 2.576,
+        "pct_le_0_5ft": 24.3,
+        "pct_gt_1_0ft": 21.7,
+        "count_gt_1_0ft": 41
+      },
+      "median": {
+        "count": 470,
+        "median_rms_ft": 0.726,
+        "mean_rms_ft": 0.806,
+        "p75_rms_ft": 0.932,
+        "p90_rms_ft": 1.386,
+        "p95_rms_ft": 1.655,
+        "max_rms_ft": 2.745,
+        "pct_le_0_5ft": 22.6,
+        "pct_gt_1_0ft": 21.5,
+        "count_gt_1_0ft": 101
+      }
+    },
+    "by_jurisdiction": {
+      "burbank": {
+        "count": 11149,
+        "median_rms_ft": 0.89,
+        "mean_rms_ft": 1.253,
+        "p75_rms_ft": 1.527,
+        "p90_rms_ft": 2.287,
+        "p95_rms_ft": 2.806,
+        "max_rms_ft": 170.328,
+        "pct_le_0_5ft": 23.1,
+        "pct_gt_1_0ft": 44.2,
+        "count_gt_1_0ft": 4933
+      },
+      "pasadena": {
+        "count": 17449,
+        "median_rms_ft": 0.868,
+        "mean_rms_ft": 1.38,
+        "p75_rms_ft": 1.596,
+        "p90_rms_ft": 2.467,
+        "p95_rms_ft": 3.195,
+        "max_rms_ft": 179.675,
+        "pct_le_0_5ft": 26.7,
+        "pct_gt_1_0ft": 43.7,
+        "count_gt_1_0ft": 7632
+      }
+    }
+  },
+  "reference_accuracy_check": {
+    "City of Burbank Pavement Condition 2025 (sectionwid)": {
+      "count": 6940,
+      "median_offset_ft": 3.306,
+      "mean_offset_ft": 4.644,
+      "p75_offset_ft": 5.988,
+      "p90_offset_ft": 9.488,
+      "pct_le_1_0ft": 16.9,
+      "pct_le_2_0ft": 32.6,
+      "pct_le_5_0ft": 67.7
+    },
+    "City of Burbank Streets (Portal_Transportation/6)": {
+      "count": 729,
+      "median_offset_ft": 5.8,
+      "mean_offset_ft": 8.358,
+      "p75_offset_ft": 10.0,
+      "p90_offset_ft": 15.214,
+      "pct_le_1_0ft": 9.5,
+      "pct_le_2_0ft": 16.7,
+      "pct_le_5_0ft": 42.8
+    },
+    "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Access Ramps": {
+      "count": 51,
+      "median_offset_ft": 6.51,
+      "mean_offset_ft": 7.553,
+      "p75_offset_ft": 10.309,
+      "p90_offset_ft": 15.088,
+      "pct_le_1_0ft": 3.9,
+      "pct_le_2_0ft": 11.8,
+      "pct_le_5_0ft": 43.1
+    },
+    "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Curbs": {
+      "count": 319,
+      "median_offset_ft": 1.93,
+      "mean_offset_ft": 3.201,
+      "p75_offset_ft": 4.255,
+      "p90_offset_ft": 7.878,
+      "pct_le_1_0ft": 37.0,
+      "pct_le_2_0ft": 50.5,
+      "pct_le_5_0ft": 78.7
+    },
+    "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Driveways": {
+      "count": 13,
+      "median_offset_ft": 0.342,
+      "mean_offset_ft": 3.146,
+      "p75_offset_ft": 5.846,
+      "p90_offset_ft": 9.893,
+      "pct_le_1_0ft": 61.5,
+      "pct_le_2_0ft": 69.2,
+      "pct_le_5_0ft": 69.2
+    },
+    "City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Sidewalks": {
+      "count": 67,
+      "median_offset_ft": 2.144,
+      "mean_offset_ft": 2.732,
+      "p75_offset_ft": 3.174,
+      "p90_offset_ft": 5.208,
+      "pct_le_1_0ft": 17.9,
+      "pct_le_2_0ft": 44.8,
+      "pct_le_5_0ft": 86.6
+    },
+    "City of Pasadena Existing Curb Markings (CurbMarking/0)": {
+      "count": 346,
+      "median_offset_ft": 2.365,
+      "mean_offset_ft": 3.33,
+      "p75_offset_ft": 4.545,
+      "p90_offset_ft": 7.681,
+      "pct_le_1_0ft": 24.6,
+      "pct_le_2_0ft": 44.8,
+      "pct_le_5_0ft": 79.5
+    },
+    "City of Pasadena Marked Crosswalks (Suggested_School_Routes/4, 2024)": {
+      "count": 115,
+      "median_offset_ft": 16.002,
+      "mean_offset_ft": 15.008,
+      "p75_offset_ft": 20.172,
+      "p90_offset_ft": 24.132,
+      "pct_le_1_0ft": 2.6,
+      "pct_le_2_0ft": 3.5,
+      "pct_le_5_0ft": 8.7
+    },
+    "City of Pasadena Streets Centerlines": {
+      "count": 11557,
+      "median_offset_ft": 6.26,
+      "mean_offset_ft": 7.991,
+      "p75_offset_ft": 11.49,
+      "p90_offset_ft": 15.644,
+      "pct_le_1_0ft": 10.3,
+      "pct_le_2_0ft": 20.3,
+      "pct_le_5_0ft": 43.1
+    },
+    "LARIAC7_LANDCOVER_2023": {
+      "count": 8102,
+      "median_offset_ft": 1.856,
+      "mean_offset_ft": 1.858,
+      "p75_offset_ft": 2.067,
+      "p90_offset_ft": 2.349,
+      "pct_le_1_0ft": 2.0,
+      "pct_le_2_0ft": 68.8,
+      "pct_le_5_0ft": 100.0
+    },
+    "LARIAC7_LANDCOVER_2023_FOUR_INCH": {
+      "count": 659,
+      "median_offset_ft": 1.827,
+      "mean_offset_ft": 1.944,
+      "p75_offset_ft": 2.609,
+      "p90_offset_ft": 2.609,
+      "pct_le_1_0ft": 9.0,
+      "pct_le_2_0ft": 60.7,
+      "pct_le_5_0ft": 100.0
+    }
+  },
+  "georef_shift_summary_ft": {
+    "tiles_measured": 215,
+    "median_shift_ft": 1.851,
+    "max_shift_ft": 4.672
+  },
+  "relation_flags": {
+    "crosswalk_missing_receiving_ramp": 326,
+    "stop_bar_uncontrolled_approach": 0,
+    "parcel_covers_travel_lane": 960,
+    "marking_source_conflict": 467
+  },
+  "global_integrity_filter_stats": {
+    "dropped_bsw_crossing_curb": 2019,
+    "dropped_dwy_overlap_or_far": 639,
+    "dropped_ramp_dup_or_far": 475,
+    "dropped_dy_parcel_or_curb": 3,
+    "dropped_bike_bus_near_dy": 0,
+    "demoted_xw_far_from_curb": 65
+  },
+  "marking_topology_stats": {
+    "ramps_m7a_fixed": 4763,
+    "ramps_m7a_dropped": 310,
+    "driveways_detached_dropped": 1181,
+    "crosswalk_two_line_snapped": 360,
+    "crosswalk_degenerate_demoted": 435,
+    "stop_bars_squared": 308,
+    "stop_bars_snapped_centerline_or_curb": 452,
+    "stop_bars_deduped_or_uncontrolled": 642,
+    "lines_clipped_at_driveways": 52,
+    "curb_paint_clipped_at_driveways": 41,
+    "lines_clipped_at_crosswalk_or_stop": 648,
+    "lines_snapped_to_stop_or_crosswalk": 712,
+    "lines_bridged_midblock_splits": 637,
+    "arrows_legends_kept": 391,
+    "arrows_legends_dropped_qa": 1584,
+    "crosswalks_with_ramp_gap": 326,
+    "dy_weak_promoted_m8f": 176
+  }
+}
