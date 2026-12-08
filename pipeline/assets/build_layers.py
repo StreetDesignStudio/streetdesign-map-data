@@ -222,6 +222,24 @@ def pick(a, patterns):
     return ''
 
 
+# ---------- normalized road class (centerlines) ----------
+ROAD_CLASS = [  # first match wins; tested against the agency's own class text, lower case
+    ('ramp', r'ramp'),
+    ('other', r'railroad|planned|paper|pedestrian|walkway|bikeway|bicycle|unpaved|trail|4wd|recreation|transitway|unknown|ps[eu]+do'),
+    ('freeway', r'freeway|^primary road$'),
+    ('alley', r'alley'),
+    ('private', r'private|driveway|military'),
+    ('major', r'arterial|primary|secondary|major|highway'),
+    ('minor', r'minor|local|collector|service|access|mountain'),
+]
+
+def road_class(c):
+    """freeway, ramp, major, minor, alley, private or other, from the class the source publishes; '' where it publishes none."""
+    c = (c or '').strip().lower()
+    if not c: return ''
+    return next((k for k, pat in ROAD_CLASS if re.search(pat, c)), 'other')
+
+
 # ---------- TIGER fill (centerlines) ----------
 MTFCC = {'S1100': 'Primary road', 'S1200': 'Secondary road', 'S1400': 'Local street', 'S1500': 'Vehicular trail',
          'S1630': 'Ramp', 'S1640': 'Service drive', 'S1730': 'Alley', 'S1740': 'Private road', 'S1780': 'Parking lot road'}
@@ -299,7 +317,7 @@ def build(layer, out, places, tiger_dir):
     lid = layer['id']
     path = os.path.join(out, lid + '.geojsonl')
     summ = {'id': lid, 'title': layer['title'], 'built': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'count': 0,
-            'sources': [], 'left_out': list(layer.get('left_out', [])), 'by_county': Counter(), 'by_city': Counter(), 'by_control': Counter(), 'outside_region': 0}
+            'sources': [], 'left_out': list(layer.get('left_out', [])), 'by_county': Counter(), 'by_city': Counter(), 'by_control': Counter(), 'by_road_class': Counter(), 'outside_region': 0}
     near_sig = Near(45); near_sign = Near(20)
     covered_counties = set()
     w = open(path, 'w', encoding='utf-8')
@@ -312,6 +330,11 @@ def build(layer, out, places, tiger_dir):
             summ['outside_region'] += 1; return False
         props.update(county=county, city=city or 'Unincorporated ' + county + ' County')
         props['year'] = int(TODAY[:4])     # inventory as read on the build date; the map's year filter needs it
+        if layer.get('asset_type'): props['asset_type'] = layer['asset_type']
+        if lid == 'socal_centerlines':
+            rc = road_class(props.get('class'))
+            if rc: props['road_class'] = rc
+            summ['by_road_class'][rc or 'not published'] += 1
         props.update(src)
         w.write(json.dumps({'type': 'Feature', 'properties': props, 'geometry': {'type': geom['type'], 'coordinates': rnd(geom['coordinates'])}}, separators=(',', ':')) + '\n')
         summ['count'] += 1; summ['by_county'][county] += 1; summ['by_city'][props['city']] += 1
@@ -347,6 +370,12 @@ def build(layer, out, places, tiger_dir):
                     else:
                         p = clean_props(a, s.get('keep') or layer.get('keep'), s.get('drop') or layer.get('drop'))
                     for k, v in (s.get('set') or {}).items(): p[k] = v
+                    if s.get('name_parts'):     # street name published in pieces (prefix, name, suffix)
+                        nm = ' '.join(pick(a, [f]) for f in s['name_parts']).split()
+                        if nm: p['name'] = ' '.join(nm)
+                    if s.get('rot_from'):       # symbol rotation in degrees, only where the agency publishes it
+                        try: p['rot'] = round(float(pick(a, [s['rot_from']])) % 360, 1)
+                        except (TypeError, ValueError): pass
                     if s.get('control_from'):
                         v = pick(a, [s['control_from']])
                         c = next((lab for pat, lab in s['control_map'] if re.search(pat, v, re.I)), None)
@@ -406,8 +435,9 @@ def build(layer, out, places, tiger_dir):
                                     'kept_by_control': dict(kept), 'dropped_near_agency_record': dict(dup)})
             print('  ok  OSM fill', dict(kept), 'dropped near agency', dict(dup), flush=True)
     w.close()
-    for k in ('by_county', 'by_city', 'by_control'): summ[k] = dict(sorted(summ[k].items(), key=lambda kv: -kv[1]))
-    if not summ['by_control']: del summ['by_control']
+    for k in ('by_county', 'by_city', 'by_control', 'by_road_class'): summ[k] = dict(sorted(summ[k].items(), key=lambda kv: -kv[1]))
+    for k in ('by_control', 'by_road_class'):
+        if not summ[k]: del summ[k]
     json.dump(summ, open(os.path.join(out, lid + '.json'), 'w'), indent=1)
     print('== %s: %d records, %d sources, %d left out, %d outside region' % (lid, summ['count'], len(summ['sources']), len(summ['left_out']), summ['outside_region']), flush=True)
     return summ
