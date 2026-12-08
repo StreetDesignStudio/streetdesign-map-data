@@ -1,0 +1,2188 @@
+{
+ "config": "validate/layers.la.json",
+ "tiles_sampled": 160,
+ "counts": {
+  "tiles": 160,
+  "tiles_with_markings": 160,
+  "intersections": 1233,
+  "intersections signalised (signal head within 110 ft)": 170,
+  "legs": 4386,
+  "legs with no curb on both sides at 75 ft": 1444,
+  "stop bars with no crosswalk within 30 ft": 343,
+  "lines running through an intersection centre": 480
+ },
+ "rules": {
+  "M10a sign post carries a sign code (R1-1, W11-2, R30A(CA) ...)": {
+   "tested": 9576,
+   "failed": 6091,
+   "rate_pct": 63.6,
+   "examples": [
+    {
+     "lon": -118.47541,
+     "lat": 34.197611,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.47572,
+     "lat": 34.19669,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.475669,
+     "lat": 34.19658,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.475372,
+     "lat": 34.196692,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.47525,
+     "lat": 34.196568,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.47504,
+     "lat": 34.197845,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.475044,
+     "lat": 34.197441,
+     "note": "SIGN"
+    },
+    {
+     "lon": -118.475039,
+     "lat": 34.197193,
+     "note": "SIGN"
+    }
+   ]
+  },
+  "M1a arrow is a block reference (point + block name + rotation), not a drawn outline": {
+   "tested": 687,
+   "failed": 687,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.474941,
+     "lat": 34.196433
+    },
+    {
+     "lon": -118.474959,
+     "lat": 34.196347
+    },
+    {
+     "lon": -118.47449,
+     "lat": 34.19687
+    },
+    {
+     "lon": -118.472949,
+     "lat": 34.194009
+    },
+    {
+     "lon": -118.520356,
+     "lat": 34.235864
+    },
+    {
+     "lon": -118.519111,
+     "lat": 34.235856
+    },
+    {
+     "lon": -118.516121,
+     "lat": 34.235837
+    },
+    {
+     "lon": -118.515131,
+     "lat": 34.235833
+    }
+   ]
+  },
+  "M1b pavement legend is a block reference with rotation": {
+   "tested": 628,
+   "failed": 628,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.479546,
+     "lat": 34.324234,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.47962,
+     "lat": 34.32415,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.394264,
+     "lat": 34.02004,
+     "note": "BIKE"
+    },
+    {
+     "lon": -118.39369,
+     "lat": 34.020874,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.393621,
+     "lat": 34.02071,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.39413,
+     "lat": 34.02008,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.390181,
+     "lat": 34.02035,
+     "note": "STOP"
+    },
+    {
+     "lon": -118.54152,
+     "lat": 34.056965,
+     "note": "STOP"
+    }
+   ]
+  },
+  "M1c roadside symbol carries a block name": {
+   "tested": 42688,
+   "failed": 42688,
+   "rate_pct": 100.0,
+   "examples": []
+  },
+  "M1d roadside symbol carries a rotation": {
+   "tested": 42688,
+   "failed": 42688,
+   "rate_pct": 100.0,
+   "examples": []
+  },
+  "M2a arrow clear of every lane line and centre line": {
+   "tested": 526,
+   "failed": 119,
+   "rate_pct": 22.6,
+   "examples": [
+    {
+     "lon": -118.474941,
+     "lat": 34.196433,
+     "note": "left"
+    },
+    {
+     "lon": -118.474959,
+     "lat": 34.196347,
+     "note": "left"
+    },
+    {
+     "lon": -118.519111,
+     "lat": 34.235856,
+     "note": "left"
+    },
+    {
+     "lon": -118.516121,
+     "lat": 34.235837,
+     "note": "left"
+    },
+    {
+     "lon": -118.477006,
+     "lat": 34.186627,
+     "note": "left"
+    },
+    {
+     "lon": -118.47688,
+     "lat": 34.186651,
+     "note": "left"
+    },
+    {
+     "lon": -118.445769,
+     "lat": 34.12276,
+     "note": "left"
+    },
+    {
+     "lon": -118.297619,
+     "lat": 34.090855,
+     "note": "left"
+    }
+   ]
+  },
+  "M2b arrow clear of crosswalks and stop bars": {
+   "tested": 526,
+   "failed": 9,
+   "rate_pct": 1.7,
+   "examples": [
+    {
+     "lon": -118.27825,
+     "lat": 33.931023
+    },
+    {
+     "lon": -118.327381,
+     "lat": 34.075769
+    },
+    {
+     "lon": -118.2191,
+     "lat": 34.035859
+    },
+    {
+     "lon": -118.23957,
+     "lat": 34.052401
+    },
+    {
+     "lon": -118.327033,
+     "lat": 34.010736
+    },
+    {
+     "lon": -118.465128,
+     "lat": 33.987361
+    },
+    {
+     "lon": -118.265562,
+     "lat": 34.041658
+    },
+    {
+     "lon": -118.27709,
+     "lat": 34.060571
+    }
+   ]
+  },
+  "M2c arrow has a stop bar or crosswalk within 200 ft": {
+   "tested": 526,
+   "failed": 228,
+   "rate_pct": 43.3,
+   "examples": [
+    {
+     "lon": -118.474941,
+     "lat": 34.196433
+    },
+    {
+     "lon": -118.474959,
+     "lat": 34.196347
+    },
+    {
+     "lon": -118.47449,
+     "lat": 34.19687
+    },
+    {
+     "lon": -118.472949,
+     "lat": 34.194009
+    },
+    {
+     "lon": -118.519111,
+     "lat": 34.235856
+    },
+    {
+     "lon": -118.541045,
+     "lat": 34.05662
+    },
+    {
+     "lon": -118.54059,
+     "lat": 34.05612
+    },
+    {
+     "lon": -118.53896,
+     "lat": 34.0546
+    }
+   ]
+  },
+  "M2d arrow sits between two drawn lane boundaries (lines or curb within 70 ft each side)": {
+   "tested": 298,
+   "failed": 105,
+   "rate_pct": 35.2,
+   "examples": [
+    {
+     "lon": -118.47941,
+     "lat": 34.321491
+    },
+    {
+     "lon": -118.6341,
+     "lat": 34.156445
+    },
+    {
+     "lon": -118.445817,
+     "lat": 34.124059
+    },
+    {
+     "lon": -118.44583,
+     "lat": 34.123261
+    },
+    {
+     "lon": -118.295831,
+     "lat": 34.090874
+    },
+    {
+     "lon": -118.29574,
+     "lat": 34.090751
+    },
+    {
+     "lon": -118.33789,
+     "lat": 34.116631
+    },
+    {
+     "lon": -118.282698,
+     "lat": 33.98961
+    }
+   ]
+  },
+  "M2e arrow lane is 8.5 to 20 ft wide": {
+   "tested": 193,
+   "failed": 110,
+   "rate_pct": 57.0,
+   "examples": [
+    {
+     "lon": -118.295684,
+     "lat": 34.090889,
+     "note": "32.8 ft"
+    },
+    {
+     "lon": -118.282761,
+     "lat": 33.992129,
+     "note": "22.1 ft"
+    },
+    {
+     "lon": -118.282195,
+     "lat": 33.989184,
+     "note": "25.7 ft"
+    },
+    {
+     "lon": -118.281979,
+     "lat": 33.989118,
+     "note": "20.2 ft"
+    },
+    {
+     "lon": -118.281289,
+     "lat": 33.990592,
+     "note": "43.7 ft"
+    },
+    {
+     "lon": -118.27825,
+     "lat": 33.931023,
+     "note": "40.2 ft"
+    },
+    {
+     "lon": -118.322322,
+     "lat": 34.01851,
+     "note": "55.3 ft"
+    },
+    {
+     "lon": -118.335959,
+     "lat": 34.06903,
+     "note": "35.4 ft"
+    }
+   ]
+  },
+  "M3a left arrow lane is beside the centre line (or a median curb)": {
+   "tested": 204,
+   "failed": 100,
+   "rate_pct": 49.0,
+   "examples": [
+    {
+     "lon": -118.47941,
+     "lat": 34.321491,
+     "note": "left boundary: None"
+    },
+    {
+     "lon": -118.477006,
+     "lat": 34.186627,
+     "note": "left boundary: lane_line"
+    },
+    {
+     "lon": -118.296351,
+     "lat": 34.090862,
+     "note": "left boundary: lane_line"
+    },
+    {
+     "lon": -118.295831,
+     "lat": 34.090874,
+     "note": "left boundary: None"
+    },
+    {
+     "lon": -118.295684,
+     "lat": 34.090889,
+     "note": "left boundary: lane_line"
+    },
+    {
+     "lon": -118.3377,
+     "lat": 34.116769,
+     "note": "left boundary: lane_line"
+    },
+    {
+     "lon": -118.282671,
+     "lat": 33.990226,
+     "note": "left boundary: lane_line"
+    },
+    {
+     "lon": -118.282698,
+     "lat": 33.98961,
+     "note": "left boundary: None"
+    }
+   ]
+  },
+  "M3b left arrow is on the correct side of the centre line": {
+   "tested": 204,
+   "failed": 64,
+   "rate_pct": 31.4,
+   "examples": [
+    {
+     "lon": -118.477006,
+     "lat": 34.186627
+    },
+    {
+     "lon": -118.296351,
+     "lat": 34.090862
+    },
+    {
+     "lon": -118.3377,
+     "lat": 34.116769
+    },
+    {
+     "lon": -118.282761,
+     "lat": 33.992129
+    },
+    {
+     "lon": -118.282671,
+     "lat": 33.990226
+    },
+    {
+     "lon": -118.322322,
+     "lat": 34.01851
+    },
+    {
+     "lon": -118.186121,
+     "lat": 34.141983
+    },
+    {
+     "lon": -118.327729,
+     "lat": 34.075848
+    }
+   ]
+  },
+  "M3c right arrow lane is the curb lane": {
+   "tested": 13,
+   "failed": 5,
+   "rate_pct": 38.5,
+   "examples": [
+    {
+     "lon": -118.46744,
+     "lat": 34.257747,
+     "note": "right boundary: lane_line"
+    },
+    {
+     "lon": -118.280721,
+     "lat": 33.748477,
+     "note": "right boundary: None"
+    },
+    {
+     "lon": -118.540941,
+     "lat": 34.03842,
+     "note": "right boundary: lane_line"
+    },
+    {
+     "lon": -118.267618,
+     "lat": 34.04056,
+     "note": "right boundary: None"
+    },
+    {
+     "lon": -118.266989,
+     "lat": 34.040201,
+     "note": "right boundary: lane_line"
+    }
+   ]
+  },
+  "M4a crosswalk carries its line or bar width (24 in bars, 12 in lines)": {
+   "tested": 1249,
+   "failed": 1249,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.476026,
+     "lat": 34.195662
+    },
+    {
+     "lon": -118.475061,
+     "lat": 34.195731
+    },
+    {
+     "lon": -118.474924,
+     "lat": 34.194025
+    },
+    {
+     "lon": -118.475076,
+     "lat": 34.193917
+    },
+    {
+     "lon": -118.474931,
+     "lat": 34.193804
+    },
+    {
+     "lon": -118.474791,
+     "lat": 34.193916
+    },
+    {
+     "lon": -118.472738,
+     "lat": 34.197612
+    },
+    {
+     "lon": -118.472839,
+     "lat": 34.197546
+    }
+   ]
+  },
+  "M4b crosswalk states its type (two-line, ladder, continental)": {
+   "tested": 1249,
+   "failed": 1249,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.476026,
+     "lat": 34.195662
+    },
+    {
+     "lon": -118.475061,
+     "lat": 34.195731
+    },
+    {
+     "lon": -118.474924,
+     "lat": 34.194025
+    },
+    {
+     "lon": -118.475076,
+     "lat": 34.193917
+    },
+    {
+     "lon": -118.474931,
+     "lat": 34.193804
+    },
+    {
+     "lon": -118.474791,
+     "lat": 34.193916
+    },
+    {
+     "lon": -118.472738,
+     "lat": 34.197612
+    },
+    {
+     "lon": -118.472839,
+     "lat": 34.197546
+    }
+   ]
+  },
+  "M4c two-line crosswalk end lands on the curb (within 1.5 ft)": {
+   "tested": 240,
+   "failed": 157,
+   "rate_pct": 65.4,
+   "examples": [
+    {
+     "lon": -118.472822,
+     "lat": 34.197599,
+     "note": "4.3 ft"
+    },
+    {
+     "lon": -118.472655,
+     "lat": 34.197599,
+     "note": "4.4 ft"
+    },
+    {
+     "lon": -118.472822,
+     "lat": 34.197626,
+     "note": "2.8 ft"
+    },
+    {
+     "lon": -118.472655,
+     "lat": 34.197626,
+     "note": "3.0 ft"
+    },
+    {
+     "lon": -118.472822,
+     "lat": 34.197491,
+     "note": "3.6 ft"
+    },
+    {
+     "lon": -118.472824,
+     "lat": 34.197601,
+     "note": "3.5 ft"
+    },
+    {
+     "lon": -118.479627,
+     "lat": 34.323976,
+     "note": "2.2 ft"
+    },
+    {
+     "lon": -118.318881,
+     "lat": 34.020242,
+     "note": "5.3 ft"
+    }
+   ]
+  },
+  "M4d crosswalk end has a curb ramp within 6 ft": {
+   "tested": 2008,
+   "failed": 659,
+   "rate_pct": 32.8,
+   "examples": [
+    {
+     "lon": -118.475075,
+     "lat": 34.193839,
+     "note": "10.8 ft"
+    },
+    {
+     "lon": -118.474832,
+     "lat": 34.193804,
+     "note": "8.7 ft"
+    },
+    {
+     "lon": -118.474792,
+     "lat": 34.193996,
+     "note": "7.5 ft"
+    },
+    {
+     "lon": -118.47479,
+     "lat": 34.193837,
+     "note": "8.5 ft"
+    },
+    {
+     "lon": -118.472655,
+     "lat": 34.197612,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.472822,
+     "lat": 34.197612,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.472838,
+     "lat": 34.197491,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.47284,
+     "lat": 34.197601,
+     "note": "no ramp within 12 ft"
+    }
+   ]
+  },
+  "M5a stop bar runs from the centre line (or median) to the curb": {
+   "tested": 1200,
+   "failed": 917,
+   "rate_pct": 76.4,
+   "examples": [
+    {
+     "lon": -118.474757,
+     "lat": 34.193957,
+     "note": "ends to curb 31.4/1.8 ft"
+    },
+    {
+     "lon": -118.472776,
+     "lat": 34.19764,
+     "note": "ends to curb 15.2/1.5 ft"
+    },
+    {
+     "lon": -118.472872,
+     "lat": 34.19752,
+     "note": "ends to curb 16.3/0.2 ft"
+    },
+    {
+     "lon": -118.472632,
+     "lat": 34.19757,
+     "note": "ends to curb 18.7/3.3 ft"
+    },
+    {
+     "lon": -118.472718,
+     "lat": 34.197445,
+     "note": "ends to curb 16.0/1.5 ft"
+    },
+    {
+     "lon": -118.520203,
+     "lat": 34.235818,
+     "note": "ends to curb 38.3/1.4 ft"
+    },
+    {
+     "lon": -118.519894,
+     "lat": 34.235907,
+     "note": "ends to curb 45.6/22.1 ft"
+    },
+    {
+     "lon": -118.520067,
+     "lat": 34.235714,
+     "note": "ends to curb 12.0/27.0 ft"
+    }
+   ]
+  },
+  "M5b stop bar reaches a curb at one end": {
+   "tested": 1200,
+   "failed": 448,
+   "rate_pct": 37.3,
+   "examples": [
+    {
+     "lon": -118.474757,
+     "lat": 34.193957
+    },
+    {
+     "lon": -118.472632,
+     "lat": 34.19757
+    },
+    {
+     "lon": -118.472718,
+     "lat": 34.197445
+    },
+    {
+     "lon": -118.519894,
+     "lat": 34.235907
+    },
+    {
+     "lon": -118.520067,
+     "lat": 34.235714
+    },
+    {
+     "lon": -118.519904,
+     "lat": 34.235749
+    },
+    {
+     "lon": -118.515615,
+     "lat": 34.235673
+    },
+    {
+     "lon": -118.515509,
+     "lat": 34.235898
+    }
+   ]
+  },
+  "M5c stop bar is 4 ft or more clear of the crosswalk": {
+   "tested": 857,
+   "failed": 38,
+   "rate_pct": 4.4,
+   "examples": [
+    {
+     "lon": -118.369764,
+     "lat": 34.250051,
+     "note": "3.2 ft"
+    },
+    {
+     "lon": -118.606455,
+     "lat": 34.2426,
+     "note": "0.0 ft"
+    },
+    {
+     "lon": -118.445553,
+     "lat": 34.123509,
+     "note": "0.0 ft"
+    },
+    {
+     "lon": -118.320972,
+     "lat": 33.726095,
+     "note": "1.7 ft"
+    },
+    {
+     "lon": -118.273761,
+     "lat": 33.930966,
+     "note": "0.0 ft"
+    },
+    {
+     "lon": -118.338598,
+     "lat": 34.068792,
+     "note": "0.8 ft"
+    },
+    {
+     "lon": -118.327097,
+     "lat": 34.076129,
+     "note": "0.8 ft"
+    },
+    {
+     "lon": -118.32746,
+     "lat": 34.075893,
+     "note": "0.0 ft"
+    }
+   ]
+  },
+  "M5d stop bar is parallel to its crosswalk (3 degrees; square to the bars of a ladder)": {
+   "tested": 857,
+   "failed": 71,
+   "rate_pct": 8.3,
+   "examples": [
+    {
+     "lon": -118.519904,
+     "lat": 34.235749,
+     "note": "38 deg"
+    },
+    {
+     "lon": -118.369764,
+     "lat": 34.250051,
+     "note": "7 deg"
+    },
+    {
+     "lon": -118.540415,
+     "lat": 34.214639,
+     "note": "21 deg"
+    },
+    {
+     "lon": -118.540594,
+     "lat": 34.212893,
+     "note": "5 deg"
+    },
+    {
+     "lon": -118.54033,
+     "lat": 34.212962,
+     "note": "6 deg"
+    },
+    {
+     "lon": -118.238156,
+     "lat": 33.992992,
+     "note": "7 deg"
+    },
+    {
+     "lon": -118.320972,
+     "lat": 33.726095,
+     "note": "17 deg"
+    },
+    {
+     "lon": -118.273756,
+     "lat": 33.933956,
+     "note": "3 deg"
+    }
+   ]
+  },
+  "M5e stop bar is square to the lane lines (within 10 degrees)": {
+   "tested": 782,
+   "failed": 80,
+   "rate_pct": 10.2,
+   "examples": [
+    {
+     "lon": -118.520067,
+     "lat": 34.235714,
+     "note": "25 deg"
+    },
+    {
+     "lon": -118.519904,
+     "lat": 34.235749,
+     "note": "26 deg"
+    },
+    {
+     "lon": -118.479247,
+     "lat": 34.321522,
+     "note": "13 deg"
+    },
+    {
+     "lon": -118.479407,
+     "lat": 34.321318,
+     "note": "25 deg"
+    },
+    {
+     "lon": -118.369929,
+     "lat": 34.251494,
+     "note": "61 deg"
+    },
+    {
+     "lon": -118.36989,
+     "lat": 34.251396,
+     "note": "65 deg"
+    },
+    {
+     "lon": -118.369764,
+     "lat": 34.250051,
+     "note": "17 deg"
+    },
+    {
+     "lon": -118.445553,
+     "lat": 34.123509,
+     "note": "11 deg"
+    }
+   ]
+  },
+  "M5f no lane line or centre line runs through the stop bar": {
+   "tested": 1200,
+   "failed": 67,
+   "rate_pct": 5.6,
+   "examples": [
+    {
+     "lon": -118.606771,
+     "lat": 34.242666
+    },
+    {
+     "lon": -118.606455,
+     "lat": 34.2426
+    },
+    {
+     "lon": -118.606083,
+     "lat": 34.239304
+    },
+    {
+     "lon": -118.445553,
+     "lat": 34.123509
+    },
+    {
+     "lon": -118.320957,
+     "lat": 33.726146
+    },
+    {
+     "lon": -118.320972,
+     "lat": 33.726095
+    },
+    {
+     "lon": -118.282731,
+     "lat": 33.98995
+    },
+    {
+     "lon": -118.279507,
+     "lat": 33.989154
+    }
+   ]
+  },
+  "M5g one stop bar per approach (no second bar within 6 ft)": {
+   "tested": 1200,
+   "failed": 11,
+   "rate_pct": 0.9,
+   "examples": [
+    {
+     "lon": -118.501196,
+     "lat": 34.201164
+    },
+    {
+     "lon": -118.501073,
+     "lat": 34.201152
+    },
+    {
+     "lon": -118.327014,
+     "lat": 34.010747
+    },
+    {
+     "lon": -118.327055,
+     "lat": 34.010737
+    },
+    {
+     "lon": -118.341187,
+     "lat": 34.206552
+    },
+    {
+     "lon": -118.341183,
+     "lat": 34.20655
+    },
+    {
+     "lon": -118.34118,
+     "lat": 34.206507
+    },
+    {
+     "lon": -118.307652,
+     "lat": 33.804863
+    }
+   ]
+  },
+  "M6a double_yellow end lands on a stop bar, a crosswalk or the next piece of the line": {
+   "tested": 4569,
+   "failed": 1148,
+   "rate_pct": 25.1,
+   "examples": [
+    {
+     "lon": -118.475069,
+     "lat": 34.197542
+    },
+    {
+     "lon": -118.475069,
+     "lat": 34.197545
+    },
+    {
+     "lon": -118.475111,
+     "lat": 34.193917
+    },
+    {
+     "lon": -118.471747,
+     "lat": 34.193916
+    },
+    {
+     "lon": -118.471747,
+     "lat": 34.193919
+    },
+    {
+     "lon": -118.519941,
+     "lat": 34.235732
+    },
+    {
+     "lon": -118.47815,
+     "lat": 34.321168
+    },
+    {
+     "lon": -118.478149,
+     "lat": 34.321172
+    }
+   ]
+  },
+  "M6a lane_line end lands on a stop bar, a crosswalk or the next piece of the line": {
+   "tested": 2482,
+   "failed": 2079,
+   "rate_pct": 83.8,
+   "examples": [
+    {
+     "lon": -118.475111,
+     "lat": 34.193946
+    },
+    {
+     "lon": -118.474972,
+     "lat": 34.19762
+    },
+    {
+     "lon": -118.4749,
+     "lat": 34.19762
+    },
+    {
+     "lon": -118.474971,
+     "lat": 34.196714
+    },
+    {
+     "lon": -118.474972,
+     "lat": 34.197467
+    },
+    {
+     "lon": -118.474898,
+     "lat": 34.196714
+    },
+    {
+     "lon": -118.4749,
+     "lat": 34.197467
+    },
+    {
+     "lon": -118.474971,
+     "lat": 34.195804
+    }
+   ]
+  },
+  "M6b double_yellow does not run through a crosswalk": {
+   "tested": 2502,
+   "failed": 19,
+   "rate_pct": 0.8,
+   "examples": [
+    {
+     "lon": -118.606172,
+     "lat": 34.241346
+    },
+    {
+     "lon": -118.519463,
+     "lat": 34.279391
+    },
+    {
+     "lon": -118.260765,
+     "lat": 33.959684
+    },
+    {
+     "lon": -118.260768,
+     "lat": 33.959684
+    },
+    {
+     "lon": -118.54379,
+     "lat": 34.227784
+    },
+    {
+     "lon": -118.543788,
+     "lat": 34.227785
+    },
+    {
+     "lon": -118.5957,
+     "lat": 34.165254
+    },
+    {
+     "lon": -118.595696,
+     "lat": 34.165253
+    }
+   ]
+  },
+  "M6b lane_line does not run through a crosswalk": {
+   "tested": 1414,
+   "failed": 6,
+   "rate_pct": 0.4,
+   "examples": [
+    {
+     "lon": -118.606135,
+     "lat": 34.241346
+    },
+    {
+     "lon": -118.259649,
+     "lat": 33.960232
+    },
+    {
+     "lon": -118.474213,
+     "lat": 34.20133
+    },
+    {
+     "lon": -118.237442,
+     "lat": 34.050652
+    },
+    {
+     "lon": -118.327184,
+     "lat": 34.009973
+    },
+    {
+     "lon": -118.354583,
+     "lat": 34.044798
+    }
+   ]
+  },
+  "M6c double_yellow does not cross a curb line": {
+   "tested": 2670,
+   "failed": 14,
+   "rate_pct": 0.5,
+   "examples": [
+    {
+     "lon": -118.47793,
+     "lat": 34.321036
+    },
+    {
+     "lon": -118.477927,
+     "lat": 34.321037
+    },
+    {
+     "lon": -118.274912,
+     "lat": 33.92979
+    },
+    {
+     "lon": -118.274921,
+     "lat": 33.929791
+    },
+    {
+     "lon": -118.37274,
+     "lat": 34.222952
+    },
+    {
+     "lon": -118.423529,
+     "lat": 34.057561
+    },
+    {
+     "lon": -118.42353,
+     "lat": 34.057562
+    },
+    {
+     "lon": -118.237351,
+     "lat": 34.050528
+    }
+   ]
+  },
+  "M6c lane_line does not cross a curb line": {
+   "tested": 1452,
+   "failed": 35,
+   "rate_pct": 2.4,
+   "examples": [
+    {
+     "lon": -118.369877,
+     "lat": 34.252172
+    },
+    {
+     "lon": -118.60596,
+     "lat": 34.240967
+    },
+    {
+     "lon": -118.632879,
+     "lat": 34.154237
+    },
+    {
+     "lon": -118.3205,
+     "lat": 34.01844
+    },
+    {
+     "lon": -118.460622,
+     "lat": 34.264478
+    },
+    {
+     "lon": -118.50115,
+     "lat": 34.178473
+    },
+    {
+     "lon": -118.501148,
+     "lat": 34.176324
+    },
+    {
+     "lon": -118.372689,
+     "lat": 34.129435
+    }
+   ]
+  },
+  "M7a ramp has no bottom edge drawn on the curb line (2 ft or more of ramp linework on the curb)": {
+   "tested": 2890,
+   "failed": 2876,
+   "rate_pct": 99.5,
+   "examples": [
+    {
+     "lon": -118.475073,
+     "lat": 34.19761,
+     "note": "9.8 ft on curb"
+    },
+    {
+     "lon": -118.475093,
+     "lat": 34.197477,
+     "note": "9.8 ft on curb"
+    },
+    {
+     "lon": -118.475084,
+     "lat": 34.196696,
+     "note": "10.1 ft on curb"
+    },
+    {
+     "lon": -118.475072,
+     "lat": 34.196578,
+     "note": "8.8 ft on curb"
+    },
+    {
+     "lon": -118.476134,
+     "lat": 34.195671,
+     "note": "10.2 ft on curb"
+    },
+    {
+     "lon": -118.475943,
+     "lat": 34.195678,
+     "note": "10.5 ft on curb"
+    },
+    {
+     "lon": -118.475065,
+     "lat": 34.195796,
+     "note": "9.9 ft on curb"
+    },
+    {
+     "lon": -118.475061,
+     "lat": 34.195665,
+     "note": "10.4 ft on curb"
+    }
+   ]
+  },
+  "M7b ramp touches the curb line (within 1 ft)": {
+   "tested": 2890,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M7c ramp is open linework, not a closed outline": {
+   "tested": 2890,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M8a wide leg (44 ft or more, not a minor street) has lane markings": {
+   "tested": 690,
+   "failed": 49,
+   "rate_pct": 7.1,
+   "examples": [
+    {
+     "lon": -118.297114,
+     "lat": 34.090842,
+     "note": "64 ft curb to curb"
+    },
+    {
+     "lon": -118.282664,
+     "lat": 33.989515,
+     "note": "67 ft curb to curb"
+    },
+    {
+     "lon": -118.282668,
+     "lat": 33.991678,
+     "note": "67 ft curb to curb"
+    },
+    {
+     "lon": -118.335654,
+     "lat": 34.068916,
+     "note": "73 ft curb to curb"
+    },
+    {
+     "lon": -118.260971,
+     "lat": 33.960147,
+     "note": "75 ft curb to curb"
+    },
+    {
+     "lon": -118.260971,
+     "lat": 33.960147,
+     "note": "75 ft curb to curb"
+    },
+    {
+     "lon": -118.219935,
+     "lat": 34.036202,
+     "note": "71 ft curb to curb"
+    },
+    {
+     "lon": -118.22042,
+     "lat": 34.036411,
+     "note": "58 ft curb to curb"
+    }
+   ]
+  },
+  "M8b signalised approach has a stop bar": {
+   "tested": 639,
+   "failed": 120,
+   "rate_pct": 18.8,
+   "examples": [
+    {
+     "lon": -118.606404,
+     "lat": 34.242699
+    },
+    {
+     "lon": -118.606424,
+     "lat": 34.2429
+    },
+    {
+     "lon": -118.606424,
+     "lat": 34.2429
+    },
+    {
+     "lon": -118.606506,
+     "lat": 34.242701
+    },
+    {
+     "lon": -118.238251,
+     "lat": 33.993163
+    },
+    {
+     "lon": -118.634312,
+     "lat": 34.156188
+    },
+    {
+     "lon": -118.634386,
+     "lat": 34.155899
+    },
+    {
+     "lon": -118.634047,
+     "lat": 34.15584
+    }
+   ]
+  },
+  "M8c signalised approach has a crosswalk drawn (review where the crossing is closed)": {
+   "tested": 639,
+   "failed": 145,
+   "rate_pct": 22.7,
+   "examples": [
+    {
+     "lon": -118.519758,
+     "lat": 34.235863
+    },
+    {
+     "lon": -118.519919,
+     "lat": 34.235676
+    },
+    {
+     "lon": -118.479443,
+     "lat": 34.32137
+    },
+    {
+     "lon": -118.606404,
+     "lat": 34.242699
+    },
+    {
+     "lon": -118.606424,
+     "lat": 34.2429
+    },
+    {
+     "lon": -118.606424,
+     "lat": 34.2429
+    },
+    {
+     "lon": -118.606506,
+     "lat": 34.242701
+    },
+    {
+     "lon": -118.477162,
+     "lat": 34.186643
+    }
+   ]
+  },
+  "M8d lanes entering do not exceed lanes receiving on the far side by more than one": {
+   "tested": 1000,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M8e centre line lines up across the intersection (6 ft)": {
+   "tested": 497,
+   "failed": 9,
+   "rate_pct": 1.8,
+   "examples": [
+    {
+     "lon": -118.186812,
+     "lat": 34.14064,
+     "note": "10.0 ft"
+    },
+    {
+     "lon": -118.338641,
+     "lat": 34.068907,
+     "note": "8.4 ft"
+    },
+    {
+     "lon": -118.338638,
+     "lat": 34.066903,
+     "note": "8.4 ft"
+    },
+    {
+     "lon": -118.411436,
+     "lat": 34.309306,
+     "note": "6.7 ft"
+    },
+    {
+     "lon": -118.23662,
+     "lat": 34.050506,
+     "note": "6.4 ft"
+    },
+    {
+     "lon": -118.324116,
+     "lat": 34.01087,
+     "note": "15.4 ft"
+    },
+    {
+     "lon": -118.327075,
+     "lat": 34.010877,
+     "note": "14.3 ft"
+    },
+    {
+     "lon": -118.357808,
+     "lat": 34.062619,
+     "note": "6.5 ft"
+    }
+   ]
+  },
+  "M8f centre line present on both opposite legs or on neither": {
+   "tested": 1096,
+   "failed": 100,
+   "rate_pct": 9.1,
+   "examples": [
+    {
+     "lon": -118.479449,
+     "lat": 34.32406
+    },
+    {
+     "lon": -118.297361,
+     "lat": 34.090841
+    },
+    {
+     "lon": -118.296063,
+     "lat": 34.090847
+    },
+    {
+     "lon": -118.282666,
+     "lat": 33.989721
+    },
+    {
+     "lon": -118.282668,
+     "lat": 33.991472
+    },
+    {
+     "lon": -118.493954,
+     "lat": 34.222564
+    },
+    {
+     "lon": -118.519631,
+     "lat": 34.277933
+    },
+    {
+     "lon": -118.335902,
+     "lat": 34.068916
+    }
+   ]
+  },
+  "M8g intersection is clean (no flag from M8a to M8f, no line through a crosswalk or the intersection centre)": {
+   "tested": 1233,
+   "failed": 294,
+   "rate_pct": 23.8,
+   "examples": [
+    {
+     "lon": -118.479449,
+     "lat": 34.32406,
+     "note": "1 flags"
+    },
+    {
+     "lon": -118.479159,
+     "lat": 34.322886,
+     "note": "3 flags"
+    },
+    {
+     "lon": -118.479226,
+     "lat": 34.323152,
+     "note": "2 flags"
+    },
+    {
+     "lon": -118.479092,
+     "lat": 34.322576,
+     "note": "3 flags"
+    },
+    {
+     "lon": -118.369486,
+     "lat": 34.249521,
+     "note": "4 flags"
+    },
+    {
+     "lon": -118.60654,
+     "lat": 34.242701,
+     "note": "5 flags"
+    },
+    {
+     "lon": -118.606371,
+     "lat": 34.242699,
+     "note": "5 flags"
+    },
+    {
+     "lon": -118.604649,
+     "lat": 34.242701,
+     "note": "2 flags"
+    }
+   ]
+  },
+  "M9a no second bike_share within 6 ft": {
+   "tested": 4,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second bus_bench within 6 ft": {
+   "tested": 437,
+   "failed": 54,
+   "rate_pct": 12.4,
+   "examples": [
+    {
+     "lon": -118.520278,
+     "lat": 34.235759
+    },
+    {
+     "lon": -118.520278,
+     "lat": 34.235759
+    },
+    {
+     "lon": -118.515248,
+     "lat": 34.235725
+    },
+    {
+     "lon": -118.515248,
+     "lat": 34.235725
+    },
+    {
+     "lon": -118.634608,
+     "lat": 34.156445
+    },
+    {
+     "lon": -118.634608,
+     "lat": 34.156445
+    },
+    {
+     "lon": -118.634608,
+     "lat": 34.156445
+    },
+    {
+     "lon": -118.634608,
+     "lat": 34.156445
+    }
+   ]
+  },
+  "M9a no second bus_stop within 6 ft": {
+   "tested": 350,
+   "failed": 12,
+   "rate_pct": 3.4,
+   "examples": [
+    {
+     "lon": -118.358056,
+     "lat": 34.062752
+    },
+    {
+     "lon": -118.358042,
+     "lat": 34.062751
+    },
+    {
+     "lon": -118.361528,
+     "lat": 34.074113
+    },
+    {
+     "lon": -118.361528,
+     "lat": 34.074107
+    },
+    {
+     "lon": -118.326547,
+     "lat": 34.099646
+    },
+    {
+     "lon": -118.326547,
+     "lat": 34.099646
+    },
+    {
+     "lon": -118.325354,
+     "lat": 34.101513
+    },
+    {
+     "lon": -118.325345,
+     "lat": 34.101522
+    }
+   ]
+  },
+  "M9a no second catch_basin within 6 ft": {
+   "tested": 2318,
+   "failed": 221,
+   "rate_pct": 9.5,
+   "examples": [
+    {
+     "lon": -118.368416,
+     "lat": 34.251979
+    },
+    {
+     "lon": -118.368417,
+     "lat": 34.251974
+    },
+    {
+     "lon": -118.540378,
+     "lat": 34.055681
+    },
+    {
+     "lon": -118.540378,
+     "lat": 34.055681
+    },
+    {
+     "lon": -118.60818,
+     "lat": 34.241831
+    },
+    {
+     "lon": -118.60818,
+     "lat": 34.241822
+    },
+    {
+     "lon": -118.239125,
+     "lat": 33.989633
+    },
+    {
+     "lon": -118.239125,
+     "lat": 33.989625
+    }
+   ]
+  },
+  "M9a no second crossing_guard within 6 ft": {
+   "tested": 10,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second ev_charger within 6 ft": {
+   "tested": 8,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second fire_hydrant within 6 ft": {
+   "tested": 1819,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second mutcd_sign within 6 ft": {
+   "tested": 9576,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second parking_meter within 6 ft": {
+   "tested": 322,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second pavement_marking within 6 ft": {
+   "tested": 20,
+   "failed": 2,
+   "rate_pct": 10.0,
+   "examples": [
+    {
+     "lon": -118.23029,
+     "lat": 33.994262
+    },
+    {
+     "lon": -118.23029,
+     "lat": 33.994262
+    }
+   ]
+  },
+  "M9a no second pedestrian_signal_equipment within 6 ft": {
+   "tested": 358,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second railroad_crossing within 40 ft": {
+   "tested": 37,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second sewer_manhole within 6 ft": {
+   "tested": 4663,
+   "failed": 41,
+   "rate_pct": 0.9,
+   "examples": [
+    {
+     "lon": -118.296103,
+     "lat": 34.090814
+    },
+    {
+     "lon": -118.296103,
+     "lat": 34.090798
+    },
+    {
+     "lon": -118.496554,
+     "lat": 34.282796
+    },
+    {
+     "lon": -118.496538,
+     "lat": 34.282792
+    },
+    {
+     "lon": -118.496585,
+     "lat": 34.282704
+    },
+    {
+     "lon": -118.496569,
+     "lat": 34.2827
+    },
+    {
+     "lon": -118.282678,
+     "lat": 33.990571
+    },
+    {
+     "lon": -118.282678,
+     "lat": 33.990555
+    }
+   ]
+  },
+  "M9a no second storm_manhole within 6 ft": {
+   "tested": 1534,
+   "failed": 68,
+   "rate_pct": 4.4,
+   "examples": [
+    {
+     "lon": -118.448147,
+     "lat": 34.12465
+    },
+    {
+     "lon": -118.44814,
+     "lat": 34.124639
+    },
+    {
+     "lon": -118.447668,
+     "lat": 34.123869
+    },
+    {
+     "lon": -118.447663,
+     "lat": 34.123862
+    },
+    {
+     "lon": -118.447552,
+     "lat": 34.122607
+    },
+    {
+     "lon": -118.447541,
+     "lat": 34.122598
+    },
+    {
+     "lon": -118.446078,
+     "lat": 34.123527
+    },
+    {
+     "lon": -118.446064,
+     "lat": 34.123527
+    }
+   ]
+  },
+  "M9a no second streetlight within 6 ft": {
+   "tested": 7093,
+   "failed": 156,
+   "rate_pct": 2.2,
+   "examples": [
+    {
+     "lon": -118.223559,
+     "lat": 34.037733
+    },
+    {
+     "lon": -118.223554,
+     "lat": 34.037722
+    },
+    {
+     "lon": -118.223548,
+     "lat": 34.037711
+    },
+    {
+     "lon": -118.223548,
+     "lat": 34.0377
+    },
+    {
+     "lon": -118.223539,
+     "lat": 34.037689
+    },
+    {
+     "lon": -118.223535,
+     "lat": 34.03768
+    },
+    {
+     "lon": -118.223531,
+     "lat": 34.03767
+    },
+    {
+     "lon": -118.223531,
+     "lat": 34.03767
+    }
+   ]
+  },
+  "M9a no second traffic_signal_cabinet within 6 ft": {
+   "tested": 224,
+   "failed": 2,
+   "rate_pct": 0.9,
+   "examples": [
+    {
+     "lon": -118.377944,
+     "lat": 33.90205
+    },
+    {
+     "lon": -118.377944,
+     "lat": 33.902035
+    }
+   ]
+  },
+  "M9a no second traffic_signal_head within 6 ft": {
+   "tested": 753,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second transit_station within 6 ft": {
+   "tested": 6,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9a no second utility_pole within 6 ft": {
+   "tested": 5018,
+   "failed": 366,
+   "rate_pct": 7.3,
+   "examples": [
+    {
+     "lon": -118.475111,
+     "lat": 34.19748
+    },
+    {
+     "lon": -118.47511,
+     "lat": 34.197475
+    },
+    {
+     "lon": -118.47505,
+     "lat": 34.19649
+    },
+    {
+     "lon": -118.475032,
+     "lat": 34.19649
+    },
+    {
+     "lon": -118.475604,
+     "lat": 34.195784
+    },
+    {
+     "lon": -118.47559,
+     "lat": 34.195784
+    },
+    {
+     "lon": -118.47623,
+     "lat": 34.194008
+    },
+    {
+     "lon": -118.47623,
+     "lat": 34.194006
+    }
+   ]
+  },
+  "M9b arrows do not overlap each other": {
+   "tested": 687,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9c no second pavement legend within 6 ft": {
+   "tested": 628,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9d driveways do not overlap each other (more than 20 percent of the apron)": {
+   "tested": 15760,
+   "failed": 4862,
+   "rate_pct": 30.9,
+   "examples": [
+    {
+     "lon": -118.475288,
+     "lat": 34.196703
+    },
+    {
+     "lon": -118.475225,
+     "lat": 34.196704
+    },
+    {
+     "lon": -118.475935,
+     "lat": 34.195281
+    },
+    {
+     "lon": -118.475935,
+     "lat": 34.195241
+    },
+    {
+     "lon": -118.475685,
+     "lat": 34.195795
+    },
+    {
+     "lon": -118.475647,
+     "lat": 34.195795
+    },
+    {
+     "lon": -118.607623,
+     "lat": 34.239266
+    },
+    {
+     "lon": -118.607617,
+     "lat": 34.239229
+    }
+   ]
+  },
+  "M9e driveway apron touches the curb line (within 1.5 ft)": {
+   "tested": 15760,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  }
+ },
+ "histograms": {
+  "crosswalk drawing": {
+   "LineString:two-line": 4,
+   "MultiLineString:bars": 1152,
+   "MultiLineString:other": 6,
+   "MultiLineString:two-line": 87
+  },
+  "bar gap ft": {
+   "12": 1,
+   "4": 1125,
+   "5": 20,
+   "8": 4,
+   "9": 2
+  },
+  "crosswalk end to ramp ft": {
+   "0": 202,
+   "1": 105,
+   "10": 48,
+   "11": 45,
+   "12": 33,
+   "2": 596,
+   "3": 165,
+   "4": 132,
+   "5": 98,
+   "6": 102,
+   "7": 81,
+   "8": 80,
+   "9": 84
+  },
+  "stop bar end to curb ft": {
+   "0": 307,
+   "1": 571,
+   "10": 8,
+   "11": 9,
+   "12": 2,
+   "13": 10,
+   "14": 7,
+   "15": 101,
+   "2": 75,
+   "3": 48,
+   "4": 19,
+   "5": 9,
+   "6": 11,
+   "7": 7,
+   "8": 10,
+   "9": 6
+  },
+  "stop bar end to centre line ft": {
+   "0": 316,
+   "1": 226,
+   "10": 1,
+   "11": 4,
+   "12": 3,
+   "13": 2,
+   "14": 7,
+   "15": 460,
+   "2": 115,
+   "3": 16,
+   "4": 18,
+   "5": 9,
+   "6": 6,
+   "7": 3,
+   "8": 4,
+   "9": 4
+  },
+  "stop bar to crosswalk ft": {
+   "0": 23,
+   "1": 5,
+   "10": 3,
+   "11": 3,
+   "12": 91,
+   "2": 8,
+   "3": 3,
+   "4": 546,
+   "5": 161,
+   "6": 5,
+   "7": 5,
+   "8": 1,
+   "9": 3
+  },
+  "double_yellow loose end: distance to nearest stop bar or crosswalk ft": {
+   "0": 196,
+   "10": 14,
+   "15": 23,
+   "20": 40,
+   "25": 32,
+   "30": 20,
+   "35": 48,
+   "40": 15,
+   "45": 7,
+   "5": 67,
+   "50": 5,
+   "55": 5,
+   "60": 4,
+   "65": 4,
+   "70": 6,
+   "80": 4,
+   "85": 4,
+   "90": 2,
+   "95": 2,
+   "none within 100": 650
+  },
+  "lane_line loose end: distance to nearest stop bar or crosswalk ft": {
+   "0": 250,
+   "10": 143,
+   "15": 28,
+   "20": 28,
+   "25": 44,
+   "30": 22,
+   "35": 23,
+   "40": 14,
+   "45": 32,
+   "5": 443,
+   "50": 17,
+   "55": 22,
+   "60": 5,
+   "65": 3,
+   "70": 9,
+   "75": 7,
+   "80": 10,
+   "85": 8,
+   "90": 4,
+   "95": 8,
+   "none within 100": 959
+  },
+  "sign label": {
+   "D11-1": 14,
+   "R1-1": 1790,
+   "R1-2": 18,
+   "R1-5 PED YIELD": 21,
+   "R10-7": 61,
+   "R2-1 (25 MPH)": 41,
+   "R2-1 (30 MPH)": 61,
+   "R2-1 (35 MPH)": 138,
+   "R2-1 (40 MPH)": 17,
+   "R2-1 (45 MPH)": 6,
+   "R2-1 (50 MPH)": 1,
+   "R2-1 25 MPH": 61,
+   "R2-1 30 MPH": 22,
+   "R2-1 35 MPH": 101,
+   "R2-1 40 MPH": 35,
+   "R2-1 45 MPH": 7,
+   "R3-1": 57,
+   "R3-17": 25,
+   "R3-17(CA)": 32,
+   "R3-2": 47,
+   "R3-2 (Peak Hours)": 9,
+   "R3-2 No Left/U-Turn": 4,
+   "R3-4": 123,
+   "R3-5L": 7,
+   "R3-5R": 28,
+   "R3-7R": 49,
+   "R3-8": 36,
+   "R4-7": 32,
+   "R5-1": 40,
+   "R5-1a": 1,
+   "R6-1 (Left)": 29,
+   "R6-1 (Right)": 51,
+   "R6-1 Right": 5,
+   "R7-1": 2,
+   "R7-1 No Parking/Stop": 2,
+   "R7-1 PKG RESTR": 29,
+   "R7-107(CA)": 164,
+   "S1-1": 73,
+   "S4-5 END SCHOOL": 17,
+   "W1-2L": 7,
+   "W1-2R": 2,
+   "W1-4L": 4,
+   "W1-4R": 4,
+   "W1-6 Left": 1,
+   "W1-6 Right": 1,
+   "W1-8 (Left)": 1,
+   "W1-8 Left": 13,
+   "W1-8 Right": 14,
+   "W10-1 RR XING": 6,
+   "W11-2": 174,
+   "W13-1P (15 MPH)": 1,
+   "W3-1": 1,
+   "not a code: D-SIGN": 93,
+   "not a code: GUIDE": 1337,
+   "not a code: R-LA-1360 (No Turns)": 2,
+   "not a code: R-LA-1463 (No Left Or U ": 1,
+   "not a code: R-LA-1464 (No Left Or U ": 2,
+   "not a code: R-LA-1480 (Bike Path Veh": 1,
+   "not a code: R-LA-1495 (No Littering,": 3,
+   "not a code: R-LA-1511 (No Trucks, Sy": 87,
+   "not a code: R-LA-1586 (Placard)": 1,
+   "not a code: R-LA-1587 (Left Or U Tur": 1,
+   "not a code: R-LA-1598 (Two Lanes Onl": 3,
+   "not a code: R-LA-1599 (Two Lanes Onl": 1,
+   "not a code: R-LA-1612 (Begin-Plate (": 2,
+   "not a code: R-LA-1615 (Two Lanes, On": 2,
+   "not a code: R-LA-1666 (Restriction P": 1,
+   "not a code: R-LA-1795 (Danger, No Fi": 5,
+   "not a code: R-LA-1845 (Restricted En": 3,
+   "not a code: SIGN": 4541,
+   "not a code: SIGN-OBS": 5
+  },
+  "centre line shift across intersection ft": {
+   "0": 467,
+   "1": 15,
+   "10": 1,
+   "14": 1,
+   "15": 1,
+   "2": 4,
+   "20": 1,
+   "3": 1,
+   "4": 1,
+   "6": 3,
+   "8": 2
+  },
+  "arrow lane width ft": {
+   "10": 10,
+   "102": 1,
+   "110": 2,
+   "12": 29,
+   "14": 24,
+   "16": 13,
+   "18": 7,
+   "2": 1,
+   "20": 6,
+   "22": 4,
+   "24": 8,
+   "26": 6,
+   "28": 6,
+   "30": 5,
+   "32": 11,
+   "34": 7,
+   "36": 1,
+   "38": 5,
+   "40": 7,
+   "42": 1,
+   "44": 1,
+   "48": 4,
+   "50": 6,
+   "52": 3,
+   "54": 1,
+   "56": 2,
+   "58": 3,
+   "60": 1,
+   "62": 3,
+   "64": 4,
+   "66": 1,
+   "68": 2,
+   "76": 1,
+   "78": 2,
+   "8": 1,
+   "80": 2,
+   "82": 1,
+   "90": 1
+  }
+ }
+}
