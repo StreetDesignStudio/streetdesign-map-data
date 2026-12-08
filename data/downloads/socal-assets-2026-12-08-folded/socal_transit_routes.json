@@ -1,0 +1,106 @@
+{
+ "id": "socal_transit_routes",
+ "title": "Transit routes",
+ "built": "2026-12-08T00:22Z",
+ "count": 883,
+ "folded_from": [
+  "transit_routes",
+  "socal_transit_routes_agency"
+ ],
+ "sources": [
+  {
+   "folded_from": "transit_routes",
+   "agency": "Transit operators (agency field per record)",
+   "layer": "Operator GTFS feed (Mobility Database catalog)",
+   "url": "https://mobilitydatabase.org/",
+   "kept": 856
+  },
+  {
+   "folded_from": "socal_transit_routes_agency",
+   "agency": "City of Burbank",
+   "layer": "Burbank Local Bus Routes",
+   "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/2",
+   "kept": 4
+  },
+  {
+   "folded_from": "socal_transit_routes_agency",
+   "agency": "City of Pasadena",
+   "layer": "Bus Routes",
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Routes/FeatureServer/1",
+   "kept": 23
+  }
+ ],
+ "left_out": [],
+ "by_county": {
+  "Los Angeles": 744,
+  "Orange": 98,
+  "Ventura": 20,
+  "San Bernardino": 15,
+  "not placed in a county": 4,
+  "Riverside": 2
+ },
+ "by_agency": {
+  "Los Angeles County Metropolitan Transportation Authority (LA Metro)": 240,
+  "Orange County Transportation Authority": 97,
+  "LADOT": 97,
+  "Long Beach Transit": 72,
+  "Foothill Transit": 71,
+  "Big Blue Bus": 33,
+  "TORRANCE TRANSIT SYSTEM": 26,
+  "City of Pasadena": 23,
+  "Pasadena Transit": 21,
+  "Culver CityBus": 21,
+  "Palos Verdes Peninsula Transit Authority": 20,
+  "GTrans": 16,
+  "Omnitrans": 13,
+  "Baldwin Park, CA": 13,
+  "VCTC Intercity": 10,
+  "Metrolink Trains": 8,
+  "Montebello Bus Lines": 8,
+  "Glendora Transportation Division": 8,
+  "El Monte Transit": 7,
+  "City Of Commerce Transit": 7,
+  "Simi Valley Transit": 6,
+  "DowneyLINK": 6,
+  "Lynwood Trolley / Breeze": 6,
+  "Compton Renaissance Transit": 5,
+  "Lawndale Beat": 4,
+  "Beach Cities Transit": 4,
+  "City of Monterey Park": 4,
+  "City of Burbank": 4,
+  "Kern Transit": 3,
+  "City of Arcadia": 3,
+  "Riverside Transit Agency": 2,
+  "Moorpark City Transit": 2,
+  "Get Around Town Express": 2,
+  "Burbank Bus": 2,
+  "El Segundo Transportation": 2,
+  "La Puente LINK": 2,
+  "Sierra Madre Gateway Coach": 2,
+  "Kanan Shuttle": 2,
+  "Huntington Park Express": 2,
+  "Bellflower Bus": 2,
+  "City of Rosemead": 2,
+  "Eastern Sierra Transit Authority": 1,
+  "Bell Gardens Trolley": 1,
+  "reLAXsan": 1,
+  "Cudahy Area Rapid Transit": 1,
+  "La Campana": 1
+ },
+ "by_year": {
+  "2026": 883
+ },
+ "geometry": {
+  "LineString": 860,
+  "MultiLineString": 23
+ },
+ "no_county": 4,
+ "tile": {
+  "Z": 7,
+  "z": 13
+ },
+ "group": "transit",
+ "geom": "line",
+ "tiles_maxzoom": 13,
+ "tiles_mb": 1.7
+}
