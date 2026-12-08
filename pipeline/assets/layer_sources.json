@@ -189,6 +189,7 @@
      "NAME"
     ],
     "class": [
+     "STREETCODE",
      "Type",
      "ROADCLASS",
      "FUNCLASS",
@@ -217,7 +218,12 @@
      "covers": [
       "Orange"
      ],
-     "chunk": 150
+     "chunk": 150,
+     "name_parts": [
+      "PREFIX",
+      "STREETNAME",
+      "SUFFIX"
+     ]
     },
     {
      "url": "https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Roads/FeatureServer/0",
@@ -252,7 +258,8 @@
      "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_ROW_Trees/FeatureServer/0",
      "agency": "City of Pasadena"
     }
-   ]
+   ],
+   "asset_type": "street_tree"
   },
   {
    "id": "socal_signs",
@@ -277,7 +284,8 @@
      "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Signs/FeatureServer/0",
      "agency": "City of Pasadena"
     }
-   ]
+   ],
+   "asset_type": "mutcd_sign"
   },
   {
    "id": "socal_street_lights",
@@ -292,9 +300,11 @@
    "sources": [
     {
      "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/cityworks/cityworks_osd/FeatureServer/2",
-     "agency": "LA County Public Works"
+     "agency": "LA County Public Works",
+     "rot_from": "ANGLE"
     }
-   ]
+   ],
+   "asset_type": "streetlight"
   },
   {
    "id": "socal_bus_shelters",
@@ -310,7 +320,8 @@
      "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/Bus_Stops_View/MapServer/3",
      "agency": "LA County Public Works"
     }
-   ]
+   ],
+   "asset_type": "bus_shelter"
   },
   {
    "id": "socal_transit_stops_agency",
@@ -330,7 +341,9 @@
      "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Stops/FeatureServer",
      "agency": "City of Pasadena"
     }
-   ]
+   ],
+   "asset_type": "bus_stop",
+   "folded_into": "socal_transit_stops"
   },
   {
    "id": "socal_transit_routes_agency",
@@ -350,7 +363,8 @@
      "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Bus_Routes/FeatureServer/1",
      "agency": "City of Pasadena"
     }
-   ]
+   ],
+   "folded_into": "socal_transit_routes"
   },
   {
    "id": "socal_bikeways",
@@ -407,7 +421,8 @@
       "kind": "Red flag day parking restriction"
      }
     }
-   ]
+   ],
+   "folded_into": "socal_parking_regulations"
   },
   {
    "id": "socal_parking_zones",
@@ -433,7 +448,8 @@
       "kind": "Street sweeping zone"
      }
     }
-   ]
+   ],
+   "folded_into": "socal_parking_regulations and socal_street_sweeping"
   },
   {
    "id": "socal_parcels",
