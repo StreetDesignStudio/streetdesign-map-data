@@ -1,0 +1,71 @@
+{
+ "id": "socal_street_sweeping",
+ "title": "Street sweeping",
+ "built": "2026-12-08T00:22Z",
+ "count": 29078,
+ "folded_from": [
+  "sweeping_la",
+  "sweeping_county",
+  "sweeping_longbeach",
+  "socal_parking_zones"
+ ],
+ "sources": [
+  {
+   "folded_from": "sweeping_la",
+   "agency": "LA Sanitation",
+   "layer": "Posted Street Sweeping Routes",
+   "url": "https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0",
+   "kept": 871
+  },
+  {
+   "folded_from": "sweeping_county",
+   "agency": "LA County Public Works",
+   "layer": "Road Maintenance Division Street Sweeping Routes",
+   "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_Public_Works_Road_Maintenance_Division_Street_Sweeping_Routes/FeatureServer/0",
+   "kept": 27871
+  },
+  {
+   "folded_from": "sweeping_longbeach",
+   "agency": "City of Long Beach",
+   "layer": "Street Sweeping",
+   "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+   "kept": 336
+  }
+ ],
+ "left_out": [
+  {
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+   "layer": "Street Sweeping Schedule",
+   "records": 6,
+   "reason": "agency last edit 2018-03-27 is before 2021-01-01",
+   "folded_from": "socal_parking_zones"
+  }
+ ],
+ "by_county": {
+  "Los Angeles": 29078
+ },
+ "by_agency": {
+  "LA County Public Works": 27871,
+  "LA Sanitation": 871,
+  "City of Long Beach": 336
+ },
+ "by_year": {
+  "2026": 28742,
+  "2024": 336
+ },
+ "geometry": {
+  "LineString": 27840,
+  "Polygon": 1137,
+  "MultiPolygon": 70,
+  "MultiLineString": 31
+ },
+ "no_county": 0,
+ "tile": {
+  "Z": 10,
+  "z": 14
+ },
+ "group": "parking",
+ "geom": "polygon",
+ "tiles_maxzoom": 14,
+ "tiles_mb": 5.0
+}

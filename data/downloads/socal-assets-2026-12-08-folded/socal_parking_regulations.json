@@ -1,0 +1,90 @@
+{
+ "id": "socal_parking_regulations",
+ "title": "Parking regulations (permit, preferential, restrictions, zones)",
+ "built": "2026-12-08T00:22Z",
+ "count": 2097,
+ "folded_from": [
+  "smgov_preferential",
+  "pasadena_meter_districts",
+  "socal_parking_restrictions",
+  "socal_parking_zones"
+ ],
+ "sources": [
+  {
+   "folded_from": "smgov_preferential",
+   "agency": "City of Santa Monica",
+   "layer": "Preferential Parking",
+   "url": "https://gis.santamonica.gov/server/rest/services/Preferential_Parking/MapServer/0",
+   "kept": 1647
+  },
+  {
+   "folded_from": "pasadena_meter_districts",
+   "agency": "City of Pasadena",
+   "layer": "Parking Meter Districts",
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Parking_Meter_Districts/FeatureServer/1",
+   "kept": 6
+  },
+  {
+   "folded_from": "socal_parking_restrictions",
+   "agency": "City of Burbank",
+   "layer": "Parking Restrictions",
+   "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Operational/FeatureServer/5",
+   "kept": 216
+  },
+  {
+   "folded_from": "socal_parking_restrictions",
+   "agency": "City of Burbank",
+   "layer": "Residential Parking Permit Zones",
+   "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Transportation/FeatureServer/9",
+   "kept": 220
+  },
+  {
+   "folded_from": "socal_parking_zones",
+   "agency": "City of Burbank",
+   "layer": "Parking Zones",
+   "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Portal_Operational/FeatureServer/6",
+   "kept": 8
+  }
+ ],
+ "left_out": [
+  {
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/RedFlagParkingRestrictions/FeatureServer/0",
+   "layer": "Red Flag Parking Restrictions",
+   "records": 474,
+   "reason": "agency last edit 2014-06-10 is before 2021-01-01",
+   "folded_from": "socal_parking_restrictions"
+  },
+  {
+   "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Street_Sweeping/FeatureServer/0",
+   "layer": "Street Sweeping Schedule",
+   "records": 6,
+   "reason": "agency last edit 2018-03-27 is before 2021-01-01",
+   "folded_from": "socal_parking_zones"
+  }
+ ],
+ "by_county": {
+  "Los Angeles": 2097
+ },
+ "by_agency": {
+  "City of Santa Monica": 1647,
+  "City of Burbank": 444,
+  "City of Pasadena": 6
+ },
+ "by_year": {
+  "2026": 2097
+ },
+ "geometry": {
+  "LineString": 2075,
+  "Polygon": 14,
+  "MultiLineString": 8
+ },
+ "no_county": 0,
+ "tile": {
+  "Z": 10,
+  "z": 14
+ },
+ "group": "parking",
+ "geom": "polygon",
+ "tiles_maxzoom": 14,
+ "tiles_mb": 0.4
+}

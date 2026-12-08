@@ -2348,5 +2348,213 @@
    "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_parcels.geojsonl.gz",
    "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_parcels.json"
   }
+ },
+ "socal_transit_stops": {
+  "id": "socal_transit_stops",
+  "title": "Transit stops",
+  "group": "transit",
+  "geom": "point",
+  "kind": "inventory",
+  "count": 30106,
+  "dropped": {
+   "sources_left_out": 0
+  },
+  "built": "2026-12-08T00:22Z",
+  "as_of": "2026-12-08",
+  "source": {
+   "name": "7 source layers folded into one, listed with counts in the build summary",
+   "agency": "Arcadia Transit, Baldwin Park Transit, Beach Cities Transit, Bell Gardens Trolley, Bellflower Bus, Big Blue Bus, BurbankBus, City of Bell (La Campana), City of Burbank, City of Pasadena, Commerce Municipal Bus Lines, Compton Renaissance, Cudahy Area Rapid Transit, Culver City Bus, DowneyLINK, Easter and others",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.json",
+   "license": "Per record (license field)"
+  },
+  "years": {
+   "2026": 30106
+  },
+  "counties": [
+   "Los Angeles",
+   "Orange",
+   "Ventura",
+   "San Bernardino"
+  ],
+  "by_county": {
+   "Los Angeles": 26003,
+   "Orange": 3402,
+   "Ventura": 342,
+   "San Bernardino": 337,
+   "not placed in a county": 22
+  },
+  "folded_from": [
+   "transit_stops",
+   "socal_transit_stops_agency"
+  ],
+  "tiles": "data/layers/socal_transit_stops.pmtiles",
+  "files": {
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.json"
+  }
+ },
+ "socal_transit_routes": {
+  "id": "socal_transit_routes",
+  "title": "Transit routes",
+  "group": "transit",
+  "geom": "line",
+  "kind": "inventory",
+  "count": 883,
+  "dropped": {
+   "sources_left_out": 0
+  },
+  "built": "2026-12-08T00:22Z",
+  "as_of": "2026-12-08",
+  "source": {
+   "name": "3 source layers folded into one, listed with counts in the build summary",
+   "agency": "Baldwin Park, CA, Beach Cities Transit, Bell Gardens Trolley, Bellflower Bus, Big Blue Bus, Burbank Bus, City Of Commerce Transit, City of Arcadia, City of Burbank, City of Monterey Park, City of Pasadena, City of Rosemead, Compton Renaissance Transit, Cudahy Area Rapid Transit, Culver CityBus, Down and others",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_routes.json",
+   "license": "Per record (license field)"
+  },
+  "years": {
+   "2026": 883
+  },
+  "counties": [
+   "Los Angeles",
+   "Orange",
+   "Ventura",
+   "San Bernardino",
+   "Riverside"
+  ],
+  "by_county": {
+   "Los Angeles": 744,
+   "Orange": 98,
+   "Ventura": 20,
+   "San Bernardino": 15,
+   "not placed in a county": 4,
+   "Riverside": 2
+  },
+  "folded_from": [
+   "transit_routes",
+   "socal_transit_routes_agency"
+  ],
+  "tiles": "data/layers/socal_transit_routes.pmtiles",
+  "files": {
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_routes.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_routes.json"
+  }
+ },
+ "socal_parking_meters": {
+  "id": "socal_parking_meters",
+  "title": "Parking meters",
+  "group": "parking",
+  "geom": "point",
+  "kind": "inventory",
+  "count": 41649,
+  "dropped": {
+   "sources_left_out": 0
+  },
+  "built": "2026-12-08T00:22Z",
+  "as_of": "2026-12-08",
+  "source": {
+   "name": "3 source layers folded into one, listed with counts in the build summary",
+   "agency": "City of Pasadena, City of Santa Monica, LADOT",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.json",
+   "license": "Per record (license field)"
+  },
+  "years": {
+   "2026": 40752,
+   "2023": 897
+  },
+  "counties": [
+   "Los Angeles"
+  ],
+  "by_county": {
+   "Los Angeles": 41649
+  },
+  "folded_from": [
+   "ladot_meters",
+   "smgov_meters",
+   "pasadena_meters"
+  ],
+  "tiles": "data/layers/socal_parking_meters.pmtiles",
+  "files": {
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.json"
+  }
+ },
+ "socal_street_sweeping": {
+  "id": "socal_street_sweeping",
+  "title": "Street sweeping",
+  "group": "parking",
+  "geom": "polygon",
+  "kind": "inventory",
+  "count": 29078,
+  "dropped": {
+   "sources_left_out": 1
+  },
+  "built": "2026-12-08T00:22Z",
+  "as_of": "2026-12-08",
+  "source": {
+   "name": "3 source layers folded into one, listed with counts in the build summary",
+   "agency": "City of Long Beach, LA County Public Works, LA Sanitation",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_street_sweeping.json",
+   "license": "Per record (license field)"
+  },
+  "years": {
+   "2026": 28742,
+   "2024": 336
+  },
+  "counties": [
+   "Los Angeles"
+  ],
+  "by_county": {
+   "Los Angeles": 29078
+  },
+  "folded_from": [
+   "sweeping_la",
+   "sweeping_county",
+   "sweeping_longbeach",
+   "socal_parking_zones"
+  ],
+  "tiles": "data/layers/socal_street_sweeping.pmtiles",
+  "files": {
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_street_sweeping.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_street_sweeping.json"
+  }
+ },
+ "socal_parking_regulations": {
+  "id": "socal_parking_regulations",
+  "title": "Parking regulations (permit, preferential, restrictions, zones)",
+  "group": "parking",
+  "geom": "polygon",
+  "kind": "inventory",
+  "count": 2097,
+  "dropped": {
+   "sources_left_out": 2
+  },
+  "built": "2026-12-08T00:22Z",
+  "as_of": "2026-12-08",
+  "source": {
+   "name": "5 source layers folded into one, listed with counts in the build summary",
+   "agency": "City of Burbank, City of Pasadena, City of Santa Monica",
+   "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_regulations.json",
+   "license": "Per record (license field)"
+  },
+  "years": {
+   "2026": 2097
+  },
+  "counties": [
+   "Los Angeles"
+  ],
+  "by_county": {
+   "Los Angeles": 2097
+  },
+  "folded_from": [
+   "smgov_preferential",
+   "pasadena_meter_districts",
+   "socal_parking_restrictions",
+   "socal_parking_zones"
+  ],
+  "tiles": "data/layers/socal_parking_regulations.pmtiles",
+  "files": {
+   "GeoJSON lines (gzip)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_regulations.geojsonl.gz",
+   "Build summary (sources, counts, left out)": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_regulations.json"
+  }
  }
 }
