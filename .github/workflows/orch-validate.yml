@@ -20,7 +20,7 @@ jobs:
       - name: Published layers (gh-pages, basemap only)
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse --branch gh-pages "https://github.com/${{ github.repository }}" ghp
-          cd ghp && git sparse-checkout set data/basemap && git log -1 --format='gh-pages %H %cd' && find data/basemap -name '*.pmtiles' | sort
+          cd ghp && git sparse-checkout set --no-cone '/data/basemap/' '/data/layers/socal_intersection_control.pmtiles' && git log -1 --format='gh-pages %H %cd' && find data/basemap -name '*.pmtiles' | sort
       - name: Structure checks
         run: |
           mkdir -p out
