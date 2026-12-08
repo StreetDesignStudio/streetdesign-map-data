@@ -1,0 +1,226 @@
+{
+ "imagery": "LARIAC6 2020 winter, web mercator zoom 20 (about 0.4 ft per pixel)",
+ "tiles": 35,
+ "V-A1 curb offset from strongest image edge": {
+  "straight_runs_measured": 158,
+  "runs_with_unstable_edge_not_scored": 302,
+  "stations_without_imagery": 0,
+  "abs_offset_ft": {
+   "p50": 2.8,
+   "p90": 4.4,
+   "p99": 5.2,
+   "n": 158,
+   "max": 5.2
+  },
+  "signed_offset_ft_median": 1.6,
+  "over_1ft_pct": 90.51,
+  "over_2ft_pct": 77.85,
+  "method": "per straight run, median over 5 to 14 stations of the strongest colour edge within 6 ft of the published line. Runs whose stations disagree by more than 1.5 ft (IQR) are not scored",
+  "caution": "screening only. The edge can be the gutter lip or a shadow line. Confirm on the crops"
+ },
+ "V-A2 published double-yellow lines with a yellow stripe visible": {
+  "lines": 770,
+  "visible_pct": 38.31,
+  "control_same_lines_shifted_9ft_visible_pct": 13.9,
+  "note": "the control is the detector false-positive rate"
+ },
+ "V-A3 published crosswalks with white paint visible": {
+  "crosswalks": 340,
+  "visible_pct": 72.06,
+  "control_same_shape_shifted_50ft_visible_pct": 65.0
+ },
+ "crops": [
+  {
+   "file": "00_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Wilshire & Western",
+   "lon": -118.308997,
+   "lat": 34.061313,
+   "note": "5.2ft"
+  },
+  {
+   "file": "01_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11205/26180",
+   "lon": -118.448775,
+   "lat": 33.996029,
+   "note": "5.2ft"
+  },
+  {
+   "file": "02_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11189/26119",
+   "lon": -118.536236,
+   "lat": 34.273336,
+   "note": "5.2ft"
+  },
+  {
+   "file": "03_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Cesar Chavez & Soto",
+   "lon": -118.212788,
+   "lat": 34.04409,
+   "note": "4.8ft"
+  },
+  {
+   "file": "04_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11219/26130",
+   "lon": -118.371401,
+   "lat": 34.223989,
+   "note": "4.8ft"
+  },
+  {
+   "file": "05_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11216/26167",
+   "lon": -118.386469,
+   "lat": 34.05289,
+   "note": "4.8ft"
+  },
+  {
+   "file": "06_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11199/26134",
+   "lon": -118.479358,
+   "lat": 34.205218,
+   "note": "4.8ft"
+  },
+  {
+   "file": "07_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11196/26137",
+   "lon": -118.498074,
+   "lat": 34.191588,
+   "note": "4.8ft"
+  },
+  {
+   "file": "08_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11199/26118",
+   "lon": -118.479586,
+   "lat": 34.276368,
+   "note": "2.0ft"
+  },
+  {
+   "file": "09_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11251/26148",
+   "lon": -118.195804,
+   "lat": 34.143543,
+   "note": "3.2ft"
+  },
+  {
+   "file": "10_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11192/26142",
+   "lon": -118.518412,
+   "lat": 34.1705,
+   "note": "2.4ft"
+  },
+  {
+   "file": "11_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11188/26142",
+   "lon": -118.54205,
+   "lat": 34.168866,
+   "note": "4.0ft"
+  },
+  {
+   "file": "12_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11200/26167",
+   "lon": -118.474148,
+   "lat": 34.055693,
+   "note": "3.2ft"
+  },
+  {
+   "file": "13_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11234/26186",
+   "lon": -118.287003,
+   "lat": 33.9704,
+   "note": "3.2ft"
+  },
+  {
+   "file": "14_random_curb.png",
+   "tag": "random_curb",
+   "tile": "Venice & Western",
+   "lon": -118.311533,
+   "lat": 34.047734,
+   "note": "3.4ft"
+  },
+  {
+   "file": "15_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11238/26192",
+   "lon": -118.265038,
+   "lat": 33.942291,
+   "note": "4.4ft"
+  },
+  {
+   "file": "16_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "Sunset & Vermont",
+   "lon": -118.290669,
+   "lat": 34.098159,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "17_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "Reseda & Nordhoff",
+   "lon": -118.534868,
+   "lat": 34.239124,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "18_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "Sunset & Vermont",
+   "lon": -118.294546,
+   "lat": 34.098148,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "19_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11199/26118",
+   "lon": -118.480392,
+   "lat": 34.277821,
+   "note": "reconstructed_from_arterial_co"
+  },
+  {
+   "file": "20_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "Olympic & Figueroa",
+   "lon": -118.265533,
+   "lat": 34.039448,
+   "note": "authoritative_ladot_161"
+  },
+  {
+   "file": "21_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "16/11189/26119",
+   "lon": -118.536286,
+   "lat": 34.27178,
+   "note": "authoritative_ladot_161"
+  },
+  {
+   "file": "22_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "Olympic & Figueroa",
+   "lon": -118.265335,
+   "lat": 34.043565,
+   "note": "authoritative_ladot_161"
+  },
+  {
+   "file": "23_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "16/11219/26130",
+   "lon": -118.366875,
+   "lat": 34.221446,
+   "note": "authoritative_ladot_161"
+  }
+ ]
+}
