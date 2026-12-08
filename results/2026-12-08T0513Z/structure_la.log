@@ -1,0 +1,645 @@
+{
+ "config": "validate/layers.la.json",
+ "missing_layer_files": [],
+ "checks": {
+  "V-C3 tiles present per layer inside each jurisdiction box (z16 tiles)": {},
+  "V-G1 curb vertex density": {
+   "features": 2222,
+   "vertices_per_100ft": 3.08,
+   "segments_shorter_than_2ft_pct": 1.36,
+   "redundant_vertices_pct": 7.59,
+   "pass_rule": "redundant vertices 0 percent, no segment under 2 ft outside an arc"
+  },
+  "V-G2 curb returns": {
+   "returns_found": 227,
+   "returns_that_are_a_single_angle_point_pct": 4.41,
+   "returns_without_arc_attribute_pct": 30.4,
+   "returns_not_circular_rms_gt_0.5ft_pct_of_fitted": 3.74,
+   "chords_per_return": {
+    "p50": 10.0,
+    "p90": 13.0,
+    "p99": 16.74,
+    "n": 227,
+    "max": 19.0
+   },
+   "fitted_radius_ft": {
+    "p50": 25.795,
+    "p90": 37.052,
+    "p99": 80.431,
+    "n": 214,
+    "max": 111.717
+   },
+   "circle_rms_ft": {
+    "p50": 0.048,
+    "p90": 0.075,
+    "p99": 0.802,
+    "n": 214,
+    "max": 0.908
+   },
+   "pass_rule": "every return carries arc attributes (radius, PC, PT) and its vertices lie on one circle within 0.5 ft",
+   "most_common_radii_ft": [
+    [
+     35,
+     45
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     34,
+     9
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     23,
+     6
+    ]
+   ]
+  },
+  "V-T1 curb topology": {
+   "interior_endpoints": 6866,
+   "endpoint_gaps_0.1_to_3ft_pct": 3.28,
+   "dangling_ends_gt3ft_pct": 24.57,
+   "self_intersecting_features": 0,
+   "pass_rule": "no gaps between 0.1 and 3 ft, no self-intersections. Dangling ends are legitimate only at driveways and tile clips and need review"
+  },
+  "V-P1 provenance and verification attributes per layer": {
+   "curb": {
+    "features": 1737,
+    "attributes_seen": [
+     "cad_id",
+     "confid",
+     "dataset",
+     "err_ft",
+     "geom_role",
+     "id",
+     "n_arcs",
+     "part_no",
+     "review",
+     "src_id",
+     "src_layer",
+     "tan_deg"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "curb_face <- curb_face | curb_face",
+      1737
+     ]
+    ]
+   },
+   "markings": {
+    "features": 10054,
+    "attributes_seen": [
+     "arrow_kind",
+     "bike_class",
+     "curb_w",
+     "functional_class",
+     "hours",
+     "kind",
+     "label",
+     "provenance",
+     "standard",
+     "street",
+     "symbol",
+     "tangent_snapped",
+     "w"
+    ],
+    "has_source_pct": 34.97,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 6.7,
+    "source_is_rule_or_inference_pct": 19.86,
+    "attributed_to_google": 141,
+    "top_kind_and_source": [
+     [
+      "lane_dim_lbl <- (no source attribute)",
+      2168
+     ],
+     [
+      "curb_dim <- (no source attribute)",
+      1869
+     ],
+     [
+      "curb_dim_lbl <- (no source attribute)",
+      1830
+     ],
+     [
+      "limit_line <- reconstructed_from_signal_control_and_crosswalk_5ft_setback",
+      765
+     ],
+     [
+      "double_yellow <- reconstructed_from_arterial_collector_centerline",
+      681
+     ],
+     [
+      "lane_dim <- (no source attribute)",
+      671
+     ],
+     [
+      "crosswalk <- authoritative_ladot_161",
+      499
+     ],
+     [
+      "lane_line <- reconstructed_from_curb_width_and_lane_model",
+      452
+     ]
+    ]
+   },
+   "ramps": {
+    "features": 2360,
+    "attributes_seen": [
+     "clr",
+     "d",
+     "f",
+     "fw",
+     "r",
+     "src",
+     "w"
+    ],
+    "has_source_pct": 14.96,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      " <- (no source attribute)",
+      2007
+     ],
+     [
+      " <- cw_receiving",
+      353
+     ]
+    ]
+   },
+   "driveways": {
+    "features": 19038,
+    "attributes_seen": [
+     "d",
+     "part",
+     "src",
+     "w"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "side <- la_boe_325",
+      6849
+     ],
+     [
+      "x <- la_boe_325",
+      6845
+     ],
+     [
+      "x <- la_boe_sides",
+      1721
+     ],
+     [
+      "side <- la_boe_sides",
+      1721
+     ],
+     [
+      "side <- mly_3d_driveway",
+      878
+     ],
+     [
+      "x <- mly_3d_driveway",
+      878
+     ],
+     [
+      "side <- la_boe_alley_323",
+      73
+     ],
+     [
+      "x <- la_boe_alley_323",
+      73
+     ]
+    ]
+   },
+   "back_sidewalk": {
+    "features": 18456,
+    "attributes_seen": [
+     "l",
+     "src"
+    ],
+    "has_source_pct": 5.26,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      " <- (no source attribute)",
+      17486
+     ],
+     [
+      " <- topo_gap_heal",
+      970
+     ]
+    ]
+   },
+   "parcels": {
+    "features": 16350,
+    "attributes_seen": [
+     "ain",
+     "area_sf",
+     "lu",
+     "pin",
+     "use_desc"
+    ],
+    "has_source_pct": 0.0,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      " <- (no source attribute)",
+      16350
+     ]
+    ]
+   },
+   "red_curb": {
+    "features": 3096,
+    "attributes_seen": [
+     "kind",
+     "label",
+     "len_ft",
+     "src"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 100.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "red_curb_cited <- LADOT Red Curb Enforcement (Curb Spine)",
+      1847
+     ],
+     [
+      "red_curb_hydrant <- CVC 22514 Fire Hydrant (Curb Spine)",
+      1073
+     ],
+     [
+      "red_curb_bus <- LA Metro / DASH Bus Zone (Curb Spine)",
+      176
+     ]
+    ]
+   },
+   "physical_assets": {
+    "features": 21103,
+    "attributes_seen": [
+     "agency",
+     "asset_type",
+     "code",
+     "fed_id",
+     "label",
+     "mutcd",
+     "name",
+     "obs_heads",
+     "ref",
+     "snapped",
+     "src",
+     "stop_id",
+     "v",
+     "zoned"
+    ],
+    "has_source_pct": 36.32,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.85,
+    "source_is_observation_pct": 31.52,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "streetlight <- (no source attribute)",
+      4096
+     ],
+     [
+      "mutcd_sign <- Mapillary v4 3D",
+      3708
+     ],
+     [
+      "sewer_manhole <- (no source attribute)",
+      2955
+     ],
+     [
+      "utility_pole <- Mapillary v4 3D",
+      2706
+     ],
+     [
+      "mutcd_sign <- (no source attribute)",
+      1481
+     ],
+     [
+      "catch_basin <- (no source attribute)",
+      1424
+     ],
+     [
+      "fire_hydrant <- (no source attribute)",
+      1147
+     ],
+     [
+      "storm_manhole <- (no source attribute)",
+      1023
+     ]
+    ]
+   },
+   "parking": {
+    "features": 1483,
+    "attributes_seen": [
+     "blockface",
+     "desc",
+     "kind",
+     "label",
+     "len_ft",
+     "limit",
+     "policy",
+     "ppd",
+     "rate",
+     "spaces",
+     "src",
+     "street",
+     "sweep"
+    ],
+    "has_source_pct": 28.39,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 28.39,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "lbl_sweep <- (no source attribute)",
+      507
+     ],
+     [
+      "meter <- curb_spine_meter",
+      316
+     ],
+     [
+      "lbl_meter <- (no source attribute)",
+      296
+     ],
+     [
+      "lbl_ppd <- (no source attribute)",
+      144
+     ],
+     [
+      "tans <- curb_spine_meter",
+      105
+     ],
+     [
+      "lbl_tans <- (no source attribute)",
+      102
+     ],
+     [
+      "lbl_reg <- (no source attribute)",
+      13
+     ]
+    ]
+   },
+   "trees": {
+    "features": 13884,
+    "attributes_seen": [
+     "asset_type",
+     "bot",
+     "sp",
+     "src",
+     "tid"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 0.0,
+    "has_verification_state_pct": 0.0,
+    "has_jurisdiction_pct": 0.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "street_tree <- StreetsLA [59]",
+      13687
+     ],
+     [
+      "park_tree <- LA Rec & Parks [227]",
+      197
+     ]
+    ]
+   },
+   "control": {
+    "features": 18036,
+    "attributes_seen": [
+     "agency",
+     "city",
+     "control",
+     "county",
+     "direction",
+     "face_direc",
+     "id",
+     "license",
+     "merged_records",
+     "merged_source_ids",
+     "sig_type",
+     "sign_type",
+     "source_date",
+     "source_date_basis",
+     "source_id",
+     "source_name",
+     "source_type",
+     "source_url",
+     "st1",
+     "st2",
+     "st3",
+     "status",
+     "tooltip",
+     "year"
+    ],
+    "has_source_pct": 0.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 0.11,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      " <- (no source attribute)",
+      18036
+     ]
+    ]
+   }
+  },
+  "V-R1 crosswalk ends reach a curb": {
+   "ends": 981,
+   "ends_gt6.5ft_from_curb_pct": 18.45,
+   "distance_ft": {
+    "p50": 2.796,
+    "p90": 14.518,
+    "p99": 58.051,
+    "n": 981,
+    "max": 81.896
+   },
+   "worst": [
+    [
+     81.9,
+     "16/11219/26166"
+    ],
+    [
+     79.8,
+     "16/11219/26144"
+    ],
+    [
+     79.6,
+     "16/11231/26209"
+    ],
+    [
+     70.6,
+     "16/11244/26169"
+    ],
+    [
+     68.3,
+     "16/11219/26144"
+    ],
+    [
+     66.1,
+     "16/11212/26143"
+    ],
+    [
+     61.4,
+     "16/11231/26209"
+    ],
+    [
+     60.3,
+     "16/11219/26144"
+    ],
+    [
+     58.6,
+     "Olympic & Figueroa"
+    ],
+    [
+     58.2,
+     "16/11219/26166"
+    ]
+   ]
+  },
+  "V-R2 crosswalk ends have a ramp within 22 ft": {
+   "ends": 981,
+   "no_ramp_pct": 12.54,
+   "note": "a missing ramp is a finding to verify on the aerial, not an instruction to add a ramp"
+  },
+  "V-R3 ramps sit on a curb": {
+   "ramps": 1495,
+   "gt6ft_from_curb_pct": 0.0,
+   "distance_ft": {
+    "p50": 1.881,
+    "p90": 2.143,
+    "p99": 2.64,
+    "n": 1495,
+    "max": 2.802
+   }
+  },
+  "V-R7 ramp templating": {
+   "ramps": 1495,
+   "distinct_shapes": 10,
+   "most_common": [
+    [
+     "('RMP-DIAG-CORNER', 4, 8, 4)",
+     849,
+     56.79
+    ],
+    [
+     "('RMP-PERP-SINGLE', 4, 8, 4)",
+     509,
+     34.05
+    ],
+    [
+     "('RMP-PARALLEL', 4, 10, 4.5)",
+     51,
+     3.41
+    ],
+    [
+     "('RMP-PERP-DUAL', 4, 8, 4)",
+     26,
+     1.74
+    ],
+    [
+     "('RMP-DIAG-CORNER', 4, 8, 3.5)",
+     22,
+     1.47
+    ]
+   ],
+   "pass_rule": "shape parameters come from observation. One template covering nearly all ramps means the layer is a design assumption, not existing conditions"
+  },
+  "V-R4 driveways sit on a curb": {
+   "parts": 15577,
+   "gt8ft_from_curb_pct": 1.86
+  },
+  "V-R9 back of sidewalk never crosses the curb": {
+   "lines": 18456,
+   "crossing_curb_pct": 0.14
+  },
+  "V-R6 parcels do not cover the roadway": {
+   "double_yellow_lines_tested": 1158,
+   "inside_a_parcel_pct": 1.12,
+   "tiles": [
+    "16/11172/26129",
+    "16/11200/26113",
+    "16/11207/26183",
+    "16/11212/26143",
+    "16/11218/26131"
+   ]
+  },
+  "V-R11 bike and bus markings are not on the centre line": {
+   "lines": 153,
+   "on_centerline_pct": 75.82
+  },
+  "V-C1 layer presence in sampled tiles that have curb": {
+   "curb": 100.0,
+   "markings": 98.57,
+   "ramps": 91.43,
+   "driveways": 87.14,
+   "back_sidewalk": 98.57,
+   "parcels": 100.0,
+   "red_curb": 97.14,
+   "physical_assets": 100.0,
+   "parking": 61.43,
+   "trees": 97.14,
+   "control": 100.0
+  }
+ },
+ "tiles_sampled": 70,
+ "sample_pool": 4511
+}

@@ -1,0 +1,74 @@
+rule                                                                                                           tested  failed  rate
+M10a sign post carries a sign code (R1-1, W11-2, R30A(CA) ...)                                                   9667    6192  64.1
+M11a centre line is read from paint (imagery or an agency marking record), not built from a model or rule        1198    1198  100.0
+M11a crosswalk is read from paint (imagery or an agency marking record), not built from a model or rule          1003       0  0.0
+M11a lane line is read from paint (imagery or an agency marking record), not built from a model or rule           659     659  100.0
+M11a stop bar is read from paint (imagery or an agency marking record), not built from a model or rule           1207    1207  100.0
+M1a arrow is a block reference (point + block name + rotation), not a drawn outline                               696     696  100.0
+M1b pavement legend is a block reference with rotation                                                            630     630  100.0
+M1c roadside symbol carries a block name                                                                        42755   42755  100.0
+M1d roadside symbol carries a rotation                                                                          42755   42755  100.0
+M2a arrow clear of every lane line and centre line                                                                535     120  22.4
+M2b arrow clear of crosswalks and stop bars                                                                       535       8  1.5
+M2c arrow has a stop bar or crosswalk within 200 ft                                                               535     231  43.2
+M2d arrow sits between two drawn lane boundaries (lines or curb within 70 ft each side)                           304     111  36.5
+M2e arrow lane is 8.5 to 20 ft wide                                                                               193     111  57.5
+M2f arrow sits inside the roadway (curb on both sides within 70 ft)                                               390     143  36.7
+M2f pavement legend sits inside the roadway (curb on both sides within 70 ft)                                     386     123  31.9
+M3a left arrow lane is beside the centre line (or a median curb)                                                  208     104  50.0
+M3b left arrow is on the correct side of the centre line                                                          208      65  31.2
+M3c right arrow lane is the curb lane                                                                              14       5  35.7
+M4a crosswalk carries its line or bar width (24 in bars, 12 in lines)                                            1244    1244  100.0
+M4b crosswalk states its type (two-line, ladder, continental)                                                    1244    1244  100.0
+M4c two-line crosswalk end lands on the curb (within 1.5 ft)                                                      240     159  66.2
+M4d crosswalk end has a curb ramp within 6 ft                                                                    2002     663  33.1
+M5a stop bar runs from the centre line (or median) to the curb                                                   1207     935  77.5
+M5b stop bar reaches a curb at one end                                                                           1207     465  38.5
+M5c stop bar is 4 ft or more clear of the crosswalk                                                               852      39  4.6
+M5d stop bar is parallel to its crosswalk (3 degrees; square to the bars of a ladder)                             852      75  8.8
+M5e stop bar is square to the lane lines (within 10 degrees)                                                      787      81  10.3
+M5f no lane line or centre line runs through the stop bar                                                        1207      70  5.8
+M5g one stop bar per approach (no second bar within 6 ft)                                                        1207      11  0.9
+M5h stop bar is on an approach that stops (signal, or a stop or yield record on that leg)                        1014     109  10.7
+M6a double_yellow end lands on a stop bar, a crosswalk or the next piece of the line                             4621    1163  25.2
+M6a lane_line end lands on a stop bar, a crosswalk or the next piece of the line                                 2541    2130  83.8
+M6b double_yellow does not run through a crosswalk                                                               2522      19  0.8
+M6b lane_line does not run through a crosswalk                                                                   1442       6  0.4
+M6c double_yellow does not cross a curb line                                                                     2690      15  0.6
+M6c lane_line does not cross a curb line                                                                         1480      38  2.6
+M7a ramp has no bottom edge drawn on the curb line (2 ft or more of ramp linework on the curb)                   2883    2870  99.5
+M7b ramp touches the curb line (within 1 ft)                                                                     2883       0  0.0
+M7c ramp is open linework, not a closed outline                                                                  2883       0  0.0
+M8a wide leg (44 ft or more, not a minor street) has lane markings                                                697      48  6.9
+M8b signalised approach has a stop bar                                                                            642     129  20.1
+M8c signalised approach has a crosswalk drawn (review where the crossing is closed)                               642     153  23.8
+M8d lanes entering do not exceed lanes receiving on the far side by more than one                                 976       0  0.0
+M8e centre line lines up across the intersection (6 ft)                                                           485       9  1.9
+M8f centre line present on both opposite legs or on neither                                                      1077      99  9.2
+M8g intersection is clean (no flag from M8a to M8f, no line through a crosswalk or the intersection centre)      1240     342  27.6
+M9a no second bike_share within 6 ft                                                                                2       0  0.0
+M9a no second bus_bench within 6 ft                                                                               467      56  12.0
+M9a no second bus_stop within 6 ft                                                                                360      10  2.8
+M9a no second catch_basin within 6 ft                                                                            2326     215  9.2
+M9a no second crossing_guard within 6 ft                                                                           10       0  0.0
+M9a no second ev_charger within 6 ft                                                                                8       0  0.0
+M9a no second fire_hydrant within 6 ft                                                                           1825       0  0.0
+M9a no second mutcd_sign within 6 ft                                                                             9667       0  0.0
+M9a no second parking_meter within 6 ft                                                                           198       2  1.0
+M9a no second pavement_marking within 6 ft                                                                         20       2  10.0
+M9a no second pedestrian_signal_equipment within 6 ft                                                             350       0  0.0
+M9a no second railroad_crossing within 40 ft                                                                       31       0  0.0
+M9a no second sewer_manhole within 6 ft                                                                          4709      43  0.9
+M9a no second storm_manhole within 6 ft                                                                          1570      70  4.5
+M9a no second streetlight within 6 ft                                                                            7035     146  2.1
+M9a no second traffic_signal_cabinet within 6 ft                                                                  237       2  0.8
+M9a no second traffic_signal_head within 6 ft                                                                     753       0  0.0
+M9a no second transit_station within 6 ft                                                                           5       0  0.0
+M9a no second utility_pole within 6 ft                                                                           5055     366  7.2
+M9b arrows do not overlap each other                                                                              696       0  0.0
+M9c no second pavement legend within 6 ft                                                                         630       0  0.0
+M9d driveways do not overlap each other (more than 20 percent of the apron)                                     15636    4772  30.5
+M9e driveway apron touches the curb line (within 1.5 ft)                                                        15636       0  0.0
+{"tiles": 160, "tiles_with_markings": 160, "arrow on a freeway or ramp (no curb published there, not tested)": 34, "intersections": 1240, "intersections signalised (signal head within 110 ft)": 172, "intersections with no signal, stop or yield record": 355, "legs": 4404, "legs with no curb on both sides at 75 ft": 1477, "stop bars with no crosswalk within 30 ft": 355, "lines running through an intersection centre": 501, "pavement legend where no curb line is published within 150 ft": 95, "arrow where no curb line is published within 150 ft": 84, "arrow with no street centerline within 80 ft": 27, "pavement legend with no street centerline within 80 ft": 19, "pavement legend on a freeway or ramp (no curb published there, not tested)": 3}
+{"lane boundary spacing": {"measured": 1562, "most_common_ft": 10.5, "share_in_that_half_foot_pct": 79.6, "reading": "painted lanes vary by street; over 50 percent in one half foot means a template"}}
+{"basis of centre line": {"reconstructed_collector_and_wide_local_40ft": 166, "reconstructed_from_arterial_collector_centerline": 1032}, "basis of lane line": {"reconstructed_from_curb_width_and_lane_model": 659}, "basis of stop bar": {"reconstructed_from_signal_control_and_crosswalk_5ft_setback": 1207}, "basis of crosswalk": {"authoritative_ladot_161": 801, "authoritative_ladot_296_decorative": 14, "google_maps_z20_satellite_cv": 188}, "crosswalk drawing": {"LineString:two-line": 4, "MultiLineString:bars": 1150, "MultiLineString:other": 4, "MultiLineString:two-line": 86}, "bar gap ft": {"12": 1, "4": 1122, "5": 21, "8": 4, "9": 2}, "crosswalk end to ramp ft": {"0": 202, "1": 108, "10": 49, "11": 43, "12": 32, "2": 594, "3": 162, "4": 130, "5": 97, "6": 97, "7": 76, "8": 80, "9": 83}, "stop bar end to curb ft": {"0": 298, "1": 566, "10": 9, "11": 8, "12": 2, "13": 12, "14": 9, "15": 113, "2": 78, "3": 50, "4": 20, "5": 10, "6": 10, "7": 6, "8": 10, "9": 6}, "stop bar end to centre line ft": {"0": 316, "1": 226, "10": 2, "11": 4, "12": 3, "13": 2, "14": 7, "15": 464, "2": 115, "3": 16, "4": 18, "5": 9, "6": 6, "7": 4, "8": 5, "9": 4}, "stop bar to crosswalk ft": {"0": 24, "1": 5, "10": 3, "11": 2, "12": 91, "2": 8, "3": 3, "4": 540, "5": 162, "6": 5, "7": 5, "8": 1, "9": 3}, "double_yellow loose end: distance to nearest stop bar or crosswalk ft": {"0": 191, "10": 14, "15": 23, "20": 44, "25": 36, "30": 20, "35": 50, "40": 17, "45": 7, "5": 69, "50": 7, "55": 5, "60": 4, "65": 4, "70": 6, "80": 4, "85": 6, "90": 2, "95": 2, "none within 100": 652}, "lane_line loose end: distance to nearest stop bar or crosswalk ft": {"0": 257, "10": 152, "15": 29, "20": 29, "25": 48, "30": 23, "35": 25, "40": 14, "45": 32, "5": 447, "50": 17, "55": 22, "60": 5, "65": 3, "70": 9, "75": 7, "80": 10, "85": 9, "90": 5, "95": 8, "none within 100": 979}, "sign label": {"D11-1": 13, "R1-1": 1785, "R1-2": 18, "R1-5 PED YIELD": 21, "R10-7": 73, "R2-1 (25 MPH)": 41, "R2-1 (30 MPH)": 61, "R2-1 (35 MPH)": 140, "R2-1 (40 MPH)": 17, "R2-1 (45 MPH)": 6, "R2-1 (50 MPH)": 1, "R2-1 25 MPH": 61, "R2-1 30 MPH": 25, "R2-1 35 MPH": 103, "R2-1 40 MPH": 35, "R2-1 45 MPH": 7, "R3-1": 49, "R3-17": 25, "R3-17(CA)": 33, "R3-2": 46, "R3-2 (Peak Hours)": 10, "R3-2 No Left/U-Turn": 4, "R3-4": 138, "R3-5L": 1, "R3-5R": 29, "R3-7L": 1, "R3-7R": 51, "R3-8": 35, "R4-7": 33, "R5-1": 38, "R5-1a": 1, "R6-1 (Left)": 6, "R6-1 (Right)": 38, "R6-1 Right": 7, "R7-1": 2, "R7-1 No Parking/Stop": 2, "R7-1 PKG RESTR": 27, "R7-107(CA)": 172, "S1-1": 73, "S4-5 END SCHOOL": 17, "W1-2L": 7, "W1-2R": 2, "W1-4L": 4, "W1-4R": 5, "W1-6 Right": 1, "W1-8 (Left)": 1, "W1-8 Left": 13, "W1-8 Right": 14, "W10-1 RR XING": 6, "W11-2": 175, "W13-1P (15 MPH)": 1, "W3-1": 1, "not a code: D-SIGN": 96, "not a code: GUIDE": 1355, "not a code: R-LA-1360 (No Turns)": 2, "not a code: R-LA-1463 (No Left Or U ": 1, "not a code: R-LA-1464 (No Left Or U ": 2, "not a code: R-LA-1480 (Bike Path Veh": 1, "not a code: R-LA-1495 (No Littering,": 5, "not a code: R-LA-1511 (No Trucks, Sy": 89, "not a code: R-LA-1586 (Placard)": 1, "not a code: R-LA-1587 (Left Or U Tur": 1, "not a code: R-LA-1598 (Two Lanes Onl": 3, "not a code: R-LA-1599 (Two Lanes Onl": 1, "not a code: R-LA-1612 (Begin-Plate (": 3, "not a code: R-LA-1615 (Two Lanes, On": 2, "not a code: R-LA-1666 (Restriction P": 1, "not a code: R-LA-1795 (Danger, No Fi": 5, "not a code: R-LA-1845 (Restricted En": 3, "not a code: SIGN": 4616, "not a code: SIGN-OBS": 5}, "spacing between adjacent lane boundaries ft": {"10.0": 90, "10.5": 1243, "11.0": 179, "11.5": 7, "12.5": 2, "15.0": 2, "18.0": 11, "21.5": 2, "27.5": 1, "28.0": 3, "8.0": 4, "8.5": 6, "9.0": 6, "9.5": 6}, "centre line offset from curb midpoint ft": {"-1": 146, "-10": 35, "-2": 198, "-3": 106, "-4": 41, "-5": 21, "-6": 11, "-7": 12, "-8": 11, "-9": 7, "0": 181, "1": 155, "10": 40, "2": 175, "3": 104, "4": 39, "5": 16, "6": 8, "7": 17, "8": 7, "9": 3}, "centre line shift across intersection ft": {"0": 453, "1": 17, "10": 1, "14": 1, "15": 1, "2": 4, "20": 1, "3": 1, "4": 1, "6": 3, "8": 2}, "arrow lane width ft": {"10": 9, "102": 1, "110": 2, "12": 29, "132": 1, "14": 24, "16": 13, "18": 7, "2": 1, "20": 5, "22": 4, "24": 8, "26": 6, "28": 6, "30": 6, "32": 11, "34": 8, "36": 1, "38": 2, "40": 6, "42": 1, "44": 1, "46": 1, "48": 4, "50": 6, "52": 3, "54": 1, "56": 2, "58": 2, "60": 1, "62": 3, "64": 4, "66": 1, "68": 2, "70": 1, "76": 1, "78": 2, "8": 1, "80": 2, "82": 1, "86": 1, "88": 1, "90": 1}}

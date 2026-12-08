@@ -1,0 +1,760 @@
+{
+ "config": "validate/layers.burpas.json",
+ "tiles_sampled": 158,
+ "counts": {
+  "tiles": 158,
+  "tiles_with_markings": 158,
+  "intersections": 1382,
+  "intersections signalised (signal head within 110 ft)": 0,
+  "intersections with no signal, stop or yield record": 577,
+  "legs with no curb on both sides at 75 ft": 2990,
+  "legs": 4871,
+  "stop bars with no crosswalk within 30 ft": 77,
+  "lines running through an intersection centre": 11
+ },
+ "indicators": {
+  "lane boundary spacing": {
+   "measured": 117,
+   "most_common_ft": 11.0,
+   "share_in_that_half_foot_pct": 48.7,
+   "reading": "painted lanes vary by street; over 50 percent in one half foot means a template"
+  }
+ },
+ "rules": {
+  "M11a centre line is read from paint (imagery or an agency marking record), not built from a model or rule": {
+   "tested": 44,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M11a crosswalk is read from paint (imagery or an agency marking record), not built from a model or rule": {
+   "tested": 105,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M11a lane line is read from paint (imagery or an agency marking record), not built from a model or rule": {
+   "tested": 433,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M11a stop bar is read from paint (imagery or an agency marking record), not built from a model or rule": {
+   "tested": 86,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M4a crosswalk carries its line or bar width (24 in bars, 12 in lines)": {
+   "tested": 179,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M4b crosswalk states its type (two-line, ladder, continental)": {
+   "tested": 179,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M4c two-line crosswalk end lands on the curb (within 1.5 ft)": {
+   "tested": 32,
+   "failed": 18,
+   "rate_pct": 56.2,
+   "examples": [
+    {
+     "lon": -118.162301,
+     "lat": 34.173809,
+     "note": "3.8 ft"
+    },
+    {
+     "lon": -118.162268,
+     "lat": 34.173808,
+     "note": "4.4 ft"
+    },
+    {
+     "lon": -118.162295,
+     "lat": 34.173918,
+     "note": "4.0 ft"
+    },
+    {
+     "lon": -118.162261,
+     "lat": 34.173917,
+     "note": "4.1 ft"
+    },
+    {
+     "lon": -118.34335,
+     "lat": 34.146104,
+     "note": "4.0 ft"
+    },
+    {
+     "lon": -118.343364,
+     "lat": 34.146129,
+     "note": "3.8 ft"
+    },
+    {
+     "lon": -118.343449,
+     "lat": 34.146066,
+     "note": "3.5 ft"
+    },
+    {
+     "lon": -118.343463,
+     "lat": 34.146091,
+     "note": "3.3 ft"
+    }
+   ]
+  },
+  "M4d crosswalk end has a curb ramp within 6 ft": {
+   "tested": 208,
+   "failed": 74,
+   "rate_pct": 35.6,
+   "examples": [
+    {
+     "lon": -118.091549,
+     "lat": 34.154381,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.091549,
+     "lat": 34.154455,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.294208,
+     "lat": 34.18664,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.294133,
+     "lat": 34.18671,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.299356,
+     "lat": 34.182198,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.295618,
+     "lat": 34.183558,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.29552,
+     "lat": 34.183651,
+     "note": "no ramp within 12 ft"
+    },
+    {
+     "lon": -118.122823,
+     "lat": 34.142808,
+     "note": "9.5 ft"
+    }
+   ]
+  },
+  "M5a stop bar runs from the centre line (or median) to the curb": {
+   "tested": 86,
+   "failed": 86,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.342212,
+     "lat": 34.15748,
+     "note": "ends to curb 18.3/0.4 ft"
+    },
+    {
+     "lon": -118.3417,
+     "lat": 34.161499,
+     "note": "ends to curb 23.5/0.3 ft"
+    },
+    {
+     "lon": -118.346962,
+     "lat": 34.146847,
+     "note": "ends to curb 16.7/0.4 ft"
+    },
+    {
+     "lon": -118.113372,
+     "lat": 34.140766,
+     "note": "ends to curb 14.5/0.2 ft"
+    },
+    {
+     "lon": -118.13947,
+     "lat": 34.129425,
+     "note": "ends to curb 15.6/0.3 ft"
+    },
+    {
+     "lon": -118.137303,
+     "lat": 34.127577,
+     "note": "ends to curb 25.6/0.4 ft"
+    },
+    {
+     "lon": -118.109442,
+     "lat": 34.153615,
+     "note": "ends to curb 8.3/0.4 ft"
+    },
+    {
+     "lon": -118.10931,
+     "lat": 34.153733,
+     "note": "ends to curb 7.2/0.2 ft"
+    }
+   ]
+  },
+  "M5b stop bar reaches a curb at one end": {
+   "tested": 86,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M5c stop bar is 4 ft or more clear of the crosswalk": {
+   "tested": 9,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M5d stop bar is parallel to its crosswalk (3 degrees; square to the bars of a ladder)": {
+   "tested": 9,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M5e stop bar is square to the lane lines (within 10 degrees)": {
+   "tested": 18,
+   "failed": 1,
+   "rate_pct": 5.6,
+   "examples": [
+    {
+     "lon": -118.3417,
+     "lat": 34.161499,
+     "note": "59 deg"
+    }
+   ]
+  },
+  "M5f no lane line or centre line runs through the stop bar": {
+   "tested": 86,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M5g one stop bar per approach (no second bar within 6 ft)": {
+   "tested": 86,
+   "failed": 2,
+   "rate_pct": 2.3,
+   "examples": [
+    {
+     "lon": -118.132152,
+     "lat": 34.151334
+    },
+    {
+     "lon": -118.13215,
+     "lat": 34.151331
+    }
+   ]
+  },
+  "M5h stop bar is on an approach that stops (signal, or a stop or yield record on that leg)": {
+   "tested": 79,
+   "failed": 41,
+   "rate_pct": 51.9,
+   "examples": [
+    {
+     "lon": -118.346883,
+     "lat": 34.146757,
+     "note": "stop record is on another leg"
+    },
+    {
+     "lon": -118.109446,
+     "lat": 34.153678,
+     "note": "no control record at this intersection"
+    },
+    {
+     "lon": -118.109198,
+     "lat": 34.153717,
+     "note": "no control record at this intersection"
+    },
+    {
+     "lon": -118.109448,
+     "lat": 34.153562,
+     "note": "no control record at this intersection"
+    },
+    {
+     "lon": -118.159593,
+     "lat": 34.17206,
+     "note": "stop record is on another leg"
+    },
+    {
+     "lon": -118.155273,
+     "lat": 34.165576,
+     "note": "no control record at this intersection"
+    },
+    {
+     "lon": -118.153856,
+     "lat": 34.162276,
+     "note": "no control record at this intersection"
+    },
+    {
+     "lon": -118.320919,
+     "lat": 34.200324,
+     "note": "stop record is on another leg"
+    }
+   ]
+  },
+  "M6a double_yellow end lands on a stop bar, a crosswalk or the next piece of the line": {
+   "tested": 94,
+   "failed": 94,
+   "rate_pct": 100.0,
+   "examples": [
+    {
+     "lon": -118.343758,
+     "lat": 34.160991
+    },
+    {
+     "lon": -118.344603,
+     "lat": 34.160713
+    },
+    {
+     "lon": -118.342645,
+     "lat": 34.161334
+    },
+    {
+     "lon": -118.343574,
+     "lat": 34.161021
+    },
+    {
+     "lon": -118.342013,
+     "lat": 34.161547
+    },
+    {
+     "lon": -118.342474,
+     "lat": 34.161393
+    },
+    {
+     "lon": -118.329572,
+     "lat": 34.200075
+    },
+    {
+     "lon": -118.330371,
+     "lat": 34.200597
+    }
+   ]
+  },
+  "M6a lane_line end lands on a stop bar, a crosswalk or the next piece of the line": {
+   "tested": 967,
+   "failed": 955,
+   "rate_pct": 98.8,
+   "examples": [
+    {
+     "lon": -118.333132,
+     "lat": 34.180461
+    },
+    {
+     "lon": -118.333633,
+     "lat": 34.180294
+    },
+    {
+     "lon": -118.332731,
+     "lat": 34.180512
+    },
+    {
+     "lon": -118.332932,
+     "lat": 34.180445
+    },
+    {
+     "lon": -118.329653,
+     "lat": 34.184387
+    },
+    {
+     "lon": -118.330391,
+     "lat": 34.184399
+    },
+    {
+     "lon": -118.330412,
+     "lat": 34.181366
+    },
+    {
+     "lon": -118.330586,
+     "lat": 34.181309
+    }
+   ]
+  },
+  "M6b double_yellow does not run through a crosswalk": {
+   "tested": 24,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M6b lane_line does not run through a crosswalk": {
+   "tested": 300,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M6c double_yellow does not cross a curb line": {
+   "tested": 52,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M6c lane_line does not cross a curb line": {
+   "tested": 527,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M7a ramp has no bottom edge drawn on the curb line (2 ft or more of ramp linework on the curb)": {
+   "tested": 1186,
+   "failed": 41,
+   "rate_pct": 3.5,
+   "examples": [
+    {
+     "lon": -118.298934,
+     "lat": 34.182048,
+     "note": "3.1 ft on curb"
+    },
+    {
+     "lon": -118.296757,
+     "lat": 34.180547,
+     "note": "2.9 ft on curb"
+    },
+    {
+     "lon": -118.358151,
+     "lat": 34.173625,
+     "note": "3.5 ft on curb"
+    },
+    {
+     "lon": -118.123234,
+     "lat": 34.173293,
+     "note": "2.1 ft on curb"
+    },
+    {
+     "lon": -118.11049,
+     "lat": 34.155379,
+     "note": "2.0 ft on curb"
+    },
+    {
+     "lon": -118.108786,
+     "lat": 34.153745,
+     "note": "5.3 ft on curb"
+    },
+    {
+     "lon": -118.31297,
+     "lat": 34.181712,
+     "note": "2.5 ft on curb"
+    },
+    {
+     "lon": -118.150513,
+     "lat": 34.13843,
+     "note": "3.1 ft on curb"
+    }
+   ]
+  },
+  "M7b ramp touches the curb line (within 1 ft)": {
+   "tested": 1186,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M7c ramp is open linework, not a closed outline": {
+   "tested": 1186,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M8a wide leg (44 ft or more, not a minor street) has lane markings": {
+   "tested": 492,
+   "failed": 326,
+   "rate_pct": 66.3,
+   "examples": [
+    {
+     "lon": -118.332357,
+     "lat": 34.180658,
+     "note": "72 ft curb to curb"
+    },
+    {
+     "lon": -118.331824,
+     "lat": 34.180837,
+     "note": "70 ft curb to curb"
+    },
+    {
+     "lon": -118.331364,
+     "lat": 34.18099,
+     "note": "76 ft curb to curb"
+    },
+    {
+     "lon": -118.331893,
+     "lat": 34.180814,
+     "note": "70 ft curb to curb"
+    },
+    {
+     "lon": -118.332353,
+     "lat": 34.180659,
+     "note": "72 ft curb to curb"
+    },
+    {
+     "lon": -118.331441,
+     "lat": 34.180964,
+     "note": "78 ft curb to curb"
+    },
+    {
+     "lon": -118.330981,
+     "lat": 34.181117,
+     "note": "74 ft curb to curb"
+    },
+    {
+     "lon": -118.330816,
+     "lat": 34.181172,
+     "note": "71 ft curb to curb"
+    }
+   ]
+  },
+  "M8d lanes entering do not exceed lanes receiving on the far side by more than one": {
+   "tested": 8,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M8e centre line lines up across the intersection (6 ft)": {
+   "tested": 4,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M8f centre line present on both opposite legs or on neither": {
+   "tested": 516,
+   "failed": 8,
+   "rate_pct": 1.6,
+   "examples": [
+    {
+     "lon": -118.079655,
+     "lat": 34.150112
+    },
+    {
+     "lon": -118.115789,
+     "lat": 34.149562
+    },
+    {
+     "lon": -118.346612,
+     "lat": 34.199309
+    },
+    {
+     "lon": -118.135383,
+     "lat": 34.149573
+    },
+    {
+     "lon": -118.166403,
+     "lat": 34.167353
+    },
+    {
+     "lon": -118.33304,
+     "lat": 34.191746
+    },
+    {
+     "lon": -118.151739,
+     "lat": 34.145764
+    },
+    {
+     "lon": -118.095501,
+     "lat": 34.14987
+    }
+   ]
+  },
+  "M8g intersection is clean (no flag from M8a to M8f, no line through a crosswalk or the intersection centre)": {
+   "tested": 1382,
+   "failed": 267,
+   "rate_pct": 19.3,
+   "examples": [
+    {
+     "lon": -118.332587,
+     "lat": 34.180581,
+     "note": "1 flags"
+    },
+    {
+     "lon": -118.331594,
+     "lat": 34.180914,
+     "note": "2 flags"
+    },
+    {
+     "lon": -118.332123,
+     "lat": 34.180736,
+     "note": "2 flags"
+    },
+    {
+     "lon": -118.331211,
+     "lat": 34.18104,
+     "note": "2 flags"
+    },
+    {
+     "lon": -118.330586,
+     "lat": 34.181249,
+     "note": "1 flags"
+    },
+    {
+     "lon": -118.329588,
+     "lat": 34.181584,
+     "note": "1 flags"
+    },
+    {
+     "lon": -118.33031,
+     "lat": 34.181342,
+     "note": "1 flags"
+    },
+    {
+     "lon": -118.343029,
+     "lat": 34.16121,
+     "note": "1 flags"
+    }
+   ]
+  },
+  "M9d driveways do not overlap each other (more than 20 percent of the apron)": {
+   "tested": 6237,
+   "failed": 0,
+   "rate_pct": 0.0,
+   "examples": []
+  },
+  "M9e driveway apron touches the curb line (within 1.5 ft)": {
+   "tested": 6237,
+   "failed": 2,
+   "rate_pct": 0.0,
+   "examples": [
+    {
+     "lon": -118.128489,
+     "lat": 34.146033
+    },
+    {
+     "lon": -118.076436,
+     "lat": 34.153861
+    }
+   ]
+  }
+ },
+ "histograms": {
+  "basis of lane line": {
+   "aerial": 433
+  },
+  "basis of crosswalk": {
+   "aerial": 80,
+   "street_view": 25
+  },
+  "crosswalk drawing": {
+   "LineString:two-line": 4,
+   "MultiLineString:bars": 139,
+   "MultiLineString:other": 18,
+   "MultiLineString:two-line": 18
+  },
+  "crosswalk end to ramp ft": {
+   "0": 12,
+   "1": 19,
+   "10": 2,
+   "11": 1,
+   "12": 3,
+   "2": 35,
+   "3": 40,
+   "4": 20,
+   "5": 7,
+   "6": 2,
+   "7": 3,
+   "8": 2,
+   "9": 5
+  },
+  "lane_line loose end: distance to nearest stop bar or crosswalk ft": {
+   "0": 7,
+   "10": 7,
+   "20": 2,
+   "25": 1,
+   "30": 4,
+   "35": 5,
+   "40": 7,
+   "5": 5,
+   "50": 3,
+   "55": 10,
+   "60": 9,
+   "65": 16,
+   "70": 12,
+   "75": 13,
+   "80": 10,
+   "85": 6,
+   "90": 5,
+   "95": 8,
+   "none within 100": 825
+  },
+  "basis of centre line": {
+   "aerial": 44
+  },
+  "basis of stop bar": {
+   "aerial": 86
+  },
+  "bar gap ft": {
+   "10": 9,
+   "11": 12,
+   "12": 8,
+   "13": 9,
+   "14": 6,
+   "15": 1,
+   "16": 3,
+   "17": 1,
+   "18": 1,
+   "19": 1,
+   "21": 1,
+   "26": 1,
+   "3": 1,
+   "4": 11,
+   "5": 26,
+   "6": 18,
+   "7": 6,
+   "8": 13,
+   "9": 11
+  },
+  "stop bar end to curb ft": {
+   "0": 84,
+   "1": 2
+  },
+  "stop bar end to centre line ft": {
+   "15": 33
+  },
+  "double_yellow loose end: distance to nearest stop bar or crosswalk ft": {
+   "0": 1,
+   "35": 1,
+   "5": 1,
+   "60": 1,
+   "80": 1,
+   "90": 1,
+   "none within 100": 88
+  },
+  "spacing between adjacent lane boundaries ft": {
+   "11.0": 57,
+   "20.0": 1,
+   "21.5": 1,
+   "22.0": 20,
+   "22.5": 1,
+   "32.0": 2,
+   "33.0": 17,
+   "35.0": 1,
+   "44.0": 17
+  },
+  "centre line offset from curb midpoint ft": {
+   "-1": 3,
+   "-2": 2,
+   "-3": 2,
+   "-4": 3,
+   "-5": 1,
+   "-6": 2,
+   "-7": 3,
+   "0": 4,
+   "1": 3,
+   "10": 1,
+   "2": 2,
+   "3": 2,
+   "4": 1,
+   "5": 2,
+   "6": 2
+  },
+  "centre line shift across intersection ft": {
+   "0": 3,
+   "1": 1
+  },
+  "stop bar to crosswalk ft": {
+   "10": 2,
+   "11": 1,
+   "12": 1,
+   "5": 4,
+   "6": 1
+  }
+ }
+}
