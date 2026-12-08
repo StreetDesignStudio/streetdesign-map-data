@@ -1,0 +1,308 @@
+[
+ {
+  "file": "00_site.png",
+  "name": "Wilshire & Western",
+  "lon": -118.309,
+  "lat": 34.0617,
+  "imagery_tiles_missing": 0,
+  "lines": 276,
+  "legends": 0
+ },
+ {
+  "file": "01_site.png",
+  "name": "Sunset & Vermont",
+  "lon": -118.2917,
+  "lat": 34.0979,
+  "imagery_tiles_missing": 0,
+  "lines": 278,
+  "legends": 0
+ },
+ {
+  "file": "02_site.png",
+  "name": "Pico & La Cienega",
+  "lon": -118.3762,
+  "lat": 34.0551,
+  "imagery_tiles_missing": 0,
+  "lines": 164,
+  "legends": 0
+ },
+ {
+  "file": "03_site.png",
+  "name": "Hollywood & Vine",
+  "lon": -118.3267,
+  "lat": 34.1016,
+  "imagery_tiles_missing": 0,
+  "lines": 243,
+  "legends": 9
+ },
+ {
+  "file": "04_site.png",
+  "name": "Venice & Western",
+  "lon": -118.309,
+  "lat": 34.044,
+  "imagery_tiles_missing": 0,
+  "lines": 279,
+  "legends": 0
+ },
+ {
+  "file": "05_site.png",
+  "name": "Olympic & Figueroa",
+  "lon": -118.266,
+  "lat": 34.0435,
+  "imagery_tiles_missing": 0,
+  "lines": 254,
+  "legends": 0
+ },
+ {
+  "file": "06_site.png",
+  "name": "6th & Alvarado",
+  "lon": -118.2755,
+  "lat": 34.06,
+  "imagery_tiles_missing": 0,
+  "lines": 166,
+  "legends": 0
+ },
+ {
+  "file": "07_site.png",
+  "name": "Reseda & Nordhoff",
+  "lon": -118.536,
+  "lat": 34.2355,
+  "imagery_tiles_missing": 0,
+  "lines": 190,
+  "legends": 0
+ },
+ {
+  "file": "08_site.png",
+  "name": "Cesar Chavez & Soto",
+  "lon": -118.2105,
+  "lat": 34.047,
+  "imagery_tiles_missing": 0,
+  "lines": 86,
+  "legends": 0
+ },
+ {
+  "file": "09_site.png",
+  "name": "Santa Monica & Westwood",
+  "lon": -118.4365,
+  "lat": 34.0478,
+  "imagery_tiles_missing": 0,
+  "lines": 197,
+  "legends": 0
+ },
+ {
+  "file": "10_random.png",
+  "name": "random 16/11239/26181",
+  "lon": -118.260833,
+  "lat": 33.993397,
+  "imagery_tiles_missing": 0,
+  "lines": 394,
+  "legends": 0
+ },
+ {
+  "file": "11_random.png",
+  "name": "random 16/11178/26121",
+  "lon": -118.593049,
+  "lat": 34.264474,
+  "imagery_tiles_missing": 0,
+  "lines": 80,
+  "legends": 1
+ },
+ {
+  "file": "12_random.png",
+  "name": "random 16/11208/26185",
+  "lon": -118.428124,
+  "lat": 33.974979,
+  "imagery_tiles_missing": 0,
+  "lines": 157,
+  "legends": 0
+ },
+ {
+  "file": "13_random.png",
+  "name": "random 16/11232/26171",
+  "lon": -118.29537,
+  "lat": 34.03454,
+  "imagery_tiles_missing": 0,
+  "lines": 382,
+  "legends": 0
+ },
+ {
+  "file": "14_random.png",
+  "name": "random 16/11227/26162",
+  "lon": -118.325996,
+  "lat": 34.076227,
+  "imagery_tiles_missing": 0,
+  "lines": 330,
+  "legends": 5
+ },
+ {
+  "file": "15_random.png",
+  "name": "random 16/11184/26122",
+  "lon": -118.560077,
+  "lat": 34.257319,
+  "imagery_tiles_missing": 0,
+  "lines": 282,
+  "legends": 0
+ },
+ {
+  "file": "16_random.png",
+  "name": "random 16/11206/26124",
+  "lon": -118.438827,
+  "lat": 34.248622,
+  "imagery_tiles_missing": 0,
+  "lines": 306,
+  "legends": 0
+ },
+ {
+  "file": "17_random.png",
+  "name": "random 16/11219/26133",
+  "lon": -118.370337,
+  "lat": 34.21027,
+  "imagery_tiles_missing": 0,
+  "lines": 156,
+  "legends": 0
+ },
+ {
+  "file": "18_random.png",
+  "name": "random 16/11186/26134",
+  "lon": -118.553455,
+  "lat": 34.202934,
+  "imagery_tiles_missing": 0,
+  "lines": 181,
+  "legends": 0
+ },
+ {
+  "file": "19_random.png",
+  "name": "random 16/11177/26130",
+  "lon": -118.601876,
+  "lat": 34.224244,
+  "imagery_tiles_missing": 0,
+  "lines": 340,
+  "legends": 0
+ },
+ {
+  "file": "20_random.png",
+  "name": "random 16/11220/26130",
+  "lon": -118.364422,
+  "lat": 34.224916,
+  "imagery_tiles_missing": 0,
+  "lines": 187,
+  "legends": 0
+ },
+ {
+  "file": "21_random.png",
+  "name": "random 16/11200/26121",
+  "lon": -118.476057,
+  "lat": 34.264612,
+  "imagery_tiles_missing": 0,
+  "lines": 212,
+  "legends": 0
+ },
+ {
+  "file": "22_random.png",
+  "name": "random 16/11189/26128",
+  "lon": -118.536092,
+  "lat": 34.231886,
+  "imagery_tiles_missing": 0,
+  "lines": 182,
+  "legends": 0
+ },
+ {
+  "file": "23_random.png",
+  "name": "random 16/11210/26112",
+  "lon": -118.419552,
+  "lat": 34.305421,
+  "imagery_tiles_missing": 0,
+  "lines": 228,
+  "legends": 0
+ },
+ {
+  "file": "24_random.png",
+  "name": "random 16/11229/26175",
+  "lon": -118.31387,
+  "lat": 34.018532,
+  "imagery_tiles_missing": 0,
+  "lines": 317,
+  "legends": 0
+ },
+ {
+  "file": "25_random.png",
+  "name": "random 16/11236/26186",
+  "lon": -118.278303,
+  "lat": 33.968876,
+  "imagery_tiles_missing": 0,
+  "lines": 220,
+  "legends": 0
+ },
+ {
+  "file": "26_random.png",
+  "name": "random 16/11224/26183",
+  "lon": -118.344028,
+  "lat": 33.982625,
+  "imagery_tiles_missing": 0,
+  "lines": 207,
+  "legends": 0
+ },
+ {
+  "file": "27_random.png",
+  "name": "random 16/11174/26130",
+  "lon": -118.617013,
+  "lat": 34.222681,
+  "imagery_tiles_missing": 0,
+  "lines": 160,
+  "legends": 0
+ },
+ {
+  "file": "28_random.png",
+  "name": "random 16/11187/26125",
+  "lon": -118.54649,
+  "lat": 34.246348,
+  "imagery_tiles_missing": 0,
+  "lines": 205,
+  "legends": 0
+ },
+ {
+  "file": "29_random.png",
+  "name": "random 16/11201/26170",
+  "lon": -118.466909,
+  "lat": 34.042189,
+  "imagery_tiles_missing": 0,
+  "lines": 215,
+  "legends": 0
+ },
+ {
+  "file": "30_random.png",
+  "name": "random 16/11230/26123",
+  "lon": -118.307012,
+  "lat": 34.256017,
+  "imagery_tiles_missing": 0,
+  "lines": 178,
+  "legends": 0
+ },
+ {
+  "file": "31_random.png",
+  "name": "random 16/11196/26124",
+  "lon": -118.493671,
+  "lat": 34.250213,
+  "imagery_tiles_missing": 0,
+  "lines": 278,
+  "legends": 0
+ },
+ {
+  "file": "32_random.png",
+  "name": "random 16/11199/26127",
+  "lon": -118.480689,
+  "lat": 34.235566,
+  "imagery_tiles_missing": 0,
+  "lines": 202,
+  "legends": 0
+ },
+ {
+  "file": "33_random.png",
+  "name": "random 16/11233/26240",
+  "lon": -118.29019,
+  "lat": 33.724221,
+  "imagery_tiles_missing": 0,
+  "lines": 307,
+  "legends": 0
+ }
+]
