@@ -2,7 +2,7 @@ name: burpas-r4-gapfill
 on:
   push:
     branches: [work/burpas-r4-fetch]
-    paths: [gap/run.txt]
+    paths: [gap/run.txt, gap/debug.txt]
 permissions:
   contents: write
 jobs:
@@ -17,7 +17,9 @@ jobs:
       - run: |
           read LO HI < gap/run.txt
           N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
-          mkdir -p gapout && python3 gap/gapfill.py gap/gaps.json $A $B gapout/part-${{ matrix.part }}-$A-$B.json
+          mkdir -p gapout
+          if [ "${{ matrix.part }}" = "0" ] && [ -s gap/debug.txt ]; then python3 gap/debug.py; fi
+          if [ "$A" -lt "$B" ]; then python3 gap/gapfill.py gap/gaps.json $A $B gapout/part-${{ matrix.part }}-$A-$B.json; fi
       - uses: actions/upload-artifact@v4
         with: {name: 'gap-${{ matrix.part }}', path: gapout/}
   commit:
