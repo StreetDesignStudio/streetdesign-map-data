@@ -4,7 +4,8 @@
  "rules": {
   "observed": "Counts, surveys and photos: every record dated 2021-01-01 or later; older or undated records are dropped.",
   "inventory": "Current agency inventories and rules: kept when the agency's last update is 2021 or later; where the agency publishes no update date, the download date shows instead.",
-  "one_layer_per_asset": "Source-specific layers are folded into one layer per asset. Each record names its agency and source. Folded-out layers are listed under \"folded\" with the layer that now carries their records; their tiles and downloads stay published."
+  "one_layer_per_asset": "Source-specific layers are folded into one layer per asset. Each record names its agency and source. Folded-out layers are listed under \"folded\" with the layer that now carries their records; their tiles and downloads stay published.",
+  "duplicates": "One record per physical asset in the point layers: records of the same asset at the same spot are merged (merged_records, merged_source_ids, merged_sources). Records that share a spot but differ, such as several signs on one post, are kept and marked colocated."
  },
  "groups": [
   {
@@ -430,7 +431,7 @@
    "source": {
     "name": "13 source layers, listed with counts in the build summary",
     "agency": "Chula Vista GIS, City of Inglewood, California, City of Menifee, City of Palm Desert, CA, City of Pasadena, City of Riverside, CA, City of Santa Monica, LA County Public Works, LADOT, Monterey Park, OpenStreetMap contributors",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-07-b/socal_intersection_control.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_intersection_control.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -487,6 +488,11 @@
       "License",
       "license",
       "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
+      "text"
      ]
     ],
     "raw": true,
@@ -502,7 +508,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_bus_shelters.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_bus_shelters.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -542,6 +548,11 @@
       "License",
       "license",
       "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
+      "text"
      ]
     ],
     "raw": true
@@ -556,7 +567,7 @@
    "source": {
     "name": "7 source layers folded into one, listed with counts in the build summary",
     "agency": "Arcadia Transit, Baldwin Park Transit, Beach Cities Transit, Bell Gardens Trolley, Bellflower Bus, Big Blue Bus, BurbankBus, City of Bell (La Campana), City of Burbank, City of Pasadena, Commerce Municipal Bus Lines, Compton Renaissance, Cudahy Area Rapid Transit, Culver City Bus, DowneyLINK, Easter and others",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_transit_stops.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_transit_stops.json",
     "license": "Per record (license field)"
    },
    "style": {
@@ -605,6 +616,11 @@
      [
       "License",
       "license",
+      "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
       "text"
      ]
     ],
@@ -705,7 +721,7 @@
    "source": {
     "name": "3 source layers folded into one, listed with counts in the build summary",
     "agency": "City of Pasadena, City of Santa Monica, LADOT",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-folded/socal_parking_meters.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_parking_meters.json",
     "license": "Per record (license field)"
    },
    "style": {
@@ -779,6 +795,11 @@
      [
       "License",
       "license",
+      "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
       "text"
      ]
     ],
@@ -1024,7 +1045,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "City of Pasadena",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_trees.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_trees.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -1064,6 +1085,11 @@
       "License",
       "license",
       "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
+      "text"
      ]
     ],
     "raw": true
@@ -1078,7 +1104,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_signs.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_signs.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -1094,6 +1120,11 @@
     "title": "Sign inventory",
     "sub": "{agency} \u00b7 {city}",
     "fields": [
+     [
+      "Sign faces (degrees from north)",
+      "facing",
+      "text"
+     ],
      [
       "Source",
       "source_name",
@@ -1118,6 +1149,11 @@
       "License",
       "license",
       "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
+      "text"
      ]
     ],
     "raw": true
@@ -1132,7 +1168,7 @@
    "source": {
     "name": "1 source layers, listed with counts in the build summary",
     "agency": "LA County Public Works",
-    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-attributes/socal_street_lights.json",
+    "url": "https://streetdesignstudio.github.io/streetdesign-map-data/data/downloads/socal-assets-2026-12-08-deduplicated/socal_street_lights.json",
     "license": "Per record (license field); agency open data, ODbL for OpenStreetMap fill, public domain for Census fill"
    },
    "style": {
@@ -1171,6 +1207,11 @@
      [
       "License",
       "license",
+      "text"
+     ],
+     [
+      "Records merged into this one",
+      "merged_records",
       "text"
      ]
     ],
