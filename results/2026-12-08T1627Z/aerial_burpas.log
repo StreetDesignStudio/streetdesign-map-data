@@ -1,0 +1,412 @@
+{
+ "imagery": "LARIAC6 2020 winter, web mercator zoom 20 (about 0.4 ft per pixel)",
+ "tiles": 35,
+ "V-A1 curb offset from strongest image edge": {
+  "straight_runs_measured": 76,
+  "runs_with_unstable_edge_not_scored": 368,
+  "stations_without_imagery": 0,
+  "abs_offset_ft": {
+   "p50": 1.6,
+   "p90": 4.8,
+   "p99": 6.85,
+   "n": 76,
+   "max": 7.0
+  },
+  "signed_offset_ft_median": 0.4,
+  "over_1ft_pct": 61.84,
+  "over_2ft_pct": 39.47,
+  "method": "per straight run, median over 5 to 14 stations of the strongest colour edge within 6 ft of the published line. Runs whose stations disagree by more than 1.5 ft (IQR) are not scored",
+  "caution": "screening only. The edge can be the gutter lip or a shadow line. Confirm on the crops"
+ },
+ "V-A1b curb shift by compass direction (published line minus image edge)": {
+  "north_south_streets": {
+   "runs": 38,
+   "east_ft_median": 0.4,
+   "east_ft_quartiles": [
+    -0.0,
+    1.42
+   ],
+   "east_2ft_or_more_pct": 13.16,
+   "west_2ft_or_more_pct": 13.16
+  },
+  "east_west_streets": {
+   "runs": 38,
+   "north_ft_median": -0.4,
+   "north_ft_quartiles": [
+    -2.6,
+    1.25
+   ],
+   "north_2ft_or_more_pct": 15.79,
+   "south_2ft_or_more_pct": 26.32
+  },
+  "per_tile": [
+   {
+    "tile": "16/11221/26137",
+    "ns_runs": 2,
+    "east_ft_median": 2.7,
+    "ew_runs": 3,
+    "north_ft_median": -0.6
+   },
+   {
+    "tile": "16/11222/26139",
+    "ns_runs": 0,
+    "east_ft_median": null,
+    "ew_runs": 1,
+    "north_ft_median": -5.6
+   },
+   {
+    "tile": "16/11226/26133",
+    "ns_runs": 4,
+    "east_ft_median": 0.38,
+    "ew_runs": 1,
+    "north_ft_median": -0.0
+   },
+   {
+    "tile": "16/11226/26135",
+    "ns_runs": 1,
+    "east_ft_median": 2.0,
+    "ew_runs": 3,
+    "north_ft_median": 0.97
+   },
+   {
+    "tile": "16/11227/26136",
+    "ns_runs": 1,
+    "east_ft_median": 1.0,
+    "ew_runs": 2,
+    "north_ft_median": -1.4
+   },
+   {
+    "tile": "16/11229/26145",
+    "ns_runs": 1,
+    "east_ft_median": -0.0,
+    "ew_runs": 3,
+    "north_ft_median": 0.65
+   },
+   {
+    "tile": "16/11230/26141",
+    "ns_runs": 0,
+    "east_ft_median": null,
+    "ew_runs": 4,
+    "north_ft_median": 0.63
+   },
+   {
+    "tile": "16/11257/26143",
+    "ns_runs": 2,
+    "east_ft_median": -1.6,
+    "ew_runs": 0,
+    "north_ft_median": null
+   },
+   {
+    "tile": "16/11258/26141",
+    "ns_runs": 3,
+    "east_ft_median": 0.38,
+    "ew_runs": 1,
+    "north_ft_median": 1.19
+   },
+   {
+    "tile": "16/11258/26149",
+    "ns_runs": 1,
+    "east_ft_median": 1.56,
+    "ew_runs": 2,
+    "north_ft_median": -3.1
+   },
+   {
+    "tile": "16/11265/26141",
+    "ns_runs": 0,
+    "east_ft_median": null,
+    "ew_runs": 1,
+    "north_ft_median": -3.6
+   },
+   {
+    "tile": "16/11268/26139",
+    "ns_runs": 3,
+    "east_ft_median": 0.4,
+    "ew_runs": 0,
+    "north_ft_median": null
+   },
+   {
+    "tile": "16/11271/26149",
+    "ns_runs": 2,
+    "east_ft_median": 0.2,
+    "ew_runs": 5,
+    "north_ft_median": -3.19
+   },
+   {
+    "tile": "16/11273/26141",
+    "ns_runs": 1,
+    "east_ft_median": 1.65,
+    "ew_runs": 2,
+    "north_ft_median": -0.6
+   },
+   {
+    "tile": "Colorado & Fair Oaks",
+    "ns_runs": 2,
+    "east_ft_median": -1.0,
+    "ew_runs": 1,
+    "north_ft_median": 6.4
+   },
+   {
+    "tile": "Colorado & Lake",
+    "ns_runs": 1,
+    "east_ft_median": 0.8,
+    "ew_runs": 0,
+    "north_ft_median": null
+   },
+   {
+    "tile": "Del Mar & Los Robles",
+    "ns_runs": 1,
+    "east_ft_median": 2.0,
+    "ew_runs": 2,
+    "north_ft_median": -1.8
+   },
+   {
+    "tile": "Glenoaks & Alameda",
+    "ns_runs": 2,
+    "east_ft_median": -1.35,
+    "ew_runs": 0,
+    "north_ft_median": null
+   },
+   {
+    "tile": "Glenoaks & Buena Vista",
+    "ns_runs": 2,
+    "east_ft_median": 1.8,
+    "ew_runs": 1,
+    "north_ft_median": 1.4
+   },
+   {
+    "tile": "Glenoaks & Magnolia",
+    "ns_runs": 1,
+    "east_ft_median": 0.6,
+    "ew_runs": 2,
+    "north_ft_median": -1.05
+   },
+   {
+    "tile": "Glenoaks & Verdugo",
+    "ns_runs": 3,
+    "east_ft_median": -1.79,
+    "ew_runs": 2,
+    "north_ft_median": -2.79
+   },
+   {
+    "tile": "Orange Grove & Fair Oaks",
+    "ns_runs": 1,
+    "east_ft_median": -3.0,
+    "ew_runs": 0,
+    "north_ft_median": null
+   },
+   {
+    "tile": "San Fernando & Olive",
+    "ns_runs": 4,
+    "east_ft_median": 0.74,
+    "ew_runs": 2,
+    "north_ft_median": 2.71
+   }
+  ],
+  "reading": "a datum or registration error shows as the same signed shift on every tile; random error centres on zero. Edges within 7 ft are searched, so a shift near 7 ft is a floor, not a value"
+ },
+ "V-A2 published double-yellow lines with a yellow stripe visible": {
+  "lines": 144,
+  "visible_pct": 78.47,
+  "control_same_lines_shifted_9ft_visible_pct": 9.72,
+  "note": "the control is the detector false-positive rate"
+ },
+ "V-A3 published crosswalks with white paint visible": {
+  "crosswalks": 148,
+  "visible_pct": 81.08,
+  "control_same_shape_shifted_50ft_visible_pct": 54.73
+ },
+ "crops": [
+  {
+   "file": "00_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Glenoaks & Verdugo",
+   "lon": -118.306737,
+   "lat": 34.181597,
+   "note": "7.0ft"
+  },
+  {
+   "file": "01_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Glenoaks & Magnolia",
+   "lon": -118.312057,
+   "lat": 34.189551,
+   "note": "6.8ft"
+  },
+  {
+   "file": "02_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "San Fernando & Olive",
+   "lon": -118.312293,
+   "lat": 34.181249,
+   "note": "6.4ft"
+  },
+  {
+   "file": "03_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Colorado & Fair Oaks",
+   "lon": -118.149312,
+   "lat": 34.148657,
+   "note": "6.4ft"
+  },
+  {
+   "file": "04_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "Glenoaks & Verdugo",
+   "lon": -118.306784,
+   "lat": 34.181113,
+   "note": "5.6ft"
+  },
+  {
+   "file": "05_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11222/26139",
+   "lon": -118.356029,
+   "lat": 34.184947,
+   "note": "5.6ft"
+  },
+  {
+   "file": "06_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11221/26137",
+   "lon": -118.359885,
+   "lat": 34.189216,
+   "note": "5.6ft"
+  },
+  {
+   "file": "07_worst_curb.png",
+   "tag": "worst_curb",
+   "tile": "16/11271/26149",
+   "lon": -118.086252,
+   "lat": 34.137827,
+   "note": "4.8ft"
+  },
+  {
+   "file": "08_random_curb.png",
+   "tag": "random_curb",
+   "tile": "Colorado & Lake",
+   "lon": -118.135328,
+   "lat": 34.14856,
+   "note": "0.8ft"
+  },
+  {
+   "file": "09_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11258/26141",
+   "lon": -118.156319,
+   "lat": 34.175132,
+   "note": "3.6ft"
+  },
+  {
+   "file": "10_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11271/26149",
+   "lon": -118.087003,
+   "lat": 34.137982,
+   "note": "1.6ft"
+  },
+  {
+   "file": "11_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11230/26141",
+   "lon": -118.309709,
+   "lat": 34.175921,
+   "note": "1.6ft"
+  },
+  {
+   "file": "12_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11258/26141",
+   "lon": -118.158365,
+   "lat": 34.173242,
+   "note": "1.8ft"
+  },
+  {
+   "file": "13_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11221/26137",
+   "lon": -118.359885,
+   "lat": 34.189216,
+   "note": "5.6ft"
+  },
+  {
+   "file": "14_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11271/26149",
+   "lon": -118.081052,
+   "lat": 34.139641,
+   "note": "4.0ft"
+  },
+  {
+   "file": "15_random_curb.png",
+   "tag": "random_curb",
+   "tile": "16/11226/26135",
+   "lon": -118.334041,
+   "lat": 34.202715,
+   "note": "4.0ft"
+  },
+  {
+   "file": "16_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11228/26144",
+   "lon": -118.316718,
+   "lat": 34.161538,
+   "note": ""
+  },
+  {
+   "file": "17_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11258/26141",
+   "lon": -118.157893,
+   "lat": 34.174449,
+   "note": ""
+  },
+  {
+   "file": "18_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11259/26145",
+   "lon": -118.147816,
+   "lat": 34.154853,
+   "note": ""
+  },
+  {
+   "file": "19_dy_not_seen.png",
+   "tag": "dy_not_seen",
+   "tile": "16/11227/26136",
+   "lon": -118.322336,
+   "lat": 34.194414,
+   "note": ""
+  },
+  {
+   "file": "20_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "16/11257/26143",
+   "lon": -118.159393,
+   "lat": 34.166111,
+   "note": ""
+  },
+  {
+   "file": "21_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "16/11234/26138",
+   "lon": -118.288755,
+   "lat": 34.186456,
+   "note": ""
+  },
+  {
+   "file": "22_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "16/11258/26141",
+   "lon": -118.155222,
+   "lat": 34.17294,
+   "note": ""
+  },
+  {
+   "file": "23_xw_not_seen.png",
+   "tag": "xw_not_seen",
+   "tile": "Colorado & Fair Oaks",
+   "lon": -118.148889,
+   "lat": 34.146197,
+   "note": ""
+  }
+ ]
+}
