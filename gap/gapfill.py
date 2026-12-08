@@ -48,56 +48,75 @@ class Mosaic:
         h, w = self.img.shape; c = np.clip(c, 0, w - 1.001); r = np.clip(r, 0, h - 1.001)
         c0 = c.astype(int); r0 = r.astype(int); fc = c - c0; fr = r - r0; I = self.img
         return I[r0, c0] * (1 - fc) * (1 - fr) + I[r0, c0 + 1] * fc * (1 - fr) + I[r0 + 1, c0] * (1 - fc) * fr + I[r0 + 1, c0 + 1] * fc * fr
-def edge(img, x0, y1, c, n, prior, span=7.0):
-    o = np.arange(max(2.0, prior - span), prior + span, 0.25)
-    v = img.sample(c[0] + n[0] * o, c[1] + n[1] * o)
-    if np.isnan(v).any(): return float(prior), 0.0
-    v = np.convolve(v, np.ones(3) / 3, mode='same')
-    d = np.gradient(v)  # outward derivative: asphalt (dark) to gutter (light) is positive
-    d[:2] = 0; d[-2:] = 0
-    i = int(np.argmax(d)); z = d[i] / (np.std(d) + 1e-6)
-    return float(o[i]), float(z)
+def profiles(img, L, ts, sg, o):
+    """Outward derivative (asphalt to gutter is positive) at offsets o for each station t, z-scored per station."""
+    D = np.full((len(ts), len(o)), np.nan, np.float32); N = []
+    for i, t in enumerate(ts):
+        p = L.interpolate(t); q = L.interpolate(min(L.length, t + 1)); r = L.interpolate(max(0, t - 1))
+        dx, dy = q.x - r.x, q.y - r.y; s = math.hypot(dx, dy); n = (-dy / s * sg, dx / s * sg); N.append((p.x, p.y, n))
+        v = img.sample(p.x + n[0] * o, p.y + n[1] * o)
+        if np.isnan(v).any(): continue
+        v = np.convolve(v, np.ones(3) / 3, mode='same'); d = np.gradient(v); d[:2] = 0; d[-2:] = 0
+        D[i] = (d - np.mean(d)) / (np.std(d) + 1e-6)
+    return D, N
+def ridge(D, ts, o, slopes=np.linspace(-0.02, 0.02, 9)):
+    """Best straight ridge offset(t) = a + slope*(t - tm) through the derivative image (median over stations)."""
+    ok = ~np.isnan(D[:, 0]);
+    if ok.sum() < 4: return None
+    tm = float(np.mean(ts[ok])); best = None
+    step = o[1] - o[0]
+    for sl in slopes:
+        sh = np.round(sl * (ts - tm) / step).astype(int)
+        acc = []
+        for j in range(len(o)):
+            idx = j + sh; m = ok & (idx >= 0) & (idx < len(o))
+            if m.sum() < max(4, 0.5 * ok.sum()): acc.append(-9); continue
+            acc.append(float(np.median(D[m, idx[m]])))
+        acc = np.array(acc); j = int(np.argmax(acc))
+        if best is None or acc[j] > best[0]:
+            # second ridge more than 2 ft away
+            far = np.abs(o - o[j]) > 2.0; second = float(acc[far].max()) if far.any() else -9
+            sup = 0
+            for i in np.where(ok)[0]:
+                jj = j + sh[i]
+                if 0 <= jj < len(o):
+                    lo, hi = max(0, jj - 3), min(len(o), jj + 4)
+                    if D[i, jj] >= 1.5 and D[i, jj] >= D[i, lo:hi].max() - 1e-6: sup += 1
+            best = (acc[j], float(o[j]), float(sl), tm, second, sup / ok.sum())
+    return best
 def run_gap(g):
     L = LineString(g['line']); sg = g['side']
     a0 = max(0.0, g['t0'] - 40); a1 = min(L.length, g['t1'] + 40)
-    reach = g['prior_ft'] + 10
-    pts = [L.interpolate(t) for t in (a0, a1)]
-    xs = [p.x for p in pts]; ys = [p.y for p in pts]
+    reach = g['prior_ft'] + 12
+    xs, ys = [], []
     for t in np.linspace(a0, a1, 9):
         p = L.interpolate(t); xs.append(p.x); ys.append(p.y)
     x0, x1 = min(xs) - reach - 5, max(xs) + reach + 5; y0, y1 = min(ys) - reach - 5, max(ys) + reach + 5
     if (x1 - x0) > 1500 or (y1 - y0) > 1500: return {**g, 'status': 'too_long'}
     img = Mosaic(x0, y0, x1, y1)
-    rows = []
-    for t in np.arange(a0 + 2, a1 - 2, 2.5):
-        p = L.interpolate(t); q = L.interpolate(min(L.length, t + 1)); r = L.interpolate(max(0, t - 1))
-        dx, dy = q.x - r.x, q.y - r.y; s = math.hypot(dx, dy); n = (-dy / s * sg, dx / s * sg)
-        off, z = edge(img, x0, y1, (p.x, p.y), n, g['prior_ft'])
-        rows.append((t, off, z, g['t0'] <= t <= g['t1']))
-    R = np.array([(t, o, z, ing) for t, o, z, ing in rows]) if rows else np.zeros((0, 4))
-    cal = R[(R[:, 3] == 0) & (R[:, 2] > 2.5)] if len(R) else R
-    bias = float(np.median(cal[:, 1] - g['prior_ft'])) if len(cal) >= 4 else None
-    gin = R[R[:, 3] == 1]
-    ok = gin[gin[:, 2] > 2.5]
-    res = {**g, 'n': int(len(gin)), 'n_ok': int(len(ok)), 'cal_n': int(len(cal)), 'bias_ft': bias}
-    if len(gin) == 0 or len(ok) / len(gin) < 0.6 or len(ok) < 4: return {**res, 'status': 'weak_edge'}
-    # robust line fit of offset on station
-    A = np.vstack([ok[:, 0], np.ones(len(ok))]).T; keep = np.ones(len(ok), bool)
-    for _ in range(3):
-        k, b = np.linalg.lstsq(A[keep], ok[keep, 1], rcond=None)[0]
-        r = ok[:, 1] - (k * ok[:, 0] + b); keep = np.abs(r) < max(0.5, 2.5 * np.std(r[keep]))
-    sd = float(np.std(r[keep])); slope = float(k)
-    if sd > 0.6 or abs(slope) > 0.05 or keep.sum() / len(gin) < 0.5: return {**res, 'status': 'inconsistent', 'sd_ft': sd, 'slope': slope}
-    # the detected edge is mapped to the curb line convention of the neighbours: curb offset = edge - (edge-curb bias on calibration)
-    cal_ok = cal is not None and len(cal) >= 4
-    shift = bias if cal_ok else 0.0
+    o = np.arange(max(2.0, g['prior_ft'] - 8), g['prior_ft'] + 8, 0.25)
+    tin = np.arange(g['t0'], g['t1'] + 0.01, 2.5)
+    tcal = np.concatenate([np.arange(a0, g['t0'] - 2, 2.5), np.arange(g['t1'] + 2.5, a1, 2.5)])
+    D, N = profiles(img, L, tin, sg, o)
+    rg = ridge(D, tin, o)
+    res = {**g, 'n': int(len(tin))}
+    if rg is None: return {**res, 'status': 'no_image'}
+    score, off, sl, tm, second, sup = rg
+    res.update({'ridge_z': round(score, 2), 'ridge_off_ft': off, 'slope': sl, 'second_z': round(second, 2), 'support': round(sup, 2)})
+    bias = 0.0; cal_n = 0
+    if g['prior_src'] == 'same_side' and len(tcal) >= 6:
+        Dc, _ = profiles(img, L, tcal, sg, o); rc = ridge(Dc, tcal, o, slopes=np.array([0.0]))
+        if rc and rc[0] >= 1.0: bias = rc[1] - g['prior_ft']; cal_n = int(len(tcal))
+    res.update({'bias_ft': round(bias, 2), 'cal_n': cal_n})
+    if score < 1.0 or sup < 0.4: return {**res, 'status': 'weak_edge'}
+    if second > 0.85 * score: return {**res, 'status': 'ambiguous'}
     curb = []
     for t in np.arange(g['t0'], g['t1'] + 0.01, 5.0):
-        p = L.interpolate(t); q = L.interpolate(min(L.length, t + 1)); rr = L.interpolate(max(0, t - 1))
-        dx, dy = q.x - rr.x, q.y - rr.y; s = math.hypot(dx, dy); n = (-dy / s * sg, dx / s * sg)
-        o = k * t + b - shift
-        curb.append([round(p.x + n[0] * o, 2), round(p.y + n[1] * o, 2)])
-    return {**res, 'status': 'filled', 'sd_ft': sd, 'slope': slope, 'offset_ft': float(np.median(k * ok[:, 0] + b - shift)), 'calibrated': cal_ok, 'curb': curb}
+        p = L.interpolate(t); q = L.interpolate(min(L.length, t + 1)); r = L.interpolate(max(0, t - 1))
+        dx, dy = q.x - r.x, q.y - r.y; s_ = math.hypot(dx, dy); n = (-dy / s_ * sg, dx / s_ * sg)
+        oo = off + sl * (t - tm) - bias
+        curb.append([round(p.x + n[0] * oo, 2), round(p.y + n[1] * oo, 2)])
+    return {**res, 'status': 'filled', 'offset_ft': round(off - bias, 2), 'curb': curb}
 if __name__ == '__main__':
     gaps = json.load(open(sys.argv[1])); lo, hi = int(sys.argv[2]), int(sys.argv[3]); gaps = gaps[lo:hi]
     out = []
