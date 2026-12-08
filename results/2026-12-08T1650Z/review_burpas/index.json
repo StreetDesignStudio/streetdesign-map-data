@@ -1,0 +1,191 @@
+[
+ {
+  "file": "00_site.png",
+  "name": "Glenoaks & Olive",
+  "lon": -118.306231,
+  "lat": 34.183186,
+  "imagery_tiles_missing": 0,
+  "lines": 176,
+  "legends": 0
+ },
+ {
+  "file": "01_site.png",
+  "name": "Glenoaks & Magnolia",
+  "lon": -118.309241,
+  "lat": 34.185378,
+  "imagery_tiles_missing": 0,
+  "lines": 132,
+  "legends": 0
+ },
+ {
+  "file": "02_site.png",
+  "name": "Glenoaks & Alameda",
+  "lon": -118.297345,
+  "lat": 34.17682,
+  "imagery_tiles_missing": 0,
+  "lines": 54,
+  "legends": 0
+ },
+ {
+  "file": "03_site.png",
+  "name": "Glenoaks & Buena Vista",
+  "lon": -118.337675,
+  "lat": 34.204908,
+  "imagery_tiles_missing": 0,
+  "lines": 61,
+  "legends": 0
+ },
+ {
+  "file": "04_site.png",
+  "name": "Glenoaks & Verdugo",
+  "lon": -118.303286,
+  "lat": 34.181016,
+  "imagery_tiles_missing": 0,
+  "lines": 108,
+  "legends": 0
+ },
+ {
+  "file": "05_site.png",
+  "name": "San Fernando & Olive",
+  "lon": -118.308745,
+  "lat": 34.180839,
+  "imagery_tiles_missing": 0,
+  "lines": 87,
+  "legends": 0
+ },
+ {
+  "file": "06_site.png",
+  "name": "Victory & Burbank",
+  "lon": -118.323229,
+  "lat": 34.183723,
+  "imagery_tiles_missing": 0,
+  "lines": 55,
+  "legends": 0
+ },
+ {
+  "file": "07_site.png",
+  "name": "Colorado & Lake",
+  "lon": -118.132352,
+  "lat": 34.145899,
+  "imagery_tiles_missing": 0,
+  "lines": 82,
+  "legends": 0
+ },
+ {
+  "file": "08_site.png",
+  "name": "Colorado & Fair Oaks",
+  "lon": -118.150465,
+  "lat": 34.145775,
+  "imagery_tiles_missing": 0,
+  "lines": 125,
+  "legends": 0
+ },
+ {
+  "file": "09_site.png",
+  "name": "Del Mar & Los Robles",
+  "lon": -118.141367,
+  "lat": 34.140383,
+  "imagery_tiles_missing": 0,
+  "lines": 114,
+  "legends": 0
+ },
+ {
+  "file": "10_site.png",
+  "name": "Orange Grove & Fair Oaks",
+  "lon": -118.150578,
+  "lat": 34.157785,
+  "imagery_tiles_missing": 0,
+  "lines": 137,
+  "legends": 0
+ },
+ {
+  "file": "11_random.png",
+  "name": "random 16/11223/26146",
+  "lon": -118.345571,
+  "lat": 34.150345,
+  "imagery_tiles_missing": 0,
+  "lines": 54,
+  "legends": 0
+ },
+ {
+  "file": "12_random.png",
+  "name": "random 16/11271/26148",
+  "lon": -118.081555,
+  "lat": 34.142194,
+  "imagery_tiles_missing": 0,
+  "lines": 129,
+  "legends": 0
+ },
+ {
+  "file": "13_random.png",
+  "name": "random 16/11228/26141",
+  "lon": -118.322498,
+  "lat": 34.175965,
+  "imagery_tiles_missing": 0,
+  "lines": 188,
+  "legends": 0
+ },
+ {
+  "file": "14_random.png",
+  "name": "random 16/11231/26138",
+  "lon": -118.301411,
+  "lat": 34.18786,
+  "imagery_tiles_missing": 0,
+  "lines": 157,
+  "legends": 0
+ },
+ {
+  "file": "15_random.png",
+  "name": "random 16/11268/26144",
+  "lon": -118.098492,
+  "lat": 34.158297,
+  "imagery_tiles_missing": 0,
+  "lines": 128,
+  "legends": 0
+ },
+ {
+  "file": "16_random.png",
+  "name": "random 16/11225/26136",
+  "lon": -118.337956,
+  "lat": 34.195563,
+  "imagery_tiles_missing": 0,
+  "lines": 86,
+  "legends": 0
+ },
+ {
+  "file": "17_random.png",
+  "name": "random 16/11226/26138",
+  "lon": -118.331538,
+  "lat": 34.186294,
+  "imagery_tiles_missing": 0,
+  "lines": 63,
+  "legends": 0
+ },
+ {
+  "file": "18_random.png",
+  "name": "random 16/11269/26146",
+  "lon": -118.093025,
+  "lat": 34.150076,
+  "imagery_tiles_missing": 0,
+  "lines": 98,
+  "legends": 0
+ },
+ {
+  "file": "19_random.png",
+  "name": "random 16/11272/26146",
+  "lon": -118.079608,
+  "lat": 34.150126,
+  "imagery_tiles_missing": 0,
+  "lines": 72,
+  "legends": 0
+ },
+ {
+  "file": "20_random.png",
+  "name": "random 16/11222/26143",
+  "lon": -118.35481,
+  "lat": 34.165263,
+  "imagery_tiles_missing": 0,
+  "lines": 133,
+  "legends": 0
+ }
+]

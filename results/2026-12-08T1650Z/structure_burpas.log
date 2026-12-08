@@ -1,0 +1,657 @@
+{
+ "config": "validate/layers.burpas.json",
+ "missing_layer_files": [],
+ "checks": {
+  "V-C3 tiles present per layer inside each jurisdiction box (z16 tiles)": {
+   "burbank": {
+    "curb": 168,
+    "markings": 151,
+    "markings_inferred": 133,
+    "ramps": 144,
+    "driveways": 153,
+    "back_sidewalk": 153,
+    "medians": 6,
+    "control": 0
+   },
+   "pasadena": {
+    "curb": 223,
+    "markings": 210,
+    "markings_inferred": 199,
+    "ramps": 191,
+    "driveways": 207,
+    "back_sidewalk": 209,
+    "medians": 24,
+    "control": 0
+   }
+  },
+  "V-G1 curb vertex density": {
+   "features": 7758,
+   "vertices_per_100ft": 1.82,
+   "segments_shorter_than_2ft_pct": 2.82,
+   "redundant_vertices_pct": 0.08,
+   "pass_rule": "redundant vertices 0 percent, no segment under 2 ft outside an arc"
+  },
+  "V-G2 curb returns": {
+   "returns_found": 1463,
+   "returns_that_are_a_single_angle_point_pct": 0.14,
+   "returns_without_arc_attribute_pct": 0.0,
+   "returns_not_circular_rms_gt_0.5ft_pct_of_fitted": 0.0,
+   "chords_per_return": {
+    "p50": 6.0,
+    "p90": 7.0,
+    "p99": 7.0,
+    "n": 1463,
+    "max": 7.0
+   },
+   "fitted_radius_ft": {
+    "p50": 15.829,
+    "p90": 28.57,
+    "p99": 45.642,
+    "n": 1439,
+    "max": 50.656
+   },
+   "circle_rms_ft": {
+    "p50": 0.027,
+    "p90": 0.053,
+    "p99": 0.072,
+    "n": 1439,
+    "max": 0.084
+   },
+   "pass_rule": "every return carries arc attributes (radius, PC, PT) and its vertices lie on one circle within 0.5 ft",
+   "most_common_radii_ft": [
+    [
+     16,
+     288
+    ],
+    [
+     15,
+     81
+    ],
+    [
+     8,
+     61
+    ],
+    [
+     17,
+     61
+    ],
+    [
+     12,
+     53
+    ],
+    [
+     9,
+     53
+    ]
+   ]
+  },
+  "V-T1 curb topology": {
+   "interior_endpoints": 2497,
+   "endpoint_gaps_0.1_to_3ft_pct": 0.28,
+   "dangling_ends_gt3ft_pct": 76.49,
+   "self_intersecting_features": 0,
+   "pass_rule": "no gaps between 0.1 and 3 ft, no self-intersections. Dangling ends are legitimate only at driveways and tile clips and need review"
+  },
+  "V-P1 provenance and verification attributes per layer": {
+   "curb": {
+    "features": 7763,
+    "attributes_seen": [
+     "bulge",
+     "ccw",
+     "center_lat",
+     "center_lon",
+     "center_x_2229",
+     "center_y_2229",
+     "confidence",
+     "end_angle_deg",
+     "feature_class",
+     "flags",
+     "grade",
+     "id",
+     "img_date",
+     "intersection_id",
+     "jurisdiction",
+     "kind",
+     "loop_id",
+     "method",
+     "n_arcs",
+     "non_tangent",
+     "p0_x_2229",
+     "p0_y_2229",
+     "p1_x_2229",
+     "p1_y_2229",
+     "pc_lat",
+     "pc_lon",
+     "pc_x_2229",
+     "pc_y_2229",
+     "position_uncertainty_ft",
+     "primitive",
+     "pt_lat",
+     "pt_lon",
+     "pt_x_2229",
+     "pt_y_2229",
+     "qc_status",
+     "radius_ft",
+     "ref_offset_ft",
+     "ref_source",
+     "rms_ft",
+     "segment_id",
+     "source_image",
+     "source_image_date",
+     "src",
+     "standard_plan_label",
+     "start_angle_deg",
+     "sweep_deg",
+     "tangent_in",
+     "tangent_out",
+     "verification",
+     "vertex_count"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 100.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "curb_face <- lariac6_2020 | lariac7_prior_rgb_snap | City of Burbank Pavement Condition 2025 (sectionwid)",
+      2710
+     ],
+     [
+      "curb_face <- lariac6_2020 | lariac7_prior_rgb_snap | City of Pasadena Streets Centerlines",
+      2368
+     ],
+     [
+      "curb_return <- lariac6_2020 | lariac7_prior_rgb_snap | LARIAC7_LANDCOVER_2023",
+      2089
+     ],
+     [
+      "curb_face <- lariac6_2020 | lariac7_prior_rgb_snap | City of Burbank Streets (Portal_Transportation/6)",
+      204
+     ],
+     [
+      "curb_return <- lariac6_2020 | lariac7_prior_rgb_snap | City of Burbank Pavement Condition 2025 (sectionwid)",
+      166
+     ],
+     [
+      "curb_face <- lariac6_2020 | lariac7_prior_rgb_snap | City of Pasadena Existing Curb Markings (CurbMarking/0)",
+      88
+     ],
+     [
+      "curb_return <- lariac6_2020 | lariac7_prior_rgb_snap | City of Pasadena Streets Centerlines",
+      77
+     ],
+     [
+      "curb_face <- lariac6_2020 | lariac7_prior_rgb_snap | City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Curbs",
+      39
+     ]
+    ]
+   },
+   "markings": {
+    "features": 3900,
+    "attributes_seen": [
+     "agency_bikeway_match",
+     "along_end_ft",
+     "along_ft",
+     "along_start_ft",
+     "arm_nx",
+     "arm_ny",
+     "arrow_kind",
+     "bar_w",
+     "base",
+     "basis",
+     "block",
+     "control_type",
+     "crosswalk_type",
+     "curb_color",
+     "curb_length_ft",
+     "evidence_note",
+     "full_width_bar",
+     "grade",
+     "id",
+     "img_date",
+     "int_id",
+     "intersection_id",
+     "jurisdiction",
+     "kind",
+     "label",
+     "lane_no",
+     "lateral_offset_ft",
+     "leg_id",
+     "line_w",
+     "mapillary_confirmed",
+     "marking_type",
+     "paint_duty_cycle",
+     "paint_fraction",
+     "parking_time_limit",
+     "pattern",
+     "ramp_gap_flagged",
+     "receiving_ramp_left",
+     "receiving_ramp_right",
+     "ref_crosswalk_type",
+     "ref_offset_ft",
+     "ref_source",
+     "rot",
+     "scale",
+     "segment_id",
+     "setback_from_xwalk_ft",
+     "source_image",
+     "source_image_date",
+     "src",
+     "streetview_pano_date",
+     "streetview_pattern",
+     "style",
+     "uncontrolled_flag",
+     "verification",
+     "verification_state",
+     "visible_road_pct",
+     "white_share",
+     "x_2229",
+     "xw_type",
+     "y_2229",
+     "yellow_station_hits"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 100.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 109,
+    "top_kind_and_source": [
+     [
+      "lane_line <- lariac6_2020",
+      3068
+     ],
+     [
+      "double_yellow <- lariac6_2020",
+      265
+     ],
+     [
+      "crosswalk <- lariac6_2020",
+      231
+     ],
+     [
+      "red_curb <- lariac6_2020",
+      179
+     ],
+     [
+      "bike_lane <- lariac6_2020",
+      72
+     ],
+     [
+      "dashed_yellow <- lariac6_2020",
+      25
+     ],
+     [
+      "crosswalk <- lariac6_2020 | City of Pasadena Marked Crosswalks (Suggested_School_Routes/4, 2024)",
+      20
+     ],
+     [
+      "curb_paint <- lariac6_2020 | City of Pasadena Existing Curb Markings (CurbMarking/0)",
+      17
+     ]
+    ]
+   },
+   "markings_inferred": {
+    "features": 750,
+    "attributes_seen": [
+     "agency_bikeway_match",
+     "along_end_ft",
+     "along_ft",
+     "along_start_ft",
+     "arm_nx",
+     "arm_ny",
+     "bar_w",
+     "basis",
+     "control_type",
+     "crosswalk_type",
+     "curb_color",
+     "curb_length_ft",
+     "evidence_note",
+     "full_width_bar",
+     "grade",
+     "id",
+     "img_date",
+     "intersection_id",
+     "jurisdiction",
+     "kind",
+     "lateral_offset_ft",
+     "line_w",
+     "mapillary_confirmed",
+     "marking_type",
+     "paint_fraction",
+     "parking_time_limit",
+     "pattern",
+     "post_2020_restripe_confirmed",
+     "ramp_gap_flagged",
+     "receiving_ramp_left",
+     "receiving_ramp_right",
+     "ref_crosswalk_type",
+     "ref_offset_ft",
+     "ref_source",
+     "segment_id",
+     "setback_from_xwalk_ft",
+     "source_image",
+     "source_image_date",
+     "src",
+     "style",
+     "uncontrolled_flag",
+     "verification",
+     "verification_state",
+     "visible_road_pct",
+     "white_share",
+     "xw_type"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 50.8,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 23,
+    "top_kind_and_source": [
+     [
+      "crosswalk <- lariac6_2020",
+      296
+     ],
+     [
+      "bike_route_unstriped <- LA_County_and_City_Bikeways",
+      264
+     ],
+     [
+      "limit_line <- lariac6_2020",
+      58
+     ],
+     [
+      "crosswalk <- Pasadena_Marked_Crosswalks_2024",
+      57
+     ],
+     [
+      "curb_paint <- Pasadena_CurbMarking_0 | City of Pasadena Existing Curb Markings (CurbMarking/0)",
+      48
+     ],
+     [
+      "crosswalk <- lariac6_2020 | City of Pasadena Marked Crosswalks (Suggested_School_Routes/4, 2024)",
+      27
+     ]
+    ]
+   },
+   "ramps": {
+    "features": 1498,
+    "attributes_seen": [
+     "d",
+     "detectable_warning_confirmed",
+     "detectable_warning_yellow_frac",
+     "evidence",
+     "f",
+     "feature_class",
+     "fw",
+     "grade",
+     "id",
+     "img_date",
+     "implies_crosswalk",
+     "intersection_id",
+     "jurisdiction",
+     "kind",
+     "ramp_type",
+     "ref_has_ramp",
+     "ref_offset_ft",
+     "ref_source",
+     "return_id",
+     "source_image",
+     "source_image_date",
+     "src",
+     "streetview_pano_date",
+     "tree_occlusion_frac",
+     "verification",
+     "verification_state",
+     "w",
+     "x_2229",
+     "y_2229"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 100.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 568,
+    "top_kind_and_source": [
+     [
+      "curb_ramp <- lariac6_2020",
+      1493
+     ],
+     [
+      "curb_ramp <- lariac6_2020 | City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Access Ramps",
+      5
+     ]
+    ]
+   },
+   "driveways": {
+    "features": 2148,
+    "attributes_seen": [
+     "depth_ft",
+     "feature_class",
+     "grade",
+     "id",
+     "img_date",
+     "jurisdiction",
+     "kind",
+     "method",
+     "part",
+     "ref_offset_ft",
+     "ref_source",
+     "segment_id",
+     "source_image",
+     "source_image_date",
+     "src",
+     "verification",
+     "verification_state",
+     "width_ft"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 100.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "driveway <- lariac6_2020 | lariac7_prior_rgb_snap",
+      2147
+     ],
+     [
+      "driveway <- lariac6_2020 | lariac7_prior_rgb_snap | City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Driveways",
+      1
+     ]
+    ]
+   },
+   "back_sidewalk": {
+    "features": 3079,
+    "attributes_seen": [
+     "feature_class",
+     "grade",
+     "id",
+     "img_date",
+     "jurisdiction",
+     "kind",
+     "ref_offset_ft",
+     "ref_source",
+     "segment_id",
+     "sidewalk_width_ft",
+     "source_image",
+     "source_image_date",
+     "src",
+     "verification",
+     "verification_state"
+    ],
+    "has_source_pct": 100.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 100.0,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 100.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      "back_sidewalk <- lariac6_2020",
+      3069
+     ],
+     [
+      "back_sidewalk <- lariac6_2020 | City of Los Angeles BOE Sidewalks (Mapped Areas, 2014 LARIAC) \u2014 Sidewalks",
+      10
+     ]
+    ]
+   },
+   "medians": {
+    "features": 0,
+    "attributes_seen": [],
+    "has_source_pct": null,
+    "has_image_date_pct": null,
+    "has_verification_state_pct": null,
+    "has_jurisdiction_pct": null,
+    "source_is_observation_pct": null,
+    "source_is_rule_or_inference_pct": null,
+    "attributed_to_google": 0,
+    "top_kind_and_source": []
+   },
+   "control": {
+    "features": 9348,
+    "attributes_seen": [
+     "agency",
+     "city",
+     "colocated",
+     "control",
+     "county",
+     "direction",
+     "face_direc",
+     "id",
+     "license",
+     "merged_records",
+     "merged_source_ids",
+     "sig_type",
+     "sign_type",
+     "source_date",
+     "source_date_basis",
+     "source_id",
+     "source_name",
+     "source_type",
+     "source_url",
+     "st1",
+     "st2",
+     "st3",
+     "status",
+     "tooltip",
+     "type",
+     "year"
+    ],
+    "has_source_pct": 0.0,
+    "has_image_date_pct": 100.0,
+    "has_verification_state_pct": 0.87,
+    "has_jurisdiction_pct": 100.0,
+    "source_is_observation_pct": 0.0,
+    "source_is_rule_or_inference_pct": 0.0,
+    "attributed_to_google": 0,
+    "top_kind_and_source": [
+     [
+      " <- (no source attribute)",
+      9348
+     ]
+    ]
+   }
+  },
+  "V-R1 crosswalk ends reach a curb": {
+   "ends": 337,
+   "ends_gt6.5ft_from_curb_pct": 0.0,
+   "distance_ft": {
+    "p50": 0.226,
+    "p90": 1.427,
+    "p99": 5.125,
+    "n": 337,
+    "max": 6.13
+   },
+   "worst": []
+  },
+  "V-R2 crosswalk ends have a ramp within 22 ft": {
+   "ends": 337,
+   "no_ramp_pct": 24.93,
+   "note": "a missing ramp is a finding to verify on the aerial, not an instruction to add a ramp"
+  },
+  "V-R3 ramps sit on a curb": {
+   "ramps": 988,
+   "gt6ft_from_curb_pct": 0.0,
+   "distance_ft": {
+    "p50": 3.888,
+    "p90": 4.107,
+    "p99": 4.185,
+    "n": 988,
+    "max": 4.639
+   }
+  },
+  "V-R7 ramp templating": {
+   "ramps": 988,
+   "distinct_shapes": 208,
+   "most_common": [
+    [
+     "(4.4, 7.2, 4.4, 6.2)",
+     270,
+     27.33
+    ],
+    [
+     "(1.5, 3.5, 1.5, 4)",
+     64,
+     6.48
+    ],
+    [
+     "(1.5, 3.5, 1.5, 6.2)",
+     48,
+     4.86
+    ],
+    [
+     "(3.9, 7.2, 4.4, 6.2)",
+     26,
+     2.63
+    ],
+    [
+     "(4.4, 7.2, 3.9, 6.2)",
+     24,
+     2.43
+    ]
+   ],
+   "pass_rule": "shape parameters come from observation. One template covering nearly all ramps means the layer is a design assumption, not existing conditions"
+  },
+  "V-R4 driveways sit on a curb": {
+   "parts": 1275,
+   "gt8ft_from_curb_pct": 0.0
+  },
+  "V-R9 back of sidewalk never crosses the curb": {
+   "lines": 3079,
+   "crossing_curb_pct": 0.0
+  },
+  "V-R6 parcels do not cover the roadway": {
+   "double_yellow_lines_tested": 0,
+   "inside_a_parcel_pct": null,
+   "tiles": []
+  },
+  "V-R11 bike and bus markings are not on the centre line": {
+   "lines": 37,
+   "on_centerline_pct": 0.0
+  },
+  "V-C1 layer presence in sampled tiles that have curb": {
+   "curb": 100.0,
+   "markings": 89.86,
+   "markings_inferred": 85.51,
+   "ramps": 81.16,
+   "driveways": 91.3,
+   "back_sidewalk": 92.75,
+   "medians": 0.0,
+   "control": 97.1
+  }
+ },
+ "tiles_sampled": 69,
+ "sample_pool": 513
+}
