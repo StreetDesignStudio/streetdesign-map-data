@@ -17,6 +17,13 @@ and still be wrong at an intersection; these rules test the relationships.
   M8  intersections: lanes entering against lanes receiving, centre line continuity, stop bar
       on every signalised approach, wide legs with no lane markings
   M9  no stacked duplicates (same symbol within 6 ft, overlapping arrows, overlapping driveways)
+  M10 sign posts carry a sign code
+  M11 drawn from paint: longitudinal lines, stop bars and crosswalks name imagery or an agency
+      marking record as their basis (not a lane model or a setback rule); the share of lane
+      spacings in one half foot (template indicator) and the centre line offset from the curb
+      midpoint are reported
+  M5h stop bars only on approaches that stop (signal, or a stop or yield record on that leg)
+  M2f arrows and legends sit inside the roadway (curb on both sides)
 
 Usage: marking_rules.py --root <gh-pages checkout> --config layers.<name>.json [--tiles N]
                         [--sites sites.json] [--out report.json]
@@ -191,6 +198,20 @@ def main():
                     for pt in crossings(tr.intersection(curbs[i])):
                         out.append(((pt.x - c[0]) * nrm[0] + (pt.y - c[1]) * nrm[1], "curb"))
             return sorted(out)
+
+        # ---------------- M11 drawn from paint, not from a model
+        for k, label in (("double_yellow", "centre line"), ("lane_line", "lane line"), ("limit_line", "stop bar"),
+                         ("crosswalk", "crosswalk"), ("crosswalk_std", "crosswalk")):
+            for g, p in by.get(k, []):
+                c = g.centroid
+                if not inner.contains(c):
+                    continue
+                prov = str(p.get("provenance") or p.get("source") or p.get("basis") or "")
+                hist[f"basis of {label}"][prov or "none stated"] += 1
+                low = prov.lower()
+                modeled = (not prov) or any(w in low for w in ("reconstruct", "model", "setback", "template", "rule", "assum", "inferred"))
+                R[f"M11a {label} is read from paint (imagery or an agency marking record), not built from a model or rule"].add(
+                    modeled, (c.x, c.y), prov or "no basis stated")
 
         # ---------------- M1 blocks
         for g, p in by.get("mutcd_arrow", []):
@@ -465,6 +486,39 @@ def main():
             co = list(ln.coords)
             nodes[(round(co[0][0] / 3), round(co[0][1] / 3))].append((ln, p, 0))
             nodes[(round(co[-1][0] / 3), round(co[-1][1] / 3))].append((ln, p, 1))
+        controls = [(g, p) for g, p, _ in L.get(cfg.get("control") or "", []) if g.geom_type == "Point"]
+        ctl_tree = STRtree([c[0] for c in controls]) if controls else None
+        cl_lines = [c[0] for c in cl if str(c[1].get("Type") or "") not in ("Freeway", "Ramp", "Railroad")]
+        fw_lines = [c[0] for c in cl if str(c[1].get("Type") or "") in ("Freeway", "Ramp")]
+        cl_tree = STRtree(cl_lines) if cl_lines else None
+        for k, label in (("mutcd_arrow", "arrow"), ("pavement_legend", "pavement legend")):
+            for g, p in by.get(k, []):
+                c = g.centroid
+                if not inner.contains(c) or cl_tree is None:
+                    continue
+                cand = [cl_lines[i] for i in cl_tree.query(c.buffer(80)) if cl_lines[i].distance(c) <= 80]
+                if any(l.distance(c) <= 30 for l in fw_lines):
+                    N[f"{label} on a freeway or ramp (no curb published there, not tested)"] += 1
+                    continue
+                if not cand:
+                    N[f"{label} with no street centerline within 80 ft"] += 1
+                    continue
+                dcurb = d_to(curb_tree, curbs, c)
+                if dcurb is None or dcurb > 150:
+                    N[f"{label} where no curb line is published within 150 ft"] += 1
+                    continue
+                both = False
+                for ln in cand:          # near a corner the nearest centerline can be the cross street: any street may pass it
+                    s0 = ln.project(c)
+                    qa, qb = ln.interpolate(max(0.0, s0 - 3)), ln.interpolate(min(ln.length, s0 + 3))
+                    if qa.distance(qb) < 0.5:
+                        continue
+                    u = unit((qa.x, qa.y), (qb.x, qb.y))
+                    tr = transect((c.x, c.y), (-u[1], u[0]), 70.0)
+                    if any(k2 == "curb" and t > 0 for t, k2 in tr) and any(k2 == "curb" and t < 0 for t, k2 in tr):
+                        both = True
+                        break
+                R[f"M2f {label} sits inside the roadway (curb on both sides within 70 ft)"].add(not both, (c.x, c.y))
         signals = [g for g, p in assets if p.get("asset_type") == "traffic_signal_head"]
         sig_tree = STRtree(signals) if signals else None
         for key, inc in nodes.items():
@@ -485,7 +539,21 @@ def main():
             N["intersections signalised (signal head within 110 ft)"] += signalised
             flags = 0
             info = []
-            for ln, p, endi in legs:
+            leg_segs = [ln if ln.length <= 130 else (LineString([ln.coords[0], ln.interpolate(130).coords[0]]) if endi == 0
+                        else LineString([ln.interpolate(ln.length - 130).coords[0], ln.coords[-1]])) for ln, _, endi in legs]
+            stop_legs, ctl_signal = set(), False
+            if ctl_tree is not None:
+                for i in ctl_tree.query(node.buffer(120)):
+                    cg, cp = controls[i]
+                    if cg.distance(node) > 120:
+                        continue
+                    kind = str(cp.get("control") or "").lower()
+                    if kind.startswith("signal"):
+                        ctl_signal = True
+                    elif kind:
+                        stop_legs.add(min(range(len(leg_segs)), key=lambda j: leg_segs[j].distance(cg)))
+            N["intersections with no signal, stop or yield record"] += (ctl_tree is not None and not (signalised or ctl_signal or stop_legs))
+            for li, (ln, p, endi) in enumerate(legs):
                 dist = min(75.0, ln.length * 0.8)
                 pos = dist if endi == 0 else ln.length - dist
                 pos2 = min(ln.length, dist + 5) if endi == 0 else max(0.0, ln.length - dist - 5)
@@ -513,6 +581,15 @@ def main():
                         rec["dy"] = mid
                         rec["app"] = 1 + sum(1 for t in lanes if t > mid)
                         rec["dep"] = 1 + sum(1 for t in lanes if t < mid)
+                    pos_all = sorted(t for t, _ in inside)
+                    for t0, t1 in zip(pos_all, pos_all[1:]):
+                        sp = t1 - t0
+                        if sp < 6.0:                 # the two lines of one double line
+                            continue
+                        hist["spacing between adjacent lane boundaries ft"][round(sp * 2) / 2] += 1
+                    if dys:
+                        off = rec["dy"] - (tl + trr) / 2.0
+                        hist["centre line offset from curb midpoint ft"][max(-10, min(10, round(off)))] += 1
                     wide = rec["w"] >= 44 and p.get("Type") != "Minor"
                     if wide:
                         bad = rec["lines"] == 0
@@ -521,6 +598,11 @@ def main():
                 else:
                     N["legs with no curb on both sides at 75 ft"] += 1
                 N["legs"] += 1
+                if ctl_tree is not None and has_stop:
+                    controlled = signalised or ctl_signal or li in stop_legs
+                    flags += not controlled
+                    R["M5h stop bar is on an approach that stops (signal, or a stop or yield record on that leg)"].add(
+                        not controlled, (pa.x, pa.y), "no control record at this intersection" if not stop_legs else "stop record is on another leg")
                 if signalised:
                     bad = not has_stop
                     flags += bad
@@ -555,7 +637,14 @@ def main():
                     N["lines running through an intersection centre"] += 1
             R["M8g intersection is clean (no flag from M8a to M8f, no line through a crosswalk or the intersection centre)"].add(flags > 0, (node.x, node.y), f"{flags} flags")
 
-    out = {"config": a.config, "tiles_sampled": len(sample), "counts": dict(N),
+    ind = {}
+    sp = hist.get("spacing between adjacent lane boundaries ft")
+    if sp:
+        top, n = max(sp.items(), key=lambda kv: kv[1])
+        ind["lane boundary spacing"] = {"measured": sum(sp.values()), "most_common_ft": top,
+                                         "share_in_that_half_foot_pct": round(100.0 * n / sum(sp.values()), 1),
+                                         "reading": "painted lanes vary by street; over 50 percent in one half foot means a template"}
+    out = {"config": a.config, "tiles_sampled": len(sample), "counts": dict(N), "indicators": ind,
            "rules": {k: R[k].out() for k in sorted(R)},
            "histograms": {k: dict(sorted(v.items(), key=lambda kv: str(kv[0]))) for k, v in hist.items()}}
     Path(a.out).write_text(json.dumps(out, indent=1))
@@ -564,6 +653,7 @@ def main():
         r = R[k].out()
         print(f"{k[:110]:<110} {r['tested']:>6} {r['failed']:>7}  {r['rate_pct']}")
     print(json.dumps(out["counts"]))
+    print(json.dumps(out["indicators"]))
     print(json.dumps(out["histograms"]))
     return 0
 

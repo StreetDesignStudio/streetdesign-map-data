@@ -106,6 +106,31 @@ def crop(center, size_ft, lines, path, colors):
     img.save(path)
 
 
+def shift_report(shift):
+    """Signed shift of the published curb against the image edge, split by street direction and by tile."""
+    def med(v):
+        return round(float(np.median(v)), 2) if len(v) else None
+    ns = [e for e, _, _, is_ns in shift if is_ns]
+    ew = [n for _, n, _, is_ns in shift if not is_ns]
+    tiles = {}
+    for e, n, t, is_ns in shift:
+        tiles.setdefault(t, {"ns": [], "ew": []})["ns" if is_ns else "ew"].append(e if is_ns else n)
+    return {
+        "north_south_streets": {"runs": len(ns), "east_ft_median": med(ns),
+                                "east_ft_quartiles": [round(float(q), 2) for q in np.quantile(ns, [0.25, 0.75])] if ns else None,
+                                "east_2ft_or_more_pct": pct(sum(v >= 2.0 for v in ns), len(ns)),
+                                "west_2ft_or_more_pct": pct(sum(v <= -2.0 for v in ns), len(ns))},
+        "east_west_streets": {"runs": len(ew), "north_ft_median": med(ew),
+                              "north_ft_quartiles": [round(float(q), 2) for q in np.quantile(ew, [0.25, 0.75])] if ew else None,
+                              "north_2ft_or_more_pct": pct(sum(v >= 2.0 for v in ew), len(ew)),
+                              "south_2ft_or_more_pct": pct(sum(v <= -2.0 for v in ew), len(ew))},
+        "per_tile": [{"tile": t, "ns_runs": len(v["ns"]), "east_ft_median": med(v["ns"]),
+                      "ew_runs": len(v["ew"]), "north_ft_median": med(v["ew"])} for t, v in sorted(tiles.items())],
+        "reading": "a datum or registration error shows as the same signed shift on every tile; random error centres on zero. "
+                   "Edges within 7 ft are searched, so a shift near 7 ft is a floor, not a value",
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
@@ -135,6 +160,7 @@ def main():
     Path(a.crops).mkdir(parents=True, exist_ok=True)
 
     offs_abs, signed, no_edge, no_img = [], [], 0, 0
+    shift = []
     dy_seen = dy_tot = xw_seen = xw_tot = 0
     recs, dy_recs, xw_recs = [], [], []
     ctl = {"dy_tot": 0, "dy_seen": 0, "xw_tot": 0, "xw_seen": 0}
@@ -158,7 +184,7 @@ def main():
                         tan = ((p1.x - p0.x) / L, (p1.y - p0.y) / L)
                         nor = (-tan[1], tan[0])
                         c = ln.interpolate(st)
-                        offs, prof = profile((c.x, c.y), nor, tan, half=6.0, along=(-3, -1.5, 0, 1.5, 3))
+                        offs, prof = profile((c.x, c.y), nor, tan, half=8.0, along=(-3, -1.5, 0, 1.5, 3))
                         if prof is None:
                             no_img += 1
                         else:
@@ -166,7 +192,7 @@ def main():
                             d[:2] = d[-2:] = 0
                             pk = int(d.argmax())
                             if d[pk] >= 6.0:
-                                run.append((float(offs[pk]), (c.x, c.y)))
+                                run.append((float(offs[pk]), (c.x, c.y), nor))
                 st += 10.0
             if len(run) >= 5:
                 nruns += 1
@@ -177,6 +203,9 @@ def main():
                 if iqr <= 1.5:
                     offs_abs.append(abs(med))
                     signed.append(med)
+                    nx, ny = run[len(run) // 2][2]
+                    # published line minus image edge, as a compass vector (grid east, grid north)
+                    shift.append((-med * nx, -med * ny, tname, abs(nx) > abs(ny)))   # last item: street runs north-south
                     recs.append((abs(med), tname, mid))
                 else:
                     no_edge += 1
@@ -293,6 +322,7 @@ def main():
              "over_1ft_pct": pct(sum(o > 1.0 for o in offs_abs), len(offs_abs)), "over_2ft_pct": pct(sum(o > 2.0 for o in offs_abs), len(offs_abs)),
              "method": "per straight run, median over 5 to 14 stations of the strongest colour edge within 6 ft of the published line. Runs whose stations disagree by more than 1.5 ft (IQR) are not scored",
              "caution": "screening only. The edge can be the gutter lip or a shadow line. Confirm on the crops"},
+         "V-A1b curb shift by compass direction (published line minus image edge)": shift_report(shift),
          "V-A2 published double-yellow lines with a yellow stripe visible": {"lines": dy_tot, "visible_pct": pct(dy_seen, dy_tot),
              "control_same_lines_shifted_9ft_visible_pct": pct(ctl["dy_seen"], ctl["dy_tot"]), "note": "the control is the detector false-positive rate"},
          "V-A3 published crosswalks with white paint visible": {"crosswalks": xw_tot, "visible_pct": pct(xw_seen, xw_tot),

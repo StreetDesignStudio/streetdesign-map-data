@@ -35,11 +35,15 @@
   },
   "trees": {
    "file": "data/basemap/2026-12-06/street_trees_la.pmtiles"
+  },
+  "control": {
+   "file": "data/layers/socal_intersection_control.pmtiles"
   }
  },
  "centerline_files": [
   "data/basemap/2026-11-30/county_street_centerlines_north.pmtiles",
   "data/basemap/2026-11-30/county_street_centerlines_south.pmtiles"
  ],
- "physical_assets": "physical_assets"
+ "physical_assets": "physical_assets",
+ "control": "control"
 }
