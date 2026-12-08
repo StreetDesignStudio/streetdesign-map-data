@@ -28,6 +28,8 @@ jobs:
       - name: Build
         env: {OSM_PBF: /tmp/socal.osm.pbf}
         run: mkdir -p /tmp/out && python3 pipeline/assets/build_layers.py /tmp/out ${{ github.event.inputs.layers }}
+      - name: One record per physical asset
+        run: python3 pipeline/assets/dedupe_layers.py /tmp/out
       - name: Tiles
         run: |
           cd /tmp/out
