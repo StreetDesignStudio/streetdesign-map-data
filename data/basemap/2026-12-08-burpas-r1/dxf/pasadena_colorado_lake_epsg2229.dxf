@@ -1,0 +1,14726 @@
+  0
+SECTION
+  2
+HEADER
+  9
+$ACADVER
+  1
+AC1015
+  9
+$ACADMAINTVER
+ 70
+6
+  9
+$DWGCODEPAGE
+  3
+ANSI_1252
+  9
+$INSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$EXTMIN
+ 10
+1e+20
+ 20
+1e+20
+ 30
+1e+20
+  9
+$EXTMAX
+ 10
+-1e+20
+ 20
+-1e+20
+ 30
+-1e+20
+  9
+$LIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$LIMMAX
+ 10
+420.0
+ 20
+297.0
+  9
+$ORTHOMODE
+ 70
+0
+  9
+$REGENMODE
+ 70
+1
+  9
+$FILLMODE
+ 70
+1
+  9
+$QTEXTMODE
+ 70
+0
+  9
+$MIRRTEXT
+ 70
+1
+  9
+$LTSCALE
+ 40
+1.0
+  9
+$ATTMODE
+ 70
+1
+  9
+$TEXTSIZE
+ 40
+3.25
+  9
+$TRACEWID
+ 40
+1.0
+  9
+$TEXTSTYLE
+  7
+ROMANS
+  9
+$CLAYER
+  8
+0
+  9
+$CELTYPE
+  6
+ByLayer
+  9
+$CECOLOR
+ 62
+256
+  9
+$CELTSCALE
+ 40
+1.0
+  9
+$DISPSILH
+ 70
+0
+  9
+$DIMSCALE
+ 40
+1.0
+  9
+$DIMASZ
+ 40
+2.5
+  9
+$DIMEXO
+ 40
+0.625
+  9
+$DIMDLI
+ 40
+3.75
+  9
+$DIMRND
+ 40
+0.0
+  9
+$DIMDLE
+ 40
+0.0
+  9
+$DIMEXE
+ 40
+1.25
+  9
+$DIMTP
+ 40
+0.0
+  9
+$DIMTM
+ 40
+0.0
+  9
+$DIMTXT
+ 40
+3.25
+  9
+$DIMCEN
+ 40
+2.5
+  9
+$DIMTSZ
+ 40
+0.0
+  9
+$DIMTOL
+ 70
+0
+  9
+$DIMLIM
+ 70
+0
+  9
+$DIMTIH
+ 70
+0
+  9
+$DIMTOH
+ 70
+0
+  9
+$DIMSE1
+ 70
+0
+  9
+$DIMSE2
+ 70
+0
+  9
+$DIMTAD
+ 70
+1
+  9
+$DIMZIN
+ 70
+8
+  9
+$DIMBLK
+  1
+
+  9
+$DIMASO
+ 70
+1
+  9
+$DIMSHO
+ 70
+1
+  9
+$DIMPOST
+  1
+
+  9
+$DIMAPOST
+  1
+
+  9
+$DIMALT
+ 70
+0
+  9
+$DIMALTD
+ 70
+3
+  9
+$DIMALTF
+ 40
+0.03937007874
+  9
+$DIMLFAC
+ 40
+1.0
+  9
+$DIMTOFL
+ 70
+1
+  9
+$DIMTVP
+ 40
+0.0
+  9
+$DIMTIX
+ 70
+0
+  9
+$DIMSOXD
+ 70
+0
+  9
+$DIMSAH
+ 70
+0
+  9
+$DIMBLK1
+  1
+
+  9
+$DIMBLK2
+  1
+
+  9
+$DIMSTYLE
+  2
+Standard
+  9
+$DIMCLRD
+ 70
+0
+  9
+$DIMCLRE
+ 70
+0
+  9
+$DIMCLRT
+ 70
+0
+  9
+$DIMTFAC
+ 40
+1.0
+  9
+$DIMGAP
+ 40
+0.625
+  9
+$DIMJUST
+ 70
+0
+  9
+$DIMSD1
+ 70
+0
+  9
+$DIMSD2
+ 70
+0
+  9
+$DIMTOLJ
+ 70
+0
+  9
+$DIMTZIN
+ 70
+8
+  9
+$DIMALTZ
+ 70
+0
+  9
+$DIMALTTZ
+ 70
+0
+  9
+$DIMUPT
+ 70
+0
+  9
+$DIMDEC
+ 70
+2
+  9
+$DIMTDEC
+ 70
+2
+  9
+$DIMALTU
+ 70
+2
+  9
+$DIMALTTD
+ 70
+3
+  9
+$DIMTXSTY
+  7
+Standard
+  9
+$DIMAUNIT
+ 70
+0
+  9
+$DIMADEC
+ 70
+0
+  9
+$DIMALTRND
+ 40
+0.0
+  9
+$DIMAZIN
+ 70
+0
+  9
+$DIMDSEP
+ 70
+44
+  9
+$DIMATFIT
+ 70
+3
+  9
+$DIMFRAC
+ 70
+0
+  9
+$DIMLDRBLK
+  1
+
+  9
+$DIMLUNIT
+ 70
+2
+  9
+$DIMLWD
+ 70
+-2
+  9
+$DIMLWE
+ 70
+-2
+  9
+$DIMTMOVE
+ 70
+0
+  9
+$LUNITS
+ 70
+2
+  9
+$LUPREC
+ 70
+2
+  9
+$SKETCHINC
+ 40
+1.0
+  9
+$FILLETRAD
+ 40
+10.0
+  9
+$AUNITS
+ 70
+0
+  9
+$AUPREC
+ 70
+2
+  9
+$MENU
+  1
+.
+  9
+$ELEVATION
+ 40
+0.0
+  9
+$PELEVATION
+ 40
+0.0
+  9
+$THICKNESS
+ 40
+0.0
+  9
+$LIMCHECK
+ 70
+0
+  9
+$CHAMFERA
+ 40
+0.0
+  9
+$CHAMFERB
+ 40
+0.0
+  9
+$CHAMFERC
+ 40
+0.0
+  9
+$CHAMFERD
+ 40
+0.0
+  9
+$SKPOLY
+ 70
+0
+  9
+$TDCREATE
+ 40
+2461383.1323726852
+  9
+$TDUCREATE
+ 40
+2458532.153996898
+  9
+$TDUPDATE
+ 40
+2461383.1323726852
+  9
+$TDUUPDATE
+ 40
+2458532.1544311
+  9
+$TDINDWG
+ 40
+0.0
+  9
+$TDUSRTIMER
+ 40
+0.0
+  9
+$USRTIMER
+ 70
+1
+  9
+$ANGBASE
+ 50
+0.0
+  9
+$ANGDIR
+ 70
+0
+  9
+$PDMODE
+ 70
+0
+  9
+$PDSIZE
+ 40
+0.0
+  9
+$PLINEWID
+ 40
+0.0
+  9
+$SPLFRAME
+ 70
+0
+  9
+$SPLINETYPE
+ 70
+6
+  9
+$SPLINESEGS
+ 70
+8
+  9
+$HANDSEED
+  5
+18D
+  9
+$SURFTAB1
+ 70
+6
+  9
+$SURFTAB2
+ 70
+6
+  9
+$SURFTYPE
+ 70
+6
+  9
+$SURFU
+ 70
+6
+  9
+$SURFV
+ 70
+6
+  9
+$UCSBASE
+  2
+
+  9
+$UCSNAME
+  2
+
+  9
+$UCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$UCSORTHOREF
+  2
+
+  9
+$UCSORTHOVIEW
+ 70
+0
+  9
+$UCSORGTOP
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGBOTTOM
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGLEFT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGRIGHT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGFRONT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$UCSORGBACK
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSBASE
+  2
+
+  9
+$PUCSNAME
+  2
+
+  9
+$PUCSORG
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSXDIR
+ 10
+1.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSYDIR
+ 10
+0.0
+ 20
+1.0
+ 30
+0.0
+  9
+$PUCSORTHOREF
+  2
+
+  9
+$PUCSORTHOVIEW
+ 70
+0
+  9
+$PUCSORGTOP
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGBOTTOM
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGLEFT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGRIGHT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGFRONT
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PUCSORGBACK
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$USERI1
+ 70
+0
+  9
+$USERI2
+ 70
+0
+  9
+$USERI3
+ 70
+0
+  9
+$USERI4
+ 70
+0
+  9
+$USERI5
+ 70
+0
+  9
+$USERR1
+ 40
+0.0
+  9
+$USERR2
+ 40
+0.0
+  9
+$USERR3
+ 40
+0.0
+  9
+$USERR4
+ 40
+0.0
+  9
+$USERR5
+ 40
+0.0
+  9
+$WORLDVIEW
+ 70
+1
+  9
+$SHADEDGE
+ 70
+3
+  9
+$SHADEDIF
+ 70
+70
+  9
+$TILEMODE
+ 70
+1
+  9
+$MAXACTVP
+ 70
+64
+  9
+$PINSBASE
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  9
+$PLIMCHECK
+ 70
+0
+  9
+$PEXTMIN
+ 10
+1e+20
+ 20
+1e+20
+ 30
+1e+20
+  9
+$PEXTMAX
+ 10
+-1e+20
+ 20
+-1e+20
+ 30
+-1e+20
+  9
+$PLIMMIN
+ 10
+0.0
+ 20
+0.0
+  9
+$PLIMMAX
+ 10
+420.0
+ 20
+297.0
+  9
+$UNITMODE
+ 70
+0
+  9
+$VISRETAIN
+ 70
+1
+  9
+$PLINEGEN
+ 70
+1
+  9
+$PSLTSCALE
+ 70
+0
+  9
+$TREEDEPTH
+ 70
+3020
+  9
+$CMLSTYLE
+  2
+Standard
+  9
+$CMLJUST
+ 70
+0
+  9
+$CMLSCALE
+ 40
+20.0
+  9
+$PROXYGRAPHICS
+ 70
+1
+  9
+$MEASUREMENT
+ 70
+0
+  9
+$CELWEIGHT
+370
+-1
+  9
+$ENDCAPS
+280
+0
+  9
+$JOINSTYLE
+280
+0
+  9
+$LWDISPLAY
+290
+0
+  9
+$INSUNITS
+ 70
+2
+  9
+$HYPERLINKBASE
+  1
+
+  9
+$STYLESHEET
+  1
+
+  9
+$XEDIT
+290
+1
+  9
+$CEPSNTYPE
+380
+0
+  9
+$PSTYLEMODE
+290
+1
+  9
+$FINGERPRINTGUID
+  2
+{7CECBE2E-6C26-4B96-AABE-9045E83A8357}
+  9
+$VERSIONGUID
+  2
+{DC012F6C-655F-411D-AAE5-669125AB5A6E}
+  9
+$EXTNAMES
+290
+1
+  9
+$PSVPSCALE
+ 40
+0.0
+  9
+$OLESTARTUP
+290
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+CLASSES
+  0
+CLASS
+  1
+ACDBDICTIONARYWDFLT
+  2
+AcDbDictionaryWithDefault
+  3
+ObjectDBX Classes
+ 90
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+SUN
+  2
+AcDbSun
+  3
+SCENEOE
+ 90
+1153
+280
+0
+281
+0
+  0
+CLASS
+  1
+VISUALSTYLE
+  2
+AcDbVisualStyle
+  3
+ObjectDBX Classes
+ 90
+4095
+280
+0
+281
+0
+  0
+CLASS
+  1
+MATERIAL
+  2
+AcDbMaterial
+  3
+ObjectDBX Classes
+ 90
+1153
+280
+0
+281
+0
+  0
+CLASS
+  1
+SCALE
+  2
+AcDbScale
+  3
+ObjectDBX Classes
+ 90
+1153
+280
+0
+281
+0
+  0
+CLASS
+  1
+TABLESTYLE
+  2
+AcDbTableStyle
+  3
+ObjectDBX Classes
+ 90
+4095
+280
+0
+281
+0
+  0
+CLASS
+  1
+MLEADERSTYLE
+  2
+AcDbMLeaderStyle
+  3
+ACDB_MLEADERSTYLE_CLASS
+ 90
+4095
+280
+0
+281
+0
+  0
+CLASS
+  1
+DICTIONARYVAR
+  2
+AcDbDictionaryVar
+  3
+ObjectDBX Classes
+ 90
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+CELLSTYLEMAP
+  2
+AcDbCellStyleMap
+  3
+ObjectDBX Classes
+ 90
+1152
+280
+0
+281
+0
+  0
+CLASS
+  1
+MENTALRAYRENDERSETTINGS
+  2
+AcDbMentalRayRenderSettings
+  3
+SCENEOE
+ 90
+1024
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBDETAILVIEWSTYLE
+  2
+AcDbDetailViewStyle
+  3
+ObjectDBX Classes
+ 90
+1025
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBSECTIONVIEWSTYLE
+  2
+AcDbSectionViewStyle
+  3
+ObjectDBX Classes
+ 90
+1025
+280
+0
+281
+0
+  0
+CLASS
+  1
+RASTERVARIABLES
+  2
+AcDbRasterVariables
+  3
+ISM
+ 90
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+ACDBPLACEHOLDER
+  2
+AcDbPlaceHolder
+  3
+ObjectDBX Classes
+ 90
+0
+280
+0
+281
+0
+  0
+CLASS
+  1
+LAYOUT
+  2
+AcDbLayout
+  3
+ObjectDBX Classes
+ 90
+0
+280
+0
+281
+0
+  0
+ENDSEC
+  0
+SECTION
+  2
+TABLES
+  0
+TABLE
+  2
+VPORT
+  5
+8
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+  0
+VPORT
+  5
+23
+330
+8
+100
+AcDbSymbolTableRecord
+100
+AcDbViewportTableRecord
+  2
+*Active
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 11
+1.0
+ 21
+1.0
+ 12
+0.0
+ 22
+0.0
+ 13
+0.0
+ 23
+0.0
+ 14
+0.5
+ 24
+0.5
+ 15
+0.5
+ 25
+0.5
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 40
+1000.0
+ 41
+1.34
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 50
+0.0
+ 51
+0.0
+ 71
+0
+ 72
+1000
+ 73
+1
+ 74
+3
+ 75
+0
+ 76
+0
+ 77
+0
+ 78
+0
+281
+0
+ 65
+0
+146
+0.0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LTYPE
+  5
+2
+330
+0
+100
+AcDbSymbolTable
+ 70
+14
+  0
+LTYPE
+  5
+24
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByBlock
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+25
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ByLayer
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+26
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+Continuous
+ 70
+0
+  3
+
+ 72
+65
+ 73
+0
+ 40
+0.0
+  0
+LTYPE
+  5
+32
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+LANELN
+ 70
+0
+  3
+Lane line 7 ft stripe 17 ft gap
+ 72
+65
+ 73
+2
+ 40
+24.0
+ 49
+7.0
+ 74
+0
+ 49
+-17.0
+ 74
+0
+  0
+LTYPE
+  5
+33
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+2WLTL
+ 70
+0
+  3
+TWLTL and 45 mph line 12 ft stripe 36 ft gap
+ 72
+65
+ 73
+2
+ 40
+48.0
+ 49
+12.0
+ 74
+0
+ 49
+-36.0
+ 74
+0
+  0
+LTYPE
+  5
+34
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+BIKELN
+ 70
+0
+  3
+Bike lane line 4 ft stripe 8 ft gap
+ 72
+65
+ 73
+2
+ 40
+12.0
+ 49
+4.0
+ 74
+0
+ 49
+-8.0
+ 74
+0
+  0
+LTYPE
+  5
+35
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+CATTRK
+ 70
+0
+  3
+Cat track 2 ft stripe 8 ft gap
+ 72
+65
+ 73
+2
+ 40
+10.0
+ 49
+2.0
+ 74
+0
+ 49
+-8.0
+ 74
+0
+  0
+LTYPE
+  5
+36
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+ELETRK
+ 70
+0
+  3
+Dotted extension 3 ft stripe 12 ft gap
+ 72
+65
+ 73
+2
+ 40
+15.0
+ 49
+3.0
+ 74
+0
+ 49
+-12.0
+ 74
+0
+  0
+LTYPE
+  5
+37
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-SOLID
+ 70
+0
+  3
+Remove solid striping
+ 72
+65
+ 73
+2
+ 40
+5.0
+ 49
+2.0
+ 74
+0
+ 49
+-3.0
+ 74
+0
+  0
+LTYPE
+  5
+38
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-LANELN
+ 70
+0
+  3
+Remove broken lane line
+ 72
+65
+ 73
+6
+ 40
+24.0
+ 49
+1.4
+ 74
+0
+ 49
+-1.4
+ 74
+0
+ 49
+1.4
+ 74
+0
+ 49
+-1.4
+ 74
+0
+ 49
+1.4
+ 74
+0
+ 49
+-17.0
+ 74
+0
+  0
+LTYPE
+  5
+39
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-2WLTL
+ 70
+0
+  3
+Remove two-way left-turn lane line
+ 72
+65
+ 73
+8
+ 40
+47.99
+ 49
+2.0
+ 74
+0
+ 49
+-1.33
+ 74
+0
+ 49
+2.0
+ 74
+0
+ 49
+-1.33
+ 74
+0
+ 49
+2.0
+ 74
+0
+ 49
+-1.33
+ 74
+0
+ 49
+2.0
+ 74
+0
+ 49
+-36.0
+ 74
+0
+  0
+LTYPE
+  5
+3A
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-BIKELN
+ 70
+0
+  3
+Remove bike lane line
+ 72
+65
+ 73
+6
+ 40
+12.0
+ 49
+1.0
+ 74
+0
+ 49
+-0.5
+ 74
+0
+ 49
+1.0
+ 74
+0
+ 49
+-0.5
+ 74
+0
+ 49
+1.0
+ 74
+0
+ 49
+-8.0
+ 74
+0
+  0
+LTYPE
+  5
+3B
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-CATTRK
+ 70
+0
+  3
+Remove cat track
+ 72
+65
+ 73
+4
+ 40
+10.0
+ 49
+0.4
+ 74
+0
+ 49
+-1.2
+ 74
+0
+ 49
+0.4
+ 74
+0
+ 49
+-8.0
+ 74
+0
+  0
+LTYPE
+  5
+3C
+330
+2
+100
+AcDbSymbolTableRecord
+100
+AcDbLinetypeTableRecord
+  2
+R-ELETRK
+ 70
+0
+  3
+Remove elephant track
+ 72
+65
+ 73
+4
+ 40
+15.0
+ 49
+0.75
+ 74
+0
+ 49
+-1.5
+ 74
+0
+ 49
+0.75
+ 74
+0
+ 49
+-12.0
+ 74
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+LAYER
+  5
+1
+330
+0
+100
+AcDbSymbolTable
+ 70
+18
+  0
+LAYER
+  5
+27
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+0
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+28
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+Defpoints
+ 70
+0
+ 62
+7
+  6
+Continuous
+290
+0
+370
+-3
+390
+13
+  0
+LAYER
+  5
+3E
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-CURB
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+3F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-DRWY
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+40
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-STRP-CNTR
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+41
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-STRP-LANE
+ 70
+0
+ 62
+8
+  6
+LANELN
+370
+-3
+390
+13
+  0
+LAYER
+  5
+42
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-STRP-EDGE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+43
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-STRP-BIKE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+44
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-STRP-BUS
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+45
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-PMARK-XWLK
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+46
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-PMARK-STOP
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+47
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-PMARK
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+48
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-PMARK-PARK
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+49
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-PMARK-CURB
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+4A
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOPLOT
+ 70
+0
+ 62
+8
+  6
+Continuous
+290
+0
+370
+-3
+390
+13
+  0
+LAYER
+  5
+4B
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+NOPLOT-REVIEW
+ 70
+0
+ 62
+6
+  6
+Continuous
+290
+0
+370
+-3
+390
+13
+  0
+LAYER
+  5
+4C
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-SITE
+ 70
+0
+ 62
+8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+4D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+E-RAMP
+ 70
+0
+ 62
+4
+  6
+Continuous
+370
+-3
+390
+13
+  0
+ENDTAB
+  0
+TABLE
+  2
+STYLE
+  5
+5
+330
+0
+100
+AcDbSymbolTable
+ 70
+2
+  0
+STYLE
+  5
+29
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+Standard
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+txt
+  4
+
+  0
+STYLE
+  5
+3D
+330
+5
+100
+AcDbSymbolTableRecord
+100
+AcDbTextStyleTableRecord
+  2
+ROMANS
+ 70
+0
+ 40
+0.0
+ 41
+1.0
+ 50
+0.0
+ 71
+0
+ 42
+2.5
+  3
+romans.shx
+  4
+
+  0
+ENDTAB
+  0
+TABLE
+  2
+VIEW
+  5
+7
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+UCS
+  5
+6
+330
+0
+100
+AcDbSymbolTable
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+APPID
+  5
+3
+330
+0
+100
+AcDbSymbolTable
+ 70
+6
+  0
+APPID
+  5
+2A
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+ACAD
+ 70
+0
+  0
+APPID
+  5
+2F
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+SDS_CURB_RECON
+ 70
+0
+  0
+APPID
+  5
+30
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+SSS_BASEMAP
+ 70
+0
+  0
+APPID
+  5
+31
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+SDS_MAP
+ 70
+0
+  0
+APPID
+  5
+18A
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+HATCHBACKGROUNDCOLOR
+ 70
+0
+  0
+APPID
+  5
+18B
+330
+3
+100
+AcDbSymbolTableRecord
+100
+AcDbRegAppTableRecord
+  2
+EZDXF
+ 70
+0
+  0
+ENDTAB
+  0
+TABLE
+  2
+DIMSTYLE
+  5
+4
+330
+0
+100
+AcDbSymbolTable
+ 70
+1
+100
+AcDbDimStyleTable
+  0
+DIMSTYLE
+105
+2B
+330
+4
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+Standard
+ 70
+0
+  3
+
+  4
+
+ 40
+1.0
+ 41
+2.5
+ 42
+0.625
+ 43
+3.75
+ 44
+1.25
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+2.5
+141
+2.5
+142
+0.0
+143
+0.03937007874
+144
+1.0
+145
+0.0
+146
+1.0
+147
+0.625
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+8
+ 79
+3
+170
+0
+171
+3
+172
+1
+173
+0
+174
+0
+175
+0
+176
+0
+177
+0
+178
+0
+179
+2
+271
+2
+272
+2
+273
+2
+274
+3
+275
+0
+276
+0
+277
+2
+278
+44
+279
+0
+280
+0
+281
+0
+282
+0
+283
+0
+284
+8
+285
+0
+286
+0
+288
+0
+289
+3
+371
+-2
+372
+-2
+  0
+ENDTAB
+  0
+TABLE
+  2
+BLOCK_RECORD
+  5
+9
+330
+0
+100
+AcDbSymbolTable
+ 70
+2
+  0
+BLOCK_RECORD
+  5
+17
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Model_Space
+340
+1A
+  0
+BLOCK_RECORD
+  5
+1B
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space
+340
+1E
+  0
+ENDTAB
+  0
+ENDSEC
+  0
+SECTION
+  2
+BLOCKS
+  0
+BLOCK
+  5
+18
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Model_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Model_Space
+  1
+
+  0
+ENDBLK
+  5
+19
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+1C
+330
+1B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Paper_Space
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Paper_Space
+  1
+
+  0
+ENDBLK
+  5
+1D
+330
+1B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+ENDSEC
+  0
+SECTION
+  2
+ENTITIES
+  0
+LINE
+  5
+4E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522098.024
+ 20
+1874977.232
+ 30
+0.0
+ 11
+6522094.351
+ 21
+1874798.492
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.679
+  0
+LINE
+  5
+4F
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521665.414
+ 20
+1875044.087
+ 30
+0.0
+ 11
+6522041.035
+ 21
+1875046.652
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.656
+  0
+LINE
+  5
+50
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521663.604
+ 20
+1874991.18
+ 30
+0.0
+ 11
+6521854.989
+ 21
+1874992.663
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.024
+  0
+LINE
+  5
+51
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522096.725
+ 20
+1875463.619
+ 30
+0.0
+ 11
+6522095.344
+ 21
+1875073.961
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.734
+  0
+CIRCLE
+  5
+52
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522096.034499999
+ 20
+1875268.79
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+53
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522100.034499999
+ 20
+1875268.79
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.73'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+54
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522057.13
+ 20
+1875471.574
+ 30
+0.0
+ 11
+6522052.267
+ 21
+1875070.538
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.961
+  0
+LINE
+  5
+55
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521676.113
+ 20
+1875547.371
+ 30
+0.0
+ 11
+6522042.149
+ 21
+1875548.061
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.536
+  0
+CIRCLE
+  5
+56
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521859.131
+ 20
+1875547.716
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+57
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521863.131
+ 20
+1875547.716
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.54'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+58
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521682.159
+ 20
+1875497.244
+ 30
+0.0
+ 11
+6522022.308
+ 21
+1875482.516
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.738
+  0
+CIRCLE
+  5
+59
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521852.2335
+ 20
+1875489.88
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+5A
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521856.2335
+ 20
+1875489.88
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.74'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+5B
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522109.147
+ 20
+1875548.524
+ 30
+0.0
+ 11
+6522482.254
+ 21
+1875552.477
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=2.37
+  0
+CIRCLE
+  5
+5C
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522295.7005
+ 20
+1875550.5005
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+5D
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522299.7005
+ 20
+1875550.5005
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=2.37'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+5E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522124.148
+ 20
+1875473.593
+ 30
+0.0
+ 11
+6522467.82
+ 21
+1875475.966
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.353
+  0
+CIRCLE
+  5
+5F
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522295.984
+ 20
+1875474.7795000002
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+60
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522299.984
+ 20
+1875474.7795000002
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.35'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+61
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522049.792
+ 20
+1875562.706
+ 30
+0.0
+ 11
+6522048.796
+ 21
+1875628.863
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.437
+  0
+LINE
+  5
+62
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522092.103
+ 20
+1875564.88
+ 30
+0.0
+ 11
+6522087.209
+ 21
+1875629.078
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.957
+  0
+LINE
+  5
+63
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521178.945
+ 20
+1874972.545
+ 30
+0.0
+ 11
+6521187.005
+ 21
+1874338.377
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.818
+  0
+CIRCLE
+  5
+64
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521182.975
+ 20
+1874655.4610000001
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+65
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521186.975
+ 20
+1874655.4610000001
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.82'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+66
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521655.728
+ 20
+1874970.889
+ 30
+0.0
+ 11
+6521660.311
+ 21
+1874348.156
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.369
+  0
+CIRCLE
+  5
+67
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521658.0195
+ 20
+1874659.5225
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+68
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521662.0195
+ 20
+1874659.5225
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.37'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+69
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521584.18
+ 20
+1874971.505
+ 30
+0.0
+ 11
+6521585.321
+ 21
+1874336.634
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.668
+  0
+CIRCLE
+  5
+6A
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521584.7505
+ 20
+1874654.0695
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+6B
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521588.7505
+ 20
+1874654.0695
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.67'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+6C
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6520792.572
+ 20
+1875041.786
+ 30
+0.0
+ 11
+6521119.49
+ 21
+1875008.899
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.316
+  0
+LINE
+  5
+6D
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521194.476
+ 20
+1875044.868
+ 30
+0.0
+ 11
+6521564.425
+ 21
+1875039.467
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.426
+  0
+LINE
+  5
+6E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521196.789
+ 20
+1874990.699
+ 30
+0.0
+ 11
+6521572.197
+ 21
+1874992.415
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.393
+  0
+LINE
+  5
+6F
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521161.023
+ 20
+1875429.331
+ 30
+0.0
+ 11
+6521179.636
+ 21
+1875060.532
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.787
+  0
+CIRCLE
+  5
+70
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521170.3295
+ 20
+1875244.9315
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+71
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521174.3295
+ 20
+1875244.9315
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.79'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+72
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521652.08
+ 20
+1875465.126
+ 30
+0.0
+ 11
+6521653.931
+ 21
+1875055.529
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.083
+  0
+CIRCLE
+  5
+73
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521653.0055
+ 20
+1875260.3275000001
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+74
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521657.0055
+ 20
+1875260.3275000001
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.08'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+75
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521575.962
+ 20
+1875451.536
+ 30
+0.0
+ 11
+6521579.74
+ 21
+1875056.574
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.55
+  0
+CIRCLE
+  5
+76
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521577.851
+ 20
+1875254.0550000002
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+77
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521581.851
+ 20
+1875254.0550000002
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.55'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+78
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6520804.615
+ 20
+1875535.098
+ 30
+0.0
+ 11
+6521117.877
+ 21
+1875537.169
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.264
+  0
+CIRCLE
+  5
+79
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6520961.246
+ 20
+1875536.1335
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+7A
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6520965.246
+ 20
+1875536.1335
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.26'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+7B
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6520800.981
+ 20
+1875463.408
+ 30
+0.0
+ 11
+6521120.521
+ 21
+1875467.825
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.573
+  0
+CIRCLE
+  5
+7C
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6520960.751
+ 20
+1875465.6165
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+7D
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6520964.751
+ 20
+1875465.6165
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.57'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+7E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521193.471
+ 20
+1875540.263
+ 30
+0.0
+ 11
+6521549.244
+ 21
+1875539.009
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.956
+  0
+LINE
+  5
+7F
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521180.824
+ 20
+1875459.398
+ 30
+0.0
+ 11
+6521539.222
+ 21
+1875475.588
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.47
+  0
+CIRCLE
+  5
+80
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521360.023
+ 20
+1875467.493
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+81
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521364.023
+ 20
+1875467.493
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.47'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+82
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521133.209
+ 20
+1875551.806
+ 30
+0.0
+ 11
+6521136.309
+ 21
+1875610.279
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.252
+  0
+LINE
+  5
+83
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521177.428
+ 20
+1875558.042
+ 30
+0.0
+ 11
+6521173.661
+ 21
+1875610.48
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.642
+  0
+LINE
+  5
+84
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521579.22
+ 20
+1875561.876
+ 30
+0.0
+ 11
+6521577.447
+ 21
+1875638.329
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.684
+  0
+LINE
+  5
+85
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521654.793
+ 20
+1875573.411
+ 30
+0.0
+ 11
+6521651.954
+ 21
+1875638.882
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.719
+  0
+ARC
+  5
+86
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521201.091
+ 20
+1875065.997
+ 30
+0.0
+ 40
+22.14
+100
+AcDbArc
+ 50
+194.2887
+ 51
+252.6152
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.325
+1000
+radius_ft=22.14
+  0
+TEXT
+  5
+87
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521183.203557722
+ 20
+1875049.0509382524
+ 30
+0.0
+ 40
+3.25
+  1
+R=22.1' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+88
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521196.87
+ 20
+1874972.773
+ 30
+0.0
+ 40
+17.93
+100
+AcDbArc
+ 50
+90.2618
+ 51
+180.7281
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.134
+1000
+radius_ft=17.93
+  0
+TEXT
+  5
+89
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521182.299555495
+ 20
+1874987.0938605515
+ 30
+0.0
+ 40
+3.25
+  1
+R=17.9'
+  7
+ROMANS
+100
+AcDbText
+  0
+CIRCLE
+  5
+8A
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521187.867000001
+ 20
+1874981.622
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+8B
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521191.867000001
+ 20
+1874981.622
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.13'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+8C
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521665.456
+ 20
+1875055.612
+ 30
+0.0
+ 40
+11.52
+100
+AcDbArc
+ 50
+180.4162
+ 51
+269.7921
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.554
+1000
+radius_ft=11.52
+  0
+TEXT
+  5
+8D
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521655.560399914
+ 20
+1875045.6803586993
+ 30
+0.0
+ 40
+3.25
+  1
+R=11.5'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+8E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521498.695
+ 20
+1875089.019
+ 30
+0.0
+ 40
+87.3
+100
+AcDbArc
+ 50
+329.996
+ 51
+338.1817
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.354
+1000
+radius_ft=87.3
+  0
+TEXT
+  5
+8F
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521579.467653709
+ 20
+1875049.778479963
+ 30
+0.0
+ 40
+3.25
+  1
+R=87.3'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+90
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521547.748
+ 20
+1875079.807
+ 30
+0.0
+ 40
+43.65
+100
+AcDbArc
+ 50
+292.4609
+ 51
+307.6233
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.515
+1000
+radius_ft=43.65
+  0
+TEXT
+  5
+91
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521570.852360918
+ 20
+1875039.856893535
+ 30
+0.0
+ 40
+3.25
+  1
+R=43.6' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+92
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521544.674
+ 20
+1874968.517
+ 30
+0.0
+ 40
+37.27
+100
+AcDbArc
+ 50
+4.3258
+ 51
+40.9678
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.889
+1000
+radius_ft=37.27
+  0
+TEXT
+  5
+93
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521581.37757437
+ 20
+1874983.830410084
+ 30
+0.0
+ 40
+3.25
+  1
+R=37.3' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+94
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521622.071
+ 20
+1874996.314
+ 30
+0.0
+ 40
+41.78
+100
+AcDbArc
+ 50
+322.933
+ 51
+352.9534
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.748
+1000
+radius_ft=41.78
+  0
+TEXT
+  5
+95
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521663.110236862
+ 20
+1874979.6857277544
+ 30
+0.0
+ 40
+3.25
+  1
+R=41.8' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+96
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522011.825
+ 20
+1875074.971
+ 30
+0.0
+ 40
+40.68
+100
+AcDbArc
+ 50
+315.8875
+ 51
+353.744
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.077
+1000
+radius_ft=40.68
+  0
+TEXT
+  5
+97
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522050.900484531
+ 20
+1875056.5965909306
+ 30
+0.0
+ 40
+3.25
+  1
+R=40.7' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+CIRCLE
+  5
+98
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522046.651000001
+ 20
+1875058.595
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+99
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522050.651000001
+ 20
+1875058.595
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.08'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+9A
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521677.373
+ 20
+1875573.089
+ 30
+0.0
+ 40
+25.75
+100
+AcDbArc
+ 50
+231.6986
+ 51
+267.1945
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.459
+1000
+radius_ft=25.75
+  0
+TEXT
+  5
+9B
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521667.4549609
+ 20
+1875546.6372514677
+ 30
+0.0
+ 40
+3.25
+  1
+R=25.8'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+9C
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521701.389
+ 20
+1875577.578
+ 30
+0.0
+ 40
+46.78
+100
+AcDbArc
+ 50
+185.1106
+ 51
+211.7071
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.422
+1000
+radius_ft=46.78
+  0
+TEXT
+  5
+9D
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521654.630793383
+ 20
+1875562.0155929243
+ 30
+0.0
+ 40
+3.25
+  1
+R=46.8' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+9E
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521563.766
+ 20
+1875559.695
+ 30
+0.0
+ 40
+15.61
+100
+AcDbArc
+ 50
+295.1268
+ 51
+8.0342
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.732
+1000
+radius_ft=15.61
+  0
+TEXT
+  5
+9F
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521579.693503202
+ 20
+1875551.076024321
+ 30
+0.0
+ 40
+3.25
+  1
+R=15.6'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+A0
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521545.734
+ 20
+1875587.08
+ 30
+0.0
+ 40
+48.2
+100
+AcDbArc
+ 50
+274.1762
+ 51
+300.7082
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.361
+1000
+radius_ft=48.2
+  0
+TEXT
+  5
+A1
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521560.930997311
+ 20
+1875538.7111952521
+ 30
+0.0
+ 40
+3.25
+  1
+R=48.2' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+A2
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521543.471
+ 20
+1875441.991
+ 30
+0.0
+ 40
+33.86
+100
+AcDbArc
+ 50
+16.3704
+ 51
+97.208
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.2
+1000
+radius_ft=33.86
+  0
+TEXT
+  5
+A3
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521563.386133383
+ 20
+1875472.4119970636
+ 30
+0.0
+ 40
+3.25
+  1
+R=33.9' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+CIRCLE
+  5
+A4
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521557.592
+ 20
+1875463.562
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+A5
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521561.592
+ 20
+1875463.562
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.20'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+A6
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521646.644
+ 20
+1875484.225
+ 30
+0.0
+ 40
+19.86
+100
+AcDbArc
+ 50
+285.8872
+ 51
+328.803
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.597
+1000
+radius_ft=19.86
+  0
+TEXT
+  5
+A7
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521660.207897184
+ 20
+1875466.4488841936
+ 30
+0.0
+ 40
+3.25
+  1
+R=19.9'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+A8
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521660.425
+ 20
+1875486.689
+ 30
+0.0
+ 40
+12.72
+100
+AcDbArc
+ 50
+284.1101
+ 51
+359.1469
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.474
+1000
+radius_ft=12.72
+  0
+TEXT
+  5
+A9
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521672.357515478
+ 20
+1875477.241065073
+ 30
+0.0
+ 40
+3.25
+  1
+R=12.7' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+AA
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521680.039
+ 20
+1875490.014
+ 30
+0.0
+ 40
+7.54
+100
+AcDbArc
+ 50
+73.655
+ 51
+207.0134
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.441
+1000
+radius_ft=7.54
+  0
+TEXT
+  5
+AB
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521672.31040177
+ 20
+1875496.4226168094
+ 30
+0.0
+ 40
+3.25
+  1
+R=7.5' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+AC
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522106.263
+ 20
+1875562.576
+ 30
+0.0
+ 40
+14.35
+100
+AcDbArc
+ 50
+170.7605
+ 51
+281.5994
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.395
+1000
+radius_ft=14.35
+  0
+TEXT
+  5
+AD
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522094.596132401
+ 20
+1875550.4184220983
+ 30
+0.0
+ 40
+3.25
+  1
+R=14.3' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+AE
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522036.467
+ 20
+1875560.343
+ 30
+0.0
+ 40
+13.53
+100
+AcDbArc
+ 50
+294.8265
+ 51
+10.0552
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.412
+1000
+radius_ft=13.53
+  0
+TEXT
+  5
+AF
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522050.6781347105
+ 20
+1875552.9264947413
+ 30
+0.0
+ 40
+3.25
+  1
+R=13.5' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+B0
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522039.879
+ 20
+1875509.781
+ 30
+0.0
+ 40
+32.44
+100
+AcDbArc
+ 50
+237.2007
+ 51
+282.4867
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.91
+1000
+radius_ft=32.44
+  0
+TEXT
+  5
+B1
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522033.717888846
+ 20
+1875475.3884963202
+ 30
+0.0
+ 40
+3.25
+  1
+R=32.4'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+B2
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522058.09
+ 20
+1875483.625
+ 30
+0.0
+ 40
+12.09
+100
+AcDbArc
+ 50
+206.2119
+ 51
+265.4464
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.702
+1000
+radius_ft=12.09
+  0
+TEXT
+  5
+B3
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522049.895343881
+ 20
+1875471.5537237176
+ 30
+0.0
+ 40
+3.25
+  1
+R=12.1' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+B4
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522105.232
+ 20
+1875459.145
+ 30
+0.0
+ 40
+9.61
+100
+AcDbArc
+ 50
+79.2137
+ 51
+152.2579
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.383
+1000
+radius_ft=9.61
+  0
+TEXT
+  5
+B5
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522099.973571363
+ 20
+1875470.0537592452
+ 30
+0.0
+ 40
+3.25
+  1
+R=9.6'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+B6
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522127.152
+ 20
+1875431.996
+ 30
+0.0
+ 40
+41.71
+100
+AcDbArc
+ 50
+94.1297
+ 51
+118.8054
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.294
+1000
+radius_ft=41.71
+  0
+TEXT
+  5
+B7
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522114.619691268
+ 20
+1875474.392525068
+ 30
+0.0
+ 40
+3.25
+  1
+R=41.7' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+B8
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521192.071
+ 20
+1875555.127
+ 30
+0.0
+ 40
+14.93
+100
+AcDbArc
+ 50
+168.7398
+ 51
+275.3816
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.475
+1000
+radius_ft=14.93
+  0
+TEXT
+  5
+B9
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521179.1303488575
+ 20
+1875543.450337463
+ 30
+0.0
+ 40
+3.25
+  1
+R=14.9' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+BA
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521117.775
+ 20
+1875552.624
+ 30
+0.0
+ 40
+15.46
+100
+AcDbArc
+ 50
+270.3789
+ 51
+356.9656
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.907
+1000
+radius_ft=15.46
+  0
+TEXT
+  5
+BB
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521130.176957885
+ 20
+1875539.63350191
+ 30
+0.0
+ 40
+3.25
+  1
+R=15.5'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+BC
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521271.173
+ 20
+1875413.308
+ 30
+0.0
+ 40
+111.31
+100
+AcDbArc
+ 50
+166.2165
+ 51
+171.7239
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.758
+1000
+radius_ft=111.31
+  0
+TEXT
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521159.465320015
+ 20
+1875435.0820747772
+ 30
+0.0
+ 40
+3.25
+  1
+R=111.3'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+BE
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521107.597
+ 20
+1875481.388
+ 30
+0.0
+ 40
+69.88
+100
+AcDbArc
+ 50
+323.1591
+ 51
+330.0747
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.643
+1000
+radius_ft=69.88
+  0
+TEXT
+  5
+BF
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521168.035038066
+ 20
+1875441.5620291426
+ 30
+0.0
+ 40
+3.25
+  1
+R=69.9' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+C0
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521168.055
+ 20
+1875459.261
+ 30
+0.0
+ 40
+12.77
+100
+AcDbArc
+ 50
+270.4845
+ 51
+0.616
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.996
+1000
+radius_ft=12.77
+  0
+TEXT
+  5
+C1
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521178.955716897
+ 20
+1875448.5676716538
+ 30
+0.0
+ 40
+3.25
+  1
+R=12.8' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+C2
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522089.251
+ 20
+1875702.302
+ 30
+0.0
+ 11
+6522123.643
+ 21
+1875713.688
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.86
+  0
+ARC
+  5
+C3
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522152.725
+ 20
+1875975.962
+ 30
+0.0
+ 40
+263.79
+100
+AcDbArc
+ 50
+263.6754
+ 51
+277.6593
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.863
+1000
+radius_ft=263.79
+  0
+LINE
+  5
+C4
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522090.816
+ 20
+1875697.732
+ 30
+0.0
+ 11
+6522145.345
+ 21
+1875696.213
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.165
+  0
+CIRCLE
+  5
+C5
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522118.080499999
+ 20
+1875696.9725000001
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+C6
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522122.080499999
+ 20
+1875696.9725000001
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.17'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+C7
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522145.345
+ 20
+1875696.213
+ 30
+0.0
+ 11
+6522209.499
+ 21
+1875700.758
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.78
+  0
+LINE
+  5
+C8
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522050.767
+ 20
+1875709.926
+ 30
+0.0
+ 11
+6522046.261
+ 21
+1875971.477
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.148
+  0
+CIRCLE
+  5
+C9
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522048.514
+ 20
+1875840.7015
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+CA
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522052.514
+ 20
+1875840.7015
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.15'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+CB
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522090.753
+ 20
+1875714.176
+ 30
+0.0
+ 11
+6522087.383
+ 21
+1875994.397
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.669
+  0
+LINE
+  5
+CC
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522056.203
+ 20
+1876023.902
+ 30
+0.0
+ 11
+6522046.128
+ 21
+1876187.264
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.097
+  0
+CIRCLE
+  5
+CD
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522051.1655
+ 20
+1876105.583
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+CE
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522055.1655
+ 20
+1876105.583
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.10'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+CF
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6522087.383
+ 20
+1875994.397
+ 30
+0.0
+ 11
+6522083.629
+ 21
+1876210.148
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.632
+  0
+CIRCLE
+  5
+D0
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522085.506
+ 20
+1876102.2725
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+D1
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522089.506
+ 20
+1876102.2725
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.63'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+D2
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521646.583
+ 20
+1875739.615
+ 30
+0.0
+ 11
+6521874.867
+ 21
+1875736.823
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.259
+  0
+CIRCLE
+  5
+D3
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521760.725
+ 20
+1875738.219
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+D4
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521764.725
+ 20
+1875738.219
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.26'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+D5
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521874.867
+ 20
+1875736.823
+ 30
+0.0
+ 11
+6521937.958
+ 21
+1875706.694
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.386
+  0
+CIRCLE
+  5
+D6
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521906.4125
+ 20
+1875721.7585
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+D7
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521910.4125
+ 20
+1875721.7585
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.39'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+D8
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521937.958
+ 20
+1875706.694
+ 30
+0.0
+ 11
+6522049.043
+ 21
+1875698.601
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.922
+  0
+LINE
+  5
+D9
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521645.293
+ 20
+1875743.969
+ 30
+0.0
+ 11
+6521794.802
+ 21
+1875732.993
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.72
+  0
+LINE
+  5
+DA
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521794.802
+ 20
+1875732.993
+ 30
+0.0
+ 11
+6521904.276
+ 21
+1875697.167
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=2.142
+  0
+CIRCLE
+  5
+DB
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521849.539
+ 20
+1875715.08
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+DC
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521853.539
+ 20
+1875715.08
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=2.14'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+DD
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521984.42
+ 20
+1876414.791
+ 30
+0.0
+ 40
+725.12
+100
+AcDbArc
+ 50
+263.5821
+ 51
+273.8064
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.895
+1000
+radius_ft=725.12
+  0
+LINE
+  5
+DE
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521170.321
+ 20
+1875723.674
+ 30
+0.0
+ 11
+6521576.624
+ 21
+1875725.648
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.489
+  0
+LINE
+  5
+DF
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521172.075
+ 20
+1875706.3
+ 30
+0.0
+ 11
+6521577.22
+ 21
+1875713.227
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.471
+  0
+LINE
+  5
+E0
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521575.765
+ 20
+1875735.658
+ 30
+0.0
+ 11
+6521575.075
+ 21
+1875990.261
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.81
+  0
+LINE
+  5
+E1
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521647.476
+ 20
+1875753.087
+ 30
+0.0
+ 11
+6521651.165
+ 21
+1875794.366
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.538
+  0
+LINE
+  5
+E2
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521651.165
+ 20
+1875794.366
+ 30
+0.0
+ 11
+6521652.109
+ 21
+1875965.34
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.973
+  0
+LINE
+  5
+E3
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521136.261
+ 20
+1875838.32
+ 30
+0.0
+ 11
+6521136.359
+ 21
+1876038.06
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.424
+  0
+LINE
+  5
+E4
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521170.262
+ 20
+1875735.208
+ 30
+0.0
+ 11
+6521169.546
+ 21
+1876127.421
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.703
+  0
+CIRCLE
+  5
+E5
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521169.904
+ 20
+1875931.3145
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+E6
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521173.904
+ 20
+1875931.3145
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.70'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+E7
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521660.047
+ 20
+1876005.001
+ 30
+0.0
+ 11
+6522036.924
+ 21
+1876003.481
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.944
+  0
+CIRCLE
+  5
+E8
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521848.4855
+ 20
+1876004.241
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+E9
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521852.4855
+ 20
+1876004.241
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.94'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+EA
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521661.912
+ 20
+1875975.226
+ 30
+0.0
+ 11
+6522039.811
+ 21
+1875977.872
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.547
+  0
+LINE
+  5
+EB
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521575.075
+ 20
+1875990.261
+ 30
+0.0
+ 11
+6521573.109
+ 21
+1876143.642
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.489
+  0
+LINE
+  5
+EC
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521651.445
+ 20
+1876014.755
+ 30
+0.0
+ 11
+6521650.252
+ 21
+1876128.614
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_face
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.929
+  0
+ARC
+  5
+ED
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521664.525
+ 20
+1876015.472
+ 30
+0.0
+ 40
+11.88
+100
+AcDbArc
+ 50
+183.1344
+ 51
+246.8454
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.655
+1000
+radius_ft=11.88
+  0
+TEXT
+  5
+EE
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521652.744139838
+ 20
+1876007.2260474267
+ 30
+0.0
+ 40
+3.25
+  1
+R=11.9' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+EF
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521661.981
+ 20
+1875965.354
+ 30
+0.0
+ 40
+9.87
+100
+AcDbArc
+ 50
+90.4011
+ 51
+180.084
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.639
+1000
+radius_ft=9.87
+  0
+TEXT
+  5
+F0
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521653.197139339
+ 20
+1875974.0638043545
+ 30
+0.0
+ 40
+3.25
+  1
+R=9.9'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+F1
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522037.002
+ 20
+1876022.718
+ 30
+0.0
+ 40
+19.24
+100
+AcDbArc
+ 50
+269.7688
+ 51
+3.5291
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.06
+1000
+radius_ft=19.24
+  0
+TEXT
+  5
+F2
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522052.810489079
+ 20
+1876007.7942178708
+ 30
+0.0
+ 40
+3.25
+  1
+R=19.2'
+  7
+ROMANS
+100
+AcDbText
+  0
+CIRCLE
+  5
+F3
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522046.5635
+ 20
+1876013.6915
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+F4
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522050.5635
+ 20
+1876013.6915
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.06'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+F5
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522039.856
+ 20
+1875971.466
+ 30
+0.0
+ 40
+6.41
+100
+AcDbArc
+ 50
+0.0967
+ 51
+90.4011
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.776
+1000
+radius_ft=6.41
+  0
+TEXT
+  5
+F6
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522046.128892678
+ 20
+1875977.793631267
+ 30
+0.0
+ 40
+3.25
+  1
+R=6.4'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+F7
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522148.431
+ 20
+1875700.846
+ 30
+0.0
+ 40
+59.2
+100
+AcDbArc
+ 50
+166.9871
+ 51
+178.5902
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.336
+1000
+radius_ft=59.2
+  0
+TEXT
+  5
+F8
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522087.219056009
+ 20
+1875708.5911864347
+ 30
+0.0
+ 40
+3.25
+  1
+R=59.2' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+F9
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522024.204
+ 20
+1875708.175
+ 30
+0.0
+ 40
+26.62
+100
+AcDbArc
+ 50
+338.9212
+ 51
+3.7702
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.445
+1000
+radius_ft=26.62
+  0
+TEXT
+  5
+FA
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522052.992446096
+ 20
+1875703.793245628
+ 30
+0.0
+ 40
+3.25
+  1
+R=26.6' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+FB
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6522064.695
+ 20
+1875697.36
+ 30
+0.0
+ 40
+26.29
+100
+AcDbArc
+ 50
+332.2931
+ 51
+0.8159
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.189
+1000
+radius_ft=26.29
+  0
+TEXT
+  5
+FC
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6522092.695910285
+ 20
+1875690.6657395326
+ 30
+0.0
+ 40
+3.25
+  1
+R=26.3' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+CIRCLE
+  5
+FD
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6522088.6335
+ 20
+1875691.8335000002
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+FE
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6522092.6335
+ 20
+1875691.8335000002
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.19'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+FF
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521665.136
+ 20
+1875745.618
+ 30
+0.0
+ 40
+19.17
+100
+AcDbArc
+ 50
+157.0739
+ 51
+193.4812
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.699
+1000
+radius_ft=19.17
+  0
+TEXT
+  5
+100
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521643.539565216
+ 20
+1875747.4020696725
+ 30
+0.0
+ 40
+3.25
+  1
+R=19.2' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521532.844
+ 20
+1875726.932
+ 30
+0.0
+ 40
+43.8
+100
+AcDbArc
+ 50
+358.3203
+ 51
+11.4927
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.363
+1000
+radius_ft=43.8
+  0
+TEXT
+  5
+102
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521578.974338258
+ 20
+1875730.8920368876
+ 30
+0.0
+ 40
+3.25
+  1
+R=43.8' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+103
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521618.015
+ 20
+1875709.293
+ 30
+0.0
+ 40
+40.98
+100
+AcDbArc
+ 50
+174.4915
+ 51
+194.9861
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.358
+1000
+radius_ft=40.98
+  0
+TEXT
+  5
+104
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521574.683628964
+ 20
+1875705.7009693498
+ 30
+0.0
+ 40
+3.25
+  1
+R=41.0' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521637.164
+ 20
+1875727.575
+ 30
+0.0
+ 40
+14.72
+100
+AcDbArc
+ 50
+348.898
+ 51
+49.9805
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.691
+1000
+radius_ft=14.72
+  0
+TEXT
+  5
+106
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521653.402372047
+ 20
+1875733.3059399973
+ 30
+0.0
+ 40
+3.25
+  1
+R=14.7'
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+107
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521643.355
+ 20
+1875740.757
+ 30
+0.0
+ 40
+3.75
+100
+AcDbArc
+ 50
+329.7612
+ 51
+58.9007
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.597
+1000
+radius_ft=3.75
+  0
+TEXT
+  5
+108
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521649.41051354
+ 20
+1875742.3040151186
+ 30
+0.0
+ 40
+3.25
+  1
+R=3.8' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+109
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521202.361
+ 20
+1875729.606
+ 30
+0.0
+ 40
+32.58
+100
+AcDbArc
+ 50
+170.1001
+ 51
+190.4878
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.28
+1000
+radius_ft=32.58
+  0
+TEXT
+  5
+10A
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521167.281461668
+ 20
+1875729.426026521
+ 30
+0.0
+ 40
+3.25
+  1
+R=32.6' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+ARC
+  5
+10B
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbCircle
+ 10
+6521250.441
+ 20
+1875709.883
+ 30
+0.0
+ 40
+78.45
+100
+AcDbArc
+ 50
+182.6181
+ 51
+193.5132
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_return
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.355
+1000
+radius_ft=78.45
+  0
+TEXT
+  5
+10C
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT
+100
+AcDbText
+ 10
+6521170.2917612055
+ 20
+1875698.52509435
+ 30
+0.0
+ 40
+3.25
+  1
+R=78.5' NT
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+10D
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521643.017
+ 20
+1875354.313
+ 30
+0.0
+ 11
+6521642.921
+ 21
+1875339.448
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.112
+  0
+CIRCLE
+  5
+10E
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521642.9690000005
+ 20
+1875346.8805
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+10F
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521646.9690000005
+ 20
+1875346.8805
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.11'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+110
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521642.921
+ 20
+1875339.448
+ 30
+0.0
+ 11
+6521636.97
+ 21
+1875339.479
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.49
+  0
+LINE
+  5
+111
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521636.97
+ 20
+1875339.479
+ 30
+0.0
+ 11
+6521635.505
+ 21
+1875343.028
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.854
+  0
+CIRCLE
+  5
+112
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521636.2375
+ 20
+1875341.2535
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+113
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521640.2375
+ 20
+1875341.2535
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.85'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+114
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521635.505
+ 20
+1875343.028
+ 30
+0.0
+ 11
+6521629.896
+ 21
+1875345.23
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=2.008
+  0
+CIRCLE
+  5
+115
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521632.7005
+ 20
+1875344.129
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+116
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521636.7005
+ 20
+1875344.129
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=2.01'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+117
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521629.896
+ 20
+1875345.23
+ 30
+0.0
+ 11
+6521633.656
+ 21
+1875349.404
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.924
+  0
+LINE
+  5
+118
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521633.656
+ 20
+1875349.404
+ 30
+0.0
+ 11
+6521635.781
+ 21
+1875357.393
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.581
+  0
+LINE
+  5
+119
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521635.781
+ 20
+1875357.393
+ 30
+0.0
+ 11
+6521640.689
+ 21
+1875362.042
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=0.597
+  0
+LINE
+  5
+11A
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521640.689
+ 20
+1875362.042
+ 30
+0.0
+ 11
+6521643.022
+ 21
+1875361.842
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=1.141
+  0
+CIRCLE
+  5
+11B
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521641.8555
+ 20
+1875361.9419999998
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+11C
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521645.8555
+ 20
+1875361.9419999998
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=1.14'
+  7
+ROMANS
+100
+AcDbText
+  0
+LINE
+  5
+11D
+330
+17
+100
+AcDbEntity
+  8
+E-CURB
+100
+AcDbLine
+ 10
+6521643.022
+ 20
+1875361.842
+ 30
+0.0
+ 11
+6521643.017
+ 21
+1875354.313
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=island
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+1000
+rms_ft=2.539
+  0
+CIRCLE
+  5
+11E
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbCircle
+ 10
+6521643.0195
+ 20
+1875358.0775000001
+ 30
+0.0
+ 40
+3.5
+  0
+TEXT
+  5
+11F
+330
+17
+100
+AcDbEntity
+  8
+NOPLOT-REVIEW
+100
+AcDbText
+ 10
+6521647.0195
+ 20
+1875358.0775000001
+ 30
+0.0
+ 40
+3.25
+  1
+FLAG RMS=2.54'
+  7
+ROMANS
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+120
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522095.84959998
+ 20
+1875216.6206246621
+ 10
+6522100.349571735
+ 20
+1875216.6046808832
+ 10
+6522100.2255645655
+ 20
+1875181.6049005664
+ 10
+6522095.725592811
+ 20
+1875181.6208443453
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+121
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522054.911105687
+ 20
+1875288.587513924
+ 10
+6522050.411436432
+ 20
+1875288.6420721163
+ 10
+6522050.253823877
+ 20
+1875275.643027602
+ 10
+6522054.753493132
+ 20
+1875275.5884694098
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+122
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522054.717121003
+ 20
+1875272.5886899065
+ 10
+6522050.217451748
+ 20
+1875272.6432480987
+ 10
+6522049.902226638
+ 20
+1875246.6451590701
+ 10
+6522054.401895893
+ 20
+1875246.590600878
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+123
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521686.112746669
+ 20
+1875547.3902447105
+ 10
+6521686.104274042
+ 20
+1875551.8902367344
+ 10
+6521713.104226185
+ 20
+1875551.9410724943
+ 10
+6521713.112698812
+ 20
+1875547.4410804703
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+124
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521740.112650955
+ 20
+1875547.49191623
+ 10
+6521740.104178328
+ 20
+1875551.9919082539
+ 10
+6521749.104162375
+ 20
+1875552.0088535072
+ 10
+6521749.1126350025
+ 20
+1875547.5088614833
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+125
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521770.11259778
+ 20
+1875547.5484004074
+ 10
+6521770.104125153
+ 20
+1875552.0483924313
+ 10
+6521792.104086159
+ 20
+1875552.0898141616
+ 10
+6521792.112558786
+ 20
+1875547.5898221377
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+126
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521962.896182988
+ 20
+1875485.0884883045
+ 10
+6521962.701513796
+ 20
+1875480.5927009536
+ 10
+6521984.680918624
+ 20
+1875479.6409849036
+ 10
+6521984.875587815
+ 20
+1875484.1367722545
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+127
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521179.720459312
+ 20
+1874911.5499589401
+ 10
+6521184.220095953
+ 20
+1874911.6071437474
+ 10
+6521184.410711977
+ 20
+1874896.6083549454
+ 10
+6521179.911075336
+ 20
+1874896.5511701382
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+128
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521655.890355441
+ 20
+1874948.8900275687
+ 10
+6521660.390233579
+ 20
+1874948.9231446865
+ 10
+6521660.611014364
+ 20
+1874918.9239571
+ 10
+6521656.111136226
+ 20
+1874918.890839982
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+129
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521656.140573664
+ 20
+1874914.890948304
+ 10
+6521660.640451802
+ 20
+1874914.9240654218
+ 10
+6521660.721404756
+ 20
+1874903.9243633067
+ 10
+6521656.221526618
+ 20
+1874903.891246189
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12A
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521178.160655177
+ 20
+1875089.7628430442
+ 10
+6521182.65493495
+ 20
+1875089.9896674692
+ 10
+6521183.310205511
+ 20
+1875077.0061925687
+ 10
+6521178.815925738
+ 20
+1875076.7793681438
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521653.105967633
+ 20
+1875238.1279206742
+ 10
+6521657.605921651
+ 20
+1875238.1482636088
+ 10
+6521657.723458607
+ 20
+1875212.1485292818
+ 10
+6521653.223504589
+ 20
+1875212.1281863472
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12C
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521653.5037850235
+ 20
+1875150.1288198757
+ 10
+6521658.003739041
+ 20
+1875150.1491628103
+ 10
+6521658.039904258
+ 20
+1875142.149244556
+ 10
+6521653.53995024
+ 20
+1875142.1289016213
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12D
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6520982.610660634
+ 20
+1875536.2746115946
+ 10
+6520982.580905549
+ 20
+1875540.7745132197
+ 10
+6520994.580643215
+ 20
+1875540.8538601121
+ 10
+6520994.6103983
+ 20
+1875536.353958487
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12E
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522159.30459977
+ 20
+1875697.1676024357
+ 10
+6522159.726766061
+ 20
+1875692.687448909
+ 10
+6522174.66061115
+ 20
+1875694.0946698787
+ 10
+6522174.238444859
+ 20
+1875698.5748234054
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+12F
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522049.750502098
+ 20
+1875768.9168417645
+ 10
+6522045.251169531
+ 20
+1875768.8393405215
+ 10
+6522044.786162074
+ 20
+1875795.8353359294
+ 10
+6522049.285494641
+ 20
+1875795.9128371724
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+130
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522087.674288213
+ 20
+1875970.157073046
+ 10
+6522092.173962721
+ 20
+1875970.21119627
+ 10
+6522092.005579357
+ 20
+1875984.210183628
+ 10
+6522087.50590485
+ 20
+1875984.156060404
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+131
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521947.820773126
+ 20
+1875705.8560603855
+ 10
+6521948.142475244
+ 20
+1875710.3445465164
+ 10
+6521962.106654318
+ 20
+1875709.3436954836
+ 10
+6521961.7849522
+ 20
+1875704.8552093527
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+132
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521180.320565104
+ 20
+1875723.722841708
+ 10
+6521180.342423328
+ 20
+1875719.2228947952
+ 10
+6521188.342328951
+ 20
+1875719.2617538616
+ 10
+6521188.320470726
+ 20
+1875723.7617007743
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+133
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521182.073695452
+ 20
+1875706.4709254778
+ 10
+6521182.150622839
+ 20
+1875701.9715830616
+ 10
+6521193.149015412
+ 20
+1875702.1596277861
+ 10
+6521193.072088025
+ 20
+1875706.6589702023
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+134
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521274.0602515135
+ 20
+1875708.043663173
+ 10
+6521274.137178901
+ 20
+1875703.5443207568
+ 10
+6521300.133379527
+ 20
+1875703.9887901053
+ 10
+6521300.05645214
+ 20
+1875708.4881325215
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+135
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521307.055429231
+ 20
+1875708.607797346
+ 10
+6521307.1323566185
+ 20
+1875704.10845493
+ 10
+6521321.130310802
+ 20
+1875704.3477845793
+ 10
+6521321.053383415
+ 20
+1875708.8471269954
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+136
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521325.052798896
+ 20
+1875708.9155068952
+ 10
+6521325.129726283
+ 20
+1875704.416164479
+ 10
+6521346.126657558
+ 20
+1875704.775158953
+ 10
+6521346.0497301705
+ 20
+1875709.274501369
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+137
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521395.042569812
+ 20
+1875710.1121551413
+ 10
+6521395.1194972
+ 20
+1875705.6128127251
+ 10
+6521414.116720734
+ 20
+1875705.937617249
+ 10
+6521414.039793347
+ 20
+1875710.4369596653
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+138
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521432.037163012
+ 20
+1875710.7446692144
+ 10
+6521432.114090399
+ 20
+1875706.2453267982
+ 10
+6521442.112629101
+ 20
+1875706.4162765476
+ 10
+6521442.0357017135
+ 20
+1875710.9156189638
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+139
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521470.03161008
+ 20
+1875711.3942782623
+ 10
+6521470.108537467
+ 20
+1875706.894935846
+ 10
+6521483.106637781
+ 20
+1875707.1171705206
+ 10
+6521483.029710393
+ 20
+1875711.6165129368
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13A
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521575.317952401
+ 20
+1875900.6577419539
+ 10
+6521570.817968895
+ 20
+1875900.6455580674
+ 10
+6521570.747573106
+ 20
+1875926.6454627677
+ 10
+6521575.247556612
+ 20
+1875926.6576466542
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13B
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521575.217773778
+ 20
+1875937.6576063351
+ 10
+6521570.717790272
+ 20
+1875937.6454224486
+ 10
+6521570.6771773165
+ 20
+1875952.6453674682
+ 10
+6521575.177160823
+ 20
+1875952.6575513547
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13C
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521652.345312547
+ 20
+1875804.3561205068
+ 10
+6521656.845307715
+ 20
+1875804.3627149677
+ 10
+6521656.829187922
+ 20
+1875815.3627031564
+ 10
+6521652.329192754
+ 20
+1875815.3561086955
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521652.264713582
+ 20
+1875859.3560614504
+ 10
+6521656.76470875
+ 20
+1875859.3626559114
+ 10
+6521656.752985263
+ 20
+1875867.3626473213
+ 10
+6521652.252990095
+ 20
+1875867.3560528604
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13E
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521652.238335738
+ 20
+1875877.356042123
+ 10
+6521656.738330906
+ 20
+1875877.3626365839
+ 10
+6521656.70609132
+ 20
+1875899.3626129613
+ 10
+6521652.206096152
+ 20
+1875899.3560185004
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+13F
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521136.269102211
+ 20
+1875855.3204852534
+ 10
+6521131.769102754
+ 20
+1875855.3226960173
+ 10
+6521131.776963249
+ 20
+1875871.3226940865
+ 10
+6521136.276962706
+ 20
+1875871.3204833225
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+140
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522013.044162778
+ 20
+1876003.5769377227
+ 10
+6522013.062322193
+ 20
+1876008.0769010822
+ 10
+6522026.062216342
+ 20
+1876008.024440552
+ 10
+6522026.044056928
+ 20
+1876003.5244771927
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+141
+330
+17
+100
+AcDbEntity
+  8
+E-DRWY
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521651.25659239
+ 20
+1876032.7543794725
+ 10
+6521655.756345359
+ 20
+1876032.8015305654
+ 10
+6521655.504872864
+ 20
+1876056.8002130622
+ 10
+6521651.005119896
+ 20
+1876056.7530619693
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=driveway_opening
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+142
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6522099.407
+ 20
+1875498.985
+ 30
+0.0
+ 11
+6522479.475
+ 21
+1875502.231
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+143
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521641.138
+ 20
+1874987.315
+ 30
+0.0
+ 11
+6521645.711
+ 21
+1874364.545
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+144
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521608.139
+ 20
+1874987.073
+ 30
+0.0
+ 11
+6521612.712
+ 21
+1874364.303
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+145
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521597.14
+ 20
+1874986.992
+ 30
+0.0
+ 11
+6521601.712
+ 21
+1874364.222
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+146
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521602.259
+ 20
+1875478.173
+ 30
+0.0
+ 11
+6521605.449
+ 21
+1875043.055
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+147
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521591.259
+ 20
+1875478.092
+ 30
+0.0
+ 11
+6521594.449
+ 21
+1875042.974
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+148
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-BIKE
+100
+AcDbLine
+ 10
+6521588.674
+ 20
+1875478.073
+ 30
+0.0
+ 11
+6521591.864
+ 21
+1875042.955
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=bike_lane
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=agency_record_confirmed
+  0
+LINE
+  5
+149
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6520778.236
+ 20
+1875489.407
+ 30
+0.0
+ 11
+6521127.746
+ 21
+1875491.82
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+14A
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6522056.995
+ 20
+1875727.392
+ 30
+0.0
+ 11
+6522055.571
+ 21
+1875966.21
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+14B
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6522078.995
+ 20
+1875727.523
+ 30
+0.0
+ 11
+6522077.57
+ 21
+1875966.341
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+14C
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6522079.647
+ 20
+1876022.354
+ 30
+0.0
+ 11
+6522078.497
+ 21
+1876215.788
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+14D
+330
+17
+100
+AcDbEntity
+  8
+E-STRP-LANE
+100
+AcDbLine
+ 10
+6521591.509
+ 20
+1875765.058
+ 30
+0.0
+ 11
+6521590.061
+ 21
+1875962.368
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=lane_line
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+14E
+330
+17
+100
+AcDbEntity
+  8
+E-RAMP
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521659.67
+ 20
+1874976.413
+ 10
+6521666.696
+ 20
+1874978.86
+ 10
+6521668.808
+ 20
+1874985.743
+ 10
+6521664.362
+ 20
+1874991.709
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_ramp
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+14F
+330
+17
+100
+AcDbEntity
+  8
+E-RAMP
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521567.814
+ 20
+1875543.496
+ 10
+6521561.818
+ 20
+1875547.901
+ 10
+6521554.949
+ 20
+1875545.743
+ 10
+6521552.549
+ 20
+1875538.7
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_ramp
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+150
+330
+17
+100
+AcDbEntity
+  8
+E-RAMP
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6522050.878
+ 20
+1875557.315
+ 10
+6522045.258
+ 20
+1875556.796
+ 10
+6522042.787
+ 20
+1875553.277
+ 10
+6522045.443
+ 20
+1875549.578
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_ramp
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LWPOLYLINE
+  5
+151
+330
+17
+100
+AcDbEntity
+  8
+E-RAMP
+100
+AcDbPolyline
+ 90
+4
+ 70
+0
+ 10
+6521172.441
+ 20
+1875698.308
+ 10
+6521178.233
+ 20
+1875702.978
+ 10
+6521177.904
+ 20
+1875710.17
+ 10
+6521171.71
+ 20
+1875714.292
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=curb_ramp
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+152
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522106.921
+ 20
+1874972.098
+ 30
+0.0
+ 11
+6522103.451
+ 21
+1874803.256
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+153
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521672.85
+ 20
+1875057.829
+ 30
+0.0
+ 11
+6522033.413
+ 21
+1875060.29
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+154
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521668.131
+ 20
+1874987.695
+ 30
+0.0
+ 11
+6521850.517
+ 21
+1874989.109
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+155
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522105.248
+ 20
+1875458.892
+ 30
+0.0
+ 11
+6522103.901
+ 21
+1875078.628
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+156
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522050.076
+ 20
+1875467.159
+ 30
+0.0
+ 11
+6522045.322
+ 21
+1875075.122
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+157
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521683.441
+ 20
+1875560.755
+ 30
+0.0
+ 11
+6522034.77
+ 21
+1875561.417
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+158
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521690.259
+ 20
+1875480.879
+ 30
+0.0
+ 11
+6522012.824
+ 21
+1875466.912
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+159
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522113.597
+ 20
+1875556.821
+ 30
+0.0
+ 11
+6522477.63
+ 21
+1875560.679
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15A
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522130.898
+ 20
+1875461.519
+ 30
+0.0
+ 11
+6522461.237
+ 21
+1875463.8
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15B
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522042.225
+ 20
+1875567.092
+ 30
+0.0
+ 11
+6522041.365
+ 21
+1875624.251
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15C
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522100.796
+ 20
+1875570.562
+ 30
+0.0
+ 11
+6522096.663
+ 21
+1875624.779
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15D
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521188.007
+ 20
+1874967.71
+ 30
+0.0
+ 11
+6521195.941
+ 21
+1874343.441
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15E
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521670.287
+ 20
+1874963.021
+ 30
+0.0
+ 11
+6521674.752
+ 21
+1874356.238
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+15F
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521578.848
+ 20
+1874966.996
+ 30
+0.0
+ 11
+6521579.973
+ 21
+1874341.124
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+160
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521199.557
+ 20
+1875053.795
+ 30
+0.0
+ 11
+6521559.607
+ 21
+1875048.538
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+161
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521201.307
+ 20
+1874986.72
+ 30
+0.0
+ 11
+6521567.715
+ 21
+1874988.394
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+162
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521177.446
+ 20
+1875421.348
+ 30
+0.0
+ 11
+6521195.172
+ 21
+1875070.128
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+163
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521666.365
+ 20
+1875457.353
+ 30
+0.0
+ 11
+6521668.146
+ 21
+1875063.43
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+164
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521566.283
+ 20
+1875446.091
+ 30
+0.0
+ 11
+6521569.959
+ 21
+1875061.832
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+165
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6520813.309
+ 20
+1875551.155
+ 30
+0.0
+ 11
+6521108.972
+ 21
+1875553.111
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+166
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6520807.904
+ 20
+1875451.222
+ 30
+0.0
+ 11
+6521113.938
+ 21
+1875455.453
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521201.912
+ 20
+1875555.483
+ 30
+0.0
+ 11
+6521540.911
+ 21
+1875554.289
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+168
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521187.12
+ 20
+1875449.082
+ 30
+0.0
+ 11
+6521533.881
+ 21
+1875464.746
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+169
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521186.529
+ 20
+1875563.935
+ 30
+0.0
+ 11
+6521183.511
+ 21
+1875605.949
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16A
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521567.87
+ 20
+1875567.78
+ 30
+0.0
+ 11
+6521566.383
+ 21
+1875631.906
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16B
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521668.085
+ 20
+1875581.491
+ 30
+0.0
+ 11
+6521665.896
+ 21
+1875631.983
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16C
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522155.629
+ 20
+1875680.75
+ 30
+0.0
+ 11
+6522202.195
+ 21
+1875685.138
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16D
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522041.592
+ 20
+1875714.768
+ 30
+0.0
+ 11
+6522037.259
+ 21
+1875966.321
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16E
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522098.699
+ 20
+1875718.771
+ 30
+0.0
+ 11
+6522095.436
+ 21
+1875989.993
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+16F
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6522098.88
+ 20
+1876000.983
+ 30
+0.0
+ 11
+6522095.349
+ 21
+1876203.965
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+170
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521651.88
+ 20
+1875750.555
+ 30
+0.0
+ 11
+6521869.729
+ 21
+1875746.762
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+171
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521889.714
+ 20
+1875747.213
+ 30
+0.0
+ 11
+6521936.908
+ 21
+1875725.04
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+172
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521942.8
+ 20
+1875712.733
+ 30
+0.0
+ 11
+6522045.019
+ 21
+1875705.406
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+173
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521651.511
+ 20
+1875753.54
+ 30
+0.0
+ 11
+6521790.049
+ 21
+1875743.369
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+174
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521798.189
+ 20
+1875715.049
+ 30
+0.0
+ 11
+6521890.936
+ 21
+1875684.697
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+175
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521174.845
+ 20
+1875718.616
+ 30
+0.0
+ 11
+6521572.149
+ 21
+1875720.546
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+176
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521181.147
+ 20
+1875690.453
+ 30
+0.0
+ 11
+6521568.695
+ 21
+1875697.079
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+177
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521565.449
+ 20
+1875741.295
+ 30
+0.0
+ 11
+6521564.791
+ 21
+1875984.568
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+178
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521661.657
+ 20
+1875759.807
+ 30
+0.0
+ 11
+6521663.239
+ 21
+1875785.997
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+179
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521665.29
+ 20
+1875801.492
+ 30
+0.0
+ 11
+6521665.06
+ 21
+1875958.242
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17A
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521124.664
+ 20
+1875844.706
+ 30
+0.0
+ 11
+6521124.756
+ 21
+1876031.686
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17B
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521185.157
+ 20
+1875743.435
+ 30
+0.0
+ 11
+6521184.47
+ 21
+1876119.247
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17C
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521668.912
+ 20
+1876020.966
+ 30
+0.0
+ 11
+6522028.189
+ 21
+1876019.516
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17D
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521666.449
+ 20
+1875969.967
+ 30
+0.0
+ 11
+6522035.348
+ 21
+1875972.55
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17E
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521564.784
+ 20
+1875995.75
+ 30
+0.0
+ 11
+6521562.962
+ 21
+1876137.89
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+LINE
+  5
+17F
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbLine
+ 10
+6521663.375
+ 20
+1876021.481
+ 30
+0.0
+ 11
+6521662.321
+ 21
+1876122.14
+ 31
+0.0
+1001
+SDS_CURB_RECON
+1000
+jurisdiction=pasadena
+1000
+class=back_sidewalk
+1000
+source=LARIAC6_2020_Winter_WebMercator_RGB
+1000
+date=2020-02
+1000
+grade=imagery_derived
+1000
+verification=observed_aerial
+  0
+TEXT
+  5
+180
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6522069.297748758
+ 20
+1875846.8785801826
+ 30
+0.0
+ 40
+3.25
+  1
+N MENTOR AVE
+ 50
+270.34
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+181
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521157.093405204
+ 20
+1875257.653527651
+ 30
+0.0
+ 40
+3.25
+  1
+S HUDSON AVE
+ 50
+-89.67
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+182
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521840.71436304
+ 20
+1875992.411945846
+ 30
+0.0
+ 40
+3.25
+  1
+BOSTON CT
+ 50
+0.47
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+183
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521615.760208061
+ 20
+1875615.8951166254
+ 30
+0.0
+ 40
+3.25
+  1
+N LAKE AVE
+ 50
+270.42
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+184
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521155.026826711
+ 20
+1875613.6702435075
+ 30
+0.0
+ 40
+3.25
+  1
+N HUDSON AVE
+ 50
+270.33
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+185
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6522072.776878359
+ 20
+1875264.432502045
+ 30
+0.0
+ 40
+3.25
+  1
+S MENTOR AVE
+ 50
+-89.66
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+186
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521389.343445417
+ 20
+1875013.6826837426
+ 30
+0.0
+ 40
+3.25
+  1
+E GREEN ST
+ 50
+0.37
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+187
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521618.368451996
+ 20
+1875260.720098598
+ 30
+0.0
+ 40
+3.25
+  1
+S LAKE AVE
+ 50
+-89.58
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+188
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521386.118411783
+ 20
+1875504.6909425063
+ 30
+0.0
+ 40
+3.25
+  1
+E COLORADO BLVD
+ 50
+0.39
+  7
+ROMANS
+100
+AcDbText
+  0
+TEXT
+  5
+189
+330
+17
+100
+AcDbEntity
+  8
+E-SITE
+100
+AcDbText
+ 10
+6521849.201041496
+ 20
+1875739.8201797206
+ 30
+0.0
+ 40
+3.25
+  1
+MARKET ALY
+ 50
+-4.74
+  7
+ROMANS
+100
+AcDbText
+  0
+ENDSEC
+  0
+SECTION
+  2
+OBJECTS
+  0
+DICTIONARY
+  5
+A
+330
+0
+100
+AcDbDictionary
+281
+1
+  3
+ACAD_COLOR
+350
+B
+  3
+ACAD_GROUP
+350
+C
+  3
+ACAD_LAYOUT
+350
+D
+  3
+ACAD_MATERIAL
+350
+E
+  3
+ACAD_MLEADERSTYLE
+350
+F
+  3
+ACAD_MLINESTYLE
+350
+10
+  3
+ACAD_PLOTSETTINGS
+350
+11
+  3
+ACAD_PLOTSTYLENAME
+350
+12
+  3
+ACAD_SCALELIST
+350
+14
+  3
+ACAD_TABLESTYLE
+350
+15
+  3
+ACAD_VISUALSTYLE
+350
+16
+  3
+EZDXF_META
+350
+2D
+  0
+DICTIONARY
+  5
+B
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+C
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+D
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Model
+350
+1A
+  3
+Layout1
+350
+1E
+  0
+DICTIONARY
+  5
+E
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+ByBlock
+350
+1F
+  3
+ByLayer
+350
+20
+  3
+Global
+350
+21
+  0
+DICTIONARY
+  5
+F
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Standard
+350
+2C
+  0
+DICTIONARY
+  5
+10
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Standard
+350
+22
+  0
+DICTIONARY
+  5
+11
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+ACDBDICTIONARYWDFLT
+  5
+12
+330
+A
+100
+AcDbDictionary
+281
+1
+  3
+Normal
+350
+13
+100
+AcDbDictionaryWithDefault
+340
+13
+  0
+ACDBPLACEHOLDER
+  5
+13
+330
+12
+  0
+DICTIONARY
+  5
+14
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+15
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+DICTIONARY
+  5
+16
+330
+A
+100
+AcDbDictionary
+281
+1
+  0
+LAYOUT
+  5
+1A
+330
+D
+100
+AcDbPlotSettings
+  1
+
+  4
+A3
+  6
+
+ 40
+7.5
+ 41
+20.0
+ 42
+7.5
+ 43
+20.0
+ 44
+420.0
+ 45
+297.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+0.0
+140
+0.0
+141
+0.0
+142
+1.0
+143
+1.0
+ 70
+1024
+ 72
+1
+ 73
+0
+ 74
+5
+  7
+
+ 75
+16
+ 76
+0
+ 77
+2
+ 78
+300
+147
+1.0
+148
+0.0
+149
+0.0
+100
+AcDbLayout
+  1
+Model
+ 70
+1
+ 71
+0
+ 10
+0.0
+ 20
+0.0
+ 11
+420.0
+ 21
+297.0
+ 12
+0.0
+ 22
+0.0
+ 32
+0.0
+ 14
+1e+20
+ 24
+1e+20
+ 34
+1e+20
+ 15
+-1e+20
+ 25
+-1e+20
+ 35
+-1e+20
+146
+0.0
+ 13
+0.0
+ 23
+0.0
+ 33
+0.0
+ 16
+1.0
+ 26
+0.0
+ 36
+0.0
+ 17
+0.0
+ 27
+1.0
+ 37
+0.0
+ 76
+1
+330
+17
+  0
+LAYOUT
+  5
+1E
+330
+D
+100
+AcDbPlotSettings
+  1
+
+  4
+A3
+  6
+
+ 40
+7.5
+ 41
+20.0
+ 42
+7.5
+ 43
+20.0
+ 44
+420.0
+ 45
+297.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+0.0
+140
+0.0
+141
+0.0
+142
+1.0
+143
+1.0
+ 70
+0
+ 72
+1
+ 73
+0
+ 74
+5
+  7
+
+ 75
+16
+ 76
+0
+ 77
+2
+ 78
+300
+147
+1.0
+148
+0.0
+149
+0.0
+100
+AcDbLayout
+  1
+Layout1
+ 70
+1
+ 71
+1
+ 10
+0.0
+ 20
+0.0
+ 11
+420.0
+ 21
+297.0
+ 12
+0.0
+ 22
+0.0
+ 32
+0.0
+ 14
+1e+20
+ 24
+1e+20
+ 34
+1e+20
+ 15
+-1e+20
+ 25
+-1e+20
+ 35
+-1e+20
+146
+0.0
+ 13
+0.0
+ 23
+0.0
+ 33
+0.0
+ 16
+1.0
+ 26
+0.0
+ 36
+0.0
+ 17
+0.0
+ 27
+1.0
+ 37
+0.0
+ 76
+1
+330
+1B
+  0
+MATERIAL
+  5
+1F
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+ByBlock
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MATERIAL
+  5
+20
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+ByLayer
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MATERIAL
+  5
+21
+102
+{ACAD_REACTORS
+330
+E
+102
+}
+330
+E
+100
+AcDbMaterial
+  1
+Global
+  2
+
+ 70
+0
+ 40
+1.0
+ 71
+1
+ 41
+1.0
+ 91
+-1023410177
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 44
+0.5
+ 73
+0
+ 45
+1.0
+ 46
+1.0
+ 77
+1
+  4
+
+ 78
+1
+ 79
+1
+170
+1
+ 48
+1.0
+171
+1
+  6
+
+172
+1
+173
+1
+174
+1
+140
+1.0
+141
+1.0
+175
+1
+  7
+
+176
+1
+177
+1
+178
+1
+143
+1.0
+179
+1
+  8
+
+270
+1
+271
+1
+272
+1
+145
+1.0
+146
+1.0
+273
+1
+  9
+
+274
+1
+275
+1
+276
+1
+ 42
+1.0
+ 72
+1
+  3
+
+ 73
+1
+ 74
+1
+ 75
+1
+ 94
+63
+  0
+MLINESTYLE
+  5
+22
+102
+{ACAD_REACTORS
+330
+10
+102
+}
+330
+10
+100
+AcDbMlineStyle
+  2
+Standard
+ 70
+0
+  3
+
+ 62
+256
+ 51
+90.0
+ 52
+90.0
+ 71
+2
+ 49
+0.5
+ 62
+256
+  6
+BYLAYER
+ 49
+-0.5
+ 62
+256
+  6
+BYLAYER
+  0
+MLEADERSTYLE
+  5
+2C
+102
+{ACAD_REACTORS
+330
+F
+102
+}
+330
+F
+100
+AcDbMLeaderStyle
+179
+2
+170
+2
+171
+1
+172
+0
+ 90
+2
+ 40
+0.0
+ 41
+0.0
+173
+1
+ 91
+-1056964608
+ 92
+-2
+290
+1
+ 42
+2.0
+291
+1
+ 43
+8.0
+  3
+Standard
+ 44
+4.0
+300
+
+342
+29
+174
+1
+175
+1
+176
+0
+178
+1
+ 93
+-1056964608
+ 45
+4.0
+292
+0
+297
+0
+ 46
+4.0
+ 94
+-1056964608
+ 47
+1.0
+ 49
+1.0
+140
+1.0
+294
+1
+141
+0.0
+177
+0
+142
+1.0
+295
+0
+296
+0
+143
+3.75
+271
+0
+272
+9
+273
+9
+  0
+DICTIONARY
+  5
+2D
+330
+A
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+CREATED_BY_EZDXF
+350
+2E
+  3
+WRITTEN_BY_EZDXF
+350
+18C
+  0
+DICTIONARYVAR
+  5
+2E
+330
+2D
+100
+DictionaryVariables
+280
+0
+  1
+1.4.5 @ 2026-12-08T03:10:37.462672+00:00
+  0
+DICTIONARYVAR
+  5
+18C
+330
+2D
+100
+DictionaryVariables
+280
+0
+  1
+1.4.5 @ 2026-12-08T03:10:37.569397+00:00
+  0
+ENDSEC
+  0
+EOF
