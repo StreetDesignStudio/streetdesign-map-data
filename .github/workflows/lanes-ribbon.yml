@@ -1,0 +1,19 @@
+name: lanes-ribbon
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [lanes/ribbon.txt]
+permissions:
+  contents: write
+jobs:
+  ribbon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install shapely numpy pillow pyproj
+      - run: |
+          read IN TAG < lanes/ribbon_cfg.txt
+          python3 lanes/ribbon.py $IN lanes/ribbon.txt lanes/ribbons/$TAG
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lanes/ribbons && git commit -m "ribbons $TAG" && for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
