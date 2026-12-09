@@ -11,13 +11,13 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3]}
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}
     steps:
       - uses: actions/checkout@v4
       - run: pip install shapely numpy pillow pyproj
       - run: |
           read LO HI IN TAG < lanes/run.txt
-          N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
+          N=$(( (HI-LO+7)/8 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
           mkdir -p lanes/out/$TAG
           python3 lanes/${SCRIPT:-stripes2}.py $IN $A $B lanes/out/$TAG/part-$A-$B.json.gz
       - uses: actions/upload-artifact@v4
