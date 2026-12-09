@@ -16,11 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install shapely numpy pillow pyproj opencv-python-headless
       - run: |
-          read LO HI DBG < arrows/run.txt
+          read LO HI DBG IN < arrows/run.txt; IN=${IN:-arrows/in.json}
           export DEBUG_EVERY=${DBG:-0}
           N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
           mkdir -p arrows/out
-          python3 arrows/match.py arrows/in.json $A $B arrows/out/part-$A-$B.json
+          python3 arrows/match.py $IN $A $B arrows/out/part-$A-$B.json
       - uses: actions/upload-artifact@v4
         with: {name: 'arrows-${{ matrix.part }}', path: arrows/out/}
   commit:
