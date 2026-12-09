@@ -1,0 +1,57 @@
+{
+ "schema": "sds.basemap-release.v2",
+ "edition": "2026-12-09-lane-lines-r1",
+ "generated_at": "2026-12-09T04:09:44Z",
+ "replaces": {
+  "layer": "pavement_markings kinds double_yellow, lane_line",
+  "previous": "data/basemap/2026-12-06/pavement_markings.pmtiles (template lines, reconstructed from curb width and intersection control priors)"
+ },
+ "inputs": {
+  "aerial": "LARIAC6 2020 winter aerial, cached z20 tiles (about 0.4 ft per pixel)",
+  "centrelines": "LA County street centrelines",
+  "curbs": "2026-11-30 curb face (registered to the aerial per area before use)",
+  "crosswalks": "LADOT and aerial crosswalks"
+ },
+ "archives": {
+  "lane_lines_la": {
+   "file": "lane_lines_la.pmtiles",
+   "layers": [
+    "pavement_markings"
+   ],
+   "features": {
+    "pavement_markings": 82173
+   },
+   "kinds": {
+    "pavement_markings": {
+     "double_yellow": 11235,
+     "lane_line": 62869,
+     "dashed_yellow": 7784,
+     "solid_yellow": 285
+    }
+   },
+   "confidence": {
+    "H": 58060,
+    "M": 24113
+   },
+   "bytes": 7926208,
+   "sha256": "875771e6d993bc0d96a18dbd7c612e48e383b1f0a7fb6ff2c1e399fbd01fde2d",
+   "bounds": [
+    -118.66333,
+    33.706063,
+    -118.157959,
+    34.325292
+   ],
+   "minzoom": 14,
+   "maxzoom": 16,
+   "tiles": 4479
+  }
+ },
+ "review": {
+  "file": "review_lane_lines_la.geojson",
+  "count": 3294
+ },
+ "qa_flags": {
+  "lane_width": 3211,
+  "colour_from_position": 83
+ }
+}
