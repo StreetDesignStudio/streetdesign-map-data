@@ -1,0 +1,16 @@
+{
+ "site": "s3_westwood_wilshire",
+ "shift_ft": [
+  -4.9,
+  3.2
+ ],
+ "edge_score_before": 31.2,
+ "edge_score_after": 49.6,
+ "stations": 2579,
+ "residual_ft": {
+  "median_abs": 1.3,
+  "p90_abs": 2.9,
+  "within_0.5": 0.22,
+  "within_1.0": 0.37
+ }
+}

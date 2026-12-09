@@ -1,0 +1,16 @@
+{
+ "site": "s1_sunset_hollywood",
+ "shift_ft": [
+  -4.0,
+  2.9
+ ],
+ "edge_score_before": 38.1,
+ "edge_score_after": 63.2,
+ "stations": 3581,
+ "residual_ft": {
+  "median_abs": 0.9,
+  "p90_abs": 2.7,
+  "within_0.5": 0.3,
+  "within_1.0": 0.53
+ }
+}

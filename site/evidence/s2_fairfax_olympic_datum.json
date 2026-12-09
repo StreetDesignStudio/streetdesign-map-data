@@ -1,0 +1,16 @@
+{
+ "site": "s2_fairfax_olympic",
+ "shift_ft": [
+  -4.8,
+  3.1
+ ],
+ "edge_score_before": 40.3,
+ "edge_score_after": 62.2,
+ "stations": 3055,
+ "residual_ft": {
+  "median_abs": 1.1,
+  "p90_abs": 2.8,
+  "within_0.5": 0.25,
+  "within_1.0": 0.47
+ }
+}
