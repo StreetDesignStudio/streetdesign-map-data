@@ -56,8 +56,8 @@ def peaks(prof, off):
     prof = np.where(np.isnan(prof), np.nanmedian(prof, axis=0), prof)
     w = int(6 / RES) | 1
     base = np.stack([runmed(prof[:, c], w) for c in range(3)], 1)
-    dl = prof - base; d = dl.mean(1)
-    out = []; i = 0; n = len(d); thr = 18.0
+    dl = prof - base; d = (dl[:, 0] + dl[:, 1]) / 2   # red-green rise: white and yellow paint both rise
+    out = []; i = 0; n = len(d); thr = float(os.environ.get('THR', '14'))
     while i < n:
         if d[i] > thr:
             j = i
