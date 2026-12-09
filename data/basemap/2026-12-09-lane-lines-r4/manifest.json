@@ -1,0 +1,141 @@
+{
+ "schema": "sds.basemap-release.v2",
+ "edition": "2026-12-09-lane-lines-r4",
+ "generated_at": "2026-12-09T18:14:24Z",
+ "replaces": {
+  "lane_lines_la": "data/basemap/2026-12-09-lane-lines-r3/lane_lines_la.pmtiles",
+  "stop_crosswalk_la": "data/basemap/2026-12-06/pavement_markings.pmtiles kinds limit_line, crosswalk, crosswalk_std",
+  "lane_arrows_la": "data/basemap/2026-12-09-lane-arrows-r1/lane_arrows_la.pmtiles"
+ },
+ "datum": "All three archives sit on the drawn curb line (2026-11-30 curb face). Paint read from the LARIAC6 2020 aerial is moved +3.9 ft E and -2.7 ft N (EPSG:2229), the curb-to-aerial offset solved from 500+ gutter lip reads (handoff H7).",
+ "method": {
+  "lines": [
+   "D1 datum as above",
+   "D2 offset from the street centreline fitted per line; near-constant offsets snapped to 0.5 ft and redrawn parallel; tapers keep a straight fitted run",
+   "D3 pieces of one colour at the same offset (1.25 ft) joined across gaps up to 150 ft (flag joined_gap)",
+   "D4 drafted lines under 60 ft dropped, under 100 ft dropped unless confidence H",
+   "D5 white within 3 ft of a curb and yellow within 2.5 ft dropped; yellow 2.5 to 8 ft from a curb drawn as a solid yellow edge line; lines crossing a curb dropped; dashed white within 10 ft of a curb and solid white within 4.5 ft dropped (parked cars, gutter)",
+   "D6 colour from position kept only for lines 150 ft or longer centred within 4 ft between the curbs",
+   "D7 ends within 40 ft of a crosswalk extended to it (flag extended_to_crosswalk); lines clipped out of crosswalks and out of the cross street roadway"
+  ],
+  "stop_crosswalk": [
+   "S1 limit line with neither end within 3 ft of the curb dropped (floating)",
+   "S2 limit line under 2 ft from a crosswalk dropped",
+   "S3 limit line crossing a curb dropped",
+   "S4 crosswalk records overlapping another by more than 30 percent: one kept (LADOT decorative, LADOT standard, aerial read)"
+  ],
+  "arrows": [
+   "A1 datum as above",
+   "A2 arrow within 3 ft of the centre of a 9 to 16 ft lane between r4 lines moved onto the centre",
+   "A3 flag line_crosses_arrow where an r4 line runs through it"
+  ]
+ },
+ "archives": {
+  "lane_lines_la": {
+   "file": "lane_lines_la.pmtiles",
+   "layers": [
+    "pavement_markings"
+   ],
+   "features": {
+    "pavement_markings": 80648
+   },
+   "kinds": {
+    "pavement_markings": {
+     "lane_line": 54569,
+     "double_yellow": 14969,
+     "dashed_yellow": 9951,
+     "solid_yellow": 1159
+    }
+   },
+   "bytes": 7300826,
+   "sha256": "af1707e12480c85836f67fcaee2d1af5100d519afa797e7ab0bf3900ee67b170",
+   "bounds": [
+    -118.668823,
+    33.706063,
+    -118.157959,
+    34.325292
+   ],
+   "minzoom": 14,
+   "maxzoom": 16,
+   "confidence": {
+    "H": 60474,
+    "M": 20174
+   },
+   "qa_flags": {
+    "lane_width": 4385,
+    "taper": 18063,
+    "extended_to_crosswalk": 44893,
+    "joined_gap": 177,
+    "edge_line": 890,
+    "colour_from_position": 106
+   }
+  },
+  "stop_crosswalk_la": {
+   "file": "stop_crosswalk_la.pmtiles",
+   "layers": [
+    "pavement_markings"
+   ],
+   "features": {
+    "pavement_markings": 55132
+   },
+   "kinds": {
+    "pavement_markings": {
+     "crosswalk": 27242,
+     "crosswalk_std": 1870,
+     "limit_line": 26020
+    }
+   },
+   "bytes": 3853702,
+   "sha256": "ef09c40651e17a1d425e95ca3b02b9fe88714e5e0903a23262a761e191346596",
+   "bounds": [
+    -118.668823,
+    33.706063,
+    -118.152466,
+    34.3389
+   ],
+   "minzoom": 14,
+   "maxzoom": 16,
+   "dropped": {
+    "crosswalk_duplicates": {
+     "authoritative_ladot_296_decorative": 2,
+     "authoritative_ladot_161": 497,
+     "google_maps_z20_satellite_cv": 144
+    },
+    "limit_lines": {
+     "S1_floating": 7981,
+     "bad": 103,
+     "S3_out_of_roadway": 158,
+     "S2_on_crosswalk": 444
+    }
+   }
+  },
+  "lane_arrows_la": {
+   "file": "lane_arrows_la.pmtiles",
+   "layers": [
+    "pavement_markings"
+   ],
+   "features": {
+    "pavement_markings": 1920
+   },
+   "kinds": {
+    "pavement_markings": {
+     "mutcd_arrow": 1920
+    }
+   },
+   "bytes": 443253,
+   "sha256": "bf0cdc96cb9f60d63ff7f16827beab38ea1e90cb4af2f279ad290d4100b89826",
+   "bounds": [
+    -118.608398,
+    33.706063,
+    -118.168945,
+    34.320755
+   ],
+   "minzoom": 16,
+   "maxzoom": 16
+  }
+ },
+ "review": {
+  "file": "review_lane_lines_la.geojson",
+  "count": 21579
+ }
+}
