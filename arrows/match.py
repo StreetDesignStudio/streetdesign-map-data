@@ -55,6 +55,18 @@ def run(rec):
         res.append((float(mx), k, sg, round(float(ds), 2), round(float(dt), 2), sc))
     res.sort(reverse=True)
     best = res[0]
+    # a lane-line dash looks like a through arrow: compare with plain bars of the same length at the matched spot
+    bar = -1.0
+    for Lb in (6.0, 8.0, 10.0, 12.0):
+        for wb in (0.5, 0.75, 1.0):
+            tb = np.zeros((int((wb + 3) / RES), int((Lb + 3) / RES)), np.float32)
+            tb[int(1.5 / RES):int((1.5 + wb) / RES), int(1.5 / RES):int((1.5 + Lb) / RES)] = 1
+            rb = cv2.matchTemplate(chip, tb, cv2.TM_CCOEFF_NORMED)
+            # bar centre in chip cells near the arrow centre
+            cc = (best[3] + SA) / RES; rr = (TA - best[4]) / RES
+            c0 = int(cc - tb.shape[1] / 2); r0 = int(rr - tb.shape[0] / 2); w = int(2 / RES)
+            win = rb[max(0, r0 - w):max(0, r0 + w + 1), max(0, c0 - w):max(0, c0 + w + 1)]
+            if win.size: bar = max(bar, float(win.max()))
     second_kind = next((r for r in res if r[1] != best[1] or r[2] != best[2]), None)
     photo = max((r for r in res if r[1] == kind), default=None)
     if DEBUG_EVERY and i % DEBUG_EVERY == 0:
@@ -64,9 +76,9 @@ def run(rec):
         tp, (a0, b1) = TPL[(best[1], best[2], best[5])]; c0 = int(round((best[3] + a0 + SA) / RES)); r0 = int(round((TA - (best[4] + b1)) / RES))
         ys, xs = np.nonzero(tp > 0.5)
         for y_, x_ in zip(ys[::3], xs[::3]): dr.point((c0 + x_, r0 + y_), fill=(0, 255, 255))
-        im = im.resize((im.width * 2, im.height * 2)); ImageDraw.Draw(im).text((2, 2), f"{i} photo={kind} best={best[1]}{'+' if best[2]>0 else '-'} {best[0]:.2f}", fill=(255, 255, 0))
+        im = im.resize((im.width * 2, im.height * 2)); ImageDraw.Draw(im).text((2, 2), f"{i} photo={kind} best={best[1]}{'+' if best[2]>0 else '-'} {best[0]:.2f} bar {bar:.2f}", fill=(255, 255, 0))
         im.save(f'arrows/out/debug/a{i}.png')
-    return {'i': i, 'status': 'ok', 'best': best, 'second': second_kind, 'photo_kind_best': photo,
+    return {'i': i, 'status': 'ok', 'bar': round(bar, 3), 'best': best, 'second': second_kind, 'photo_kind_best': photo,
             'chip_mean': round(float(chip.mean()), 1), 'chip_std': round(float(chip.std()), 1)}
 def safe(q):
     try: return run(q)
