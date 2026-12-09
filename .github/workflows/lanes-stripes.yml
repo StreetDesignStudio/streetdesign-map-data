@@ -1,0 +1,36 @@
+name: lanes-stripes
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [lanes/run.txt]
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install shapely numpy pillow pyproj
+      - run: |
+          read LO HI IN TAG < lanes/run.txt
+          N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
+          mkdir -p lanes/out/$TAG
+          python3 lanes/stripes.py $IN $A $B lanes/out/$TAG/part-$A-$B.json.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lanes-${{ matrix.part }}', path: lanes/out/}
+  commit:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: lanes/out, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do git pull --rebase && break; sleep 5; done
+          git add lanes/out && git commit -m "lane stripe reads $(cat lanes/run.txt)" && for i in 1 2 3; do git push && break; git pull --rebase; done
