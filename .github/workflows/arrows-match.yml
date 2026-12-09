@@ -1,0 +1,37 @@
+name: arrows-match
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [arrows/run.txt]
+permissions:
+  contents: write
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install shapely numpy pillow pyproj opencv-python-headless
+      - run: |
+          read LO HI DBG < arrows/run.txt
+          export DEBUG_EVERY=${DBG:-0}
+          N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
+          mkdir -p arrows/out
+          python3 arrows/match.py arrows/in.json $A $B arrows/out/part-$A-$B.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'arrows-${{ matrix.part }}', path: arrows/out/}
+  commit:
+    needs: match
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: arrows/out, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase || true
+          git add arrows/out && git commit -m "arrow match results $(cat arrows/run.txt)" && git push
