@@ -4,7 +4,7 @@ Input: segments [[id, type, half_width_ft, [[x,y],...] (EPSG:2229)], ...]
 For each station every STEP ft along the centreline, a colour profile is sampled across the street at 0.25 ft
 (offsets -R..R, R = half width + 8 ft). Stripes are narrow bright peaks above the local asphalt level. Each peak is
 reported with offset, width, contrast and colour ratio br (blue rise / red-green rise; white about 1, yellow about 0.5).
-Output per segment: stations [[t, [[offset, width, contrast, br], ...]], ...]
+Output per segment: stations [[t, [[offset, width, contrast, br, yellow rise], ...]], ...]
 """
 import json, sys, os, io, math, time, gzip, threading, urllib.request, concurrent.futures as cf
 import numpy as np
@@ -56,18 +56,23 @@ def peaks(prof, off):
     prof = np.where(np.isnan(prof), np.nanmedian(prof, axis=0), prof)
     w = int(6 / RES) | 1
     base = np.stack([runmed(prof[:, c], w) for c in range(3)], 1)
-    dl = prof - base; d = (dl[:, 0] + dl[:, 1]) / 2   # red-green rise: white and yellow paint both rise
-    out = []; i = 0; n = len(d); thr = float(os.environ.get('THR', '14'))
+    dl = prof - base
+    d = (dl[:, 0] + dl[:, 1]) / 2                        # red-green rise: white and yellow paint both rise
+    dy = d - dl[:, 2]                                    # yellowness rise: yellow paint drops blue against asphalt
+    thr = float(os.environ.get('THR', '14')); thy = float(os.environ.get('THY', '8'))
+    hot = (d > thr) | (dy > thy)
+    out = []; i = 0; n = len(d)
     while i < n:
-        if d[i] > thr:
+        if hot[i]:
             j = i
-            while j + 1 < n and d[j + 1] > thr: j += 1
+            while j + 1 < n and hot[j + 1]: j += 1
             wd = (j - i + 1) * RES
             if 0.25 <= wd <= 2.0:
-                k = i + int(np.argmax(d[i:j + 1]))
+                k = i + int(np.argmax(d[i:j + 1] + dy[i:j + 1]))
                 q = dl[i:j + 1].mean(0); rg = (q[0] + q[1]) / 2
                 br = float(q[2] / rg) if rg > 1 else 1.0
-                out.append([round(float(off[k]), 2), round(wd, 2), round(float(d[i:j + 1].max()), 1), round(br, 2)])
+                out.append([round(float(off[k]), 2), round(wd, 2), round(float(d[i:j + 1].max()), 1), round(br, 2),
+                            round(float(dy[i:j + 1].max()), 1)])
             i = j + 1
         else: i += 1
     return out

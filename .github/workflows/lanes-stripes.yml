@@ -19,7 +19,7 @@ jobs:
           read LO HI IN TAG < lanes/run.txt
           N=$(( (HI-LO+3)/4 )); A=$(( LO + ${{ matrix.part }}*N )); B=$(( A+N )); [ $B -gt $HI ] && B=$HI
           mkdir -p lanes/out/$TAG
-          python3 lanes/stripes.py $IN $A $B lanes/out/$TAG/part-$A-$B.json.gz
+          python3 lanes/${SCRIPT:-stripes2}.py $IN $A $B lanes/out/$TAG/part-$A-$B.json.gz
       - uses: actions/upload-artifact@v4
         with: {name: 'lanes-${{ matrix.part }}', path: lanes/out/}
   commit:
