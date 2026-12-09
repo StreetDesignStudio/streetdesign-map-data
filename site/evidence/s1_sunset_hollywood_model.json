@@ -1,0 +1,1146 @@
+{
+ "site": "s1_sunset_hollywood",
+ "junction_xy": [
+  6474673.4,
+  1858223.0
+ ],
+ "datum_shift": [
+  -4.0,
+  2.9
+ ],
+ "legs": [
+  {
+   "junction_control": "signal",
+   "leg": "Sunset Drive (89 deg)",
+   "name": "Sunset Drive",
+   "class": "residential",
+   "bearing_out": 89,
+   "extent_ft": 334.43560120947416,
+   "next_intersection_ft": 334,
+   "osm_ways": [
+    13323287
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474783.15,
+     1858227.67
+    ],
+    [
+     6474820.99,
+     1858228.48
+    ],
+    [
+     6474836.1,
+     1858228.8
+    ],
+    [
+     6474842.85,
+     1858228.97
+    ],
+    [
+     6475007.74,
+     1858230.79
+    ],
+    [
+     6475054.75,
+     1858230.91
+    ],
+    [
+     6475330.01,
+     1858231.69
+    ],
+    [
+     6475640.48,
+     1858230.56
+    ],
+    [
+     6475660.79,
+     1858230.5
+    ],
+    [
+     6475687.22,
+     1858230.61
+    ],
+    [
+     6475945.16,
+     1858231.63
+    ],
+    [
+     6475972.14,
+     1858231.73
+    ],
+    [
+     6476000.75,
+     1858231.58
+    ],
+    [
+     6476285.45,
+     1858229.94
+    ],
+    [
+     6476304.73,
+     1858229.82
+    ],
+    [
+     6476630.85,
+     1858229.89
+    ],
+    [
+     6476672.24,
+     1858229.92
+    ],
+    [
+     6476696.52,
+     1858229.92
+    ],
+    [
+     6476717.13,
+     1858229.86
+    ],
+    [
+     6476966.69,
+     1858229.1
+    ],
+    [
+     6477082.21,
+     1858229.39
+    ],
+    [
+     6477294.77,
+     1858229.89
+    ]
+   ],
+   "osm": [
+    {}
+   ],
+   "control_signal_nodes": [
+    13604216266
+   ],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 10296036294,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 10296036297,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 13022782931,
+     "crossing": null,
+     "markings": null
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": null,
+     "right_curb": -19.7,
+     "width": null
+    },
+    {
+     "s": 50.0,
+     "left_curb": 71.5,
+     "right_curb": -24.8,
+     "width": 96.3
+    },
+    {
+     "s": 75.0,
+     "left_curb": 50.8,
+     "right_curb": -39.7,
+     "width": 90.5
+    },
+    {
+     "s": 100.0,
+     "left_curb": 31.4,
+     "right_curb": -60.2,
+     "width": 91.6
+    },
+    {
+     "s": 125.0,
+     "left_curb": 27.6,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 150.0,
+     "left_curb": 27.2,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 175.0,
+     "left_curb": 26.7,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 200.0,
+     "left_curb": 26.3,
+     "right_curb": -13.1,
+     "width": 39.4
+    },
+    {
+     "s": 225.0,
+     "left_curb": 25.8,
+     "right_curb": -13.4,
+     "width": 39.2
+    },
+    {
+     "s": 250.0,
+     "left_curb": 25.4,
+     "right_curb": -13.8,
+     "width": 39.2
+    },
+    {
+     "s": 275.0,
+     "left_curb": 24.9,
+     "right_curb": -14.3,
+     "width": 39.1
+    },
+    {
+     "s": 300.0,
+     "left_curb": 24.4,
+     "right_curb": -14.7,
+     "width": 39.1
+    },
+    {
+     "s": 325.0,
+     "left_curb": null,
+     "right_curb": -15.1,
+     "width": null
+    }
+   ]
+  },
+  {
+   "junction_control": "signal",
+   "leg": "West Sunset Boulevard (129 deg)",
+   "name": "West Sunset Boulevard",
+   "class": "primary",
+   "bearing_out": 129,
+   "extent_ft": 391.15598448716486,
+   "next_intersection_ft": 391,
+   "osm_ways": [
+    398194793
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474780.68,
+     1858199.14
+    ],
+    [
+     6474793.03,
+     1858189.22
+    ],
+    [
+     6474807.95,
+     1858177.13
+    ],
+    [
+     6474846.67,
+     1858145.84
+    ],
+    [
+     6474860.87,
+     1858134.55
+    ],
+    [
+     6474902.13,
+     1858101.79
+    ],
+    [
+     6474945.75,
+     1858067.17
+    ],
+    [
+     6474961.76,
+     1858055.07
+    ],
+    [
+     6475010.43,
+     1858017.63
+    ],
+    [
+     6475071.56,
+     1857966.55
+    ],
+    [
+     6475096.08,
+     1857944.5
+    ],
+    [
+     6475146.81,
+     1857898.9
+    ],
+    [
+     6475171.93,
+     1857872.52
+    ]
+   ],
+   "osm": [
+    {
+     "lanes": "6",
+     "lanes:backward": "2",
+     "lanes:forward": "4",
+     "turn:lanes:forward": "left|left||"
+    }
+   ],
+   "control_signal_nodes": [
+    13604216265,
+    13604216266
+   ],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 10296036296,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 10296036297,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 13022966143,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022966145,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022966146,
+     "crossing": null,
+     "markings": null
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": null,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 50.0,
+     "left_curb": 11.4,
+     "right_curb": -46.8,
+     "width": 58.2
+    },
+    {
+     "s": 75.0,
+     "left_curb": 17.6,
+     "right_curb": -77.7,
+     "width": 95.3
+    },
+    {
+     "s": 100.0,
+     "left_curb": 18.0,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 125.0,
+     "left_curb": 18.3,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 150.0,
+     "left_curb": 18.5,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 175.0,
+     "left_curb": 18.7,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 200.0,
+     "left_curb": 18.9,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 225.0,
+     "left_curb": 19.1,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 250.0,
+     "left_curb": 19.4,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 275.0,
+     "left_curb": 19.6,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 300.0,
+     "left_curb": 19.8,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 325.0,
+     "left_curb": 20.0,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 350.0,
+     "left_curb": 20.3,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 375.0,
+     "left_curb": null,
+     "right_curb": null,
+     "width": null
+    }
+   ]
+  },
+  {
+   "junction_control": "signal",
+   "leg": "North Virgil Avenue (181 deg)",
+   "name": "North Virgil Avenue",
+   "class": "secondary",
+   "bearing_out": 181,
+   "extent_ft": 523.6397387256901,
+   "next_intersection_ft": 524,
+   "osm_ways": [
+    398194818
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474656.71,
+     1858114.38
+    ],
+    [
+     6474656.37,
+     1858082.33
+    ],
+    [
+     6474654.61,
+     1857996.45
+    ],
+    [
+     6474653.2,
+     1857927.05
+    ],
+    [
+     6474661.05,
+     1857741.51
+    ],
+    [
+     6474664.18,
+     1857723.23
+    ],
+    [
+     6474668.29,
+     1857699.34
+    ],
+    [
+     6474676.87,
+     1857682.4
+    ],
+    [
+     6474694.12,
+     1857648.36
+    ],
+    [
+     6474711.92,
+     1857615.78
+    ]
+   ],
+   "osm": [
+    {
+     "lanes": "5",
+     "lanes:backward": "3",
+     "lanes:forward": "2",
+     "turn:lanes:backward": "left||"
+    }
+   ],
+   "control_signal_nodes": [
+    13604216265
+   ],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 10296036296,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 13022966112,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022966114,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022966144,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13023383881,
+     "crossing": "unmarked",
+     "markings": "no"
+    },
+    {
+     "id": 13023383883,
+     "crossing": "unmarked",
+     "markings": "no"
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": 13.0,
+     "right_curb": -50.0,
+     "width": 63.0
+    },
+    {
+     "s": 50.0,
+     "left_curb": 10.3,
+     "right_curb": -45.1,
+     "width": 55.4
+    },
+    {
+     "s": 75.0,
+     "left_curb": 10.7,
+     "right_curb": -44.7,
+     "width": 55.4
+    },
+    {
+     "s": 100.0,
+     "left_curb": 11.2,
+     "right_curb": -44.3,
+     "width": 55.4
+    },
+    {
+     "s": 125.0,
+     "left_curb": 11.6,
+     "right_curb": -43.8,
+     "width": 55.4
+    },
+    {
+     "s": 150.0,
+     "left_curb": 12.0,
+     "right_curb": -43.4,
+     "width": 55.4
+    },
+    {
+     "s": 175.0,
+     "left_curb": 12.5,
+     "right_curb": -43.0,
+     "width": 55.4
+    },
+    {
+     "s": 200.0,
+     "left_curb": 12.9,
+     "right_curb": -42.6,
+     "width": 55.5
+    },
+    {
+     "s": 225.0,
+     "left_curb": 13.3,
+     "right_curb": -42.1,
+     "width": 55.5
+    },
+    {
+     "s": 250.0,
+     "left_curb": 13.8,
+     "right_curb": -41.7,
+     "width": 55.5
+    },
+    {
+     "s": 275.0,
+     "left_curb": 14.2,
+     "right_curb": -41.3,
+     "width": 55.5
+    },
+    {
+     "s": 300.0,
+     "left_curb": 14.6,
+     "right_curb": -40.8,
+     "width": 55.5
+    },
+    {
+     "s": 325.0,
+     "left_curb": 15.1,
+     "right_curb": -40.4,
+     "width": 55.5
+    },
+    {
+     "s": 350.0,
+     "left_curb": 15.5,
+     "right_curb": -40.0,
+     "width": 55.5
+    },
+    {
+     "s": 375.0,
+     "left_curb": 15.9,
+     "right_curb": -39.5,
+     "width": 55.5
+    },
+    {
+     "s": 400.0,
+     "left_curb": 16.4,
+     "right_curb": -39.1,
+     "width": 55.5
+    },
+    {
+     "s": 425.0,
+     "left_curb": 16.8,
+     "right_curb": -38.7,
+     "width": 55.5
+    },
+    {
+     "s": 450.0,
+     "left_curb": 17.3,
+     "right_curb": -38.2,
+     "width": 55.5
+    },
+    {
+     "s": 475.0,
+     "left_curb": 18.1,
+     "right_curb": -37.8,
+     "width": 55.9
+    },
+    {
+     "s": 500.0,
+     "left_curb": 25.3,
+     "right_curb": -42.6,
+     "width": 67.9
+    }
+   ]
+  },
+  {
+   "junction_control": "signal",
+   "leg": "West Sunset Boulevard (269 deg)",
+   "name": "West Sunset Boulevard",
+   "class": "primary",
+   "bearing_out": 269,
+   "extent_ft": 348.995017468071,
+   "next_intersection_ft": 349,
+   "osm_ways": [
+    384327658
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474563.67,
+     1858228.84
+    ],
+    [
+     6474552.06,
+     1858228.74
+    ],
+    [
+     6474438.56,
+     1858228.49
+    ],
+    [
+     6474324.25,
+     1858228.19
+    ],
+    [
+     6474053.55,
+     1858229.46
+    ]
+   ],
+   "osm": [
+    {
+     "lanes": "5",
+     "lanes:backward": "3",
+     "lanes:forward": "2",
+     "turn:lanes:backward": "left;through|slight_right|slight_right"
+    }
+   ],
+   "control_signal_nodes": [
+    13604216264,
+    13604216265
+   ],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 8253504629,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 8253504630,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 10296036295,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 10296036296,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 13022966111,
+     "crossing": null,
+     "markings": null
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": null,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 50.0,
+     "left_curb": 24.2,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 75.0,
+     "left_curb": 17.9,
+     "right_curb": -41.4,
+     "width": 59.3
+    },
+    {
+     "s": 100.0,
+     "left_curb": 17.5,
+     "right_curb": -41.8,
+     "width": 59.3
+    },
+    {
+     "s": 125.0,
+     "left_curb": 17.0,
+     "right_curb": -42.2,
+     "width": 59.3
+    },
+    {
+     "s": 150.0,
+     "left_curb": 16.6,
+     "right_curb": -42.7,
+     "width": 59.3
+    },
+    {
+     "s": 175.0,
+     "left_curb": 16.2,
+     "right_curb": -43.1,
+     "width": 59.3
+    },
+    {
+     "s": 200.0,
+     "left_curb": 15.7,
+     "right_curb": -43.6,
+     "width": 59.3
+    },
+    {
+     "s": 225.0,
+     "left_curb": 15.3,
+     "right_curb": -44.0,
+     "width": 59.3
+    },
+    {
+     "s": 250.0,
+     "left_curb": 14.9,
+     "right_curb": -44.4,
+     "width": 59.3
+    },
+    {
+     "s": 275.0,
+     "left_curb": 14.5,
+     "right_curb": -44.9,
+     "width": 59.3
+    },
+    {
+     "s": 300.0,
+     "left_curb": 14.0,
+     "right_curb": -45.3,
+     "width": 59.3
+    },
+    {
+     "s": 325.0,
+     "left_curb": 13.9,
+     "right_curb": -45.7,
+     "width": 59.6
+    }
+   ]
+  },
+  {
+   "junction_control": "signal",
+   "leg": "Hollywood Boulevard (309 deg)",
+   "name": "Hollywood Boulevard",
+   "class": "secondary",
+   "bearing_out": 309,
+   "extent_ft": 314.56204470468623,
+   "next_intersection_ft": 315,
+   "osm_ways": [
+    169053301
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474628.05,
+     1858323.07
+    ],
+    [
+     6474603.37,
+     1858343.01
+    ],
+    [
+     6474591.96,
+     1858352.36
+    ],
+    [
+     6474540.91,
+     1858394.1
+    ],
+    [
+     6474458.93,
+     1858457.99
+    ],
+    [
+     6474324.87,
+     1858562.42
+    ],
+    [
+     6474226.26,
+     1858637.3
+    ]
+   ],
+   "osm": [
+    {
+     "cycleway": "track",
+     "lanes": "5",
+     "lanes:backward": "2",
+     "lanes:forward": "3",
+     "turn:lanes:forward": "left||"
+    }
+   ],
+   "control_signal_nodes": [
+    13604216264,
+    13604216268
+   ],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 10296036292,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 10296036295,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": 50.4,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 50.0,
+     "left_curb": 65.2,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 75.0,
+     "left_curb": null,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 100.0,
+     "left_curb": 29.4,
+     "right_curb": -15.8,
+     "width": 45.3
+    },
+    {
+     "s": 125.0,
+     "left_curb": 49.7,
+     "right_curb": -15.6,
+     "width": 65.3
+    },
+    {
+     "s": 150.0,
+     "left_curb": 69.9,
+     "right_curb": -15.3,
+     "width": 85.3
+    },
+    {
+     "s": 175.0,
+     "left_curb": null,
+     "right_curb": -15.1,
+     "width": null
+    },
+    {
+     "s": 200.0,
+     "left_curb": null,
+     "right_curb": -14.8,
+     "width": null
+    },
+    {
+     "s": 225.0,
+     "left_curb": null,
+     "right_curb": -14.6,
+     "width": null
+    },
+    {
+     "s": 250.0,
+     "left_curb": null,
+     "right_curb": -14.3,
+     "width": null
+    },
+    {
+     "s": 275.0,
+     "left_curb": null,
+     "right_curb": -14.1,
+     "width": null
+    },
+    {
+     "s": 300.0,
+     "left_curb": null,
+     "right_curb": -13.8,
+     "width": null
+    }
+   ]
+  },
+  {
+   "junction_control": "signal",
+   "leg": "Hillhurst Avenue (360 deg)",
+   "name": "Hillhurst Avenue",
+   "class": "secondary",
+   "bearing_out": 360,
+   "extent_ft": 412.65777351753786,
+   "next_intersection_ft": 413,
+   "osm_ways": [
+    159730307
+   ],
+   "axis": [
+    [
+     6474673.39,
+     1858222.97
+    ],
+    [
+     6474658.28,
+     1858331.8
+    ],
+    [
+     6474658.21,
+     1858356.83
+    ],
+    [
+     6474658.14,
+     1858374.23
+    ],
+    [
+     6474657.83,
+     1858444.75
+    ],
+    [
+     6474657.7,
+     1858475.83
+    ],
+    [
+     6474656.66,
+     1858544.51
+    ],
+    [
+     6474657.0,
+     1858579.59
+    ],
+    [
+     6474657.09,
+     1858587.92
+    ],
+    [
+     6474657.59,
+     1858635.63
+    ],
+    [
+     6474659.76,
+     1858841.9
+    ]
+   ],
+   "osm": [
+    {
+     "lanes": "5",
+     "lanes:backward": "2",
+     "lanes:forward": "3",
+     "turn:lanes:forward": "left||"
+    }
+   ],
+   "control_signal_nodes": [],
+   "control_stop_nodes": [],
+   "crossings": [
+    {
+     "id": 10296036293,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 10296036295,
+     "crossing": "traffic_signals",
+     "markings": "zebra"
+    },
+    {
+     "id": 13022782932,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022782933,
+     "crossing": null,
+     "markings": null
+    },
+    {
+     "id": 13022782934,
+     "crossing": null,
+     "markings": null
+    }
+   ],
+   "widths": [
+    {
+     "s": 25.0,
+     "left_curb": null,
+     "right_curb": null,
+     "width": null
+    },
+    {
+     "s": 50.0,
+     "left_curb": 59.7,
+     "right_curb": -76.8,
+     "width": 136.4
+    },
+    {
+     "s": 75.0,
+     "left_curb": 67.5,
+     "right_curb": -45.4,
+     "width": 112.9
+    },
+    {
+     "s": 100.0,
+     "left_curb": null,
+     "right_curb": -16.1,
+     "width": null
+    },
+    {
+     "s": 125.0,
+     "left_curb": null,
+     "right_curb": -10.7,
+     "width": null
+    },
+    {
+     "s": 150.0,
+     "left_curb": null,
+     "right_curb": -10.7,
+     "width": null
+    },
+    {
+     "s": 175.0,
+     "left_curb": 55.0,
+     "right_curb": -10.7,
+     "width": 65.7
+    },
+    {
+     "s": 200.0,
+     "left_curb": 49.4,
+     "right_curb": -10.7,
+     "width": 60.1
+    },
+    {
+     "s": 225.0,
+     "left_curb": 49.4,
+     "right_curb": -10.7,
+     "width": 60.1
+    },
+    {
+     "s": 250.0,
+     "left_curb": 49.3,
+     "right_curb": -10.7,
+     "width": 60.0
+    },
+    {
+     "s": 275.0,
+     "left_curb": 49.3,
+     "right_curb": -10.7,
+     "width": 60.0
+    },
+    {
+     "s": 300.0,
+     "left_curb": 49.2,
+     "right_curb": -10.8,
+     "width": 60.0
+    },
+    {
+     "s": 325.0,
+     "left_curb": 49.2,
+     "right_curb": -10.8,
+     "width": 59.9
+    },
+    {
+     "s": 350.0,
+     "left_curb": 49.1,
+     "right_curb": -10.8,
+     "width": 59.9
+    },
+    {
+     "s": 375.0,
+     "left_curb": 49.1,
+     "right_curb": -10.8,
+     "width": 59.9
+    },
+    {
+     "s": 400.0,
+     "left_curb": 49.0,
+     "right_curb": -10.8,
+     "width": 59.8
+    }
+   ]
+  }
+ ]
+}
