@@ -1,0 +1,18 @@
+name: site-fetch
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [site/sites.json]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow pyproj
+      - run: |
+          python3 site/fetch.py site/sites.json site/out
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/out && git commit -m "site evidence fetch" && for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
