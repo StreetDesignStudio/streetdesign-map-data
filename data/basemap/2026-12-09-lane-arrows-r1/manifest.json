@@ -1,0 +1,70 @@
+{
+ "schema": "sds.basemap-release.v2",
+ "edition": "2026-12-09-lane-arrows-r1",
+ "generated_at": "2026-12-09T01:02:34Z",
+ "replaces": {
+  "layer": "pavement_markings kind mutcd_arrow",
+  "previous": "data/basemap/2026-12-06/pavement_markings.pmtiles (arrows only; other kinds unchanged and still served from it)"
+ },
+ "inputs": {
+  "photo_arrows": "2026-12-06 pavement_markings mutcd_arrow (15,702 street photo detections)",
+  "aerial": "LARIAC6 2020 winter aerial, cached z20 tiles (about 0.4 ft per pixel)",
+  "contours": "CA MUTCD 2026 Figure 3B-21(CA) A24A contours (site data/illustrations/source-assets/mutcd-arrows.json)"
+ },
+ "method": "Each photo detection is searched on the aerial (44 x 24 ft chip in the street frame, 0.25 ft cells, white top-hat with long stripes removed) for the five A24A arrow types in both directions at four sizes. An arrow is drawn only where the paint matches (turn arrows score >= 0.80 and >= 0.20 above a plain bar; through arrows >= 0.85 and >= 0.30), at the painted position and heading, true size from the A24A contour. Paint within 3 ft of the centre of a lane between mapped lines is centred in that lane. Arrows deeper than 12 ft inside a parcel, crossing a curb line, or on a crosswalk or stop bar are held. Duplicates within 6 ft are merged.",
+ "archives": {
+  "lane_arrows_la": {
+   "file": "lane_arrows_la.pmtiles",
+   "layers": [
+    "pavement_markings"
+   ],
+   "features": {
+    "pavement_markings": 1920
+   },
+   "kinds": {
+    "pavement_markings": {
+     "mutcd_arrow": 1920
+    }
+   },
+   "arrow_kinds": {
+    "left": 1728,
+    "right": 186,
+    "through-right": 5,
+    "through-left": 1
+   },
+   "confidence": {
+    "H": 887,
+    "M": 1033
+   },
+   "bytes": 1002610,
+   "sha256": "f8eacf2b11b6c3ef08e4a847813329a1e06ac453f1f3e5de44fdb5776f51f3dd",
+   "bounds": [
+    -118.608398,
+    33.706063,
+    -118.168945,
+    34.320755
+   ],
+   "minzoom": 14,
+   "maxzoom": 16,
+   "tiles": 1637
+  }
+ },
+ "review": {
+  "file": "review_arrows_la.geojson",
+  "count": 13744,
+  "reasons": {
+   "paint_not_found_2020_aerial": 13463,
+   "no_aerial": 44,
+   "on_curb": 50,
+   "on_crosswalk_or_stop_bar": 36,
+   "paint_inside_parcel": 151
+  }
+ },
+ "qa_flags": {
+  "centre_line_on_right": 663,
+  "map_line_crosses_paint": 798,
+  "left_arrow_lane_check": 144,
+  "right_arrow_lane_check": 1
+ },
+ "kinds_changed_from_photo": 347
+}
