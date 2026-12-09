@@ -48,7 +48,7 @@ def sample(xs, ys):
     return out
 def runmed(v, w):
     pad = np.pad(v, w // 2, mode='edge')
-    return np.array([np.median(pad[i:i + w]) for i in range(len(v))])
+    return np.median(np.lib.stride_tricks.sliding_window_view(pad, w), axis=1)
 def peaks(prof, off):
     """prof: (n,3) RGB along the cross-section. Return narrow bright stripes with colour ratio
     br = rise in blue / rise in red-green over the local asphalt (white paint about 1, yellow paint about 0.5)."""
