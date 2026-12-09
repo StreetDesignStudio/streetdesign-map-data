@@ -1,0 +1,231 @@
+{
+ "edition": "2026-12-08-burpas-r5",
+ "cad": "Street Design Studio CAD base map X-3714 (downtown Burbank)",
+ "registration_ft": {
+  "dx_east": 3.3,
+  "dy_north": 1.7,
+  "reference": "LARIAC6 2020 aerial (map imagery)",
+  "method": "curb and stripe overlay, both corridor ends, Chrome"
+ },
+ "replaced": {
+  "curb_recon": {
+   "kept": 27632,
+   "clipped": 104,
+   "dropped_inside_cad_area": 180
+  },
+  "medians_recon": {
+   "kept": 659,
+   "clipped": 0,
+   "dropped_inside_cad_area": 0
+  },
+  "markings_recon": {
+   "kept": 7517,
+   "clipped": 57,
+   "dropped_inside_cad_area": 72
+  },
+  "ramps_recon": {
+   "kept": 5606,
+   "clipped": 0,
+   "dropped_inside_cad_area": 95
+  },
+  "driveways_recon": {
+   "kept": 7534,
+   "clipped": 2,
+   "dropped_inside_cad_area": 62
+  },
+  "back_sidewalk_recon": {
+   "kept": 9736,
+   "clipped": 56,
+   "dropped_inside_cad_area": 60
+  }
+ },
+ "added": {
+  "curb_recon": 411,
+  "back_sidewalk_recon": 84,
+  "driveways_recon": 332,
+  "ramps_recon": 356,
+  "markings_recon": 1130,
+  "red_curb": 42,
+  "signal_arms": 53,
+  "physical_assets": 350,
+  "sign_posts_unread": 42
+ },
+ "r3_symbols": {
+  "held_pavement_legend": 95,
+  "held_mutcd_arrow": 281
+ },
+ "red_curb": {
+  "burbank_no_curb_within_15ft": 52,
+  "pasadena_drawn": 244,
+  "pasadena_no_curb_within_15ft": 13,
+  "burbank_drawn": 475
+ },
+ "pasadena_signals": {
+  "count": 359,
+  "record_date": "2019-08"
+ },
+ "files": {
+  "curb_recon": {
+   "tiles": 711,
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.239054
+   ],
+   "counts": {
+    "curb_recon": 28147
+   },
+   "kinds": {
+    "curb_recon": {
+     "curb_face": 19085,
+     "curb_return": 9062
+    }
+   }
+  },
+  "medians_recon": {
+   "tiles": 75,
+   "bounds": [
+    -118.361206,
+    34.129995,
+    -118.081055,
+    34.202716
+   ],
+   "counts": {
+    "medians_recon": 659
+   },
+   "kinds": {
+    "medians_recon": {
+     "median": 470,
+     "island": 189
+    }
+   }
+  },
+  "markings_recon": {
+   "tiles": 608,
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "counts": {
+    "markings_recon": 9423
+   },
+   "kinds": {
+    "markings_recon": {
+     "double_yellow": 1457,
+     "dashed_yellow": 55,
+     "lane_line": 4822,
+     "limit_line": 356,
+     "crosswalk": 1045,
+     "bike_lane": 273,
+     "solid_yellow": 22,
+     "pavement_symbol": 674,
+     "red_curb": 671,
+     "curb_paint": 48
+    }
+   }
+  },
+  "ramps_recon": {
+   "tiles": 536,
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.216345
+   ],
+   "counts": {
+    "ramps_recon": 5962
+   },
+   "kinds": {
+    "ramps_recon": {
+     "curb_ramp": 5962
+    }
+   }
+  },
+  "driveways_recon": {
+   "tiles": 601,
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "counts": {
+    "driveways_recon": 7868
+   },
+   "kinds": {
+    "driveways_recon": {
+     "driveway": 7868
+    }
+   }
+  },
+  "back_sidewalk_recon": {
+   "tiles": 626,
+   "bounds": [
+    -118.372192,
+    34.116352,
+    -118.064575,
+    34.225429
+   ],
+   "counts": {
+    "back_sidewalk_recon": 9876
+   },
+   "kinds": {
+    "back_sidewalk_recon": {
+     "back_sidewalk": 9792,
+     "back_of_sidewalk": 84
+    }
+   }
+  },
+  "assets_recon": {
+   "tiles": 219,
+   "bounds": [
+    -118.322754,
+    34.116352,
+    -118.064575,
+    34.198173
+   ],
+   "counts": {
+    "physical_assets": 709,
+    "signal_arms": 53
+   },
+   "kinds": {
+    "physical_assets": {
+     "asset": 709
+    },
+    "signal_arms": {
+     "mast_arm": 53
+    }
+   }
+  },
+  "review_recon": {
+   "tiles": 223,
+   "bounds": [
+    -118.361206,
+    34.125448,
+    -118.064575,
+    34.207259
+   ],
+   "counts": {
+    "markings_recon_review": 376,
+    "red_curb_review": 65,
+    "sign_posts_unread": 42
+   },
+   "kinds": {
+    "markings_recon_review": {
+     "pavement_legend": 95,
+     "mutcd_arrow": 281
+    },
+    "red_curb_review": {
+     "red_curb": 63,
+     "curb_paint": 2
+    },
+    "sign_posts_unread": {
+     "sign_post": 42
+    }
+   }
+  }
+ }
+}
