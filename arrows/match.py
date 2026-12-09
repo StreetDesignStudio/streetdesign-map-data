@@ -24,7 +24,7 @@ def template(kind, sgn, sc=1.0):
     ImageDraw.Draw(im).polygon([((a - a0) / RES, (b1 - b) / RES) for a, b in pts], fill=255)
     return np.asarray(im, np.float32) / 255.0, (a0, b1)   # row 0 = max t
 KINDS = ['through', 'left', 'right', 'through-left', 'through-right']
-SCALES = (0.85, 1.0, 1.2)
+SCALES = (0.7, 0.85, 1.0, 1.2)
 TPL = {(k, s, sc): template(k, s, sc) for k in KINDS for s in (1, -1) for sc in SCALES}
 def run(rec):
     i, cx, cy, ux, uy, kind, src = rec
@@ -38,6 +38,12 @@ def run(rec):
     chip = img.sample(X.ravel(), Y.ravel()).reshape(X.shape).astype(np.float32)
     if np.isnan(chip).mean() > 0.2: return {'i': i, 'status': 'no_image'}
     chip = np.nan_to_num(chip, nan=float(np.nanmean(chip)))
+    raw = chip
+    # paint only: white top-hat (removes asphalt shading), then take out long stripes along the street (lane lines, edge lines)
+    k4 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(4 / RES) | 1, int(4 / RES) | 1))
+    th = chip - cv2.morphologyEx(chip, cv2.MORPH_OPEN, k4)
+    lines = cv2.morphologyEx(th, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (int(15 / RES), 1)))
+    chip = np.clip(th - lines, 0, None).astype(np.float32)
     res = []
     for (k, sg, sc), (tp, (a0, b1)) in TPL.items():
         if tp.shape[0] >= chip.shape[0] or tp.shape[1] >= chip.shape[1]: continue
@@ -53,7 +59,7 @@ def run(rec):
     photo = max((r for r in res if r[1] == kind), default=None)
     if DEBUG_EVERY and i % DEBUG_EVERY == 0:
         os.makedirs('arrows/out/debug', exist_ok=True)
-        g = np.clip((chip - chip.min()) / (np.ptp(chip) + 1e-6) * 255, 0, 255).astype(np.uint8)
+        g = np.clip((raw - raw.min()) / (np.ptp(raw) + 1e-6) * 255, 0, 255).astype(np.uint8)
         im = Image.fromarray(g).convert('RGB'); dr = ImageDraw.Draw(im)
         tp, (a0, b1) = TPL[(best[1], best[2], best[5])]; c0 = int(round((best[3] + a0 + SA) / RES)); r0 = int(round((TA - (best[4] + b1)) / RES))
         ys, xs = np.nonzero(tp > 0.5)
