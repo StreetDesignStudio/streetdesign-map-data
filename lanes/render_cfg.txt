@@ -1,1 +1,1 @@
-lanes/lines_L1.json lanes/views_L1.json L1
+lanes/lines_L2.json lanes/views_L2.json L2
