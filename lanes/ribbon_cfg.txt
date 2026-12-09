@@ -1,1 +1,1 @@
-lanes/test_segs.json coliseum
+lanes/test_segs.json arterials
