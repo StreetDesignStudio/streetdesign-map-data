@@ -1,0 +1,18 @@
+name: mm
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [mm/run.txt]
+permissions:
+  contents: write
+jobs:
+  mm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pyproj shapely numpy pillow scipy
+          bash mm/run.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mm/out && git commit -m "mm run: $(head -c 80 mm/run.txt)" && for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done
