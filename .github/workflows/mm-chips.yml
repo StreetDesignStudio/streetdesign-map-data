@@ -15,6 +15,6 @@ jobs:
           pip install -q pyproj numpy pillow scipy
           read SAMPLE YEAR < mm/chips_run.txt
           python3 mm/chips.py $SAMPLE /tmp/chips $YEAR
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cd /tmp && git clone -q --depth 1 --branch mm-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data || (mkdir data && cd data && git init -q -b mm-data && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}")
           cd /tmp/data && mkdir -p chips && cp -n /tmp/chips/* chips/ && git add chips && git commit -qm "chips $YEAR" && for i in 1 2 3 4; do git push origin mm-data && break; sleep 5; git pull --rebase origin mm-data; done
