@@ -1,2 +1,1 @@
-v1
-# rerun 4 (staggered bars)
+v1b mm/out/ways_v1b.json only

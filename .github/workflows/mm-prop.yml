@@ -19,8 +19,8 @@ jobs:
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu || pip install -q torch torchvision
           pip install -q segment-anything opencv-contrib-python-headless shapely pillow scipy numpy
           curl -sL -o /tmp/sam_vit_b.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
-          read TAG < mm/prop_run.txt
+          read TAG WAYS ONLY < mm/prop_run.txt
           git clone -q --depth 1 -b mm-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/data
-          python3 mm/label/run_props.py /tmp/data/chips mm/out/ways_v1.json /tmp/props ${{ matrix.shard }} 6
+          python3 mm/label/run_props.py /tmp/data/chips ${WAYS:-mm/out/ways_v1.json} /tmp/props ${{ matrix.shard }} 6 $ONLY
           git config --global user.name "github-actions[bot]"; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cd /tmp/data && mkdir -p props_$TAG && cp /tmp/props/* props_$TAG/ && git add props_$TAG && git commit -qm "props $TAG shard ${{ matrix.shard }}" && for i in 1 2 3 4 5 6; do git pull -q --rebase origin mm-data && git push -q origin mm-data && break; sleep $((RANDOM % 20 + 5)); done
