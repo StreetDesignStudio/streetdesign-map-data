@@ -1,0 +1,1 @@
+{"id": "LA269634530", "year": "2020", "labeler": "t1", "region_px": [240, 240, 1040, 1040], "classes": ["XB", "XL", "SB"], "elements": [], "crosswalks": [], "miss": [], "note": "black chip", "exclude": "missing imagery: chip is all black", "dec": {"exclude": "missing imagery: chip is all black", "note": "black chip"}, "refine": "refine.py v1"}

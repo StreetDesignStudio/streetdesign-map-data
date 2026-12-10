@@ -1,0 +1,1 @@
+{"id": "LA122619240", "year": "2020", "labeler": "t1", "region_px": [240, 240, 1040, 1040], "classes": ["XB", "XL", "SB"], "elements": [], "crosswalks": [], "miss": [], "note": "rural road with dirt driveway, no gated paint", "exclude": null, "dec": {"note": "rural road with dirt driveway, no gated paint"}, "refine": "refine.py v1", "paintcolor": "paintcolor.py v1"}

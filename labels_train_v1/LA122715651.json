@@ -1,0 +1,1 @@
+{"id": "LA122715651", "year": "2020", "labeler": "t1", "region_px": [240, 240, 1040, 1040], "classes": ["XB", "XL", "SB"], "elements": [], "crosswalks": [], "miss": [], "note": "concrete side street no paint; 525 pole shadow", "exclude": null, "dec": {"keep": [], "note": "concrete side street no paint; 525 pole shadow"}, "refine": "refine.py v1", "paintcolor": "paintcolor.py v1"}
