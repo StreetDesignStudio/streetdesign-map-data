@@ -2154,5 +2154,285 @@
 ]
 ],
 "note": "signal: ladder crosswalks N and S, two-line crosswalk E; stop bars N and S (reviewer lines); W leg unmarked"
+},
+"LA122732400": {
+"keep": [
+165
+],
+"note": "T, side street N stop bar 165; no crosswalks"
+},
+"LA122736621": {
+"keep": [
+317,
+319,
+323,
+326,
+332,
+336,
+341,
+348,
+349,
+350,
+363,
+302,
+316,
+318,
+324,
+327,
+333,
+337,
+342,
+351,
+364
+],
+"keepbox": [
+[
+540,
+460,
+740,
+530
+]
+],
+"neg": [],
+"seg": [
+[
+550,
+445,
+640,
+445,
+1.0,
+"SB"
+],
+[
+455,
+615,
+455,
+720,
+1.0,
+"SB"
+],
+[
+837,
+535,
+837,
+615,
+1.0,
+"SB"
+],
+[
+640,
+825,
+720,
+825,
+1.0,
+"SB"
+]
+],
+"ladder": [
+[
+540,
+770,
+945,
+770,
+30
+]
+],
+"note": "signal: continentals on all 4 legs (S by ladder reader); stop bars N, W, E, S (reviewer lines on the painted bars)"
+},
+"LA122765254": {
+"keep": [
+152
+],
+"seg": [
+[
+760,
+540,
+760,
+615,
+1.0,
+"SB"
+]
+],
+"note": "T, E side street stop bar (reviewer line); NW stop bar 152 belongs to next junction (STOP legend)"
+},
+"LA122767269": {
+"keep": [],
+"exclude": "paired transverse lines 5 ft apart on S leg (429/428) and short paired lines at W legs: crosswalk vs stop line not decidable",
+"note": "private campus loop road; ambiguous transverse pairs"
+},
+"LA122805878": {
+"keep": [],
+"seg": [
+[
+527,
+697,
+560,
+745,
+1.0,
+"SB"
+]
+],
+"note": "T, SW side street stop bar (reviewer line, missed by proposals)"
+},
+"LA122846008": {
+"keep": [
+272,
+437
+],
+"miss": [
+"437 read covers only part of the S stop bar"
+],
+"note": "offset T junctions, side street stop bars N 272 and S 437"
+},
+"LA122855703": {
+"keep": [],
+"note": "frontage road beside a freeway; side street stop bar not visible; no gated markings"
+},
+"LA122912510": {
+"keep": [],
+"note": "harbour industrial junction on concrete; 334 is a lane line end, no crosswalk or stop bar visible"
+},
+"LA122918143": {
+"keep": [],
+"note": "street passing under a freeway deck; freeway edge lines and barriers are not junction markings; no gated markings"
+},
+"LA122936325": {
+"keep": [],
+"ladder": [
+[
+593,
+745,
+712,
+745,
+25
+]
+],
+"seg": [
+[
+655,
+810,
+730,
+810,
+1.0,
+"SB"
+]
+],
+"miss": [],
+"note": "uncontrolled junction: yellow school continental S leg (ladder reader), NB stop bar behind it (reviewer line); yield triangles not gated",
+"xbpt": [
+[
+0,
+604,
+745
+]
+]
+},
+"LA122977059": {
+"keep": [
+227
+],
+"seg": [
+[
+590,
+480,
+640,
+480,
+1.0,
+"SB"
+],
+[
+725,
+670,
+725,
+715,
+1.0,
+"SB"
+],
+[
+650,
+905,
+700,
+905,
+1.0,
+"SB"
+]
+],
+"miss": [
+"short diagonal white line at raw (320-355, 505-550) unclear"
+],
+"note": "all-way stop at a diagonal crossing, stop bars W 227, N, E, S (reviewer lines)"
+},
+"LA122977485": {
+"keep": [
+235
+],
+"note": "T on a diagonal arterial with buffered bike lanes; S side street stop bar 235; no crosswalks"
+},
+"LA122989552": {
+"keep": [
+259,
+272,
+291,
+319
+],
+"set": {
+"259": "XL",
+"272": "XL",
+"291": "XL",
+"319": "XL"
+},
+"exclude": "stamped brick crosswalks with partial white edges, S half in building shadow: extents not readable",
+"note": "downtown diagonal signal; W and E edge lines labeled for reference"
+},
+"LA123021871": {
+"keep": [],
+"note": "cross with concrete side streets; no stop bars or crosswalks visible (273/274 are the road edge)"
+},
+"LA123045555": {
+"keep": [
+225
+],
+"set": {
+"225": "SB"
+},
+"note": "T, N side street stop bar 225; no crosswalks"
+},
+"LA123056792": {
+"keep": [],
+"seg": [
+[
+497,
+573,
+545,
+537,
+1.0,
+"SB"
+],
+[
+686,
+506,
+728,
+550,
+1.0,
+"SB"
+],
+[
+722,
+738,
+770,
+697,
+1.0,
+"SB"
+],
+[
+541,
+726,
+585,
+770,
+1.0,
+"SB"
+]
+],
+"note": "diagonal all-way stop, 4 stop bars (reviewer lines, all missed by proposals); 258/262 are a gutter"
 }
 }
