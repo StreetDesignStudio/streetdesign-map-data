@@ -18,7 +18,12 @@ def ladder_bars(g, x1, y1, x2, y2, hw, deg=None):
     prof = np.array([np.mean([g[int(round(y1 + t * u[1] + s * n[1])), int(round(x1 + t * u[0] + s * n[0]))] for s in np.linspace(-0.6 * hw, 0.6 * hw, 9)]) for t in range(L)])
     m = np.median(prof); pk, pr = find_peaks(np.convolve(prof, np.ones(3) / 3, 'same'), prominence=max(8, 0.3 * (np.percentile(prof, 95) - m)), distance=8, width=(2.4, 14), rel_height=0.5)
     out = []
-    for c0, a, t in zip(pk, pr['left_ips'], pr['right_ips']):
+    iv = []
+    for a, t in zip(pr['left_ips'], pr['right_ips']):  # one bar can give two peaks: merge overlapping extents
+        if iv and a < iv[-1][1] + 1: iv[-1][1] = max(iv[-1][1], t)
+        else: iv.append([a, t])
+    if iv: mw = np.median([t - a for a, t in iv]); iv = [[a, t] for a, t in iv if t - a >= 0.5 * mw]  # drop slivers under half the typical bar width
+    for a, t in iv:
         c = np.array([x1, y1]) + u * (a + t) / 2; w = (t - a) / 2
         poly = [(c + u * du * w + n * dn * hw).tolist() for du, dn in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         out.append({'k': None, 'cls': 'XB', 'color': 'white', 'cx': float(c[0]), 'cy': float(c[1]), 'ang': float(np.degrees(np.arctan2(n[1], n[0]))),
