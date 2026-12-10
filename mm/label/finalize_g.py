@@ -79,7 +79,10 @@ def finalize(jid, props, dec, labeler, pred=None, img=None, year='2020'):
             a, b = els[i].get('xw'), els[j].get('xw')
             if i >= j: continue
             r, line = rel(els[i], els[j]), els[i]['cls'] == els[j]['cls'] == 'XL'  # two-line: parallel lines whose extents overlap
-            if (a and a == b) or (r[0] < 12 and r[1] < 30 and r[2] < ((els[i]['L'] + els[j]['L']) / 2 if line else max(8, 0.6 * min(els[i]['L'], els[j]['L'])))): grp[root(j)] = root(i)
+            near = r[1] < 30 if line else r[1] < 16  # bars: next bar within 16 ft (up to two bars may be hidden), linked one to the next
+            if a and b and a != b: continue  # reviewer grouping governs
+            if els[i]['cls'] != els[j]['cls'] and not (a and a == b): continue  # bars and edge lines join only through a ladder
+            if (a and a == b) or (r[0] < 12 and near and r[2] < ((els[i]['L'] + els[j]['L']) / 2 if line else max(8, 0.8 * max(els[i]['L'], els[j]['L'])))): grp[root(j)] = root(i)
     xw = {}
     for i in xs: xw.setdefault(root(i), []).append(i)
     xw = [{'members': g, 'style': {(1, 1): 'ladder', (1, 0): 'continental', (0, 1): 'two-line'}[(any(els[i]['cls'] == 'XB' for i in g), any(els[i]['cls'] == 'XL' for i in g))]} for g in xw.values()]

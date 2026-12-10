@@ -39,6 +39,13 @@ Colour attribute on every paint label: white or yellow.
 4. Stop bar: the first transverse painted line on an approach, behind the crosswalk, across approach lanes only. Never across a median, a lane line or opposing lanes.
 5. Bike boxes, rail crossings, driveway paint, parking T marks and utility marks are negatives.
 6. Shadows are labeled on the paint, not on the shadow edge. When paint cannot be told from a shadow edge, label `hidden`.
+7. Stop bars at side-street mouths count, including short, faint or worn lines on concrete aprons and lines at bike-lane ends. A transverse line that ends at the curb return or the centre line is a stop bar, not a lane line.
+8. Stop bars follow the paint for their full run, from the centre line or lane edge to the curb, skew included. One painted line hidden in part by a car is one bar.
+9. Two parallel transverse lines 6 to 16 ft apart that cross the whole roadway are a two-line crosswalk, also at slip lanes and with yellow paint. A single transverse line across one approach is a stop bar.
+10. Edge lines of ladders and two-line crosswalks run their full painted length, through gaps under cars.
+11. Not paint: concrete sidewalk bands, cross gutters and joints, light pole arms and shadows, signal mast arms, driveway and parking-lot edge lines.
+12. Label region: every element whose centre lies in the region is labeled, including crosswalks cut by the region edge. Scoring counts only elements centred in the region and clips crosswalks to it.
+13. Geometry: labelers decide what exists and how it groups. Edges and ends are then set from the paint by `mm/label/refine.py` (half-max of the paint step across and along each element; a side moves only on a clear step, at most 1.5 ft).
 
 ## Edge-case images
 
@@ -47,3 +54,5 @@ Seeded from pre-pilot sites s1 to s3 and engineer pins on proof v4 (s1 c0, c4, c
 ## Agreement
 
 10% of junctions labeled twice independently. Reported: crosswalk F1 between passes, bar match rate, median edge offset, stop bar offset. Where the passes disagree, the spec rule is rewritten and the junction relabeled.
+
+Frozen LA test v1 (2026-12-10): all 160 chips labeled twice blind. Raw agreement: crosswalk P 83% R 95%, bars 91%, edges within 0.5 ft 61%, stop bar F1 81%. After the paint snap (rule 13): edges 86% (95% measured across the bar). 131 disagreements in 72 chips adjudicated at full resolution (`decisions_adj.json` on branch mm-data, labels_v1a). Rules 7 to 12 come from them. Each labeler against the adjudicated set: first pass crosswalk R 91%, stop F1 84%; second pass crosswalk P 95%, stop F1 96%.
