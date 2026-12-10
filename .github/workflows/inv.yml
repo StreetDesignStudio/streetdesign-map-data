@@ -1,0 +1,18 @@
+name: inv
+on:
+  push:
+    branches: [work/burpas-r4-fetch]
+    paths: [site/inv/run.txt]
+permissions:
+  contents: write
+jobs:
+  inv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          read TAG < site/inv/run.txt
+          python3 site/inv/inv.py site/inv/imagery_$TAG.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/inv && git commit -m "imagery inventory $TAG" && for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done
