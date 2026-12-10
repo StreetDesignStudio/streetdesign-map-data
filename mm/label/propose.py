@@ -5,8 +5,9 @@ RES = 0.25
 def paint_masks(a):
     L = a.mean(2); bg = cv2.medianBlur(L.astype(np.uint8), 41).astype(float); S = a.max(2) - a.min(2)
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
-    white = (L > bg + 20) & (S < 45) & (L > 110)
-    yellow = (R > bg + 10) & (G > 0.75 * R) & (B < 0.78 * R) & (R - B > 35)
+    sh = bg < 90  # in shadow paint is dark in absolute terms: use contrast to the local background
+    white = np.where(sh, (L > bg * 1.3 + 6) & (S < 40), (L > bg + 20) & (S < 45) & (L > 110))
+    yellow = np.where(sh, (R > bg * 1.15) & (G > 0.75 * R) & (B < 0.8 * R) & (R - B > 18), (R > bg + 10) & (G > 0.75 * R) & (B < 0.78 * R) & (R - B > 35))
     return white, yellow
 def comps(m):
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
@@ -44,7 +45,7 @@ def comps(m):
 def guess(L, W, fill):
     if 1.2 <= L < 3.5 and 0.4 <= W <= 1.5 and fill > 0.6: return 'dash'
     if 0.6 <= W <= 3.6 and 3.5 <= L <= 30 and fill > 0.55: return 'bar_or_stop'
-    if W <= 1.4 and L >= 8 and fill > 0.5: return 'line'
+    if (W <= 1.4 and L >= 8 and fill > 0.5) or (W <= 2.6 and L > 30 and fill > 0.4): return 'line'
     return 'other'
 def propose(img, pred=None, ways=None):
     a = np.asarray(img, float); white, yellow = paint_masks(a); out = []
