@@ -1,0 +1,1809 @@
+{
+ "gates": {
+  "B1": {
+   "xw_precision": 0.1346153846153846,
+   "xw_recall": 0.3,
+   "bars_matched": 0.01818181818181818,
+   "edges_within_0.5ft": 0.16666666666666666,
+   "stop_within_1ft": 0.47560975609756095,
+   "stop_outside_lanes": 0,
+   "pass": {
+    "xw_precision": false,
+    "xw_recall": false,
+    "bars": false,
+    "edges": false,
+    "stop": false,
+    "stop_outside": true
+   }
+  },
+  "B2": {
+   "xw_precision": 0.72,
+   "xw_recall": 0.5142857142857142,
+   "bars_matched": 0.0,
+   "edges_within_0.5ft": 0.0,
+   "stop_within_1ft": 0.0,
+   "stop_outside_lanes": 0,
+   "pass": {
+    "xw_precision": false,
+    "xw_recall": false,
+    "bars": false,
+    "edges": false,
+    "stop": false,
+    "stop_outside": true
+   }
+  }
+ },
+ "totals": {
+  "B1": {
+   "xw": {
+    "tp": 21,
+    "fn": 49,
+    "fp": 135
+   },
+   "bars": {
+    "painted": 165,
+    "matched": 3
+   },
+   "edges": {
+    "n": 6,
+    "within_0.5": 1
+   },
+   "stop": {
+    "true": 82,
+    "pred": 237,
+    "matched": 39,
+    "within_1ft": 39,
+    "outside_lanes": 0
+   }
+  },
+  "B2": {
+   "xw": {
+    "tp": 36,
+    "fn": 34,
+    "fp": 14
+   }
+  }
+ },
+ "per_chip": {
+  "Pas11217240009": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122389056": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 3,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122439472": {
+   "B1": {
+    "xw": {
+     "tp": 2,
+     "fn": 1,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 31,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 3,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 3,
+    "fp": 0
+   }
+  },
+  "Pas122554685": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 7,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122559283": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 0,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122575439": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 3,
+     "fp": 4
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 5,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 2,
+    "fp": 0
+   }
+  },
+  "Pas122581684": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 5
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 2,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122612132": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122615453": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 2,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122615457": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122654092": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122672680": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 3,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122757968": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 4,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 9,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 3,
+    "fn": 1,
+    "fp": 1
+   }
+  },
+  "Pas122763248": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 6,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122901827": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 4,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 56,
+     "matched": 3
+    },
+    "edges": {
+     "n": 6,
+     "within_0.5": 1
+    },
+    "stop": {
+     "true": 4,
+     "pred": 4,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 3,
+    "fn": 1,
+    "fp": 0
+   }
+  },
+  "Pas122901833": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 1,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 1
+   }
+  },
+  "Pas122919934": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas122997876": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 5,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123025199": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 4,
+     "pred": 1,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123035242": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 11,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 7,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 1,
+    "fp": 0
+   }
+  },
+  "Pas123075828": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 4
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123075901": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 1
+   }
+  },
+  "Pas123075912": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 3,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 1
+   }
+  },
+  "Pas123108107": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 2
+   }
+  },
+  "Pas123129435": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 1,
+     "fp": 4
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 6,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123132141": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 5
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 4,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123155361": {
+   "B1": {
+    "xw": {
+     "tp": 2,
+     "fn": 2,
+     "fp": 6
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 4,
+     "pred": 11,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 4,
+    "fp": 1
+   }
+  },
+  "Pas123173908": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123201231": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 4,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123201234": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123227773": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 5,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123405112": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 4,
+     "fp": 5
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 9,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 4,
+    "fp": 2
+   }
+  },
+  "Pas123444545": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 11,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 3,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas123463301": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 8,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas13235215474": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 5,
+     "fp": 7
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 3,
+    "fn": 2,
+    "fp": 3
+   }
+  },
+  "Pas13235215475": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 3,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 3,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 2,
+    "fp": 2
+   }
+  },
+  "Pas13244779252": {
+   "B1": {
+    "xw": {
+     "tp": 3,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 3,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas13481366976": {
+   "B1": {
+    "xw": {
+     "tp": 3,
+     "fn": 2,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 11,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 3,
+    "fp": 0
+   }
+  },
+  "Pas13533091240": {
+   "B1": {
+    "xw": {
+     "tp": 2,
+     "fn": 2,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 2,
+    "fp": 0
+   }
+  },
+  "Pas1686594172": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 5,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas1686594178": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 4,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 9,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 2,
+    "fp": 0
+   }
+  },
+  "Pas18410513": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 3,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 3,
+     "pred": 8,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 3,
+    "fn": 1,
+    "fp": 0
+   }
+  },
+  "Pas1841976571": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas1841976663": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas1850991116": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 5,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas26850935": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 2,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 7,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 1,
+    "fn": 2,
+    "fp": 0
+   }
+  },
+  "Pas268886149": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas279670446": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 12,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 2,
+     "pred": 4,
+     "matched": 2,
+     "within_1ft": 2,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 1,
+    "fp": 0
+   }
+  },
+  "Pas29428817": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 0,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas339361385": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 1,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 18,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 2,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 1,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas3769096153": {
+   "B1": {
+    "xw": {
+     "tp": 1,
+     "fn": 1,
+     "fp": 4
+    },
+    "bars": {
+     "painted": 26,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 3,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas4046606074": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas581362223": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas582430935": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 4,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas583045281": {
+   "B1": {
+    "xw": {
+     "tp": 3,
+     "fn": 1,
+     "fp": 4
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 4,
+     "pred": 9,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 2,
+    "fp": 0
+   }
+  },
+  "Pas601842737": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas635440813": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 1
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 6,
+     "matched": 1,
+     "within_1ft": 1,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas7647338279": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 2
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 1,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas7874794438": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 0,
+     "fp": 0
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 0,
+     "pred": 3,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 0,
+    "fn": 0,
+    "fp": 0
+   }
+  },
+  "Pas933969997": {
+   "B1": {
+    "xw": {
+     "tp": 0,
+     "fn": 3,
+     "fp": 3
+    },
+    "bars": {
+     "painted": 0,
+     "matched": 0
+    },
+    "edges": {
+     "n": 0,
+     "within_0.5": 0
+    },
+    "stop": {
+     "true": 1,
+     "pred": 2,
+     "matched": 0,
+     "within_1ft": 0,
+     "outside_lanes": 0
+    }
+   },
+   "B2": {
+    "tp": 2,
+    "fn": 1,
+    "fp": 0
+   }
+  }
+ }
+}
