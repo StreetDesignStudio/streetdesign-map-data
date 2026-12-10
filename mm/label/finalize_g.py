@@ -2,7 +2,7 @@
 # decisions: {"keep": [k] (only these gated proposals stay; else all stay), "keepbox": [[x0, y0, x1, y1]] (also keep those inside), "neg": [k], "set": {"k": "XB|XL|SB|NEG"}, "hidden": {"k": "car|shadow|tree"}, "worn": [k],
 #             "add": [[x, y, "CLS"]] (chip px, SAM point prompt), "ladder": [[x1, y1, x2, y2, hw, (bar deg)]] (crosswalk centreline end to end,
 #             half width in chip px, bar direction if not square: bars read from paint along it), "seg": [[x1, y1, x2, y2, w_ft, "CLS"]] (lines read by the reviewer),
-#             "xbpt": [[ladder index, x, y]] (bars the reader missed), "miss": ["text"], "note": "", "exclude": "reason" (ambiguous truth: left out of scoring, counted in the datasheet)}
+#             "xbpt": [[ladder index, x, y]] (bars the reader missed), "xwgroups": [[k]] (proposals forming one crosswalk), "miss": ["text"], "note": "", "exclude": "reason" (ambiguous truth: left out of scoring, counted in the datasheet)}
 # Every gated proposal in the region not listed is accepted as read. Crosswalks = connected bars/edge lines (parallel, 1.5-30 ft apart).
 import json, numpy as np, cv2
 from scipy.signal import find_peaks
@@ -58,6 +58,9 @@ def finalize(jid, props, dec, labeler, pred=None, img=None, year='2020'):
         poly = [(np.array(p) + q).tolist() for p, q in (((x1, y1), -n), ((x2, y2), -n), ((x2, y2), n), ((x1, y1), n))]
         els.append({'k': None, 'cls': c, 'color': 'white', 'cx': (x1 + x2) / 2, 'cy': (y1 + y2) / 2, 'ang': float(np.degrees(np.arctan2(u[1], u[0]))),
                     'L': float(np.hypot(x2 - x1, y2 - y1)) / 4, 'W': w, 'state': 'clear', 'poly': poly, 'from': 'reviewer_line'})
+    for gi, g in enumerate(dec.get('xwgroups', [])):  # reviewer grouping of proposal bars/lines into one crosswalk
+        for e in els:
+            if e['k'] in g: e['xw'] = f'G{gi}'
     for li, (x1, y1, x2, y2, hw, *_) in enumerate(dec.get('ladder', [])):  # edge lines of a ladder join its bars
         c = {'cx': (x1 + x2) / 2, 'cy': (y1 + y2) / 2, 'ang': np.degrees(np.arctan2(y2 - y1, x2 - x1))}; half = np.hypot(x2 - x1, y2 - y1) / 2 * 0.25
         for e in els:
