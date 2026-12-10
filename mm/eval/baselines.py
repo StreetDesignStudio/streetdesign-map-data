@@ -7,7 +7,7 @@ import finalize_g as F, score as S
 from PIL import Image
 from shapely.geometry import Polygon
 ld, pd, td, out = sys.argv[1:5]; R0, R1 = F.R0, F.R1; rows = {'B1': [], 'B2': []}; per = {}
-for f in sorted(glob.glob(f'{ld}/LA*.json')):
+for f in sorted(glob.glob(f'{ld}/*.json')):
     T = json.load(open(f))
     if T.get('exclude'): continue
     jid = T['id']; P = json.load(open(f'{pd}/{jid}_2020.json'))['props']
