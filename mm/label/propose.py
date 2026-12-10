@@ -31,12 +31,21 @@ def comps(m):
                 Lh = np.hypot(x2 - x1, y2 - y1) * RES
                 yield None, ((x1 + x2) / 2, (y1 + y2) / 2, Lh, 1.0, np.degrees(np.arctan2(y2 - y1, x2 - x1)))
             continue
+        a = np.radians(ang if w >= h else ang + 90); n = np.array([-np.sin(a), np.cos(a)])
+        if L >= 8 and 1.4 < W <= 4.5:  # two parallel lines merged (double yellow, double white): one line per across-profile peak
+            o = (pts - [cx, cy]) @ n; hst, ed = np.histogram(o, bins=np.arange(o.min(), o.max() + 1.01, 1.0))
+            pk = [i for i in range(len(hst)) if hst[i] >= max(hst) * 0.5 and (i == 0 or hst[i] >= hst[i - 1]) and (i == len(hst) - 1 or hst[i] > hst[i + 1])]
+            pk = [i for j, i in enumerate(pk) if j == 0 or i - pk[j - 1] >= 3]
+            if len(pk) >= 2 and (ed[pk[-1]] - ed[pk[0]]) * RES >= 0.6:
+                for i in pk: yield None, (cx + n[0] * (ed[i] + 0.5), cy + n[1] * (ed[i] + 0.5), L, 0.5, np.degrees(a))
+                continue
         yield pts, (cx, cy, L, W, ang if w >= h else ang + 90)
 def guess(L, W, fill):
+    if 1.2 <= L < 3.5 and 0.4 <= W <= 1.5 and fill > 0.6: return 'dash'
     if 0.6 <= W <= 3.6 and 3.5 <= L <= 30 and fill > 0.55: return 'bar_or_stop'
     if W <= 1.4 and L >= 8 and fill > 0.5: return 'line'
     return 'other'
-def propose(img, pred=None):
+def propose(img, pred=None, ways=None):
     a = np.asarray(img, float); white, yellow = paint_masks(a); out = []
     if pred is not None: pred.set_image(np.asarray(img))
     for col, m in (('white', white), ('yellow', yellow)):
@@ -44,7 +53,7 @@ def propose(img, pred=None):
             fill = len(pts) * RES * RES / max(L * W, 0.01) if pts is not None else 1.0
             e = {'k': len(out), 'color': col, 'cx': float(cx), 'cy': float(cy), 'L': round(L, 2), 'W': round(W, 2), 'ang': round(float(ang), 1), 'fill': round(fill, 2), 'guess': guess(L, W, fill)}
             box = cv2.boxPoints(((cx, cy), (L / RES, W / RES), ang)); e['poly'] = box.round(1).tolist()
-            if pts is None: e['guess'] = 'line'; e['src'] = 'hough'
+            if pts is None: e['guess'] = 'line'; e['src'] = 'split'
             if pred is not None and e['guess'] == 'bar_or_stop':
                 x0, y0 = box.min(0) - 3; x1, y1 = box.max(0) + 3
                 ms, sc, _ = pred.predict(box=np.array([x0, y0, x1, y1]), multimask_output=False)
@@ -54,4 +63,5 @@ def propose(img, pred=None):
                     e.update(sam=round(float(sc[0]), 3), sam_L=round(max(sw, sh) * RES, 2), sam_W=round(min(sw, sh) * RES, 2),
                              sam_poly=cv2.approxPolyDP(c, 1.0, True)[:, 0].tolist())
             out.append(e)
-    return out
+    import rules
+    return rules.apply(out, ways)

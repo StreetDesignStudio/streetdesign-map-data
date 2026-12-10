@@ -2,7 +2,7 @@
 import json, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 F = ImageFont.load_default(size=13)
-C = {'bar_or_stop': (255, 0, 255), 'line': (0, 220, 255), 'other': (255, 170, 0)}
+C = {'bar_or_stop': (255, 0, 255), 'line': (0, 220, 255), 'dash': (0, 255, 120), 'other': (255, 170, 0)}
 def sheets(img, props, pre, q=640, up=1.5):
     W, H = img.size; files = []
     for qi, (x0, y0) in enumerate([(0, 0), (W - q, 0), (0, H - q), (W - q, H - q)]):
@@ -11,7 +11,7 @@ def sheets(img, props, pre, q=640, up=1.5):
             if e['guess'] == 'other': continue
             if not (x0 - 20 <= e['cx'] <= x0 + q + 20 and y0 - 20 <= e['cy'] <= y0 + q + 20): continue
             P = e.get('sam_poly') or e['poly']; P = [(x - x0, y - y0) for x, y in P]
-            d.line(P + P[:1], fill=C[e['guess']], width=1)
+            d.line(P + P[:1], fill=(255, 40, 40) if e.get('conflict') else C[e['guess']], width=2 if e.get('conflict') else 1)
             d.text((e['cx'] - x0 + 3, e['cy'] - y0 - 6), str(e['k']), fill=(255, 255, 0), font=F, stroke_width=2, stroke_fill=(0, 0, 0))
         s = Image.new('RGB', (2 * q + 8, q), 'white'); s.paste(raw, (0, 0)); s.paste(ov, (q + 8, 0))
         s = s.resize((int(s.width * up), int(s.height * up)), Image.LANCZOS)
