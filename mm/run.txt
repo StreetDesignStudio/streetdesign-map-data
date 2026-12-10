@@ -1,2 +1,2 @@
 set -e
-python3 mm/ways.py mm/out/sample_v1.json mm/out/ways_v1.json
+python3 mm/ways.py mm/out/sample_v1b.json mm/out/ways_v1b.json
