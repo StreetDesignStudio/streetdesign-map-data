@@ -1,5 +1,5 @@
 # Gated-class labels (XB, XL, SB) for the label region (centre 800 px = 200 ft) of one chip, from proposals + reviewer decisions.
-# decisions: {"keep": [k] (only these gated proposals stay; else all stay), "neg": [k], "set": {"k": "XB|XL|SB|NEG"}, "hidden": {"k": "car|shadow|tree"}, "worn": [k],
+# decisions: {"keep": [k] (only these gated proposals stay; else all stay), "keepbox": [[x0, y0, x1, y1]] (also keep those inside), "neg": [k], "set": {"k": "XB|XL|SB|NEG"}, "hidden": {"k": "car|shadow|tree"}, "worn": [k],
 #             "add": [[x, y, "CLS"]] (chip px, SAM point prompt), "ladder": [[x1, y1, x2, y2, hw, (bar deg)]] (crosswalk centreline end to end,
 #             half width in chip px, bar direction if not square: bars read from paint along it), "seg": [[x1, y1, x2, y2, w_ft, "CLS"]] (lines read by the reviewer),
 #             "xbpt": [[ladder index, x, y]] (bars the reader missed), "miss": ["text"], "note": ""}
@@ -27,7 +27,8 @@ def ladder_bars(g, x1, y1, x2, y2, hw, deg=None):
 def finalize(jid, props, dec, labeler, pred=None, img=None, year='2020'):
     P = {str(e['k']): e for e in props if not e.get('inferred') and inreg(e)}
     S = {k: e['cls'] for k, e in P.items() if e.get('cls') in G}
-    if 'keep' in dec: S = {k: (c if int(k) in dec['keep'] else 'NEG') for k, c in S.items()}
+    inbox = lambda k: any(a <= P[k]['cx'] <= c and b <= P[k]['cy'] <= d for a, b, c, d in dec.get('keepbox', []))
+    if 'keep' in dec: S = {k: (c if int(k) in dec['keep'] or inbox(k) else 'NEG') for k, c in S.items()}
     for k in dec.get('neg', []): S[str(k)] = 'NEG'
     for k, c in dec.get('set', {}).items(): S[str(k)] = c
     els = [{'k': int(k), 'cls': c, 'color': P[k].get('expect', P[k]['color']), 'cx': P[k]['cx'], 'cy': P[k]['cy'], 'ang': P[k]['ang'],
@@ -68,8 +69,9 @@ def finalize(jid, props, dec, labeler, pred=None, img=None, year='2020'):
     for i in xs:
         for j in xs:
             a, b = els[i].get('xw'), els[j].get('xw')
-            if i < j and ((a and a == b) or (not a and not b and rel(els[i], els[j])[0] < 12 and rel(els[i], els[j])[1] < 30
-                                             and rel(els[i], els[j])[2] < max(8, 0.6 * min(els[i]['L'], els[j]['L'])))): grp[root(j)] = root(i)
+            if i >= j: continue
+            r, line = rel(els[i], els[j]), els[i]['cls'] == els[j]['cls'] == 'XL'  # two-line: parallel lines whose extents overlap
+            if (a and a == b) or (r[0] < 12 and r[1] < 30 and r[2] < ((els[i]['L'] + els[j]['L']) / 2 if line else max(8, 0.6 * min(els[i]['L'], els[j]['L'])))): grp[root(j)] = root(i)
     xw = {}
     for i in xs: xw.setdefault(root(i), []).append(i)
     xw = [{'members': g, 'style': {(1, 1): 'ladder', (1, 0): 'continental', (0, 1): 'two-line'}[(any(els[i]['cls'] == 'XB' for i in g), any(els[i]['cls'] == 'XL' for i in g))]} for g in xw.values()]
