@@ -9,11 +9,11 @@ def classify(props, ways):
         if e['guess'] in ('bar_or_stop', 'line') and e['W'] <= 1.1 and 4 <= e['L'] <= 16: e['guess'] = 'dash'
     bars = [e for e in props if e['guess'] == 'bar_or_stop' and 0.8 <= e.get('sam_W', e['W']) <= 4.2 and e.get('sam', 1) > 0.7]
     for e in bars:  # XB: 3+ parallel bars, pitch 2-9 ft, side by side
-        mates = [f for f in bars if f is not e and rel(e, f)[0] < 10 and 1.5 < rel(e, f)[1] < 9.5 and rel(e, f)[2] < 6]
+        mates = [f for f in bars if f is not e and rel(e, f)[0] < 10 and 1.5 < rel(e, f)[1] < 9.5 and rel(e, f)[2] < max(6, 0.6 * min(e['L'], f['L']))]  # skewed crosswalks stagger bars along their length
         if mates: e['cls'] = 'XB'
     for _ in range(2):  # need a chain of 3
         for e in bars:
-            if e['cls'] == 'XB' and sum(f['cls'] == 'XB' and rel(e, f)[0] < 10 and rel(e, f)[1] < 9.5 and rel(e, f)[2] < 6 for f in bars if f is not e) == 0: e['cls'] = 'NEG'
+            if e['cls'] == 'XB' and sum(f['cls'] == 'XB' and rel(e, f)[0] < 10 and rel(e, f)[1] < 9.5 and rel(e, f)[2] < max(6, 0.6 * min(e['L'], f['L'])) for f in bars if f is not e) == 0: e['cls'] = 'NEG'
     for e in props:
         if e['cls'] != 'NEG' or e['guess'] not in ('line', 'dash', 'bar_or_stop'): continue
         h = heading(e, ways); tr = h is not None and abs((e['ang'] - h + 90) % 180 - 90) > 45
