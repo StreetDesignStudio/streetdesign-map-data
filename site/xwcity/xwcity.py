@@ -103,9 +103,9 @@ def line_fp(L, th):
     k = np.arange(-L // 2, L // 2 + 1); r = np.round(k * np.cos(th)).astype(int); c = np.round(k * np.sin(th)).astype(int)
     fp = np.zeros((r.max() - r.min() + 1, c.max() - c.min() + 1), bool); fp[r - r.min(), c - c.min()] = True; return fp
 
-def read_leg(aer, F, smax=170, s0=-30):
+def read_leg(aer, F, smax=170, s0=-30, pad=0.0):
     t, n, O = F['t'], F['n'], F['origin']; lft, rgt = F['curb_left'], F['curb_right']
-    ss = np.arange(s0, smax, R); offs = np.arange(rgt + 0.5, lft - 0.5, R)
+    ss = np.arange(s0, smax, R); offs = np.arange(rgt + 0.5 - pad, lft - 0.5 + pad, R)
     P = O[None, None, :] + ss[None, :, None] * t + offs[:, None, None] * n
     if not aer.inside(P): return None
     img = aer.sample(P); v = img.max(-1); sat = (img.max(-1) - img.min(-1)) / np.maximum(v, 1)
@@ -187,7 +187,7 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
     def ends(s0):
         e = []
         for sg in (-1, 1):
-            seg = LineString([P(s0 + b * o, o) for o in (omid, omid + sg * 95)]); h = seg.intersection(curbs_u)
+            seg = LineString([P(s0 + b * o, o) for o in (omid, omid + sg * 140)]); h = seg.intersection(curbs_u)
             pts = [np.array(q.coords[0]) for q in getattr(h, 'geoms', [h]) if q.geom_type == 'Point']
             if pts:
                 p0 = P(s0 + b * omid, omid); q = min(pts, key=lambda q: np.linalg.norm(q - p0)); e.append(float((q - O) @ n))
@@ -205,18 +205,60 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
     if cb is None: return None
     _, pitch, bw, ph = cb
     quad = Polygon([P(near + b * en[0], en[0]), P(near + b * en[1], en[1]), P(far + b * ef[1], ef[1]), P(far + b * ef[0], ef[0])])
-    feats = []; seen = 0; drawn = 0
-    for kk in range(int(np.floor((min(en[0], ef[0]) - ph) / pitch)) - 1, int(np.ceil((max(en[1], ef[1]) - ph) / pitch)) + 2):
-        o0 = ph + kk * pitch; oc = o0 + bw / 2
-        full = Polygon([P(near + b * o, o) for o in (oc - bw / 2, oc + bw / 2)] + [P(far + b * o, o) for o in (oc + bw / 2, oc - bw / 2)])
-        if not full.within(quad.buffer(0.05)) or full.distance(curbs_u) < 1.0: continue
-        m = (offs >= o0) & (offs < o0 + bw); drawn += 1; seen += int(m.sum() > 3 and prof[m].mean() > 0.25)
-        feats.append(('crosswalk_bar', full, {}))
+    feats = []; seen = 0; drawn = 0; GAP = 0.5
+    def barpoly(oc): return Polygon([P(near + b * o, o) for o in (oc - bw / 2, oc + bw / 2)] + [P(far + b * o, o) for o in (oc + bw / 2, oc - bw / 2)])
+    qb = quad.buffer(0.05); okc = [oc for oc in np.arange(min(en[0], ef[0]), max(en[1], ef[1]), 0.1)
+                                  if barpoly(oc).within(qb) and barpoly(oc).distance(curbs_u) >= GAP]
+    if not okc: return None
+    # longest contiguous run of valid bar centres = curb to curb span (islands split it)
+    runs = []; r0 = okc[0]; pv = okc[0]
+    for oc in okc[1:]:
+        if oc - pv > 0.25: runs.append((r0, pv)); r0 = oc
+        pv = oc
+    runs.append((r0, pv)); o_lo, o_hi = max(runs, key=lambda r: r[1] - r[0])
+    # paint governs: the run covers every bar used in the fit, then grows while the comb positions are painted
+    o_lo = min(o_lo, min(x['o'])); o_hi = max(o_hi, max(x['o']))
+    k0 = int(np.ceil((o_lo - bw / 2 - ph) / pitch)); k1 = int(np.floor((o_hi - bw / 2 - ph) / pitch))
+    def pshare(kk):
+        o0 = ph + kk * pitch; m = (offs >= o0) & (offs < o0 + bw)
+        g = (offs >= o0 + bw + 0.4) & (offs < o0 + pitch - 0.4)          # the gap after this bar must be bare
+        if m.sum() <= 3 or m.sum() < 0.8 * bw / R or g.sum() < 2: return 0.0
+        return prof[m].mean() if prof[g].mean() < 0.15 else 0.0
+    while pshare(k0 - 1) > 0.3: k0 -= 1
+    while pshare(k1 + 1) > 0.3: k1 += 1
+    vv = img.max(-1); vmed = float(np.median(vv)); sat_ = (img.max(-1) - img.min(-1)) / np.maximum(vv, 1)
+    info = {}
+    for kk in range(k0, k1 + 1):
+        oc = ph + kk * pitch + bw / 2; o0 = oc - bw / 2; m = (offs >= o0) & (offs < o0 + bw)
+        rows_ = np.where(m)[0]; pv = prof[m].mean() if m.sum() > 3 else 0.0; occ = 0.0
+        if len(rows_):
+            a0 = max(0, int((near + b * oc + 1.0 - ss[0]) / R)); a1 = min(vv.shape[1], int((far + b * oc - 1.0 - ss[0]) / R))
+            if a1 > a0:
+                blk = vv[rows_][:, a0:a1]; st = sat_[rows_][:, a0:a1]
+                occ = float(((blk < 0.75 * vmed) | (st > 0.35)).mean())
+        info[kk] = (pv, occ)
+    painted = [kk for kk in info if info[kk][0] > 0.25]
+    if not painted: return None
+    # end bars beyond the painted run are kept only where hidden (shadow, car); bare pavement there means the curb source is off
+    lo_k, hi_k = min(painted), max(painted)
+    while lo_k - 1 >= k0 and info[lo_k - 1][1] > 0.4: lo_k -= 1
+    while hi_k + 1 <= k1 and info[hi_k + 1][1] > 0.4: hi_k += 1
+    # nudge: a painted run ending one bar short of the curb run goes on to the curb (curb to curb with the end gap)
+    if lo_k - 1 == k0: lo_k = k0
+    if hi_k + 1 == k1: hi_k = k1
+    trimmed = (lo_k - k0) + (k1 - hi_k)
+    for kk in range(lo_k, hi_k + 1):
+        oc = ph + kk * pitch + bw / 2; drawn += 1; seen += int(info[kk][0] > 0.25)
+        feats.append(('crosswalk_bar', barpoly(oc), {}))
+    o_first = ph + lo_k * pitch; o_last = ph + hi_k * pitch + bw
+    q_gap = [round(float(o_first - (o_lo - bw / 2)) + GAP, 2), round(float((o_hi + bw / 2) - o_last) + GAP, 2)]
+    if trimmed: flags.append(f'{trimmed} end bar(s) on bare pavement dropped: curb source off')
+    en = [o_first - GAP, o_last + GAP]; ef = [o_first - GAP, o_last + GAP]
     if drawn == 0: return None
     feats.append(('crosswalk_edge', LineString([P(near + b * o, o) for o in en]), {'side': 'near'}))
     feats.append(('crosswalk_edge', LineString([P(far + b * o, o) for o in ef]), {'side': 'far'}))
     q = {'width_ft': W, 'width_read': round(wp, 2), 'skew_deg': round(float(np.degrees(np.arctan(b))), 1), 'pitch': round(pitch, 2), 'bar_w': bw,
-         'bars_drawn': drawn, 'bars_seen': seen, 'bar_resid_sd': round(x['resid'], 2), 'bars_read': x['n_bars']}
+         'bars_drawn': drawn, 'end_gap_ft': q_gap, 'bars_seen': seen, 'bar_resid_sd': round(x['resid'], 2), 'bars_read': x['n_bars']}
     if seen < 0.6 * drawn: flags.append('under 60% of drawn bars seen in paint')
     if x['resid'] > 2.0: flags.append('bar ends scattered (resid sd > 2 ft)')
     # stop bar
@@ -227,8 +269,9 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
         if oneway == 'in': lo, hi, csrc = F['curb_right'], F['curb_left'], 'one-way inbound'
         elif yc_.max() > 30: yc = float(np.average(offs, weights=yc_.astype(float) ** 2)); lo, hi, csrc = yc + 0.5, F['curb_left'], 'yellow paint'
         else: lo, hi, csrc = 0.0, F['curb_left'], 'frame centre'
+        lo, hi = max(lo, o_first - GAP), min(hi, o_last + GAP)
         span = (offs > lo + 0.5) & (offs < hi - 0.5); cands = {}
-        for kq in np.linspace(b, 0, 9):
+        for kq in sorted(set([b] + list(b + np.linspace(-0.27, 0.27, 7)))):
             for c in np.arange(far + 1.0, far + 26, 0.2):
                 if min(c + kq * lo - (far + b * lo), c + kq * hi - (far + b * hi)) < 1.5: continue
                 s_ = c + kq * offs[span]; ii = ((s_ - ss[0]) / R).astype(int); ok = (ii >= 0) & (ii < paint.shape[1] - 5)
@@ -242,15 +285,32 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
             first = [i for i in range(1, len(cs) - 1) if sc[i] >= 0.5 and sc[i] >= sc[i - 1] and sc[i] >= sc[i + 1]]
             sh, c, kq = cands[cs[first[0]]] if first else cands[cs[int(np.argmax(sc))]]
             om = (lo + hi) / 2; clear = (c + kq * om) - (far + b * om) - 0.5
-            if sh >= 0.5: src = 'paint'; fl = 'stop bar under 4 ft clear' if clear < CLEAR - 0.3 else None
+            if sh >= 0.5:
+                src = 'paint'; fl = None
+                # nudge toward the typical form: parallel offset of the crosswalk edge, 4 or 5 ft clear
+                if abs(np.degrees(np.arctan(kq) - np.arctan(b))) < 6: kq = b
+                else: fl = 'stop bar not parallel to crosswalk (paint kept)'
+                clear = (c + kq * om) - (far + b * om) - 0.5
+                for typ in (4.0, 5.0):
+                    if abs(clear - typ) <= 0.75: clear = typ
+                c = far + b * om + clear + 0.5 - kq * om
+                if clear < 3.25: fl = 'stop bar under 4 ft clear (paint kept)'
+                elif clear > 6.0 and fl is None: fl = f'stop bar {clear:.1f} ft clear (paint kept)'
             else: c = far + CLEAR + 0.5; kq = b; clear = CLEAR; src = 'rule 4 ft clear'; fl = 'stop bar not readable in paint'
             ln = LineString([P(c + kq * o, o) for o in (lo, hi + 8)]); h = ln.intersection(curbs_u)
             pts = [float((np.array(qq.coords[0]) - O) @ n) for qq in getattr(h, 'geoms', [h]) if qq.geom_type == 'Point']
             pts = [p for p in pts if p > lo + 3]; hi2 = min(pts) if pts else hi
             poly = Polygon([P(c - 0.5 + kq * o, o) for o in (lo, hi2)] + [P(c + 0.5 + kq * o, o) for o in (hi2, lo)])
+            cxw = P((near + far) / 2 + b * omid, omid)
+            crosses = LineString([cxw, np.array(poly.centroid.coords[0])]).intersects(curbs_u)
+            if src == 'paint' and (poly.centroid.distance(curbs_u) < 3.0 or hi2 - lo < 6 or crosses):
+                c = far + CLEAR + 0.5; kq = b; clear = CLEAR; src = 'rule 4 ft clear'; fl = 'painted stop bar rejected (on curb or short)'
+                poly = Polygon([P(c - 0.5 + kq * o, o) for o in (lo, hi2)] + [P(c + 0.5 + kq * o, o) for o in (hi2, lo)])
             sbq = {'src': src, 'share': round(sh, 2), 'clear_ft': round(float(clear), 1), 'centre_src': csrc}
-            feats.append(('stop_bar', poly, dict(sbq, flag=fl)))
-            if fl: flags.append(fl)
+            if LineString([cxw, np.array(poly.centroid.coords[0])]).intersects(curbs_u) or hi - lo < 6: sbq = None
+            else:
+                feats.append(('stop_bar', poly, dict(sbq, flag=fl)))
+                if fl: flags.append(fl)
     q['stop_bar'] = sbq; q['flags'] = flags
     return feats, q
 

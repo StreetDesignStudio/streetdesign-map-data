@@ -56,7 +56,29 @@ def cluster(bars):
             if 2.5 <= pe <= 14 and abs(dv @ b['d']) <= 3 * pe + 3: par[f(i)] = f(j)
     g = {}
     for i in range(n): g.setdefault(f(i), []).append(i)
-    return [v for v in g.values() if len(v) >= 4]
+    cl = [v for v in g.values() if len(v) >= 2]
+    # merge clusters of one crosswalk split by a car or wear: same bar direction, centres on one crossing line
+    def line_of(v):
+        C = np.array([bars[i]['c'] for i in v]); d = np.mean([bars[i]['d'] for i in v], 0); d /= np.linalg.norm(d)
+        if len(v) >= 2:
+            U, S, Vt = np.linalg.svd(C - C.mean(0)); ax = Vt[0]
+        else: ax = np.array([-d[1], d[0]])
+        return C, d, ax
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(cl)):
+            for j in range(i + 1, len(cl)):
+                Ci, di, ai = line_of(cl[i]); Cj, dj, aj = line_of(cl[j])
+                if abs(di @ dj) < np.cos(np.radians(5)): continue
+                big, sm = (i, j) if len(cl[i]) >= len(cl[j]) else (j, i)
+                Cb, db, ab = line_of(cl[big]); Cs = np.array([bars[k]['c'] for k in cl[sm]])
+                nrm = np.array([-ab[1], ab[0]]); off = np.abs((Cs - Cb.mean(0)) @ nrm)
+                gap = np.min(np.linalg.norm(Cs[:, None] - Cb[None], axis=2))
+                if off.max() < 4 and gap < 25:
+                    cl[big] = cl[big] + cl[sm]; cl.pop(sm); merged = True; break
+            if merged: break
+    return [v for v in cl if len(v) >= 4]
 
 def frame_for(cl, bars, curbs_u, node_xy):
     B = [bars[i] for i in cl]; d = np.mean([b['d'] for b in B], 0); d /= np.linalg.norm(d)
@@ -80,26 +102,43 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
     if road is not None: bars = [b for b in bars if road.contains(shapely.Point(b['c']))]
     cls = cluster(bars)
     ntr = shapely.STRtree(shapely.points(nodes_xy)) if len(nodes_xy) else None
-    feats = []; rows = []
-    for k, cl in enumerate(cls):
+    def one(cl, nid):
         c = np.mean([bars[i]['c'] for i in cl], 0)
         j = ntr.nearest(shapely.Point(c)) if ntr is not None else None
         nxy = nodes_xy[j] if j is not None and np.linalg.norm(nodes_xy[j] - c) < 250 else None
-        F = frame_for(cl, bars, curbs_u, nxy); nid = f'c{k}'
+        F = frame_for(cl, bars, curbs_u, nxy)
         O, t, n = F['origin'], F['t'], F['n']; Lm = max(bars[i]['L'] for i in cl)
-        r = X.read_leg(aer, F, smax=Lm / 2 + 60, s0=-(Lm / 2 + 25))
-        if r is None: rows.append({'cl': nid, 'status': 'outside mosaic'}); continue
+        r = X.read_leg(aer, F, smax=Lm / 2 + 60, s0=-(Lm / 2 + 25), pad=12)
+        if r is None: return None, {'cl': nid, 'status': 'outside mosaic'}
         ss, offs, im2, p2 = r
         bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
         xw = X.fit_bars(bl) or X.find_crosswalks(ss, offs, p2)
-        if not xw: rows.append({'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}); continue
-        res = X.build(F, xw[0], ss, offs, im2, p2, curbs_u, None if nxy is not None else None)
-        if res is None: rows.append({'cl': nid, 'status': 'no bars fit'}); continue
+        if not xw: return None, {'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}
+        res = X.build(F, xw[0], ss, offs, im2, p2, curbs_u, None)
+        if res is None: return None, {'cl': nid, 'status': 'no bars fit'}
         fs, q = res
         q.update(cl=nid, n_cluster=len(cl), midblock=nxy is None, curb_hits=F['curb_hits'], width=round(F['width'], 1))
-        if q['bars_seen'] < 0.5 * q['bars_drawn']: rows.append(dict(q, status='held: under half the bars seen')); continue
-        rows.append(dict(q, status='crosswalk'))
-        for kind, g, pr in fs: feats.append({'type': 'Feature', 'geometry': shapely.geometry.mapping(g), 'properties': dict(pr, kind=kind, cl=nid)})
+        if q['bars_seen'] < 0.5 * q['bars_drawn']: return None, dict(q, status='held: under half the bars seen')
+        return fs, dict(q, status='crosswalk')
+    cls = [list(c) for c in cls]; res = [one(c, f'c{k}') for k, c in enumerate(cls)]
+    # one crosswalk split into two clusters: drawn bars overlap or touch with the same direction -> merge clusters, rebuild
+    for _ in range(6):
+        hull = {k: shapely.unary_union([g for kind, g, pr in r[0] if kind == 'crosswalk_bar']).convex_hull for k, r in enumerate(res) if r[0]}
+        dirs = {k: np.mean([bars[i]['d'] for i in cls[k]], 0) for k in hull}
+        pair = next(((i, j) for i in hull for j in hull if i < j and abs(dirs[i] @ dirs[j]) / np.linalg.norm(dirs[i]) / np.linalg.norm(dirs[j]) > np.cos(np.radians(6))
+                     and hull[i].buffer(2).intersects(hull[j])), None)
+        if pair is None: break
+        i, j = pair; cls[i] = cls[i] + cls[j]; cls[j] = []; res[j] = (None, {'cl': f'c{j}', 'status': f'merged into c{i}'}); res[i] = one(cls[i], f'c{i}')
+    feats = []; rows = []
+    for k, (fs, q) in enumerate(res):
+        rows.append(q)
+        if fs:
+            for kind, g, pr in fs: feats.append({'type': 'Feature', 'geometry': shapely.geometry.mapping(g), 'properties': dict(pr, kind=kind, cl=f'c{k}')})
+    drawn_u = shapely.unary_union([shapely.geometry.shape(f['geometry']) for f in feats if f['properties']['kind'] == 'crosswalk_bar'])
+    inxw = set(i for c_ in cls for i in c_)
+    missed = [i for i in inxw if drawn_u.is_empty or not drawn_u.buffer(0.75).contains(shapely.Point(bars[i]['c']))]
+    rows.append({'cl': 'qa', 'status': 'qa', 'cluster_bars': len(inxw), 'cluster_bars_not_drawn': len(missed),
+                 'missed_xy': [[round(float(v), 1) for v in bars[i]['c']] for i in missed]})
     # two-line (transverse) crosswalks
     lines = find_lines(paint, find_bars.core, xs, ys)
     if road is not None: lines = [l for l in lines if road.contains(shapely.Point(l['c']))]
