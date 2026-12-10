@@ -1,4 +1,5 @@
-# Gate scores against labels (chip pixel coords, 0.25 ft/px). Pred and truth use the label format of mm/label/finalize.py.
+# Gate scores against labels (chip pixel coords, 0.25 ft/px). Pred and truth use the label format of mm/label/finalize_g.py
+# (crosswalk = members: its bars and edge lines; a prediction may give a crosswalk 'poly' (shapely) instead, e.g. area models).
 # Crosswalk P/R: a predicted crosswalk matches a true one when their bar-hull IoU >= 0.3 (one to one).
 # Bars matched: share of painted true bars (state clear/worn) with a predicted bar of IoU >= 0.3.
 # Edges: per readable true bar edge (long side), mean distance from the matched predicted edge, share within 0.5 ft.
@@ -22,8 +23,9 @@ def centreline(p):
     return LineString([np.mean(e[0], 0), np.mean(e[1], 0)])
 def score(T, P):
     out = {}
-    xt = [(i, MultiPoint([q for b in x['bars'] for q in T['elements'][b]['poly']]).convex_hull) for i, x in enumerate(T['crosswalks']) if x['bars']]
-    xp = [(i, MultiPoint([q for b in x['bars'] for q in P['elements'][b]['poly']]).convex_hull) for i, x in enumerate(P['crosswalks']) if x['bars']]
+    hull = lambda L, x: x['poly'] if 'poly' in x else MultiPoint([q for b in x['members'] for q in L['elements'][b]['poly']]).convex_hull
+    xt = [(i, hull(T, x)) for i, x in enumerate(T['crosswalks']) if x.get('members') or 'poly' in x]
+    xp = [(i, hull(P, x)) for i, x in enumerate(P['crosswalks']) if x.get('members') or 'poly' in x]
     m = match(xt, xp, 0.3); out['xw'] = {'tp': len(m), 'fn': len(xt) - len(m), 'fp': len(xp) - len(m)}
     bt = [(i, p) for i, p in polys(T, 'XB') if T['elements'][i]['state'] != 'hidden']; bp = polys(P, 'XB'); mb = match(bt, bp, 0.3)
     out['bars'] = {'painted': len(bt), 'matched': len(mb)}
