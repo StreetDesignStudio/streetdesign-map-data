@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
+      fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu || pip install -q torch
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu || pip install -q torch torchvision
           pip install -q segment-anything opencv-contrib-python-headless shapely pillow scipy numpy
           curl -sL -o /tmp/sam_vit_b.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
           read TAG < mm/prop_run.txt
