@@ -1860,5 +1860,43 @@
 ]
 ],
 "note": "divided arterial: two-line crosswalks N and S across the full road (proposal pieces replaced by reviewer lines); no stop bars in region"
+},
+"LA550068413": {
+"keep": [
+272,
+280
+],
+"set": {
+"272": "XL",
+"280": "XL"
+},
+"miss": [
+"311 and 404: short transverse lines W and S, unclear whether stop bars or lane line ends, not labeled"
+],
+"note": "diagonal arterial with slip lane: two-line crosswalk across the W slip lane (272, 280)"
+},
+"LA559796226": {
+"keep": [
+251,
+257,
+267,
+269,
+282,
+284,
+287,
+300
+],
+"note": "uncontrolled skewed junction: continental across the NW leg (8 bars); yield teeth N and S not gated; no stop bars"
+},
+"LA6813416131": {
+"keep": [],
+"miss": [
+"S side street approach blocked by a bus; stop bar unreadable"
+],
+"note": "T on an arterial with two-way left-turn lane; no crosswalks; 889/890/901/902 are centre lane markings"
+},
+"LA7433953135": {
+"keep": [],
+"note": "construction site roads, no markings"
 }
 }
