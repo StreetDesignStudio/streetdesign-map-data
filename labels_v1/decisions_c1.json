@@ -1898,5 +1898,261 @@
 "LA7433953135": {
 "keep": [],
 "note": "construction site roads, no markings"
+},
+"LA122400058": {
+"keep": [],
+"keepbox": [
+[
+590,
+450,
+780,
+560
+]
+],
+"seg": [
+[
+610,
+423,
+718,
+455,
+1.0,
+"SB"
+],
+[
+590,
+718,
+700,
+745,
+1.0,
+"SB"
+]
+],
+"miss": [
+"W side street stop bar not visible beside the STOP legend"
+],
+"note": "all-way stop with yellow school continental N; stop bars N and S (reviewer lines)"
+},
+"LA122582500": {
+"keep": [],
+"note": "residential cross, no markings (shadowed)"
+},
+"LA122586194": {
+"keep": [],
+"note": "T with side street W in shadow; no gated markings readable"
+},
+"LA122595027": {
+"keep": [
+297
+],
+"set": {
+"297": "XL"
+},
+"seg": [
+[
+495,
+477,
+722,
+477,
+1.0,
+"XL"
+],
+[
+495,
+537,
+722,
+537,
+1.0,
+"XL"
+],
+[
+655,
+750,
+782,
+750,
+1.0,
+"XL"
+]
+],
+"worn": [
+297
+],
+"miss": [
+"N and S crosswalk lines heavily worn (read as dashes); S second line and E second line not readable"
+],
+"note": "signal: worn two-line crosswalks N (both lines), S (one line), E (one line, 297); no stop bars visible"
+},
+"LA122634719": {
+"keep": [
+286,
+185
+],
+"miss": [
+"yellow school crosswalk of the next junction at the NW edge of the region, bars not labeled"
+],
+"note": "diagonal street: NE side street stop bar 286; NW junction stop bar 185 with STOP legend"
+},
+"LA122650322": {
+"keep": [
+348,
+521
+],
+"set": {
+"348": "SB",
+"521": "SB"
+},
+"note": "two-way stop at divided road, side street stop bars N 348, S 521"
+},
+"LA122652588": {
+"keep": [],
+"seg": [
+[
+588,
+499,
+636,
+499,
+1.0,
+"SB"
+]
+],
+"note": "T, side street N stop bar (reviewer line, missed by proposals); 278 is the road edge"
+},
+"LA122682222": {
+"keep": [
+508
+],
+"note": "diagonal arterial T, SE side street stop bar 508; no crosswalks"
+},
+"LA122682878": {
+"keep": [
+90,
+94,
+111,
+121,
+138,
+153,
+161,
+157
+],
+"miss": [
+"NE continental continues out of the region"
+],
+"note": "curving collector: continental at the NE corner junction (partial) with stop bar 157; 225/226/420/767 are curb and gutter edges"
+},
+"LA122700780": {
+"keep": [
+251,
+355
+],
+"seg": [
+[
+555,
+510,
+615,
+510,
+1.0,
+"SB"
+],
+[
+495,
+640,
+495,
+700,
+1.0,
+"SB"
+]
+],
+"note": "all-way stop, stop bars E 251, S 355, N and W (reviewer lines); STOP legends"
+},
+"LA122726663": {
+"keep": [
+348
+],
+"note": "T, side street W stop bar 348; no crosswalks"
+},
+"LA122728960": {
+"keep": [],
+"seg": [
+[
+520,
+505,
+730,
+505,
+1.0,
+"XL"
+],
+[
+520,
+565,
+750,
+565,
+1.0,
+"XL"
+],
+[
+555,
+717,
+730,
+717,
+1.0,
+"XL"
+],
+[
+555,
+775,
+730,
+775,
+1.0,
+"XL"
+],
+[
+750,
+570,
+750,
+710,
+1.0,
+"XL"
+],
+[
+808,
+570,
+808,
+710,
+1.0,
+"XL"
+],
+[
+520,
+485,
+730,
+485,
+1.0,
+"SB"
+],
+[
+625,
+795,
+730,
+795,
+1.0,
+"SB"
+]
+],
+"ladder": [
+[
+520,
+535,
+730,
+535,
+26
+],
+[
+555,
+746,
+730,
+746,
+25
+]
+],
+"note": "signal: ladder crosswalks N and S, two-line crosswalk E; stop bars N and S (reviewer lines); W leg unmarked"
 }
 }
