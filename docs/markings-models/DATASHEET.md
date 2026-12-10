@@ -24,4 +24,18 @@
 | total | | 260 | 60 | 160 | 120 |
 
 Definitions: class art = trunk, primary or secondary; col = tertiary; loc = residential or unclassified. Control sig = OSM traffic_signals within 120 ft, stop = OSM stop sign. Crossing tag marked = any OSM crossing tag of a marked kind within 120 ft. Shadow = share of pixels under luminance 55 above 0.13. Pavement conc = median grey luminance above 130. Skew = OSM leg angle off 90 degrees above 15.
-Labels: per labeling spec v1. Label counts are added when labeling is done.
+Labels: per labeling spec v1 (rules 1-13). Data branch mm-data. Counts are whole-chip element counts; scoring uses only elements centred in the 200 ft label region.
+
+| Set | Folder | Chips | Crosswalks | Bars | Edge lines | Stop bars | Labeling |
+|---|---|---|---|---|---|---|---|
+| LA test v1a | labels_v1a | 160 | 170 scored | 1,111 | 121 | 247 | 2 passes, 131 items adjudicated |
+| LA test v1b | labels_v1b | 120 | 319 scored | 2,345 | | 254 | 2 passes, 86 items adjudicated |
+| LA frozen test (v1a + v1b) | labels_test_v2 | 276 scored | 489 scored | 3,456 | | 501 | colour read from paint |
+| LA train | labels_train_v1 | 260 | 289 | 1,853 | 213 | 405 | 1 pass |
+| LA val | labels_train_v1 | 60 | 88 | 652 | 52 | 97 | 1 pass |
+| Burbank held out | labels_heldout_v1 | 60 | 71 | 433 | 82 | 106 | 2 passes, adjudicated |
+| Pasadena held out | labels_heldout_v1 | 60 | 70 | 175 | 140 | 82 | 2 passes, adjudicated |
+
+Labeler agreement after refine.py (pass a vs pass b): LA v1b xw F1 95.6, bars 95.3, edges 91.5, stop F1 88.6. Burbank/Pasadena xw F1 93.9, bars 95.2, edges 92.2, stop F1 88.1. Each pass against the adjudicated truth: crosswalk F1 95 to 98, stop bar F1 93 to 95. This is the ceiling a single labeler reaches and the noise floor of the gates.
+Excluded: LA269634530 (missing imagery), LA13446567298 (construction). Hidden paint is recorded as text only, never drawn.
+Style mix differs by city: LA mostly continental and ladder; Pasadena mostly two-line box crosswalks and yellow school ladders; Burbank continental, yellow school continentals and two-line.
