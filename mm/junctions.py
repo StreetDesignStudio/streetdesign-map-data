@@ -17,21 +17,27 @@ for city, qid in CITIES.items():
     hw = '|'.join(CLS)
     d = op(f'[out:json][timeout:500];area["wikidata"="{qid}"]->.a;(way(area.a)[highway~"^({hw})$"];)->.w;.w out body;node(w.w);out skel qt;'
            f'(node(area.a)[highway~"^(crossing|traffic_signals|stop)$"];);out body;')
-    nodes, use, tagged = {}, collections.defaultdict(list), []
+    nodes, use, tagged, nb = {}, collections.defaultdict(list), [], collections.defaultdict(list)
     for e in d['elements']:
         if e['type'] == 'node':
             nodes[e['id']] = (e['lon'], e['lat'])
             if 'tags' in e: tagged.append(e)
     for e in d['elements']:
         if e['type'] == 'way':
-            for n in e['nodes']: use[n].append((e['tags'].get('name') or e['tags'].get('ref') or f"w{e['id']}", e['tags']['highway'], e['tags'].get('oneway') == 'yes'))
+            nm = e['tags'].get('name') or e['tags'].get('ref') or f"w{e['id']}"
+            for i, n in enumerate(e['nodes']):
+                use[n].append((nm, e['tags']['highway'], e['tags'].get('oneway') == 'yes'))
+                for k in (i - 1, i + 1):
+                    if 0 <= k < len(e['nodes']): nb[n].append((nm, e['nodes'][k]))
     J = []
     for n, ws in use.items():
         names = {w[0] for w in ws}
         if len(names) >= 2 and n in nodes:
             x, y = TR.transform(*nodes[n])
             cls = sorted({w[1] for w in ws}, key=CLS.index)
-            J.append({'n': n, 'x': x, 'y': y, 'lon': nodes[n][0], 'lat': nodes[n][1], 'names': sorted(names), 'cls': cls, 'oneway': any(w[2] for w in ws)})
+            br = [(nm, math.degrees(math.atan2(nodes[k][1] - nodes[n][1], (nodes[k][0] - nodes[n][0]) * math.cos(math.radians(nodes[n][1])))) % 180) for nm, k in nb[n] if k in nodes]
+            sk = [min(abs(((a - b) % 180) - 90), 90) for i, (p, a) in enumerate(br) for q, b in br[i + 1:] if p != q]
+            J.append({'skew': round(min(sk), 1) if sk else None, 'legs': len(nb[n]), 'n': n, 'x': x, 'y': y, 'lon': nodes[n][0], 'lat': nodes[n][1], 'names': sorted(names), 'cls': cls, 'oneway': any(w[2] for w in ws)})
     # merge junction nodes within 60 ft (divided roads)
     J.sort(key=lambda j: CLS.index(j['cls'][0])); keep = []; grid = {}
     for j in J:
