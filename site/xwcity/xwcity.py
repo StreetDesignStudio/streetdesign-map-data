@@ -230,6 +230,7 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
         span = (offs > lo + 0.5) & (offs < hi - 0.5); cands = {}
         for kq in np.linspace(b, 0, 9):
             for c in np.arange(far + 1.0, far + 26, 0.2):
+                if min(c + kq * lo - (far + b * lo), c + kq * hi - (far + b * hi)) < 1.5: continue
                 s_ = c + kq * offs[span]; ii = ((s_ - ss[0]) / R).astype(int); ok = (ii >= 0) & (ii < paint.shape[1] - 5)
                 if ok.mean() < 0.9: continue
                 v = np.stack([paint[np.where(span)[0][ok], ii[ok] + d] for d in range(5)], 0).max(0).mean()

@@ -25,7 +25,7 @@ def disk(r):
 def find_bars(paint, xs, ys):
     core = ndimage.binary_opening(paint, structure=disk(3))          # kills lines under ~1.2 ft wide
     core = ndimage.binary_closing(core, structure=disk(1))
-    lab, nl = ndimage.label(core); bars = []
+    lab, nl = ndimage.label(core); bars = []; keep = np.zeros(nl + 1, bool)
     for k, sl in enumerate(ndimage.find_objects(lab), 1):
         m = lab[sl] == k; npx = m.sum()
         if npx < 100 or npx > 6000: continue
@@ -36,7 +36,8 @@ def find_bars(paint, xs, ys):
         if not (5 <= L <= 50 and 1.0 <= W <= 3.8): continue
         if npx * R * R / (L * W) < 0.65: continue
         if d[1] < 0 or (d[1] == 0 and d[0] < 0): d = -d
-        bars.append({'c': c, 'd': d, 'L': float(L), 'W': float(W)})
+        bars.append({'c': c, 'd': d, 'L': float(L), 'W': float(W)}); keep[k] = True
+    find_bars.core = keep[lab]
     return bars
 
 def cluster(bars):
@@ -73,9 +74,11 @@ def frame_for(cl, bars, curbs_u, node_xy):
     return {'t': t, 'n': n, 'origin': c, 'curb_left': float(lft), 'curb_right': float(rgt), 'width': float(lft - rgt),
             'curb_hits': (side[1] is not None, side[-1] is not None)}
 
-def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None):
+def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
     """box: (x0, y0, x1, y1) EPSG:2229. nodes_xy: array of junction nodes. Returns features, rows."""
-    xs, ys, img = raster(aer, *box); paint, yel = paint_mask(img); bars = find_bars(paint, xs, ys); cls = cluster(bars)
+    xs, ys, img = raster(aer, *box); paint, yel = paint_mask(img); bars = find_bars(paint, xs, ys)
+    if road is not None: bars = [b for b in bars if road.contains(shapely.Point(b['c']))]
+    cls = cluster(bars)
     ntr = shapely.STRtree(shapely.points(nodes_xy)) if len(nodes_xy) else None
     feats = []; rows = []
     for k, cl in enumerate(cls):
@@ -97,4 +100,137 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None):
         if q['bars_seen'] < 0.5 * q['bars_drawn']: rows.append(dict(q, status='held: under half the bars seen')); continue
         rows.append(dict(q, status='crosswalk'))
         for kind, g, pr in fs: feats.append({'type': 'Feature', 'geometry': shapely.geometry.mapping(g), 'properties': dict(pr, kind=kind, cl=nid)})
+    # two-line (transverse) crosswalks
+    lines = find_lines(paint, find_bars.core, xs, ys)
+    if road is not None: lines = [l for l in lines if road.contains(shapely.Point(l['c']))]
+    cl_list = [g for g in getattr(curbs_u, 'geoms', [curbs_u]) if g.geom_type == 'LineString']; ct = shapely.STRtree(cl_list)
+    pairs, singles = pair_transverse(lines, cl_list, ct)
+    xwp = [shapely.geometry.shape(f['geometry']) for f in feats if f['properties']['kind'] == 'crosswalk_bar']
+    xwu = shapely.unary_union(xwp).buffer(3) if xwp else None
+    for k, (a, b, sp, ov) in enumerate(pairs):
+        c = (a['c'] + b['c']) / 2
+        if xwu is not None and xwu.contains(shapely.Point(c)): continue
+        j = ntr.nearest(shapely.Point(c)) if ntr is not None else None
+        nxy = nodes_xy[j] if j is not None and np.linalg.norm(nodes_xy[j] - c) < 250 else None
+        fs, q = build_transverse(a, b, singles, curbs_u, nxy); nid = f't{k}'
+        rows.append(dict(q, cl=nid, status='crosswalk', midblock=nxy is None))
+        for kind, g, pr in fs: feats.append({'type': 'Feature', 'geometry': shapely.geometry.mapping(g), 'properties': dict(pr, kind=kind, cl=nid)})
     return feats, rows, bars, cls
+
+def find_lines(paint, core, xs, ys):
+    """Transverse-style lines: 0.6-2.2 ft wide, 8 ft or longer, not part of a bar. Hough on the skeleton, width read across."""
+    import cv2
+    from skimage.morphology import skeletonize
+    th = ndimage.binary_opening(paint, structure=disk(1)) & ~ndimage.binary_dilation(core, iterations=3)
+    sk = skeletonize(th).astype(np.uint8) * 255
+    segs = cv2.HoughLinesP(sk, 1, np.pi / 360, threshold=30, minLineLength=40, maxLineGap=15)
+    out = []
+    if segs is None: return out
+    for x0, y0, x1, y1 in segs.reshape(-1, 4):
+        p0 = np.array([xs[x0], ys[y0]]); p1 = np.array([xs[x1], ys[y1]]); d = p1 - p0; L = np.linalg.norm(d)
+        if L < 8: continue
+        d /= L; e = np.array([-d[1], d[0]]); ws = []
+        for s in np.arange(1, L - 1, 1.0):
+            q = p0 + d * s + e[None, :] * np.arange(-2.5, 2.51, R)[:, None]
+            jj = np.round((q[:, 0] - xs[0]) / R).astype(int); ii = np.round((ys[0] - q[:, 1]) / R).astype(int)
+            okk = (ii >= 0) & (jj >= 0) & (ii < th.shape[0]) & (jj < th.shape[1])
+            v = np.zeros(len(q), bool); v[okk] = th[ii[okk], jj[okk]]
+            mid = len(v) // 2
+            if not v[mid - 2:mid + 3].any(): continue
+            k0 = k1 = mid + int(np.argmax(v[mid - 2:mid + 3])) - 2
+            while k0 > 0 and v[k0 - 1]: k0 -= 1
+            while k1 < len(v) - 1 and v[k1 + 1]: k1 += 1
+            ws.append((k1 - k0 + 1) * R)
+        if len(ws) < 0.6 * (L - 2): continue
+        W = float(np.median(ws))
+        if not (0.6 <= W <= 2.2): continue
+        if d[1] < 0 or (d[1] == 0 and d[0] < 0): d = -d; p0, p1 = p1, p0
+        out.append({'c': (p0 + p1) / 2, 'd': d, 'L': float(L), 'W': W, 'a0': p0, 'a1': p1})
+    # merge collinear pieces (cars, wear)
+    out.sort(key=lambda l: -l['L']); merged = []
+    for l in out:
+        for mm in merged:
+            if abs(l['d'] @ mm['d']) > np.cos(np.radians(3)):
+                e = np.array([-mm['d'][1], mm['d'][0]]); off = abs((l['c'] - mm['c']) @ e)
+                s = [(p - mm['c']) @ mm['d'] for p in (l['a0'], l['a1'], mm['a0'], mm['a1'])]
+                gap = max(min(s[0], s[1]) - max(s[2], s[3]), min(s[2], s[3]) - max(s[0], s[1]))
+                if off < 0.8 and gap < 25:
+                    lo, hi = min(s), max(s); mm['a0'] = mm['c'] + mm['d'] * lo; mm['a1'] = mm['c'] + mm['d'] * hi
+                    mm['L'] = hi - lo; mm['n'] = mm.get('n', 1) + 1; break
+        else: merged.append(dict(l))
+    return merged
+
+def curb_dir(curbs_list, tree, p):
+    i = tree.nearest(shapely.Point(p)); g = curbs_list[i]; s = g.project(shapely.Point(p))
+    a = np.array(g.interpolate(max(0, s - 3)).coords[0]); b = np.array(g.interpolate(min(g.length, s + 3)).coords[0])
+    d = b - a; nd = np.linalg.norm(d); return (d / nd if nd > 0 else None), g.distance(shapely.Point(p))
+
+def pair_transverse(lines, curbs_list, tree):
+    """Pairs of parallel lines 6-20 ft apart, overlapping 60%+, crossing the street (40+ deg to the nearest curb)."""
+    ok = []
+    for l in lines:
+        cd, dist = curb_dir(curbs_list, tree, l['c'])
+        if cd is None or l['L'] < 12: continue
+        if abs(cd @ l['d']) > np.cos(np.radians(40)): continue      # runs along the street: lane line, edge line
+        ok.append(l)
+    pairs = []; used = set()
+    cand = []
+    for i, a in enumerate(ok):
+        for j, b in enumerate(ok):
+            if j <= i or abs(a['d'] @ b['d']) < np.cos(np.radians(4)): continue
+            e = np.array([-a['d'][1], a['d'][0]]); sp = abs((b['c'] - a['c']) @ e)
+            if not 8.5 <= sp <= 26: continue
+            s = sorted([(p - a['c']) @ a['d'] for p in (a['a0'], a['a1'])]); t = sorted([(p - a['c']) @ a['d'] for p in (b['a0'], b['a1'])])
+            ov = min(s[1], t[1]) - max(s[0], t[0])
+            if ov < 0.6 * min(a['L'], b['L']) or ov < 10: continue
+            cand.append((-ov, sp, i, j))
+    for ov, sp, i, j in sorted(cand):
+        if i in used or j in used: continue
+        used |= {i, j}; pairs.append((ok[i], ok[j], sp, -ov))
+    return pairs, [l for k, l in enumerate(ok) if k not in used]
+
+def road_area(legs, box):
+    """Coarse street area from the junction legs: each leg buffered by half its width + 12 ft, plus a 70 ft disc at each node."""
+    B = shapely.box(*box).buffer(300); gs = []
+    for lid, cls, w, pl in legs:
+        ln = shapely.LineString(pl)
+        if not ln.intersects(B): continue
+        gs.append(ln.buffer(max(w or 30, 30) / 2 + 12, cap_style='flat')); gs.append(shapely.Point(pl[0]).buffer(70))
+    return shapely.unary_union(gs) if gs else None
+
+def curb_ends(p, d, curbs_u, lo, hi, reach=40):
+    """Extend a line through p along d to the nearest curb on each side (searching from the painted ends +-reach)."""
+    res = []
+    for sg, e in ((-1, lo), (1, hi)):
+        seg = shapely.LineString([p + d * (e - sg * 15), p + d * (e + sg * reach)]); h = seg.intersection(curbs_u)
+        pts = [float((np.array(q.coords[0]) - p) @ d) for q in getattr(h, 'geoms', [h]) if q.geom_type == 'Point']
+        pts = [x for x in pts if sg * (x - e) > -15]
+        res.append((min(pts, key=lambda x: sg * x), True) if pts else (e, False))
+    return res
+
+def build_transverse(a, b, singles, curbs_u, node_xy):
+    d = a['d'] + (b['d'] if a['d'] @ b['d'] > 0 else -b['d']); d /= np.linalg.norm(d); e = np.array([-d[1], d[0]])
+    c = (a['c'] + b['c']) / 2; oa = float((a['c'] - c) @ e); ob = float((b['c'] - c) @ e)
+    sp = abs(oa - ob); W = max(10.0, float(np.round(sp))); sg = 1 if oa > ob else -1
+    feats = []; flags = []; ends = []
+    for o in (sg * W / 2, -sg * W / 2):
+        p = c + e * o; ls = [((q - p) @ d) for l in (a, b) for q in (l['a0'], l['a1'])]
+        (s0, h0), (s1, h1) = curb_ends(p, d, curbs_u, min(ls), max(ls))
+        if not (h0 and h1): flags.append('edge end without curb hit')
+        ends.append((p, s0, s1)); feats.append(('crosswalk_line', shapely.LineString([p + d * s0, p + d * s1]).buffer(0.5, cap_style='flat'), {}))
+    q = {'style': 'transverse', 'width_ft': W, 'width_read': round(sp, 2), 'line_w': round((a['W'] + b['W']) / 2, 2),
+         'length_read': round(min(a['L'], b['L']), 1)}
+    # painted stop bar: a single line parallel within 6 deg, 4-30 ft beyond the outer line, on the side away from the junction
+    out = e if node_xy is None or (c - node_xy) @ e > 0 else -e
+    outer = c + out * W / 2; best = None
+    for l in singles:
+        if abs(l['d'] @ d) < np.cos(np.radians(6)): continue
+        g = float((l['c'] - outer) @ out)
+        if 3 <= g <= 30 and (best is None or g < best[0]): best = (g, l)
+    if best:
+        g, l = best; q['stop_bar'] = {'src': 'paint', 'clear_ft': round(g - 0.5, 1)}
+        feats.append(('stop_bar', shapely.LineString([l['a0'], l['a1']]).buffer(0.5, cap_style='flat'), {'src': 'paint', 'flag': 'stop bar under 4 ft clear' if g - 0.5 < 3.7 else None}))
+        if g - 0.5 < 3.7: flags.append('stop bar under 4 ft clear')
+    else: q['stop_bar'] = None
+    q['flags'] = flags
+    return feats, q

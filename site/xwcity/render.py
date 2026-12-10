@@ -12,7 +12,7 @@ def px(xs, ys):
 im = Image.open(f'{D}/{site}_aerial.jpg').convert('RGB')
 X0, Y0 = px(cx - half, cy + half); X1, Y1 = px(cx + half, cy - half); X0, Y0 = int(X0), int(Y0)
 c = im.crop((X0, Y0, int(X1), int(Y1))); sc = 1800 / c.width; c = c.resize((1800, 1800), Image.LANCZOS); d = ImageDraw.Draw(c)
-col = {'crosswalk_bar': (255, 0, 255), 'crosswalk_edge': (0, 255, 255), 'stop_bar': (255, 150, 0)}
+col = {'crosswalk_line': (255, 0, 255), 'crosswalk_bar': (255, 0, 255), 'crosswalk_edge': (0, 255, 255), 'stop_bar': (255, 150, 0)}
 for f in json.load(open(f'/home/user/xwcity/{site}_city.geojson'))['features']:
     g = shape(f['geometry']); cs = g.exterior.coords if g.geom_type == 'Polygon' else g.coords
     xs, ys = np.array(cs).T; X, Y = px(xs, ys)
