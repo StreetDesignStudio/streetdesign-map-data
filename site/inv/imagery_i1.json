@@ -1,0 +1,1034 @@
+{
+ "roots": {
+  "https://image.gis.lacounty.gov/image/rest/services": {
+   "folders": [
+    "CSO",
+    "DPH",
+    "DPW",
+    "DRP",
+    "LACounty_Cache",
+    "LARIAC4",
+    "LARIAC5",
+    "LARIAC6",
+    "LARIAC7",
+    "Utilities"
+   ],
+   "services": [],
+   "_error": null
+  },
+  "https://cache.gis.lacounty.gov/cache/rest/services": {
+   "folders": [
+    "LACounty_Cache",
+    "LARIAC5",
+    "LARIAC7",
+    "Utilities"
+   ],
+   "services": [
+    {
+     "name": "SampleWorldCities",
+     "type": "MapServer"
+    }
+   ],
+   "_error": null
+  },
+  "https://public.gis.lacounty.gov/public/rest/services": {
+   "folders": [
+    "DRP",
+    "LACounty_Cache",
+    "LACounty_Dynamic",
+    "Utilities"
+   ],
+   "services": [
+    {
+     "name": "CAMS_Locator",
+     "type": "GeocodeServer"
+    }
+   ],
+   "_error": null
+  },
+  "https://gis.cityofpasadena.net/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "https://maps.burbankca.gov/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "https://gis.burbankca.gov/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "HTTP Error 403: Forbidden"
+  }
+ },
+ "services": [
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/CSO/CSO_LARIAC7_BLD_ALBEDO/MapServer",
+   "name": "CSO/CSO_LARIAC7_BLD_ALBEDO",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County ISD-Enterprise GISegis@isd.lacounty.gov",
+   "description": "",
+   "extent": {
+    "xmin": -13241544.9297,
+    "ymin": 3937541.705499999,
+    "xmax": -13094814.9299,
+    "ymax": 4139934.4893999994,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 10000,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2002/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2002",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 20,
+   "copyright": "LA County, EMERGE",
+   "description": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2006",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "LA County, LARIAC 1",
+   "description": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+   "extent": {
+    "xmin": -13242495.993891248,
+    "ymin": 3987884.937056886,
+    "xmax": -13094625.31749015,
+    "ymax": 4140818.80948074,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "2011 Aerial Imagery from LARIAC3",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243154.184480032,
+    "ymin": 3934182.8584606457,
+    "xmax": -13092290.149894917,
+    "ymax": 4141323.0913509973,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/eGIS_Elevation_EGIS_LARIAC_SLOPE_PERCENT_RISE/ImageServer",
+   "name": "LARIAC4/eGIS_Elevation_EGIS_LARIAC_SLOPE_PERCENT_RISE",
+   "type": "ImageServer",
+   "pixelSizeX": 3,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles Region Imagery Acquisition Consortium (LAR-IAC) 4, Pictometry International Corp",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>The slope function was most likely run on the 3-ft DEM from LAR-IAC4. This dataset represents percent slope (rise/run * 100).</SPAN></P><P><SPAN>Detailed product information is contained in the </SPAN><A href=\"http://egis3.lacounty.gov/dataportal/wp-content/uploads/2013/07/LARIAC4-Product-Guide-1.pdf\"><SPAN>LAR-IAC Product Guide</SPAN></A><SPAN>.</S",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1567119,
+    "xmax": 6672400,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229,
+     "vcsWkid": 105703,
+     "latestVcsWkid": 6360
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/EGIS_ENVIRONMENTAL_EGIS_LARIAC_NDVI/ImageServer",
+   "name": "LARIAC4/EGIS_ENVIRONMENTAL_EGIS_LARIAC_NDVI",
+   "type": "ImageServer",
+   "pixelSizeX": 2,
+   "tileInfo_lods": 0,
+   "copyright": "LARIAC, Infotech, Mark Greninger",
+   "description": "<DIV STYLE=\"text-align:Left;\"><P><SPAN>The </SPAN><SPAN STYLE=\"font-weight:bold;\">Normalized Difference Vegetation Index (NDVI)</SPAN><SPAN> is a simple numerical indicator that can be used to analyze remote sensing measurements, typically but not necessarily from a space platform, and assess whether the target being observed contains live green vegetation or not.  NDVI was developed from the 2006",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1567424,
+    "xmax": 6667120,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/eGIS_Environmental_EGIS_LARIAC_TREE_CANOPY_2016/ImageServer",
+   "name": "LARIAC4/eGIS_Environmental_EGIS_LARIAC_TREE_CANOPY_2016",
+   "type": "ImageServer",
+   "pixelSizeX": 0.75,
+   "tileInfo_lods": 0,
+   "copyright": "LAR-IAC",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><P><SPAN>Tree canopy layer extracted from LAR-IAC4 land cover dataset.</SPAN></P></DIV></DIV>",
+   "extent": {
+    "xmin": 6275259.76185904,
+    "ymin": 1567332.2421496399,
+    "xmax": 6668475.76185904,
+    "ymax": 2122212.24214964,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC5/LANDCOVER_2017/ImageServer",
+   "name": "LARIAC5/LANDCOVER_2017",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239035,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works, Esri",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>High resolution land cover dataset for Los Angeles, CA. Eight land cover classes were mapped: (1) tree canopy, (2) grass/shrub, (3) bare earth, (4) water, (5) buildings, (6) roads, (7) other paved surfaces, and (8) tall shrubs. The primary source used to derive this land cover dataset was LARIAC5 (2017) aerial imagery. Esri Imagery Team created a de",
+   "extent": {
+    "xmin": -13241541.942078302,
+    "ymin": 3934095.2327129263,
+    "xmax": -13096720.297171012,
+    "ymax": 4140818.809040079,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LANDCOVER_2020/ImageServer",
+   "name": "LARIAC6/LANDCOVER_2020",
+   "type": "ImageServer",
+   "pixelSizeX": 0.7999999999999974,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "LARIAC6/LANDCOVER_2020",
+   "extent": {
+    "xmin": 6275507.2,
+    "ymin": 1388780.0000000014,
+    "xmax": 6668480.799999999,
+    "ymax": 2122084.8,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1/ImageServer",
+   "name": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239007,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1",
+   "extent": {
+    "xmin": -13241541.941100001,
+    "ymin": 3934095.2399728447,
+    "xmax": -13094850.527333174,
+    "ymax": 4140818.8162999973,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer",
+   "name": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239007,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB",
+   "extent": {
+    "xmin": -13241541.941100001,
+    "ymin": 3934095.2399728447,
+    "xmax": -13094850.527333174,
+    "ymax": 4140818.8162999973,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/LANDCOVER_2023/MapServer",
+   "name": "LARIAC7/LANDCOVER_2023",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1564800,
+    "xmax": 6672400.000000015,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 3048.0060960121928,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2023/ImageServer",
+   "name": "LARIAC7/TREE_CANOPY_2023",
+   "type": "ImageServer",
+   "pixelSizeX": 3.2808333333333377,
+   "tileInfo_lods": 0,
+   "copyright": "Public Works SMPM, Nathan Shapiro",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>This layer is a combination of two datasets. One of which is an Normalized Difference Vegetation Index (NDVI) product derived from the LARIAC7 program and the other is a Normalized Digital Surface Model from our County partners at NV5. These two datasets were combined together to produce a new countywide tree canopy layer. The imagery was collected ",
+   "extent": {
+    "xmin": 6273759.2025,
+    "ymin": 1564798.3816666664,
+    "xmax": 6672400.1375,
+    "ymax": 2124479.0208333335,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2024/ImageServer",
+   "name": "LARIAC7/TREE_CANOPY_2024",
+   "type": "ImageServer",
+   "pixelSizeX": 3.280833000000002,
+   "tileInfo_lods": 0,
+   "copyright": "Public Works SMPM, Date created: 1/20/2026\n\nContact: Nathan Shapiro \n\nnshapiro@dpw.lacounty.gov\n\n(661) 513-6768",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>This layer is a combination of two datasets.  One of which is an Normalized Difference Vegetation Index (NDVI) product derived from the LARIAC7 program and the other is a Normalized Digital Surface Model from our County partners at NV5.  These two datasets were combined together to produce a new countywide tree canopy layer. This layer is a combinat",
+   "extent": {
+    "xmin": 6273759.205987,
+    "ymin": 1564795.154747,
+    "xmax": 6672403.381318,
+    "ymax": 2100719.2252970003,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2002/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2002",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 20,
+   "copyright": "LA County, EMERGE",
+   "description": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2006",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "LA County, LARIAC 1",
+   "description": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+   "extent": {
+    "xmin": -13242495.993891248,
+    "ymin": 3987884.937056886,
+    "xmax": -13094625.31749015,
+    "ymax": 4140818.80948074,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2014/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2014",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LA County - LARIAC 2014",
+   "description": "4 inch Ortho Imagery from LARIAC4 (2014)",
+   "extent": {
+    "xmin": -13242495.993952455,
+    "ymin": 3933665.0452209315,
+    "xmax": -13094625.317551117,
+    "ymax": 4140818.809498574,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243154.184480032,
+    "ymin": 3934182.8584606457,
+    "xmax": -13092290.149894917,
+    "ymax": 4141323.0913509973,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LARIAC5/LANDCOVER_2017/ImageServer",
+   "name": "LARIAC5/LANDCOVER_2017",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239035,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works, Esri",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>High resolution land cover dataset for Los Angeles, CA. Eight land cover classes were mapped: (1) tree canopy, (2) grass/shrub, (3) bare earth, (4) water, (5) buildings, (6) roads, (7) other paved surfaces, and (8) tall shrubs. The primary source used to derive this land cover dataset was LARIAC5 (2017) aerial imagery. Esri Imagery Team created a de",
+   "extent": {
+    "xmin": -13241541.942078302,
+    "ymin": 3934095.2327129263,
+    "xmax": -13096720.297171012,
+    "ymax": 4140818.809040079,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LARIAC7/LANDCOVER_2023/MapServer",
+   "name": "LARIAC7/LANDCOVER_2023",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works",
+   "description": "The eight land cover classes contained in this dataset are: tree canopy, grass/shrubs, tall shrubs, bare soil, water, buildings, roads/railroads, and other paved.",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1564800,
+    "xmax": 6672400.000000015,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 3048.0060960121928,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "",
+   "description": "LARIAC 3 Imagery Acquired in 2011",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2012/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2012",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "LA County, LARIAC, Eagle Aerial, 2012",
+   "description": "2012 Aerial Imagery from LARIAC4 - acquired from Eagle Aerial",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2013/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2013",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LA County, LARIAC, Eagle Aerial",
+   "description": "2013 Aerial Imagery from LARIAC4 - acquired from Eagle Aerial",
+   "extent": {
+    "xmin": -13242495.993952455,
+    "ymin": 3933665.0452209315,
+    "xmax": -13094625.317551117,
+    "ymax": 4140818.809498574,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243152.807103345,
+    "ymin": 3934182.228075801,
+    "xmax": -13092288.797819814,
+    "ymax": 4141322.419220764,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LARIAC_Buildings_2020/MapServer",
+   "name": "LACounty_Dynamic/LARIAC_Buildings_2020",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "teaset",
+   "extent": {
+    "xmin": 6273645.508363557,
+    "ymin": 1574184.8400968765,
+    "xmax": 6672512.323489222,
+    "ymax": 2122652.7582507255,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 36269466.69214637,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null
+  }
+ ],
+ "agol": {
+  "orthoimagery Pasadena": [],
+  "aerial imagery Pasadena": [
+   {
+    "title": "Pasadena Traffic Collisions",
+    "type": "Web Map",
+    "url": null,
+    "owner": "elsingeha",
+    "access": "public",
+    "licenseInfo": "<img alt='' src='https://downloads.esri.com/blogs/arcgisonline/esrilogo_new.png' /> This work is licensed under the Esri Master License Agreement.<br /><div><a href='https://goto.arcgis.com/termsofuse/viewsummary' target='_blank' rel='nofollow ugc noopener noreferrer'><b>View Summary</b></a> | <a hr",
+    "modified": 1670947641000
+   },
+   {
+    "title": "Pasadena Demography - Diversity index",
+    "type": "Web Map",
+    "url": null,
+    "owner": "Roneill55",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1323821893000
+   },
+   {
+    "title": "P2_userGroup2008Q4_Pasadena",
+    "type": "PDF",
+    "url": null,
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1769530208000
+   },
+   {
+    "title": "Countywide Building Outlines (2014)",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines/FeatureServer",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1768600234000
+   },
+   {
+    "title": "Building Outlines",
+    "type": "Feature Service",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Building_Outlines/FeatureServer",
+    "owner": "CityOfPasadenaCAGIS",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1723659530000
+   },
+   {
+    "title": "Eaton Fire Impacted Trails and Roads",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Eaton_Fire_Impacted_Trails_and_Roads_WFL1/FeatureServer",
+    "owner": "SWong@parks.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1773260884000
+   },
+   {
+    "title": "Division 7 Patrol Map - Community Brigade",
+    "type": "Feature Service",
+    "url": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/arcgis/rest/services/Division_7_Patrol_Map___Community_Brigade_WFL1/FeatureServer",
+    "owner": "mbiller_USCSSI",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1796495486000
+   },
+   {
+    "title": "Environmental and Land Use Assessment_ Altadena_Pasadena Area_WFL1",
+    "type": "Feature Service",
+    "url": "https://services2.arcgis.com/EJBJ6iaHlb2c1Uh1/arcgis/rest/services/Environmental_and_Land_Use_Assessment__Altadena_Pasadena_Area_WFL1/FeatureServer",
+    "owner": "hwong35",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1776310431000
+   },
+   {
+    "title": "Harris County Major Thoroughfares_WFL1",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/QiFO0pStAs0GCOKW/arcgis/rest/services/Harris_County_Major_Thoroughfares_WFL1/FeatureServer",
+    "owner": "bvan_dccm",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1752173885000
+   },
+   {
+    "title": "LA County Legislative Districts 2023",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Legislative_Districts_2023/FeatureServer",
+    "owner": "DNiraula@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p style='margin-top:0px; margin-bottom:0px; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>These legislative districts data are from LA County eGIS Repository and are for visualization p",
+    "modified": 1745368212000
+   },
+   {
+    "title": "Census 2020 SRR and Demographic Charcateristics",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Census_2020_SRR/FeatureServer",
+    "owner": "DNiraula@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p style='margin-top:0px; margin-bottom:0px; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>This data is for visualization purposes only and may not have been prepared for or be suitable ",
+    "modified": 1719181144000
+   },
+   {
+    "title": "City And Zipcode Look up for GAIN and LWDA Districts_WFL1",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_And_Zipcode_Look_up_for_GAIN_and_LWDA_Districts_WFL1/FeatureServer",
+    "owner": "AdamSakowicz@dpss.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1783027744000
+   },
+   {
+    "title": "ClaremontCrimes",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/ClaremontCrimes/FeatureServer",
+    "owner": "RAWATD5360@cgu.edu_claremont",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1764918064000
+   }
+  ],
+  "orthoimagery Burbank": [],
+  "aerial imagery Burbank": [
+   {
+    "title": "2017 Ortho Basemap",
+    "type": "Web Map",
+    "url": null,
+    "owner": "michael.carson",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1553189697000
+   },
+   {
+    "title": "Columbia Basin Belt Railway (CBBR)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "inamberclad",
+    "access": "public",
+    "licenseInfo": "<p>if you're going to copy this</p><p>A. why?</p><p>B. ask me first I guess</p>",
+    "modified": 1776877894000
+   },
+   {
+    "title": "1928 Aerial Map",
+    "type": "Web Experience",
+    "url": "https://experience.arcgis.com/experience/b7850778fe2841e2848e7e24815f77ec",
+    "owner": "maryn.rhea_burbankca",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1784652663000
+   },
+   {
+    "title": "Zip Codes Urban Trees_WFL1",
+    "type": "Feature Service",
+    "url": "https://services1.arcgis.com/0j6vZbECadDEXdAS/arcgis/rest/services/Zip_Codes_Urban_Trees_WFL1/FeatureServer",
+    "owner": "kdowakin_CalPoly",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1591486405000
+   }
+  ],
+  "LARIAC imagery": [
+   {
+    "title": "LARIAC Participants History",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LARIAC_Participants_History/FeatureServer",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1790748779000
+   },
+   {
+    "title": "LARIAC7 Rooftop Albedo - Geographies",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LARIAC7_Rooftop_Albedo___Geographies/FeatureServer",
+    "owner": "RGraham@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:inherit; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-he",
+    "modified": 1769981263000
+   },
+   {
+    "title": "Imagery 2023 LARIAC7",
+    "type": "Map Service",
+    "url": "https://gismaps.ci.pomona.ca.us/arcgis/rest/services/Imagery/Imagery2023_LARIAC7/MapServer",
+    "owner": "wateradmin148",
+    "access": "public",
+    "licenseInfo": "<p>This is a proprietary dataset provided courtesy of the Los Angeles Region &nbsp;Imagery Acquisition Consortium (LAR-IAC) and Pictometry International &nbsp;Corp. Use other than what is allowable under license or by written &nbsp;permission from Pictometry International Corp. will be considered &n",
+    "modified": 1755809676000
+   },
+   {
+    "title": "LARIAC7 Rooftop Albedo - Buildings",
+    "type": "Feature Service",
+    "url": "https://image.gis.lacounty.gov/image/rest/services/CSO/CSO_LARIAC7_BLD_ALBEDO/MapServer/0",
+    "owner": "RGraham@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:inherit; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-he",
+    "modified": 1791999716000
+   },
+   {
+    "title": "LARIAC7TREE_CANOPY_2023_10ft",
+    "type": "Image Service",
+    "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2023/ImageServer",
+    "owner": "NShapiro@dpw.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(36,36,36); font-family:inherit; font-size:14.6667px;'><span style='border:0px solid currentcolor; box-sizing:border-box; display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; fon",
+    "modified": 1787151353000
+   },
+   {
+    "title": "LARIAC8 Meetings & Presentations",
+    "type": "Hub Page",
+    "url": "",
+    "owner": "ADang@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1792449126000
+   },
+   {
+    "title": "LA County Aerial - Latest Imagery (Labels)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='color:rgb(0,0,0); font-family:Arial, Helvetica, sans-serif; font-size:13px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or surveying intents. The County of Los Angeles reserves the right to change, restrict",
+    "modified": 1796162492000
+   },
+   {
+    "title": "LA County Aerial 2025 Imagery (Urban Areas - Spring 2025)",
+    "type": "WMTS",
+    "url": "https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1785343396000
+   },
+   {
+    "title": "LA County Aerial 2025 Post-Fire Imagery (September 2025)",
+    "type": "WMTS",
+    "url": "https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1789486553000
+   },
+   {
+    "title": "LARIAC Participation History",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1792689483000
+   },
+   {
+    "title": "LA County Aerial 2023 (Labels)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='color:rgb(0,0,0); font-family:Arial, Helvetica, sans-serif; font-size:13px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or surveying intents. The County of Los Angeles reserves the right to change, restrict",
+    "modified": 1787695030000
+   },
+   {
+    "title": "LA County Aerial \u2013 2022 Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1794355595000
+   },
+   {
+    "title": "LARIAC Participant History",
+    "type": "Web Experience",
+    "url": "https://experience.arcgis.com/experience/b0c25b01130d4a49bfd5879169c6c1b0",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1790777955000
+   },
+   {
+    "title": "LA County Aerial Imagery (2008) - Map Service",
+    "type": "Map Service",
+    "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+    "owner": "LMarkey@planning.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1793821675000
+   },
+   {
+    "title": "LA County Aerial \u2013 2024 Imagery ",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1794355537000
+   },
+   {
+    "title": "LA County Aerial Imagery (2006) - Map Service",
+    "type": "Map Service",
+    "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+    "owner": "LMarkey@planning.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1793821679000
+   },
+   {
+    "title": "LA County Aerial - 2019 Fall Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795117205000
+   },
+   {
+    "title": "LA County Aerial - 2021 Fall Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795115205000
+   },
+   {
+    "title": "LA County Aerial - 2021 Spring Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795115172000
+   },
+   {
+    "title": "LA County Aerial - 2019 Spring Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795117755000
+   }
+  ]
+ }
+}
