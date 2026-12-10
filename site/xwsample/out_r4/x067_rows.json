@@ -1,0 +1,1 @@
+{"cell": "x067", "x": 6446070.0, "y": 1897802.0, "tiles": 240, "missing_tiles": 0, "datum": [-3.45, 2.35], "rows": [{"cl": "qa", "status": "qa", "cluster_bars": 0, "cluster_bars_not_drawn": 0, "missed_xy": []}, {"cl": "t0", "status": "two-line candidate held: lines under 20 ft", "length_read": 16.8}], "sec": 26.9}
