@@ -201,7 +201,11 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
         if xwu is not None and xwu.contains(shapely.Point(c)): continue
         j = ntr.nearest(shapely.Point(c)) if ntr is not None else None
         nxy = nodes_xy[j] if j is not None and np.linalg.norm(nodes_xy[j] - c) < 250 else None
-        fs, q = build_transverse(a, b, singles, curbs_u, nxy); nid = f't{k}'
+        nid = f't{k}'
+        if min(a['L'], b['L']) < 20:
+            # a two-line crosswalk spans the roadway; short line pairs are parking stalls, stubs or legends
+            rows.append({'cl': nid, 'status': 'two-line candidate held: lines under 20 ft', 'length_read': round(min(a['L'], b['L']), 1)}); continue
+        fs, q = build_transverse(a, b, singles, curbs_u, nxy)
         rows.append(dict(q, cl=nid, status='crosswalk', midblock=nxy is None))
         for kind, g, pr in fs: feats.append({'type': 'Feature', 'geometry': shapely.geometry.mapping(g), 'properties': dict(pr, kind=kind, cl=nid)})
     return feats, rows, bars, cls

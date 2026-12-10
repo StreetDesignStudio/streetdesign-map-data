@@ -8,7 +8,7 @@ permissions:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       max-parallel: 1
       matrix:
@@ -16,8 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy pillow pyproj scipy shapely opencv-python-headless scikit-image
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install git+https://github.com/facebookresearch/segment-anything.git
+      - run: curl -sL -o /tmp/sam_vit_b.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth && ls -la /tmp/sam_vit_b.pth
       - run: |
           read A B TAG < site/xwsample/run.txt
-          python3 site/xwcity/xwrun.py site/xwsample/inputs.json site/xwsample/out_$TAG $A $B
+          XWSAM_CKPT=/tmp/sam_vit_b.pth python3 site/xwcity/xwrun.py site/xwsample/inputs.json site/xwsample/out_$TAG $A $B
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/xwsample/out_$TAG && git commit -m "xw sample $TAG" && for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done

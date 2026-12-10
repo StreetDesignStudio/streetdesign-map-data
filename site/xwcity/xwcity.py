@@ -430,12 +430,14 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
         a = np.r_[[a[0] - GAP * n], a, [a[-1] + GAP * n]]
         return LineString(a).simplify(0.3)
     en_l, ef_l = edge(ne_pts), edge(fe_pts)
-    def clip_edge(l_):
+    def clip_edge(l_, ends_):
         if l_ is None or not l_.intersects(curbs_u): return l_
         d_ = l_.difference(curbs_u.buffer(GAP)); pcs = [p_ for p_ in getattr(d_, 'geoms', [d_]) if p_.geom_type == 'LineString' and p_.length > 1]
         if not pcs: return l_
-        cpt = shapely.Point(P(mid + b * o_run, o_run)); return max(pcs, key=lambda p_: p_.length - 3 * p_.distance(cpt))
-    en_l, ef_l = clip_edge(en_l), clip_edge(ef_l)
+        cpt = shapely.Point(P(mid + b * o_run, o_run)); best_ = max(pcs, key=lambda p_: p_.length - 3 * p_.distance(cpt))
+        # paint governs: an edge is never cut short of a drawn bar (the curb source can be off); only the end gap past the outer bars is trimmed
+        return best_ if all(best_.distance(shapely.Point(p_)) < 0.1 for p_ in ends_) else l_
+    en_l, ef_l = clip_edge(en_l, ne_pts), clip_edge(ef_l, fe_pts)
     if en_l is not None: feats.append(('crosswalk_edge', en_l, {'side': 'near'}))
     if ef_l is not None: feats.append(('crosswalk_edge', ef_l, {'side': 'far'}))
     if len(en_l.coords) > 2 if en_l is not None else False: flags.append('near edge follows painted bar ends (not straight)')

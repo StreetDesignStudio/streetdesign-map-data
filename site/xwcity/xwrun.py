@@ -54,6 +54,8 @@ def main():
             legs = cell['legs']; nodes = np.array(sorted({(round(l[3][0][0]), round(l[3][0][1])) for l in legs}), float)
             box = (x - h, y - h, x + h, y + h); road = M.road_area(legs, box)
             if road is not None: shapely.prepare(road)
+            if os.environ.get('XWSAM_CKPT'):
+                import xwsam; X.SAM = xwsam.SamReader(aer, os.environ['XWSAM_CKPT'])
             feats, rows, bars, cls = M.process_cell(aer, box, cu, nodes, road=road)
             for f in feats: f['properties']['cell'] = cid
             json.dump({'type': 'FeatureCollection', 'features': feats, 'datum': dat and {k: float(v) for k, v in dat.items()}}, open(f'{out}/{cid}.geojson', 'w'))
