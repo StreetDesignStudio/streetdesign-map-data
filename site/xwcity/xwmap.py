@@ -113,7 +113,11 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
         nxy = nodes_xy[j] if j is not None and np.linalg.norm(nodes_xy[j] - c) < 250 else None
         F = frame_for(cl, bars, curbs_u, nxy)
         O, t, n = F['origin'], F['t'], F['n']; Lm = max(bars[i]['L'] for i in cl)
-        r = X.read_leg(aer, F, smax=Lm / 2 + 60, s0=-(Lm / 2 + 25), pad=12)
+        # skewed crosswalks drift along the strip: widen the along range by the skew times the cross range, so end bars are not cut off
+        oo = np.array([(bars[i]['c'] - O) @ n for i in cl]); so = np.array([(bars[i]['c'] - O) @ t for i in cl])
+        bsk = abs(float(np.polyfit(oo, so, 1)[0])) if len(cl) >= 3 and np.ptp(oo) > 4 else 0.0; bsk = min(bsk, 3.0)
+        ext = bsk * (max(abs(F['curb_left']), abs(F['curb_right'])) + 40)
+        r = X.read_leg(aer, F, smax=Lm / 2 + 60 + ext, s0=-(Lm / 2 + 25 + ext), pad=40)
         if r is None: return None, {'cl': nid, 'status': 'outside mosaic'}
         ss, offs, im2, p2 = r
         bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
@@ -124,18 +128,46 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
             i0, i1 = int((a - ss[0]) / X.R), int((b_ - ss[0]) / X.R); i0 = max(0, i0); i1 = min(p2.shape[1], i1)
             return float(p2[:, i0:i1].mean()) if i1 - i0 > 20 else 0.0
         fw, bk = dens(xw[0]['far'] + 12, xw[0]['far'] + 45), dens(xw[0]['near'] - 45, xw[0]['near'] - 12)
-        if bk > 1.5 * fw + 0.005:
+        if bk > 3 * fw + 0.01:
             F = dict(F, t=-t, n=-n, curb_left=-F['curb_right'], curb_right=-F['curb_left'], side_flipped=True); O, t, n = F['origin'], F['t'], F['n']
-            r = X.read_leg(aer, F, smax=Lm / 2 + 60, s0=-(Lm / 2 + 25), pad=12)
+            ext = bsk * (max(abs(F['curb_left']), abs(F['curb_right'])) + 40)
+            r = X.read_leg(aer, F, smax=Lm / 2 + 60 + ext, s0=-(Lm / 2 + 25 + ext), pad=40)
             if r is None: return None, {'cl': nid, 'status': 'outside mosaic'}
             ss, offs, im2, p2 = r
             bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
             xw = X.fit_bars(bl) or X.find_crosswalks(ss, offs, p2)
             if not xw: return None, {'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}
+        # bar direction from the paint: per bar, the paint centroid across the bar along its length; a slope means the frame is rotated off the bars
+        for _r in range(2):
+            sl_ = []
+            for (bo, bs0, bs1, bW) in bl:
+                ri = np.where(np.abs(offs - bo) <= bW / 2 + 1.2)[0]
+                c0_, c1_ = int((bs0 + 1.0 - ss[0]) / X.R), int((bs1 - 1.0 - ss[0]) / X.R)
+                if len(ri) < 4 or c0_ < 0 or c1_ > p2.shape[1] or c1_ - c0_ < 25: continue
+                sub = p2[ri, c0_:c1_].astype(float); wsum = sub.sum(0); okc_ = wsum >= 3
+                if okc_.sum() < 20: continue
+                cen = (sub * offs[ri][:, None]).sum(0)[okc_] / wsum[okc_]; sc_ = ss[c0_:c1_][okc_]
+                sl_.append(np.polyfit(sc_, cen, 1)[0])
+            if len(sl_) < 4: break
+            dth = float(np.arctan(np.median(sl_)))
+            if abs(np.degrees(dth)) < 1.0 or abs(np.degrees(dth)) > 15: break
+            t2 = np.cos(dth) * t + np.sin(dth) * n; t2 /= np.linalg.norm(t2); n2 = np.array([-t2[1], t2[0]])
+            F = dict(F, t=t2, n=n2, rotated_deg=round(float(np.degrees(dth)), 1) + F.get('rotated_deg', 0)); O, t, n = F['origin'], F['t'], F['n']
+            r = X.read_leg(aer, F, smax=Lm / 2 + 60 + ext, s0=-(Lm / 2 + 25 + ext), pad=40)
+            if r is None: return None, {'cl': nid, 'status': 'outside mosaic'}
+            ss, offs, im2, p2 = r
+            bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
+            xw = X.fit_bars(bl) or X.find_crosswalks(ss, offs, p2)
+            if not xw: return None, {'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}
+        # bar length (= crosswalk width along the bars) from the bars themselves: upper quartile, since shadow and wear only shorten a read bar
+        Ls = np.array([bars[i]['L'] for i in cl]); Lq = float(np.percentile(Ls, 75)) if len(Ls) >= 4 else float(Ls.max())
+        x0 = dict(xw[0]); mid_ = (x0['near'] + x0['far']) / 2
+        if Lq > x0['raw'] + 0.75: x0.update(raw=Lq, near=mid_ - Lq / 2, far=mid_ + Lq / 2)
+        xw = [x0]
         res = X.build(F, xw[0], ss, offs, im2, p2, curbs_u, None)
         if res is None: return None, {'cl': nid, 'status': 'no bars fit'}
         fs, q = res
-        q.update(cl=nid, side_flipped=F.get('side_flipped', False), n_cluster=len(cl), midblock=nxy is None, curb_hits=F['curb_hits'], width=round(F['width'], 1))
+        q.update(cl=nid, rotated_deg=F.get('rotated_deg', 0.0), side_flipped=F.get('side_flipped', False), n_cluster=len(cl), midblock=nxy is None, curb_hits=F['curb_hits'], width=round(F['width'], 1))
         if q['bars_seen'] < 0.5 * q['bars_drawn']: return None, dict(q, status='held: under half the bars seen')
         return fs, dict(q, status='crosswalk')
     cls = [list(c) for c in cls]; res = [one(c, f'c{k}') for k, c in enumerate(cls)]
@@ -255,13 +287,13 @@ def road_area(legs, box):
         gs.append(ln.buffer(max(w or 30, 30) / 2 + 12, cap_style='flat')); gs.append(shapely.Point(pl[0]).buffer(70))
     return shapely.unary_union(gs) if gs else None
 
-def curb_ends(p, d, curbs_u, lo, hi, reach=40):
+def curb_ends(p, d, curbs_u, lo, hi, reach=12):
     """Extend a line through p along d to the nearest curb on each side (searching from the painted ends +-reach)."""
     res = []
     for sg, e in ((-1, lo), (1, hi)):
-        seg = shapely.LineString([p + d * (e - sg * 15), p + d * (e + sg * reach)]); h = seg.intersection(curbs_u)
+        seg = shapely.LineString([p + d * (e - sg * 6), p + d * (e + sg * reach)]); h = seg.intersection(curbs_u)
         pts = [float((np.array(q.coords[0]) - p) @ d) for q in getattr(h, 'geoms', [h]) if q.geom_type == 'Point']
-        pts = [x for x in pts if sg * (x - e) > -15]
+        pts = [x for x in pts if sg * (x - e) > -6]
         res.append((min(pts, key=lambda x: sg * x), True) if pts else (e, False))
     return res
 
