@@ -5,6 +5,11 @@ from scipy import ndimage
 import xwcity as X
 R = X.R
 
+def axial(ds):
+    """Mean of undirected directions (doubled-angle mean)."""
+    a = np.array([np.arctan2(d[1], d[0]) for d in ds]); m = 0.5 * np.arctan2(np.sin(2 * a).mean(), np.cos(2 * a).mean())
+    return np.array([np.cos(m), np.sin(m)])
+
 def raster(aer, x0, y0, x1, y1):
     xs = np.arange(x0, x1, R); ys = np.arange(y1, y0, -R)
     P = np.stack(np.meshgrid(xs, ys), -1)
@@ -16,7 +21,7 @@ def paint_mask(img):
     v = img.max(-1); sat = (img.max(-1) - img.min(-1)) / np.maximum(v, 1)
     bg = X.bgmed(v); yv = (img[..., 0] + img[..., 1]) / 2 - img[..., 2]; ybg = X.bgmed(yv)
     yel = (yv > ybg + 12) & (img[..., 0] > img[..., 2] + 20) & (v > bg - 12)
-    white = (v > bg + np.where(bg > 150, 18, 22)) & (sat < 0.35)
+    white = ((v > bg + np.where(bg > 150, 18, 22)) | ((bg < 100) & (v > bg * 1.3) & (v > bg + 10))) & (sat < 0.35)
     return white | yel, yel
 
 def disk(r):
@@ -59,7 +64,7 @@ def cluster(bars):
     cl = [v for v in g.values() if len(v) >= 2]
     # merge clusters of one crosswalk split by a car or wear: same bar direction, centres on one crossing line
     def line_of(v):
-        C = np.array([bars[i]['c'] for i in v]); d = np.mean([bars[i]['d'] for i in v], 0); d /= np.linalg.norm(d)
+        C = np.array([bars[i]['c'] for i in v]); d = axial([bars[i]['d'] for i in v])
         if len(v) >= 2:
             U, S, Vt = np.linalg.svd(C - C.mean(0)); ax = Vt[0]
         else: ax = np.array([-d[1], d[0]])
@@ -81,7 +86,7 @@ def cluster(bars):
     return [v for v in cl if len(v) >= 4]
 
 def frame_for(cl, bars, curbs_u, node_xy):
-    B = [bars[i] for i in cl]; d = np.mean([b['d'] for b in B], 0); d /= np.linalg.norm(d)
+    B = [bars[i] for i in cl]; d = axial([b['d'] for b in B])
     C = np.array([b['c'] for b in B]); c = C.mean(0)
     if node_xy is not None and (c - node_xy) @ d < 0: d = -d
     t = d; n = np.array([-t[1], t[0]]); o = (C - c) @ n; omin, omax = o.min(), o.max()
@@ -114,17 +119,30 @@ def process_cell(aer, box, curbs_u, nodes_xy, oneway_of=None, road=None):
         bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
         xw = X.fit_bars(bl) or X.find_crosswalks(ss, offs, p2)
         if not xw: return None, {'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}
+        # approach side = the side with lane lines (the junction side has almost none); flip the frame if the node guess was wrong
+        def dens(a, b_):
+            i0, i1 = int((a - ss[0]) / X.R), int((b_ - ss[0]) / X.R); i0 = max(0, i0); i1 = min(p2.shape[1], i1)
+            return float(p2[:, i0:i1].mean()) if i1 - i0 > 20 else 0.0
+        fw, bk = dens(xw[0]['far'] + 12, xw[0]['far'] + 45), dens(xw[0]['near'] - 45, xw[0]['near'] - 12)
+        if bk > 1.5 * fw + 0.005:
+            F = dict(F, t=-t, n=-n, curb_left=-F['curb_right'], curb_right=-F['curb_left'], side_flipped=True); O, t, n = F['origin'], F['t'], F['n']
+            r = X.read_leg(aer, F, smax=Lm / 2 + 60, s0=-(Lm / 2 + 25), pad=12)
+            if r is None: return None, {'cl': nid, 'status': 'outside mosaic'}
+            ss, offs, im2, p2 = r
+            bl = [(float((bars[i]['c'] - O) @ n), float((bars[i]['c'] - O) @ t - bars[i]['L'] / 2), float((bars[i]['c'] - O) @ t + bars[i]['L'] / 2), bars[i]['W']) for i in cl]
+            xw = X.fit_bars(bl) or X.find_crosswalks(ss, offs, p2)
+            if not xw: return None, {'cl': nid, 'status': 'cluster, no crosswalk fit', 'n': len(cl)}
         res = X.build(F, xw[0], ss, offs, im2, p2, curbs_u, None)
         if res is None: return None, {'cl': nid, 'status': 'no bars fit'}
         fs, q = res
-        q.update(cl=nid, n_cluster=len(cl), midblock=nxy is None, curb_hits=F['curb_hits'], width=round(F['width'], 1))
+        q.update(cl=nid, side_flipped=F.get('side_flipped', False), n_cluster=len(cl), midblock=nxy is None, curb_hits=F['curb_hits'], width=round(F['width'], 1))
         if q['bars_seen'] < 0.5 * q['bars_drawn']: return None, dict(q, status='held: under half the bars seen')
         return fs, dict(q, status='crosswalk')
     cls = [list(c) for c in cls]; res = [one(c, f'c{k}') for k, c in enumerate(cls)]
     # one crosswalk split into two clusters: drawn bars overlap or touch with the same direction -> merge clusters, rebuild
     for _ in range(6):
         hull = {k: shapely.unary_union([g for kind, g, pr in r[0] if kind == 'crosswalk_bar']).convex_hull for k, r in enumerate(res) if r[0]}
-        dirs = {k: np.mean([bars[i]['d'] for i in cls[k]], 0) for k in hull}
+        dirs = {k: axial([bars[i]['d'] for i in cls[k]]) for k in hull}
         pair = next(((i, j) for i in hull for j in hull if i < j and abs(dirs[i] @ dirs[j]) / np.linalg.norm(dirs[i]) / np.linalg.norm(dirs[j]) > np.cos(np.radians(6))
                      and hull[i].buffer(2).intersects(hull[j])), None)
         if pair is None: break

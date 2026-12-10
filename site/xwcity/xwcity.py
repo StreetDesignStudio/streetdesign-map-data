@@ -111,7 +111,7 @@ def read_leg(aer, F, smax=170, s0=-30, pad=0.0):
     img = aer.sample(P); v = img.max(-1); sat = (img.max(-1) - img.min(-1)) / np.maximum(v, 1)
     bg = bgmed(v); yv = (img[..., 0] + img[..., 1]) / 2 - img[..., 2]; ybg = bgmed(yv)
     yel = (yv > ybg + 12) & (img[..., 0] > img[..., 2] + 20) & (v > bg - 12)
-    white = (v > bg + np.where(bg > 150, 18, 22)) & (sat < 0.35)
+    white = ((v > bg + np.where(bg > 150, 18, 22)) | ((bg < 100) & (v > bg * 1.3) & (v > bg + 10))) & (sat < 0.35)
     paint = white | yel
     return ss, offs, img, paint
 
@@ -219,13 +219,14 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
     # paint governs: the run covers every bar used in the fit, then grows while the comb positions are painted
     o_lo = min(o_lo, min(x['o'])); o_hi = max(o_hi, max(x['o']))
     k0 = int(np.ceil((o_lo - bw / 2 - ph) / pitch)); k1 = int(np.floor((o_hi - bw / 2 - ph) / pitch))
-    def pshare(kk):
+    def pshare(kk, side=1):
         o0 = ph + kk * pitch; m = (offs >= o0) & (offs < o0 + bw)
-        g = (offs >= o0 + bw + 0.4) & (offs < o0 + pitch - 0.4)          # the gap after this bar must be bare
+        # the gap between this bar and the run (inner side) must be bare
+        g = (offs >= o0 + bw + 0.4) & (offs < o0 + pitch - 0.4) if side < 0 else (offs >= o0 - pitch + bw + 0.4) & (offs < o0 - 0.4)
         if m.sum() <= 3 or m.sum() < 0.8 * bw / R or g.sum() < 2: return 0.0
         return prof[m].mean() if prof[g].mean() < 0.15 else 0.0
-    while pshare(k0 - 1) > 0.3: k0 -= 1
-    while pshare(k1 + 1) > 0.3: k1 += 1
+    while pshare(k0 - 1, -1) > 0.3: k0 -= 1
+    while pshare(k1 + 1, 1) > 0.3: k1 += 1
     vv = img.max(-1); vmed = float(np.median(vv)); sat_ = (img.max(-1) - img.min(-1)) / np.maximum(vv, 1)
     info = {}
     for kk in range(k0, k1 + 1):
@@ -247,8 +248,14 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
     if lo_k - 1 == k0: lo_k = k0
     if hi_k + 1 == k1: hi_k = k1
     trimmed = (lo_k - k0) + (k1 - hi_k)
+    def band(oc):
+        m = (offs >= oc - bw / 2) & (offs < oc + bw / 2); return prof[m].mean() if m.sum() > 3 else 0.0
+    shifts = []
     for kk in range(lo_k, hi_k + 1):
         oc = ph + kk * pitch + bw / 2; drawn += 1; seen += int(info[kk][0] > 0.25)
+        # paint governs each bar: move it onto its painted bar (within 1.2 ft of the regular comb) where that reads clearly better
+        best = max(((band(oc + dl), dl) for dl in np.arange(-1.2, 1.21, 0.1)), key=lambda z: z[0])
+        if best[0] > band(oc) + 0.08 and best[0] > 0.4: oc += best[1]; shifts.append(best[1])
         feats.append(('crosswalk_bar', barpoly(oc), {}))
     o_first = ph + lo_k * pitch; o_last = ph + hi_k * pitch + bw
     q_gap = [round(float(o_first - (o_lo - bw / 2)) + GAP, 2), round(float((o_hi + bw / 2) - o_last) + GAP, 2)]
@@ -258,7 +265,7 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
     feats.append(('crosswalk_edge', LineString([P(near + b * o, o) for o in en]), {'side': 'near'}))
     feats.append(('crosswalk_edge', LineString([P(far + b * o, o) for o in ef]), {'side': 'far'}))
     q = {'width_ft': W, 'width_read': round(wp, 2), 'skew_deg': round(float(np.degrees(np.arctan(b))), 1), 'pitch': round(pitch, 2), 'bar_w': bw,
-         'bars_drawn': drawn, 'end_gap_ft': q_gap, 'bars_seen': seen, 'bar_resid_sd': round(x['resid'], 2), 'bars_read': x['n_bars']}
+         'bars_drawn': drawn, 'end_gap_ft': q_gap, 'bars_moved_to_paint': len(shifts), 'bars_seen': seen, 'bar_resid_sd': round(x['resid'], 2), 'bars_read': x['n_bars']}
     if seen < 0.6 * drawn: flags.append('under 60% of drawn bars seen in paint')
     if x['resid'] > 2.0: flags.append('bar ends scattered (resid sd > 2 ft)')
     # stop bar
@@ -273,7 +280,7 @@ def build(F, x, ss, offs, img, paint, curbs_u, oneway):
         span = (offs > lo + 0.5) & (offs < hi - 0.5); cands = {}
         for kq in sorted(set([b] + list(b + np.linspace(-0.27, 0.27, 7)))):
             for c in np.arange(far + 1.0, far + 26, 0.2):
-                if min(c + kq * lo - (far + b * lo), c + kq * hi - (far + b * hi)) < 1.5: continue
+                if min(c + kq * lo - (far + b * lo), c + kq * hi - (far + b * hi)) < 2.5: continue
                 s_ = c + kq * offs[span]; ii = ((s_ - ss[0]) / R).astype(int); ok = (ii >= 0) & (ii < paint.shape[1] - 5)
                 if ok.mean() < 0.9: continue
                 v = np.stack([paint[np.where(span)[0][ok], ii[ok] + d] for d in range(5)], 0).max(0).mean()
