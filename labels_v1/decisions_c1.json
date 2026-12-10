@@ -1,0 +1,465 @@
+{
+"LA122454250": {
+"keep": [
+766,
+769,
+771,
+773,
+775,
+778,
+781
+],
+"add": [
+[
+354,
+640,
+"XB"
+]
+],
+"note": "yellow school continental, 8 bars; no stop bar"
+},
+"LA122684887": {
+"keep": [],
+"note": "T junction, no crosswalk or stop bar painted"
+},
+"LA122699652": {
+"keep": [],
+"note": "no crosswalk; side street stop bar not visible (tree shadow, unreadable)"
+},
+"LA122728918": {
+"keep": [
+336,
+440,
+366,
+358,
+404
+],
+"set": {
+"336": "XL",
+"440": "XL",
+"366": "XL",
+"358": "XL",
+"404": "XL"
+},
+"add": [
+[
+640,
+472,
+"XL"
+]
+],
+"miss": [
+"south leg two-line crosswalk: south line hidden by queued vehicles"
+],
+"note": "signal T: two-line crosswalks N, E, S legs; no stop bars painted"
+},
+"LA122767237": {
+"keep": [
+890,
+898,
+910,
+918,
+943,
+957,
+963,
+979,
+1027,
+1031,
+1034,
+1043,
+1049,
+1055,
+1059,
+1060,
+1061,
+500
+],
+"add": [
+[
+595,
+383,
+"XB"
+],
+[
+485,
+767,
+"XB"
+],
+[
+495,
+785,
+"XB"
+]
+],
+"worn": [],
+"note": "yellow continental across divided road (two halves, one crosswalk); side street stop bar 500; yield teeth W not gated"
+},
+"LA122792236": {
+"keep": [
+176
+],
+"note": "T junction, side street stop bar 176 (read covers half its length); tennis court lines NEG"
+},
+"LA122808269": {
+"keep": [
+243
+],
+"note": "T junction, side street stop bar 243; 232 is the gutter edge"
+},
+"LA122895539": {
+"keep": [
+353,
+345
+],
+"add": [
+[
+725,
+707,
+"SB"
+]
+],
+"worn": [
+353
+],
+"miss": [
+"SW leg stop bar not visible (worn or absent)"
+],
+"note": "all-way stop with STOP legends; no crosswalks; SE bar added worn"
+},
+"LA122918140": {
+"keep": [
+293,
+327,
+298
+],
+"set": {
+"298": "XL"
+},
+"add": [
+[
+430,
+530,
+"XL"
+],
+[
+480,
+470,
+"XL"
+]
+],
+"note": "two-line crosswalk across main street N leg (skewed, 293/327) and across the diagonal E leg (x 430 and x 480 lines); no stop bars"
+},
+"LA122947231": {
+"keep": [],
+"note": "residential bend, no markings"
+},
+"LA123076956": {
+"keep": [],
+"add": [
+[
+606,
+507,
+"SB"
+],
+[
+676,
+761,
+"SB"
+]
+],
+"note": "two-way stop, side street stop bars N and S (both missed by proposals); no crosswalks"
+},
+"LA123120147": {
+"keep": [],
+"note": "no crosswalk or stop bar visible; E side in building shadow"
+},
+"LA123159392": {
+"keep": [
+252,
+265,
+269,
+272,
+275,
+254
+],
+"note": "continental 5 bars across E side street, stop bar 254 behind it (painted full width)"
+},
+"LA123180209": {
+"keep": [
+191,
+192,
+196,
+194,
+198,
+195,
+237,
+338
+],
+"set": {
+"195": "XL",
+"338": "SB"
+},
+"seg": [
+[
+835,
+495,
+835,
+700,
+1.0,
+"XL"
+]
+],
+"add": [
+[
+855,
+600,
+"SB"
+]
+],
+"ladder": [
+[
+536,
+508,
+760,
+444,
+28,
+90
+],
+[
+502,
+558,
+502,
+705,
+26
+],
+[
+804,
+495,
+804,
+700,
+27
+]
+],
+"note": "signal: ladder crosswalks N (skewed, bars N-S), W, E; stop bars N (237), E (x 855), S (338)"
+},
+"LA123249812": {
+"keep": [
+255
+],
+"miss": [
+"short transverse marks at main road edges (raw 315,145 and 445,290) unclear, not labeled"
+],
+"note": "side street stop bar 255 with STOP legend; no crosswalks"
+},
+"LA123285358": {
+"keep": [
+306,
+288,
+287,
+385
+],
+"miss": [
+"SW leg stop bar hidden in tree shadow (not readable)"
+],
+"note": "all-way stop, stop bars NW 306, NE 288+287, SE 385; 340 is a thin lit edge in shadow"
+},
+"LA123370756": {
+"keep": [
+248,
+243
+],
+"note": "two-way stop, side street stop bars W 248, E 243; 237/249/247 are gutter edges"
+},
+"LA123571790": {
+"keep": [
+252,
+192,
+207
+],
+"seg": [
+[
+532,
+515,
+642,
+515,
+1.0,
+"SB"
+]
+],
+"note": "all-way stop T, stop bars N (reviewer line), S 252, E 192+207; STOP legends"
+},
+"LA123608253": {
+"keep": [
+309
+],
+"seg": [
+[
+720,
+705,
+770,
+680,
+1.0,
+"SB"
+],
+[
+703,
+562,
+720,
+582,
+1.0,
+"SB"
+]
+],
+"note": "hillside all-way stop, stop bars NW 309, SE and NE reviewer lines"
+},
+"LA13421596268": {
+"keep": [
+210,
+238,
+252
+],
+"seg": [
+[
+633,
+865,
+695,
+865,
+1.0,
+"SB"
+]
+],
+"ladder": [
+[
+358,
+477,
+532,
+477,
+32
+],
+[
+740,
+518,
+740,
+734,
+50
+],
+[
+528,
+803,
+710,
+803,
+42
+]
+],
+"xbpt": [
+[
+0,
+507,
+477
+],
+[
+1,
+740,
+640
+]
+],
+"note": "yellow school continentals N, E, S (all missed by proposals); stop bars N 210, E 238, W 252, S reviewer line"
+},
+"LA1669532143": {
+"keep": [
+241,
+249,
+255,
+261,
+272,
+276,
+282,
+953,
+291,
+299,
+302,
+311,
+461,
+463,
+467,
+472,
+481,
+487,
+493,
+506,
+257,
+363,
+159,
+537
+],
+"set": {
+"257": "SB",
+"159": "SB",
+"537": "SB"
+},
+"ladder": [
+[
+477,
+508,
+462,
+730,
+26
+]
+],
+"note": "skewed signal: continentals NW and SW across the arterial, W across the curved leg (bars read by ladder reader); limit lines 159, 537, 363, NE 258+257 with STOP legend"
+},
+"LA1712565645": {
+"keep": [],
+"note": "side street (SW) has no visible stop bar; no crosswalks"
+},
+"LA1723414767": {
+"keep": [],
+"seg": [
+[
+670,
+383,
+698,
+368,
+1.0,
+"SB"
+]
+],
+"note": "short stop bar ahead of STOP legend (NW-bound lane), reviewer line; no crosswalks"
+},
+"LA17507321": {
+"keep": [
+338,
+342,
+351,
+358,
+369,
+372,
+377,
+256,
+354
+],
+"ladder": [
+[
+860,
+768,
+926,
+942,
+31,
+-30
+],
+[
+626,
+878,
+692,
+1012,
+31,
+-36
+]
+],
+"miss": [
+"SW leg in tree shadow, crosswalk presence unreadable",
+"S crosswalk partly under a truck"
+],
+"note": "skewed signal: continentals N (proposals), E and S (ladder reader); limit lines N 256, E 354"
+}
+}
