@@ -1,0 +1,1 @@
+{"cell": "x082", "x": 6405850.0, "y": 1893336.0, "tiles": 225, "missing_tiles": 0, "datum": [-4.8, 1.75], "rows": [{"cl": "c0", "status": "cluster, no crosswalk fit", "n": 4}, {"cl": "qa", "status": "qa", "cluster_bars": 4, "cluster_bars_not_drawn": 4, "missed_xy": [[6405608.3, 1893344.4], [6405629.3, 1893344.6], [6405608.3, 1893334.3], [6405631.5, 1893333.9]]}], "sec": 26.0}
