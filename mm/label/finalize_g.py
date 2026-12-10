@@ -2,7 +2,7 @@
 # decisions: {"keep": [k] (only these gated proposals stay; else all stay), "keepbox": [[x0, y0, x1, y1]] (also keep those inside), "neg": [k], "set": {"k": "XB|XL|SB|NEG"}, "hidden": {"k": "car|shadow|tree"}, "worn": [k],
 #             "add": [[x, y, "CLS"]] (chip px, SAM point prompt), "ladder": [[x1, y1, x2, y2, hw, (bar deg)]] (crosswalk centreline end to end,
 #             half width in chip px, bar direction if not square: bars read from paint along it), "seg": [[x1, y1, x2, y2, w_ft, "CLS"]] (lines read by the reviewer),
-#             "xbpt": [[ladder index, x, y]] (bars the reader missed), "miss": ["text"], "note": ""}
+#             "xbpt": [[ladder index, x, y]] (bars the reader missed), "miss": ["text"], "note": "", "exclude": "reason" (ambiguous truth: left out of scoring, counted in the datasheet)}
 # Every gated proposal in the region not listed is accepted as read. Crosswalks = connected bars/edge lines (parallel, 1.5-30 ft apart).
 import json, numpy as np, cv2
 from scipy.signal import find_peaks
@@ -76,4 +76,4 @@ def finalize(jid, props, dec, labeler, pred=None, img=None, year='2020'):
     for i in xs: xw.setdefault(root(i), []).append(i)
     xw = [{'members': g, 'style': {(1, 1): 'ladder', (1, 0): 'continental', (0, 1): 'two-line'}[(any(els[i]['cls'] == 'XB' for i in g), any(els[i]['cls'] == 'XL' for i in g))]} for g in xw.values()]
     return {'id': jid, 'year': year, 'labeler': labeler, 'region_px': [R0, R0, R1, R1], 'classes': list(G), 'elements': els,
-            'crosswalks': xw, 'miss': dec.get('miss', []), 'note': dec.get('note', '')}
+            'crosswalks': xw, 'miss': dec.get('miss', []), 'note': dec.get('note', ''), 'exclude': dec.get('exclude')}
