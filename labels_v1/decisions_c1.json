@@ -2611,5 +2611,269 @@
 ]
 ],
 "note": "all-way ladder crosswalks with inner box; stop bars W 393, N, S, E (reviewer lines)"
+},
+"LA123138092": {
+"keep": [
+387
+],
+"note": "T on arterial with bus lane; S side street stop bar 387; no crosswalks"
+},
+"LA123139356": {
+"keep": [
+201,
+281
+],
+"miss": [
+"SW side street approach in shadow; stop bar not readable"
+],
+"note": "all-way stop T on a diagonal street, stop bars NW 201 and SE 281 with STOP legends"
+},
+"LA123218851": {
+"keep": [
+219,
+348
+],
+"keepbox": [
+[
+565,
+465,
+712,
+532
+],
+[
+488,
+525,
+560,
+735
+],
+[
+548,
+728,
+712,
+800
+]
+],
+"seg": [
+[
+635,
+817,
+705,
+817,
+1.0,
+"SB"
+]
+],
+"miss": [
+"E approach stop bar in tree shadow, not readable"
+],
+"note": "signal: continentals on 4 legs; stop bars N 219, W 348, S (reviewer line)",
+"ladder": [
+[
+743,
+532,
+743,
+720,
+27
+]
+]
+},
+"LA123292047": {
+"keep": [
+214
+],
+"seg": [
+[
+357,
+735,
+440,
+770,
+1.0,
+"SB"
+]
+],
+"note": "divided diagonal road with frontage street: stop bars 214 (frontage) and W carriageway (reviewer line); no crosswalks"
+},
+"LA123332185": {
+"keep": [],
+"seg": [
+[
+632,
+753,
+688,
+753,
+1.0,
+"SB"
+]
+],
+"note": "T, S side street stop bar (reviewer line, missed by proposals); STOP AHEAD legend on main road"
+},
+"LA123352541": {
+"keep": [
+193
+],
+"set": {
+"193": "XL"
+},
+"ladder": [
+[
+612,
+511,
+758,
+594,
+25,
+-61.5
+]
+],
+"note": "T: continental/ladder across the NE leg (bars by ladder reader, lower edge 193); no stop bar painted on the NE approach",
+"seg": [
+[
+647,
+493,
+766,
+564,
+1.0,
+"XL"
+]
+],
+"xbpt": [
+[
+0,
+754,
+600
+]
+]
+},
+"LA123364839": {
+"keep": [
+276,
+349
+],
+"keepbox": [
+[
+515,
+500,
+780,
+570
+]
+],
+"seg": [
+[
+620,
+755,
+765,
+755,
+1.0,
+"SB"
+],
+[
+460,
+620,
+460,
+680,
+1.0,
+"SB"
+]
+],
+"note": "all-way stop: continental N; stop bars N 276, E 349, S and W (reviewer lines)"
+},
+"LA123384188": {
+"keep": [
+323
+],
+"seg": [
+[
+580,
+508,
+655,
+508,
+1.0,
+"SB"
+]
+],
+"miss": [
+"E approach in tree shadow; S approach short mark (429) unclear"
+],
+"note": "all-way stop, concrete junction: stop bars W 323, N (reviewer line)"
+},
+"LA123529878": {
+"keep": [
+272,
+225,
+361
+],
+"miss": [
+"E edge white lines (252 and the diagonal line NE of it) unclear: stop bar or channel line"
+],
+"note": "skewed signal: stop bars W 272, NE 225, S 361; no crosswalks painted"
+},
+"LA123546100": {
+"keep": [
+331
+],
+"note": "T, E side street stop bar 331 with STOP legend; no crosswalks"
+},
+"LA123555289": {
+"keep": [
+322
+],
+"seg": [
+[
+747,
+570,
+747,
+628,
+1.0,
+"SB"
+]
+],
+"note": "two-way stop, side street stop bars W 322 and E (reviewer line, missed)"
+},
+"LA123567374": {
+"keep": [
+229,
+232,
+237,
+246,
+282,
+303,
+314,
+316,
+333,
+345,
+320,
+322,
+326,
+330
+],
+"seg": [
+[
+377,
+640,
+425,
+510,
+1.0,
+"SB"
+]
+],
+"miss": [
+"E crosswalk in freeway shadow: bars faint, not labeled",
+"W crosswalk: bar under a pole shadow not read"
+],
+"note": "junction beside a freeway: continentals W and S (skewed); stop bar W of the W crosswalk (reviewer line)"
+},
+"LA123590558": {
+"keep": [
+404,
+303,
+520
+],
+"note": "skewed junction: stop bars NW 404, N 303, S 520; no crosswalks"
+},
+"LA123613400": {
+"keep": [
+408,
+418
+],
+"note": "diagonal arterial with side streets W and E: stop bars W 408, E 418; no crosswalks"
 }
 }
