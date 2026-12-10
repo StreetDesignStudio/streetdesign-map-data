@@ -1080,5 +1080,211 @@
 "NW leg: crossing lines around a painted island unclear, not labeled"
 ],
 "note": "skewed 5-leg: continental W leg (upper bars by ladder reader), stop line 370; two-line crosswalk E leg (246+277, 281), stop bar 155 behind it"
+},
+"LA123112789": {
+"keep": [
+324
+],
+"note": "T beside rail line, side street stop bar 324"
+},
+"LA123177823": {
+"keep": [
+201
+],
+"note": "T, side street stop bar 201; STOP AHEAD legends on main road (not gated)"
+},
+"LA123197314": {
+"keep": [
+294,
+297,
+305,
+309,
+317,
+323,
+327,
+330,
+335,
+339,
+347,
+320,
+340,
+342,
+359,
+369,
+380,
+395,
+405,
+427,
+444,
+517,
+520,
+527,
+532,
+536,
+540,
+545,
+546,
+549,
+552,
+8,
+413
+],
+"set": {},
+"ladder": [
+[
+815,
+585,
+818,
+775,
+38
+]
+],
+"miss": [
+"E approach stop bar under tree canopy"
+],
+"note": "signal, continentals all 4 legs (E by ladder reader); stop bars N 8, W 413, S 585",
+"seg": [
+[
+620,
+814,
+760,
+832,
+1.0,
+"SB"
+]
+]
+},
+"LA123231011": {
+"keep": [
+163,
+196
+],
+"miss": [
+"W and S stop bars not visible on concrete (worn or absent)"
+],
+"note": "all-way stop, concrete junction; stop bars N 163, E 196"
+},
+"LA123248744": {
+"keep": [],
+"note": "arterial with frontage road split; no crosswalk or stop bar visible"
+},
+"LA123308534": {
+"keep": [
+263,
+267,
+268,
+272,
+275,
+278,
+131,
+342,
+343,
+388
+],
+"ladder": [
+[
+556,
+492,
+443,
+755,
+33,
+0
+],
+[
+823,
+466,
+710,
+782,
+35,
+0
+],
+[
+455,
+840,
+636,
+840,
+32,
+-70
+]
+],
+"miss": [
+"S approach stop bar not readable"
+],
+"note": "signal, continentals all 4 legs (W, E, S by ladder reader, N proposals); stop bars N 131, E 342+343, W 388",
+"xbpt": [
+[
+1,
+822,
+494
+]
+]
+},
+"LA123359455": {
+"keep": [
+254,
+271
+],
+"ladder": [
+[
+700,
+496,
+760,
+686,
+30,
+-27
+]
+],
+"note": "yellow school continental E leg (ladder reader); stop bars N 271, E 254; STOP legends"
+},
+"LA123383436": {
+"keep": [],
+"note": "residential bend, no markings"
+},
+"LA123519829": {
+"keep": [],
+"ladder": [
+[
+525,
+512,
+795,
+512,
+32
+]
+],
+"seg": [
+[
+530,
+460,
+640,
+460,
+1.0,
+"SB"
+],
+[
+605,
+775,
+670,
+775,
+1.0,
+"SB"
+],
+[
+760,
+700,
+805,
+555,
+1.0,
+"XL"
+],
+[
+820,
+700,
+865,
+570,
+1.0,
+"XL"
+]
+],
+"note": "signal T: yellow school continental N (missed, ladder reader), yellow two-line skewed crosswalk E leg, stop bars N and S (reviewer lines)"
 }
 }
