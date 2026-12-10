@@ -1286,5 +1286,221 @@
 ]
 ],
 "note": "signal T: yellow school continental N (missed, ladder reader), yellow two-line skewed crosswalk E leg, stop bars N and S (reviewer lines)"
+},
+"LA123534017": {
+"keep": [],
+"note": "cul-de-sac, no markings"
+},
+"LA123556823": {
+"keep": [],
+"note": "T, 118 is a longitudinal line along the main road, not a stop bar; no gated markings"
+},
+"LA123614299": {
+"keep": [],
+"keepbox": [
+[
+530,
+490,
+735,
+565
+],
+[
+465,
+575,
+520,
+685
+]
+],
+"miss": [
+"N crosswalk bars partly under a car"
+],
+"note": "uncontrolled T with continentals across the main road (N) and the W side street; yield teeth N and S not gated; no stop bars"
+},
+"LA123638934": {
+"keep": [
+323,
+336,
+349,
+355
+],
+"miss": [
+"crosswalk at the SW edge of the region continues outside it"
+],
+"note": "industrial alley junction; continental at SW edge (partial in region); 165/535 shadow edges"
+},
+"LA13463333652": {
+"keep": [],
+"seg": [
+[
+610,
+515,
+757,
+604,
+1.0,
+"XL"
+],
+[
+650,
+472,
+765,
+537,
+1.0,
+"XL"
+],
+[
+610,
+515,
+535,
+667,
+1.0,
+"XL"
+],
+[
+532,
+497,
+477,
+605,
+1.0,
+"XL"
+],
+[
+757,
+605,
+702,
+715,
+1.0,
+"XL"
+],
+[
+810,
+650,
+767,
+750,
+1.0,
+"XL"
+],
+[
+537,
+670,
+632,
+732,
+1.0,
+"XL"
+],
+[
+500,
+712,
+605,
+785,
+1.0,
+"XL"
+]
+],
+"miss": [
+"S leg lines continue into building shadow",
+"E leg second offset line (proposal 214) unclear, not labeled"
+],
+"note": "downtown skewed signal, two-line crosswalks on 4 legs with inner box; no stop bars readable"
+},
+"LA1669539766": {
+"keep": [],
+"note": "arterial with side streets/driveways, no crosswalk or stop bar visible"
+},
+"LA1716461499": {
+"keep": [],
+"ladder": [
+[
+488,
+701,
+735,
+701,
+29
+],
+[
+770,
+558,
+770,
+652,
+25
+],
+[
+522,
+262,
+735,
+262,
+26
+]
+],
+"seg": [
+[
+595,
+750,
+730,
+750,
+1.0,
+"SB"
+],
+[
+810,
+558,
+810,
+605,
+1.0,
+"SB"
+]
+],
+"miss": [
+"N crosswalk belongs to the next junction north, partly outside the region"
+],
+"note": "yellow school continentals S (main road) and E (side street), ladder reader; stop bars S and E (reviewer lines)"
+},
+"LA1721288828": {
+"keep": [
+379
+],
+"set": {
+"379": "XL"
+},
+"exclude": "worn dashed crosswalk lines on concrete on N, W, E legs: extents not readable at 0.25 ft/px",
+"note": "large signal on concrete; only S leg inner line clear; chip excluded from scoring (ambiguous truth)"
+},
+"LA1726945459": {
+"keep": [
+381,
+396,
+401,
+406,
+408,
+414,
+421,
+434,
+448,
+465,
+347,
+348,
+436
+],
+"ladder": [
+[
+645,
+515,
+905,
+612,
+39,
+-33
+],
+[
+340,
+748,
+522,
+790,
+40,
+-33
+]
+],
+"miss": [
+"S crosswalk bars partly in tree shadow"
+],
+"note": "skewed signal: continentals W, N, S (N and S by ladder reader); stop bars N 347+348, E 436"
 }
 }
