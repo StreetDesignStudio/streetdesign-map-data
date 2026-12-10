@@ -1502,5 +1502,363 @@
 "S crosswalk bars partly in tree shadow"
 ],
 "note": "skewed signal: continentals W, N, S (N and S by ladder reader); stop bars N 347+348, E 436"
+},
+"LA1768126839": {
+"keep": [],
+"note": "T with industrial side street, no gated markings"
+},
+"LA1773914084": {
+"keep": [
+144,
+359,
+333,
+357,
+383,
+385
+],
+"set": {
+"144": "SB",
+"359": "XL",
+"333": "XL",
+"357": "XL",
+"383": "XL",
+"385": "XL"
+},
+"seg": [
+[
+710,
+430,
+840,
+610,
+1.0,
+"XL"
+]
+],
+"miss": [
+"NE leg: one crosswalk line visible, second line not readable"
+],
+"note": "skewed signal: two-line crosswalks SW (359, 333), SE (357+383, 385), NE (one line); NW approach stop bar 144"
+},
+"LA1784102642": {
+"keep": [],
+"ladder": [
+[
+833,
+545,
+833,
+652,
+34
+]
+],
+"note": "continental across the E side street (zebra, bars by ladder reader, partly in tree shadow); no stop bars",
+"xbpt": [
+[
+0,
+833,
+556
+]
+]
+},
+"LA2000789959": {
+"keep": [],
+"ladder": [
+[
+535,
+830,
+722,
+830,
+44
+]
+],
+"seg": [
+[
+615,
+886,
+688,
+886,
+1.0,
+"SB"
+]
+],
+"miss": [
+"W half of the crosswalk in tree shadow"
+],
+"note": "T: yellow school continental across the S side street (ladder reader), stop bar S (reviewer line)",
+"xbpt": [
+[
+0,
+652,
+830
+],
+[
+0,
+672,
+830
+]
+]
+},
+"LA20954526": {
+"keep": [
+252
+],
+"seg": [
+[
+715,
+752,
+787,
+700,
+1.0,
+"SB"
+]
+],
+"note": "all-way stop on a diagonal road, stop bars NW 252 and SE (reviewer line), STOP legends; side street E none visible"
+},
+"LA2453314793": {
+"keep": [
+207,
+208,
+379
+],
+"set": {
+"207": "XL",
+"208": "XL",
+"379": "SB"
+},
+"ladder": [
+[
+447,
+598,
+330,
+868,
+24,
+51
+]
+],
+"miss": [
+"main road crosswalk continues W out of the label region"
+],
+"note": "diagonal arterial with frontage road: ladder-style crosswalk across the main road (bars by ladder reader, long lines 207/208), stop line 379; frontage road short transverse lines not labeled (unclear)"
+},
+"LA250586488": {
+"keep": [],
+"seg": [
+[
+895,
+932,
+895,
+1020,
+1.0,
+"SB"
+]
+],
+"note": "OSM node mid-block; side street stop bar at SE edge of region (STOP legend); no crosswalks"
+},
+"LA25583746": {
+"keep": [
+386,
+387,
+394,
+405,
+428,
+437,
+444,
+449,
+459,
+500,
+508,
+513,
+539,
+544,
+555,
+557,
+564,
+573,
+574,
+585,
+556,
+563,
+581,
+373,
+426,
+427,
+436
+],
+"miss": [
+"N crosswalk (beside the island): about half the bars not read",
+"SE crosswalk continues out of the region"
+],
+"note": "offset junction with island: continentals N, W, S, SE; stop bars NE 373, E 426+427, W 436"
+},
+"LA268653229": {
+"keep": [],
+"note": "T with side street W in shadow, no crosswalk or stop bar readable"
+},
+"LA2986501854": {
+"neg": [
+99,
+206,
+221,
+227,
+233,
+244,
+255,
+264
+],
+"miss": [
+"several bars under vehicles (N truck, E car, S bus side); W and E crosswalks continue out of the region"
+],
+"note": "skewed 4-leg signal: continentals on all 4 legs; no stop bars painted in region",
+"ladder": [
+[
+822,
+505,
+1020,
+682,
+34,
+0
+]
+],
+"xwgroups": [
+[
+143,
+157,
+159,
+161,
+164,
+168,
+173,
+197
+],
+[
+331,
+337,
+344,
+360,
+371
+],
+[
+348,
+350,
+352,
+357,
+358,
+359,
+363,
+385
+]
+]
+},
+"LA3141088982": {
+"keep": [],
+"ladder": [
+[
+565,
+540,
+702,
+540,
+30
+],
+[
+740,
+578,
+740,
+712,
+30
+],
+[
+598,
+750,
+702,
+750,
+30
+]
+],
+"seg": [
+[
+790,
+585,
+790,
+645,
+1.0,
+"SB"
+],
+[
+630,
+797,
+695,
+797,
+1.0,
+"SB"
+]
+],
+"miss": [
+"N and S crosswalks partly under tree branches; N approach stop bar not visible"
+],
+"note": "all-way stop with yellow school continentals N, E, S (all missed by proposals); stop bars E and S (reviewer lines)",
+"xbpt": [
+[
+2,
+612,
+750
+]
+]
+},
+"LA35363022": {
+"keep": [],
+"note": "T with side street N on concrete, no stop bar or crosswalk visible"
+},
+"LA362548540": {
+"keep": [],
+"seg": [
+[
+575,
+416,
+675,
+416,
+1.0,
+"XL"
+],
+[
+740,
+421,
+1040,
+435,
+1.0,
+"XL"
+],
+[
+575,
+476,
+1040,
+495,
+1.0,
+"XL"
+],
+[
+570,
+793,
+1040,
+791,
+1.0,
+"XL"
+],
+[
+570,
+855,
+670,
+855,
+1.0,
+"XL"
+],
+[
+740,
+852,
+1040,
+850,
+1.0,
+"XL"
+]
+],
+"note": "divided arterial: two-line crosswalks N and S across the full road (proposal pieces replaced by reviewer lines); no stop bars in region"
 }
 }
