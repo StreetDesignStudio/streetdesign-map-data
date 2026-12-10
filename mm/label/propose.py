@@ -44,7 +44,7 @@ def comps(m):
         yield pts, (cx, cy, L, W, ang if w >= h else ang + 90)
 def guess(L, W, fill):
     if 1.2 <= L < 3.5 and 0.4 <= W <= 1.5 and fill > 0.6: return 'dash'
-    if 0.6 <= W <= 3.6 and 3.5 <= L <= 30 and fill > 0.55: return 'bar_or_stop'
+    if 0.6 <= W <= 3.6 and 3.5 <= L <= 45 and fill > 0.55: return 'bar_or_stop'
     if (W <= 1.4 and L >= 8 and fill > 0.5) or (W <= 2.6 and L > 30 and fill > 0.4): return 'line'
     return 'other'
 def propose(img, pred=None, ways=None):

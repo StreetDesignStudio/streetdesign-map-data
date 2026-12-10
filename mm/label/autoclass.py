@@ -7,7 +7,7 @@ def classify(props, ways):
     for e in props: e['cls'] = 'NEG'
     for e in props:  # skip-line dashes: narrow segments 4-16 ft long (4-6 in paint reads under 1.1 ft)
         if e['guess'] in ('bar_or_stop', 'line') and e['W'] <= 1.1 and 4 <= e['L'] <= 16: e['guess'] = 'dash'
-    bars = [e for e in props if e['guess'] == 'bar_or_stop' and e['color'] == 'white' and 0.8 <= e.get('sam_W', e['W']) <= 4.2 and e.get('sam', 1) > 0.7]
+    bars = [e for e in props if e['guess'] == 'bar_or_stop' and 0.8 <= e.get('sam_W', e['W']) <= 4.2 and e.get('sam', 1) > 0.7]
     for e in bars:  # XB: 3+ parallel bars, pitch 2-9 ft, side by side
         mates = [f for f in bars if f is not e and rel(e, f)[0] < 10 and 1.5 < rel(e, f)[1] < 9.5 and rel(e, f)[2] < 6]
         if mates: e['cls'] = 'XB'
