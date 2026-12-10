@@ -1,0 +1,3004 @@
+{
+ "roots": {
+  "https://image.gis.lacounty.gov/image/rest/services": {
+   "folders": [
+    "CSO",
+    "DPH",
+    "DPW",
+    "DRP",
+    "LACounty_Cache",
+    "LARIAC4",
+    "LARIAC5",
+    "LARIAC6",
+    "LARIAC7",
+    "Utilities"
+   ],
+   "services": [],
+   "_error": null
+  },
+  "https://cache.gis.lacounty.gov/cache/rest/services": {
+   "folders": [
+    "LACounty_Cache",
+    "LARIAC5",
+    "LARIAC7",
+    "Utilities"
+   ],
+   "services": [
+    {
+     "name": "SampleWorldCities",
+     "type": "MapServer"
+    }
+   ],
+   "_error": null
+  },
+  "https://public.gis.lacounty.gov/public/rest/services": {
+   "folders": [
+    "DRP",
+    "LACounty_Cache",
+    "LACounty_Dynamic",
+    "Utilities"
+   ],
+   "services": [
+    {
+     "name": "CAMS_Locator",
+     "type": "GeocodeServer"
+    }
+   ],
+   "_error": null
+  },
+  "https://gis.cityofpasadena.net/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "https://maps.burbankca.gov/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "<urlopen error [Errno -2] Name or service not known>"
+  },
+  "https://gis.burbankca.gov/arcgis/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "HTTP Error 403: Forbidden"
+  },
+  "https://gis.burbankca.gov/server/rest/services": {
+   "folders": null,
+   "services": null,
+   "_error": "HTTP Error 403: Forbidden"
+  },
+  "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services": {
+   "folders": null,
+   "services": [
+    {
+     "name": "1982_City_Council_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/1982_City_Council_Districts/FeatureServer"
+    },
+    {
+     "name": "1992_City_Council_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/1992_City_Council_Districts/FeatureServer"
+    },
+    {
+     "name": "2001_City_Council_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2001_City_Council_Districts/FeatureServer"
+    },
+    {
+     "name": "2011_City_Council_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2011_City_Council_Districts/FeatureServer"
+    },
+    {
+     "name": "2020_Block_Edges_Status",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2020_Block_Edges_Status/FeatureServer"
+    },
+    {
+     "name": "2020_Census_Prototype_Blocks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2020_Census_Prototype_Blocks/FeatureServer"
+    },
+    {
+     "name": "2020_Census_Tracts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2020_Census_Tracts/FeatureServer"
+    },
+    {
+     "name": "2020_Pasadena_COT",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2020_Pasadena_COT/FeatureServer"
+    },
+    {
+     "name": "2020_ProtoTracts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/2020_ProtoTracts/FeatureServer"
+    },
+    {
+     "name": "Active_Building_Permits_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Active_Building_Permits_view/FeatureServer"
+    },
+    {
+     "name": "Active_Planning_Cases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Active_Planning_Cases/FeatureServer"
+    },
+    {
+     "name": "Addresses_for_CivicRec",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Addresses_for_CivicRec/FeatureServer"
+    },
+    {
+     "name": "Addresses_for_Public_Health_Vaccine_Form_Lookup",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Addresses_for_Public_Health_Vaccine_Form_Lookup/FeatureServer"
+    },
+    {
+     "name": "alternateFuel",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/alternateFuel/FeatureServer"
+    },
+    {
+     "name": "ArroyoTrail",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ArroyoTrail/FeatureServer"
+    },
+    {
+     "name": "Bike_Racks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Bike_Racks/FeatureServer"
+    },
+    {
+     "name": "Building_Outlines",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Building_Outlines/FeatureServer"
+    },
+    {
+     "name": "Bus_Routes",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Bus_Routes/FeatureServer"
+    },
+    {
+     "name": "Bus_Stops",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Bus_Stops/FeatureServer"
+    },
+    {
+     "name": "Business_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Business_Districts/FeatureServer"
+    },
+    {
+     "name": "CA_LA_Public_ROE_Status_Parcels",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CA_LA_Public_ROE_Status_Parcels/FeatureServer"
+    },
+    {
+     "name": "CAL_Chiefs_PFD_Presentation_WFL1",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CAL_Chiefs_PFD_Presentation_WFL1/FeatureServer"
+    },
+    {
+     "name": "CDBG_Combined_Qualifying_Pasadena_2020_Census_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CDBG_Combined_Qualifying_Pasadena_2020_Census_Areas/FeatureServer"
+    },
+    {
+     "name": "Citizen_Service_Center_Requests",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Citizen_Service_Center_Requests/FeatureServer"
+    },
+    {
+     "name": "Citizen_Service_Center_Requests_Coyote_Sightings",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Citizen_Service_Center_Requests_Coyote_Sightings/FeatureServer"
+    },
+    {
+     "name": "City_Boundary",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/City_Boundary/FeatureServer"
+    },
+    {
+     "name": "City_Council_Districts_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/City_Council_Districts_view/FeatureServer"
+    },
+    {
+     "name": "City_Parking_Facilities_Public_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/City_Parking_Facilities_Public_view/FeatureServer"
+    },
+    {
+     "name": "CityBoundary",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CityBoundary/FeatureServer"
+    },
+    {
+     "name": "Closure_Cross_Street",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Closure_Cross_Street/FeatureServer"
+    },
+    {
+     "name": "CLPPP_Oureach_Boundaries",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CLPPP_Oureach_Boundaries/FeatureServer"
+    },
+    {
+     "name": "CLPPP_Outreach_Addresses",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CLPPP_Outreach_Addresses/FeatureServer"
+    },
+    {
+     "name": "Code_Compliance_Inspector_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Code_Compliance_Inspector_Areas/FeatureServer"
+    },
+    {
+     "name": "Community_Compost_Hubs_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Community_Compost_Hubs_view/FeatureServer"
+    },
+    {
+     "name": "Community_Planning_Master_Plans",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Community_Planning_Master_Plans/FeatureServer"
+    },
+    {
+     "name": "Community_Recreation_Centers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Community_Recreation_Centers/FeatureServer"
+    },
+    {
+     "name": "Community_Service_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Community_Service_Areas/FeatureServer"
+    },
+    {
+     "name": "CommunityEvent",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CommunityEvent/FeatureServer"
+    },
+    {
+     "name": "CommunityGardens",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CommunityGardens/FeatureServer"
+    },
+    {
+     "name": "CommunityRecCenters",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CommunityRecCenters/FeatureServer"
+    },
+    {
+     "name": "Cooling_Centers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Cooling_Centers/FeatureServer"
+    },
+    {
+     "name": "CouncilDistricts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CouncilDistricts/FeatureServer"
+    },
+    {
+     "name": "CSC_Requests_(for_Open_Data)",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CSC_Requests_(for_Open_Data)/FeatureServer"
+    },
+    {
+     "name": "CurbMarking",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CurbMarking/FeatureServer"
+    },
+    {
+     "name": "DAC_LI_2021_Dissolve",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/DAC_LI_2021_Dissolve/FeatureServer"
+    },
+    {
+     "name": "DACStatus",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/DACStatus/FeatureServer"
+    },
+    {
+     "name": "Decorative_Benches",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Decorative_Benches/FeatureServer"
+    },
+    {
+     "name": "Designated_Historic_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Designated_Historic_Districts/FeatureServer"
+    },
+    {
+     "name": "Development_Activity_Active_Planning_Cases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Development_Activity_Active_Planning_Cases/FeatureServer"
+    },
+    {
+     "name": "Dine_Out_Pasadena",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Dine_Out_Pasadena/FeatureServer"
+    },
+    {
+     "name": "Discover_Pasadena",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Discover_Pasadena/FeatureServer"
+    },
+    {
+     "name": "Eaton_Fire_Environmental_Testing_Sites",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Eaton_Fire_Environmental_Testing_Sites/FeatureServer"
+    },
+    {
+     "name": "Eaton_Fire_Rebuild_Permits",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Eaton_Fire_Rebuild_Permits/FeatureServer"
+    },
+    {
+     "name": "Eligible_Undesignated_Historic_and_Landmark_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Eligible_Undesignated_Historic_and_Landmark_Districts/FeatureServer"
+    },
+    {
+     "name": "Emergency_Access_Corrected_WebLayer",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Emergency_Access_Corrected_WebLayer/FeatureServer"
+    },
+    {
+     "name": "Emergency_Access_Rose_Bowl_v2",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Emergency_Access_Rose_Bowl_v2/FeatureServer"
+    },
+    {
+     "name": "EnerGov_Wildfire_Cases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/EnerGov_Wildfire_Cases/FeatureServer"
+    },
+    {
+     "name": "EnerGov_Wind_Storm_and_Wildfire_Cases_Red_Tagged",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/EnerGov_Wind_Storm_and_Wildfire_Cases_Red_Tagged/FeatureServer"
+    },
+    {
+     "name": "Enriched 5 and Under, 65 and Older",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Enriched 5 and Under, 65 and Older/FeatureServer"
+    },
+    {
+     "name": "Enriched_LASP_Parcels_5",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Enriched_LASP_Parcels_5/FeatureServer"
+    },
+    {
+     "name": "EnterpriseZones",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/EnterpriseZones/FeatureServer"
+    },
+    {
+     "name": "EsriOverwrite",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/EsriOverwrite/FeatureServer"
+    },
+    {
+     "name": "Film_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Film_Districts/FeatureServer"
+    },
+    {
+     "name": "Fire_VMP_Planning_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Fire_VMP_Planning_View/FeatureServer"
+    },
+    {
+     "name": "FireGIS",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/FireGIS/FeatureServer"
+    },
+    {
+     "name": "General_Plan_Land_Use",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/General_Plan_Land_Use/FeatureServer"
+    },
+    {
+     "name": "GoldlineStation_Buffers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/GoldlineStation_Buffers/FeatureServer"
+    },
+    {
+     "name": "Greene_and_Greene",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Greene_and_Greene/FeatureServer"
+    },
+    {
+     "name": "Health_Service",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Health_Service/FeatureServer"
+    },
+    {
+     "name": "hearing_accessibility",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/hearing_accessibility/FeatureServer"
+    },
+    {
+     "name": "Heliports",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Heliports/FeatureServer"
+    },
+    {
+     "name": "Historic_Monument",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Historic_Monument/FeatureServer"
+    },
+    {
+     "name": "Historic_Places_Pasadena_Community_Engagement_Public_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Historic_Places_Pasadena_Community_Engagement_Public_View/FeatureServer"
+    },
+    {
+     "name": "Historic_Signs",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Historic_Signs/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Hotspots_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Hotspots_View/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_PVZ",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_PVZ/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Team_Lead_Check_In",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Team_Lead_Check_In/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Team_Lead_Check_Out",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Team_Lead_Check_Out/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Team_Lead_Sign_In",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Team_Lead_Sign_In/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Volunteer_Zones",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Volunteer_Zones/FeatureServer"
+    },
+    {
+     "name": "Homeless_Count_Zones",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Homeless_Count_Zones/FeatureServer"
+    },
+    {
+     "name": "Hospitals",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Hospitals/FeatureServer"
+    },
+    {
+     "name": "Households Below Poverty - Census Blocks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Households Below Poverty - Census Blocks/FeatureServer"
+    },
+    {
+     "name": "ImpactArea250119A",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ImpactArea250119A/FeatureServer"
+    },
+    {
+     "name": "ImpactArea250123",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ImpactArea250123/FeatureServer"
+    },
+    {
+     "name": "ImpactedArea01122025",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ImpactedArea01122025/FeatureServer"
+    },
+    {
+     "name": "LA_County_ROE_Parcel_Status_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LA_County_ROE_Parcel_Status_View/FeatureServer"
+    },
+    {
+     "name": "LA_Metro_Line_A_Station_Buffers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LA_Metro_Line_A_Station_Buffers/FeatureServer"
+    },
+    {
+     "name": "LA_Metro_Line_A_Station_Entrance_",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LA_Metro_Line_A_Station_Entrance_/FeatureServer"
+    },
+    {
+     "name": "Landmark_Buildings",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Landmark_Buildings/FeatureServer"
+    },
+    {
+     "name": "Landmark_District",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Landmark_District/FeatureServer"
+    },
+    {
+     "name": "Landmark_Tree",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Landmark_Tree/FeatureServer"
+    },
+    {
+     "name": "LASO_Resource_Staging_Rose_Parade",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LASO_Resource_Staging_Rose_Parade/FeatureServer"
+    },
+    {
+     "name": "LASO_Zones_Rose_Parade",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LASO_Zones_Rose_Parade/FeatureServer"
+    },
+    {
+     "name": "LASP_Parcels",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LASP_Parcels/FeatureServer"
+    },
+    {
+     "name": "LCFS_Pasadena_Funding_Target_Area",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/LCFS_Pasadena_Funding_Target_Area/FeatureServer"
+    },
+    {
+     "name": "libraries",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/libraries/FeatureServer"
+    },
+    {
+     "name": "Libraries_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Libraries_view/FeatureServer"
+    },
+    {
+     "name": "Library_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Library_Districts/FeatureServer"
+    },
+    {
+     "name": "Locations_and_Resources_Public",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Locations_and_Resources_Public/FeatureServer"
+    },
+    {
+     "name": "Long_Term_Care_Facilities_Public_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Long_Term_Care_Facilities_Public_view/FeatureServer"
+    },
+    {
+     "name": "Main_Break_Report",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Main_Break_Report/FeatureServer"
+    },
+    {
+     "name": "Major_Projects_and_Building_Activity",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Major_Projects_and_Building_Activity/FeatureServer"
+    },
+    {
+     "name": "MajorProjects",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/MajorProjects/FeatureServer"
+    },
+    {
+     "name": "MajorProjectsDemoCases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/MajorProjectsDemoCases/FeatureServer"
+    },
+    {
+     "name": "Master_Street_Tree_Plan",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Master_Street_Tree_Plan/FeatureServer"
+    },
+    {
+     "name": "MealSites_public",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/MealSites_public/FeatureServer"
+    },
+    {
+     "name": "Metro_Stations_Entrance_Buffers_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Metro_Stations_Entrance_Buffers_view/FeatureServer"
+    },
+    {
+     "name": "MetroGoldLine",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/MetroGoldLine/FeatureServer"
+    },
+    {
+     "name": "ModelData",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ModelData/FeatureServer"
+    },
+    {
+     "name": "Municipal_Solar_Public_",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Municipal_Solar_Public_/FeatureServer"
+    },
+    {
+     "name": "National_Historic_Landmarks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/National_Historic_Landmarks/FeatureServer"
+    },
+    {
+     "name": "National_Register",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/National_Register/FeatureServer"
+    },
+    {
+     "name": "NationalRegisterHistoricDistricts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NationalRegisterHistoricDistricts/FeatureServer"
+    },
+    {
+     "name": "natl_reg_dist_in_NW_area",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/natl_reg_dist_in_NW_area/FeatureServer"
+    },
+    {
+     "name": "NeighAssocCommunityResources",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NeighAssocCommunityResources/FeatureServer"
+    },
+    {
+     "name": "Neighborhood_Association_Boundaries",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Neighborhood_Association_Boundaries/FeatureServer"
+    },
+    {
+     "name": "Neighborhood_Associations",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Neighborhood_Associations/FeatureServer"
+    },
+    {
+     "name": "Neighborhood_Traffic_Management_Program_Public_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Neighborhood_Traffic_Management_Program_Public_View/FeatureServer"
+    },
+    {
+     "name": "Northwest_Area",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Northwest_Area/FeatureServer"
+    },
+    {
+     "name": "nw_area_line",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/nw_area_line/FeatureServer"
+    },
+    {
+     "name": "nw_area_specificPlan",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/nw_area_specificPlan/FeatureServer"
+    },
+    {
+     "name": "NW_cityFacilities",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NW_cityFacilities/FeatureServer"
+    },
+    {
+     "name": "NWA_ambassador_addresses",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NWA_ambassador_addresses/FeatureServer"
+    },
+    {
+     "name": "NWA_ambassador_work",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/NWA_ambassador_work/FeatureServer"
+    },
+    {
+     "name": "Office_of_the_Young_Child_Services_and_Resources_(Public)",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Office_of_the_Young_Child_Services_and_Resources_(Public)/FeatureServer"
+    },
+    {
+     "name": "Orange_Grove_Resurfacing_Project_(Public_View)",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Orange_Grove_Resurfacing_Project_(Public_View)/FeatureServer"
+    },
+    {
+     "name": "Parcels",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parcels/FeatureServer"
+    },
+    {
+     "name": "ParcelsA",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ParcelsA/FeatureServer"
+    },
+    {
+     "name": "Parking_Citations",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Citations/FeatureServer"
+    },
+    {
+     "name": "Parking_Meter_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Meter_Districts/FeatureServer"
+    },
+    {
+     "name": "Parking_Meters",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Meters/FeatureServer"
+    },
+    {
+     "name": "Parking_Meters_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Meters_view/FeatureServer"
+    },
+    {
+     "name": "Parking_Permit_Kiosks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Permit_Kiosks/FeatureServer"
+    },
+    {
+     "name": "Parking_Signs",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parking_Signs/FeatureServer"
+    },
+    {
+     "name": "Parks",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parks/FeatureServer"
+    },
+    {
+     "name": "Parks2",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Parks2/FeatureServer"
+    },
+    {
+     "name": "Pas_BBSP_Submittal",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pas_BBSP_Submittal/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Boundary",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Boundary/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Boundary_1",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Boundary_1/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_Addresses_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_Addresses_view/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_Bike_Routes",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_Bike_Routes/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_COVID19_Cases_By_Zipcode",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_COVID19_Cases_By_Zipcode/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_Fiber_On_Net_Locations",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_Fiber_On_Net_Locations/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_LTCF_COVID19_Associated_Cases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_LTCF_COVID19_Associated_Cases/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CA_Parks_and_Golf_Courses_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CA_Parks_and_Golf_Courses_view/FeatureServer"
+    },
+    {
+     "name": "Pasadena_CIMP_02262025",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_CIMP_02262025/FeatureServer"
+    },
+    {
+     "name": "Pasadena_City_Boundary",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_City_Boundary/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Commercial_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Commercial_Areas/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Database_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Database_View/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Fire_Station",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Fire_Station/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Historic_Properties",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Historic_Properties/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Parcels_Fire_Severity_Haz_Class_2007_2011",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Parcels_Fire_Severity_Haz_Class_2007_2011/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Parcels_Fire_Severity_Haz_Class_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Parcels_Fire_Severity_Haz_Class_View/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Parcels_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Parcels_view/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Proejct_DAs_02252025_1",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Proejct_DAs_02252025_1/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Projects_Dashboard",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Projects_Dashboard/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Restaurant_Directory",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Restaurant_Directory/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Soil_Sampling_Locations_Public_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Soil_Sampling_Locations_Public_View/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Storefronts_-_Available_Retail",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Storefronts_-_Available_Retail/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Stream",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Stream/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Streams",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Streams/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Transit_Dial_A_Ride_Service_Area_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Transit_Dial_A_Ride_Service_Area_view/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Unified_School_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Unified_School_Districts/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Cumulative_Vaccines_Administered",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Cumulative_Vaccines_Administered/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Total_Doses_by_65Plus_and_Race_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Total_Doses_by_65Plus_and_Race_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Total_Doses_by_75Plus_and_Race_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Total_Doses_by_75Plus_and_Race_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Total_Doses_by_Age_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Total_Doses_by_Age_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Total_Doses_by_Race_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Total_Doses_by_Race_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Vaccination_by_Age_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Vaccination_by_Age_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Vaccination_by_Race_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Vaccination_by_Race_Metrics/FeatureServer"
+    },
+    {
+     "name": "Pasadena_Vaccine_Dashboard_Vaccination_Metrics",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Pasadena_Vaccine_Dashboard_Vaccination_Metrics/FeatureServer"
+    },
+    {
+     "name": "PasadenaBridges",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaBridges/FeatureServer"
+    },
+    {
+     "name": "PasadenaCACOVID19Cases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaCACOVID19Cases/FeatureServer"
+    },
+    {
+     "name": "PasadenaCACOVID19LabConfirmedCases_Public",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaCACOVID19LabConfirmedCases_Public/FeatureServer"
+    },
+    {
+     "name": "PasadenaCACOVID19LabConfirmedCasesFacilities",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaCACOVID19LabConfirmedCasesFacilities/FeatureServer"
+    },
+    {
+     "name": "PasadenaCACOVID19LabConfirmedCasesTables",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaCACOVID19LabConfirmedCasesTables/FeatureServer"
+    },
+    {
+     "name": "PasadenaPrecincts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PasadenaPrecincts/FeatureServer"
+    },
+    {
+     "name": "PH_MKP_Stats_Table_Public",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PH_MKP_Stats_Table_Public/FeatureServer"
+    },
+    {
+     "name": "PLD_Parcels_MadisonHeights",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PLD_Parcels_MadisonHeights/FeatureServer"
+    },
+    {
+     "name": "Police_Stations",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Police_Stations/FeatureServer"
+    },
+    {
+     "name": "PPD_Parade_Zones_Squad",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PPD_Parade_Zones_Squad/FeatureServer"
+    },
+    {
+     "name": "Proposed_Landmark_Districts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Proposed_Landmark_Districts/FeatureServer"
+    },
+    {
+     "name": "Public_Access_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Access_Areas/FeatureServer"
+    },
+    {
+     "name": "Public_Access_Rose_Parade_Parking_Signage",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Access_Rose_Parade_Parking_Signage/FeatureServer"
+    },
+    {
+     "name": "Public_Art_-_Rotating_Tour",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Art_-_Rotating_Tour/FeatureServer"
+    },
+    {
+     "name": "Public_Art_allCityTours",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Art_allCityTours/FeatureServer"
+    },
+    {
+     "name": "Public_Art_Tours",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Art_Tours/FeatureServer"
+    },
+    {
+     "name": "Public_DCFC_Chargers_2025",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_DCFC_Chargers_2025/FeatureServer"
+    },
+    {
+     "name": "Public_LV2_Chargers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_LV2_Chargers/FeatureServer"
+    },
+    {
+     "name": "Public_Parking",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Parking/FeatureServer"
+    },
+    {
+     "name": "Public_Safety_Grids",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Public_Safety_Grids/FeatureServer"
+    },
+    {
+     "name": "PublicArtAnnualGrantAwards",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PublicArtAnnualGrantAwards/FeatureServer"
+    },
+    {
+     "name": "PublicParking",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PublicParking/FeatureServer"
+    },
+    {
+     "name": "PublicParkingPoints",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/PublicParkingPoints/FeatureServer"
+    },
+    {
+     "name": "pusd_schools",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/pusd_schools/FeatureServer"
+    },
+    {
+     "name": "Red_Tagged_Permit_Status",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Red_Tagged_Permit_Status/FeatureServer"
+    },
+    {
+     "name": "Redevelopment_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Redevelopment_Areas/FeatureServer"
+    },
+    {
+     "name": "RedFlagParkingRestrictions",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/RedFlagParkingRestrictions/FeatureServer"
+    },
+    {
+     "name": "RedTagged_Parcels",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/RedTagged_Parcels/FeatureServer"
+    },
+    {
+     "name": "Refuse_Service_Areas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Refuse_Service_Areas/FeatureServer"
+    },
+    {
+     "name": "Repopulation_Zones",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Repopulation_Zones/FeatureServer"
+    },
+    {
+     "name": "Report_Building_Parcels_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Report_Building_Parcels_view/FeatureServer"
+    },
+    {
+     "name": "Resource_Staging",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Resource_Staging/FeatureServer"
+    },
+    {
+     "name": "Rose_Parade_Parking_Restrictions",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Rose_Parade_Parking_Restrictions/FeatureServer"
+    },
+    {
+     "name": "Rose_Parade_Street_Closures",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Rose_Parade_Street_Closures/FeatureServer"
+    },
+    {
+     "name": "SandBags",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SandBags/FeatureServer"
+    },
+    {
+     "name": "SchoolBoundaries_Elementary",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SchoolBoundaries_Elementary/FeatureServer"
+    },
+    {
+     "name": "SchoolBoundaries_High",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SchoolBoundaries_High/FeatureServer"
+    },
+    {
+     "name": "SchoolBoundaries_Middle",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SchoolBoundaries_Middle/FeatureServer"
+    },
+    {
+     "name": "Schools",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Schools/FeatureServer"
+    },
+    {
+     "name": "service_0e6e3b017a6e4e2ba5bb2b126ac636c7",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_0e6e3b017a6e4e2ba5bb2b126ac636c7/FeatureServer"
+    },
+    {
+     "name": "service_196db1cc535c4cde95f30d52710d6b31",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_196db1cc535c4cde95f30d52710d6b31/FeatureServer"
+    },
+    {
+     "name": "service_31f63cb6e9bf4bcd8ed08350d1e26f82",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_31f63cb6e9bf4bcd8ed08350d1e26f82/FeatureServer"
+    },
+    {
+     "name": "service_783e520fc16841cb9a565d3fe13d57c3",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_783e520fc16841cb9a565d3fe13d57c3/FeatureServer"
+    },
+    {
+     "name": "service_7aa6351feb444847aef43b556b0194c7",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_7aa6351feb444847aef43b556b0194c7/FeatureServer"
+    },
+    {
+     "name": "service_cc31b11536944cb38bff7d4e8d6e647a",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_cc31b11536944cb38bff7d4e8d6e647a/FeatureServer"
+    },
+    {
+     "name": "service_dde46deb53ee4fffb7f547f1ca80b841",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/service_dde46deb53ee4fffb7f547f1ca80b841/FeatureServer"
+    },
+    {
+     "name": "Sewer_Data",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Sewer_Data/FeatureServer"
+    },
+    {
+     "name": "Shop_Pasadena_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Shop_Pasadena_View/FeatureServer"
+    },
+    {
+     "name": "Signal_Phase_Data_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Signal_Phase_Data_View/FeatureServer"
+    },
+    {
+     "name": "Solar_-_Category_1",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_Category_1/FeatureServer"
+    },
+    {
+     "name": "Solar_-_Category_1_Points",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_Category_1_Points/FeatureServer"
+    },
+    {
+     "name": "Solar_-_Category_2",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_Category_2/FeatureServer"
+    },
+    {
+     "name": "Solar_-_Category_2_Points",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_Category_2_Points/FeatureServer"
+    },
+    {
+     "name": "Solar_-_In_Progress",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_In_Progress/FeatureServer"
+    },
+    {
+     "name": "Solar_-_In_Progress_Points",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Solar_-_In_Progress_Points/FeatureServer"
+    },
+    {
+     "name": "Specific_Plan",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Specific_Plan/FeatureServer"
+    },
+    {
+     "name": "SpecificPlanAreas",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SpecificPlanAreas/FeatureServer"
+    },
+    {
+     "name": "SpeedFeedbackSigns",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SpeedFeedbackSigns/FeatureServer"
+    },
+    {
+     "name": "SportFields",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SportFields/FeatureServer"
+    },
+    {
+     "name": "Standing_Homes_Fee_Waiver_Eligibility",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Standing_Homes_Fee_Waiver_Eligibility/FeatureServer"
+    },
+    {
+     "name": "Street_Closure_wUpdates",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Closure_wUpdates/FeatureServer"
+    },
+    {
+     "name": "Street_Intersections",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Intersections/FeatureServer"
+    },
+    {
+     "name": "Street_ROW_Trees",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_ROW_Trees/FeatureServer"
+    },
+    {
+     "name": "Street_Sweeping",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Sweeping/FeatureServer"
+    },
+    {
+     "name": "Street_Sweeping_by_Day",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Street_Sweeping_by_Day/FeatureServer"
+    },
+    {
+     "name": "Streets",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Streets/FeatureServer"
+    },
+    {
+     "name": "studyarea_line",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/studyarea_line/FeatureServer"
+    },
+    {
+     "name": "Suggested_School_Routes",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Suggested_School_Routes/FeatureServer"
+    },
+    {
+     "name": "summer_meals",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/summer_meals/FeatureServer"
+    },
+    {
+     "name": "survey123_0006ae1fcaab42ed90a99acdb59d7f46_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_0006ae1fcaab42ed90a99acdb59d7f46_form/FeatureServer"
+    },
+    {
+     "name": "survey123_02aeb93d6b954964b3dd261319a942d7_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_02aeb93d6b954964b3dd261319a942d7_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_0ede2b63db4b4cbd9e564b2d7e8b44dc_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_0ede2b63db4b4cbd9e564b2d7e8b44dc_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_0f9517cef9d845b5988eeecbf2dd8145_results",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_0f9517cef9d845b5988eeecbf2dd8145_results/FeatureServer"
+    },
+    {
+     "name": "survey123_10ee59109b354509a4f3485238ba0680_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_10ee59109b354509a4f3485238ba0680_form/FeatureServer"
+    },
+    {
+     "name": "survey123_140d018a712a4349afe8973f9d5097de_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_140d018a712a4349afe8973f9d5097de_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_14e6d40b837d4eae97d7da6dfef3240e_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_14e6d40b837d4eae97d7da6dfef3240e_form/FeatureServer"
+    },
+    {
+     "name": "survey123_16044458e3c14e6299eac20cfbb9220c_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_16044458e3c14e6299eac20cfbb9220c_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_4b78a243236a4d2b9fbeb3ae18bce935_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_4b78a243236a4d2b9fbeb3ae18bce935_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_58784f17a2d9426d8045111fd764be13_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_58784f17a2d9426d8045111fd764be13_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_5e1084b962af428fa03eb88abcbfafca_stakeholder",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_5e1084b962af428fa03eb88abcbfafca_stakeholder/FeatureServer"
+    },
+    {
+     "name": "survey123_652de7a019894fa99735cfb9019eb6c9_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_652de7a019894fa99735cfb9019eb6c9_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_6c13aaa79e574b64b7aab0d5b547fb66_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_6c13aaa79e574b64b7aab0d5b547fb66_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_8535773c469c4d4ab8f2aab62d62961f_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_8535773c469c4d4ab8f2aab62d62961f_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_8d63af79470e4c8aa31f574aa5c1f87a_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_8d63af79470e4c8aa31f574aa5c1f87a_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_97c762e998594ef9a059ba1231c8bcf2_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_97c762e998594ef9a059ba1231c8bcf2_form/FeatureServer"
+    },
+    {
+     "name": "survey123_b6866c4e9bef498c8f9a75ad00e2c275_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_b6866c4e9bef498c8f9a75ad00e2c275_form/FeatureServer"
+    },
+    {
+     "name": "survey123_d1b71406bcd8474287b674a66fe6668d_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_d1b71406bcd8474287b674a66fe6668d_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_df71a77196ef40638cabcbebe666a155_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_df71a77196ef40638cabcbebe666a155_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_e4a25c300baa4b3a9e013e697fcc2a16_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_e4a25c300baa4b3a9e013e697fcc2a16_form/FeatureServer"
+    },
+    {
+     "name": "survey123_e78b3ac4525e4e8a8440bd2c9c0fd6cd_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_e78b3ac4525e4e8a8440bd2c9c0fd6cd_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_e8f9184a5b674b25af31c39c684c0fd2_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_e8f9184a5b674b25af31c39c684c0fd2_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_ea6b3011ca754937b40c0e8e92914e0d_form",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_ea6b3011ca754937b40c0e8e92914e0d_form/FeatureServer"
+    },
+    {
+     "name": "survey123_f47545ebd9ee4ecd9bd62b24a1cd6e6c_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_f47545ebd9ee4ecd9bd62b24a1cd6e6c_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survey123_f5f0bafcf568477aaca01e28483fb069_fieldworker",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survey123_f5f0bafcf568477aaca01e28483fb069_fieldworker/FeatureServer"
+    },
+    {
+     "name": "survival_guide",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/survival_guide/FeatureServer"
+    },
+    {
+     "name": "Sustainability_Project_Locations_View",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Sustainability_Project_Locations_View/FeatureServer"
+    },
+    {
+     "name": "SV_PARCELS_PLD_MadisonHeights",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/SV_PARCELS_PLD_MadisonHeights/FeatureServer"
+    },
+    {
+     "name": "Swim_Centers",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Swim_Centers/FeatureServer"
+    },
+    {
+     "name": "TargetHazard_d24bf1fb1e094bb29fac7b3008c69584",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/TargetHazard_d24bf1fb1e094bb29fac7b3008c69584/FeatureServer"
+    },
+    {
+     "name": "Tech_Companies_publicview",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Tech_Companies_publicview/FeatureServer"
+    },
+    {
+     "name": "Tech_Companies_SubmitOnly",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Tech_Companies_SubmitOnly/FeatureServer"
+    },
+    {
+     "name": "Tech_Company_Updates_SubmitOnly",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Tech_Company_Updates_SubmitOnly/FeatureServer"
+    },
+    {
+     "name": "test_Tech_Companies_SubmitOnly",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/test_Tech_Companies_SubmitOnly/FeatureServer"
+    },
+    {
+     "name": "Top_100_Paid_Vendors_from_July_2018_to_February_2019",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Top_100_Paid_Vendors_from_July_2018_to_February_2019/FeatureServer"
+    },
+    {
+     "name": "Top_100_Paid_Vendors_from_July_2019_to_March_2020",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Top_100_Paid_Vendors_from_July_2019_to_March_2020/FeatureServer"
+    },
+    {
+     "name": "Tournament_of_Roses_Parade_Route",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Tournament_of_Roses_Parade_Route/FeatureServer"
+    },
+    {
+     "name": "Traffic_Collisions",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Traffic_Collisions/FeatureServer"
+    },
+    {
+     "name": "Traffic_Signals",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Traffic_Signals/FeatureServer"
+    },
+    {
+     "name": "Trees_collector",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Trees_collector/FeatureServer"
+    },
+    {
+     "name": "Verdugo_Fire_District",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Verdugo_Fire_District/FeatureServer"
+    },
+    {
+     "name": "VerdugoHydrants",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/VerdugoHydrants/FeatureServer"
+    },
+    {
+     "name": "Water_Service_Area",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Water_Service_Area/FeatureServer"
+    },
+    {
+     "name": "WaterOutageFeatures_DEV_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WaterOutageFeatures_DEV_view/FeatureServer"
+    },
+    {
+     "name": "WaterOutageFeatures_PROD_VIEW",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WaterOutageFeatures_PROD_VIEW/FeatureServer"
+    },
+    {
+     "name": "WaterServiceArea",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WaterServiceArea/FeatureServer"
+    },
+    {
+     "name": "WFitting",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WFitting/FeatureServer"
+    },
+    {
+     "name": "WHydrant",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WHydrant/FeatureServer"
+    },
+    {
+     "name": "wifi_locations",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/wifi_locations/FeatureServer"
+    },
+    {
+     "name": "wifi_oldtown",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/wifi_oldtown/FeatureServer"
+    },
+    {
+     "name": "Wildfire_Hazard_Area",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Wildfire_Hazard_Area/FeatureServer"
+    },
+    {
+     "name": "Wind_Storm_and_Wildfire_Cases_with_ROE_Parcel_Status",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Wind_Storm_and_Wildfire_Cases_with_ROE_Parcel_Status/FeatureServer"
+    },
+    {
+     "name": "Windstorm_Green_Waste_Street_Clean_Up_Areas_Public",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Windstorm_Green_Waste_Street_Clean_Up_Areas_Public/FeatureServer"
+    },
+    {
+     "name": "WLateralLine",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WLateralLine/FeatureServer"
+    },
+    {
+     "name": "WPressureZone",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WPressureZone/FeatureServer"
+    },
+    {
+     "name": "WPressurizedMain",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WPressurizedMain/FeatureServer"
+    },
+    {
+     "name": "WServicePoint",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WServicePoint/FeatureServer"
+    },
+    {
+     "name": "WSystemValve",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/WSystemValve/FeatureServer"
+    },
+    {
+     "name": "Zipcars",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Zipcars/FeatureServer"
+    },
+    {
+     "name": "Zipcodes",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Zipcodes/FeatureServer"
+    },
+    {
+     "name": "Zoning",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Zoning/FeatureServer"
+    },
+    {
+     "name": "ZoningDistricts",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/ZoningDistricts/FeatureServer"
+    },
+    {
+     "name": "RoadClosures_public_a7e72907fdcb4a779a2765f563cb3401",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/RoadClosures_public_a7e72907fdcb4a779a2765f563cb3401/FeatureServer"
+    },
+    {
+     "name": "Planned_Solar_Sites_-_Points",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Planned_Solar_Sites_-_Points/FeatureServer"
+    },
+    {
+     "name": "Purchase_Orders_and_Contracts_(3_years)",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Purchase_Orders_and_Contracts_(3_years)/FeatureServer"
+    },
+    {
+     "name": "Purchase_Orders_and_Contracts_(12_months)",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Purchase_Orders_and_Contracts_(12_months)/FeatureServer"
+    },
+    {
+     "name": "EatonFire_RedTaggedParcels_NoActivity_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/EatonFire_RedTaggedParcels_NoActivity_view/FeatureServer"
+    },
+    {
+     "name": "CDBG_Combined_Qualifying_Pasadena_2020_Census_Areas_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CDBG_Combined_Qualifying_Pasadena_2020_Census_Areas_view/FeatureServer"
+    },
+    {
+     "name": "Census_2020_Tracts_with_Demographics_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Census_2020_Tracts_with_Demographics_view/FeatureServer"
+    },
+    {
+     "name": "Census_2020_Block_Groups_with_Demographics_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Census_2020_Block_Groups_with_Demographics_view/FeatureServer"
+    },
+    {
+     "name": "Census_2020_Blocks_with_Demographics_view",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Census_2020_Blocks_with_Demographics_view/FeatureServer"
+    },
+    {
+     "name": "City_Fiber_Map",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/City_Fiber_Map/FeatureServer"
+    },
+    {
+     "name": "All_Payments_from_July_2024_to_June_2025",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/All_Payments_from_July_2024_to_June_2025/FeatureServer"
+    },
+    {
+     "name": "All_Payments_from_July_2025_to_June_2026",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/All_Payments_from_July_2025_to_June_2026/FeatureServer"
+    },
+    {
+     "name": "Top_100_Paid_Vendors_from_July_2024_to_June_2025",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Top_100_Paid_Vendors_from_July_2024_to_June_2025/FeatureServer"
+    },
+    {
+     "name": "Top_100_Paid_Vendors_from_July_2025_to_June_2026",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/Top_100_Paid_Vendors_from_July_2025_to_June_2026/FeatureServer"
+    },
+    {
+     "name": "CodeComplianceCases",
+     "type": "FeatureServer",
+     "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/ArcGIS/rest/services/CodeComplianceCases/FeatureServer"
+    }
+   ],
+   "_error": null
+  }
+ },
+ "services": [
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/CSO/CSO_LARIAC7_BLD_ALBEDO/MapServer",
+   "name": "CSO/CSO_LARIAC7_BLD_ALBEDO",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County ISD-Enterprise GISegis@isd.lacounty.gov",
+   "description": "",
+   "extent": {
+    "xmin": -13241544.9297,
+    "ymin": 3937541.705499999,
+    "xmax": -13094814.9299,
+    "ymax": 4139934.4893999994,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 10000,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LARIAC7 Rooftop Albedo - Buildings",
+    "Author": "",
+    "Comments": "",
+    "Subject": "Rooftop albedo (reflectance) analysis for Los Angeles County buildings.",
+    "Category": "",
+    "Version": "3.4.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "LARIAC,CSO"
+   },
+   "lods_res": [],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2002/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2002",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 20,
+   "copyright": "LA County, EMERGE",
+   "description": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2002.aprx",
+    "Author": "",
+    "Comments": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+    "Subject": "1 foot, 1 meter, and 2 meter Ortho Imagery from the 2002.",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "2006,1 foot"
+   },
+   "lods_res": [
+    1.1943285668550503,
+    0.5971642835598172,
+    0.29858214164761665
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2006",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "LA County, LARIAC 1",
+   "description": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+   "extent": {
+    "xmin": -13242495.993891248,
+    "ymin": 3987884.937056886,
+    "xmax": -13094625.31749015,
+    "ymax": 4140818.80948074,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2006.aprx",
+    "Author": "",
+    "Comments": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+    "Subject": "4 inch Ortho Imagery from LARIAC 1 (2006)",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "LARIAC,2006,4-inch"
+   },
+   "lods_res": [
+    0.07464553541190416,
+    0.03732276770595208,
+    0.01866138385297604
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "2011 Aerial Imagery from LARIAC3",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2011.aprx",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "Imagery,LARIAC"
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243154.184480032,
+    "ymin": 3934182.8584606457,
+    "xmax": -13092290.149894917,
+    "ymax": 4141323.0913509973,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LA County Aerial",
+    "Author": "",
+    "Comments": "2008 Aerial Imagery from LARIAC2",
+    "Subject": "2008 Aerial Imagery",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "Imagery,LARIAC"
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/eGIS_Elevation_EGIS_LARIAC_SLOPE_PERCENT_RISE/ImageServer",
+   "name": "LARIAC4/eGIS_Elevation_EGIS_LARIAC_SLOPE_PERCENT_RISE",
+   "type": "ImageServer",
+   "pixelSizeX": 3,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles Region Imagery Acquisition Consortium (LAR-IAC) 4, Pictometry International Corp",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>The slope function was most likely run on the 3-ft DEM from LAR-IAC4. This dataset represents percent slope (rise/run * 100).</SPAN></P><P><SPAN>Detailed product information is contained in the </SPAN><A href=\"http://egis3.lacounty.gov/dataportal/wp-content/uploads/2013/07/LARIAC4-Product-Guide-1.pdf\"><SPAN>LAR-IAC Product Guide</SPAN></A><SPAN>.</S",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1567119,
+    "xmax": 6672400,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229,
+     "vcsWkid": 105703,
+     "latestVcsWkid": 6360
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 2229
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/EGIS_ENVIRONMENTAL_EGIS_LARIAC_NDVI/ImageServer",
+   "name": "LARIAC4/EGIS_ENVIRONMENTAL_EGIS_LARIAC_NDVI",
+   "type": "ImageServer",
+   "pixelSizeX": 2,
+   "tileInfo_lods": 0,
+   "copyright": "LARIAC, Infotech, Mark Greninger",
+   "description": "<DIV STYLE=\"text-align:Left;\"><P><SPAN>The </SPAN><SPAN STYLE=\"font-weight:bold;\">Normalized Difference Vegetation Index (NDVI)</SPAN><SPAN> is a simple numerical indicator that can be used to analyze remote sensing measurements, typically but not necessarily from a space platform, and assess whether the target being observed contains live green vegetation or not.  NDVI was developed from the 2006",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1567424,
+    "xmax": 6667120,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 2229
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC4/eGIS_Environmental_EGIS_LARIAC_TREE_CANOPY_2016/ImageServer",
+   "name": "LARIAC4/eGIS_Environmental_EGIS_LARIAC_TREE_CANOPY_2016",
+   "type": "ImageServer",
+   "pixelSizeX": 0.75,
+   "tileInfo_lods": 0,
+   "copyright": "LAR-IAC",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><P><SPAN>Tree canopy layer extracted from LAR-IAC4 land cover dataset.</SPAN></P></DIV></DIV>",
+   "extent": {
+    "xmin": 6275259.76185904,
+    "ymin": 1567332.2421496399,
+    "xmax": 6668475.76185904,
+    "ymax": 2122212.24214964,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 2229
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC5/LANDCOVER_2017/ImageServer",
+   "name": "LARIAC5/LANDCOVER_2017",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239035,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works, Esri",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>High resolution land cover dataset for Los Angeles, CA. Eight land cover classes were mapped: (1) tree canopy, (2) grass/shrub, (3) bare earth, (4) water, (5) buildings, (6) roads, (7) other paved surfaces, and (8) tall shrubs. The primary source used to derive this land cover dataset was LARIAC5 (2017) aerial imagery. Esri Imagery Team created a de",
+   "extent": {
+    "xmin": -13241541.942078302,
+    "ymin": 3934095.2327129263,
+    "xmax": -13096720.297171012,
+    "ymax": 4140818.809040079,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LANDCOVER_2020/ImageServer",
+   "name": "LARIAC6/LANDCOVER_2020",
+   "type": "ImageServer",
+   "pixelSizeX": 0.7999999999999974,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "LARIAC6/LANDCOVER_2020",
+   "extent": {
+    "xmin": 6275507.2,
+    "ymin": 1388780.0000000014,
+    "xmax": 6668480.799999999,
+    "ymax": 2122084.8,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 6424
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1/ImageServer",
+   "name": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239007,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1",
+   "extent": {
+    "xmin": -13241541.941100001,
+    "ymin": 3934095.2399728447,
+    "xmax": -13094850.527333174,
+    "ymax": 4140818.8162999973,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [
+    0.07464553541190416,
+    0.03732276770595208,
+    0.01866138385297604
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer",
+   "name": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239007,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB",
+   "extent": {
+    "xmin": -13241541.941100001,
+    "ymin": 3934095.2399728447,
+    "xmax": -13094850.527333174,
+    "ymax": 4140818.8162999973,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [
+    0.07464553541190416,
+    0.03732276770595208,
+    0.01866138385297604
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/LANDCOVER_2023/MapServer",
+   "name": "LARIAC7/LANDCOVER_2023",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1564800,
+    "xmax": 6672400.000000015,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 3048.0060960121928,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "Map",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "Version": "3.4.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "land cover,LARIAC,deep learning"
+   },
+   "lods_res": [],
+   "spatialReference": 6424
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2023/ImageServer",
+   "name": "LARIAC7/TREE_CANOPY_2023",
+   "type": "ImageServer",
+   "pixelSizeX": 3.2808333333333377,
+   "tileInfo_lods": 0,
+   "copyright": "Public Works SMPM, Nathan Shapiro",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>This layer is a combination of two datasets. One of which is an Normalized Difference Vegetation Index (NDVI) product derived from the LARIAC7 program and the other is a Normalized Digital Surface Model from our County partners at NV5. These two datasets were combined together to produce a new countywide tree canopy layer. The imagery was collected ",
+   "extent": {
+    "xmin": 6273759.2025,
+    "ymin": 1564798.3816666664,
+    "xmax": 6672400.1375,
+    "ymax": 2124479.0208333335,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 6424
+  },
+  {
+   "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2024/ImageServer",
+   "name": "LARIAC7/TREE_CANOPY_2024",
+   "type": "ImageServer",
+   "pixelSizeX": 3.280833000000002,
+   "tileInfo_lods": 0,
+   "copyright": "Public Works SMPM, Date created: 1/20/2026\n\nContact: Nathan Shapiro \n\nnshapiro@dpw.lacounty.gov\n\n(661) 513-6768",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>This layer is a combination of two datasets.  One of which is an Normalized Difference Vegetation Index (NDVI) product derived from the LARIAC7 program and the other is a Normalized Digital Surface Model from our County partners at NV5.  These two datasets were combined together to produce a new countywide tree canopy layer. This layer is a combinat",
+   "extent": {
+    "xmin": 6273759.205987,
+    "ymin": 1564795.154747,
+    "xmax": 6672403.381318,
+    "ymax": 2100719.2252970003,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 6424
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2002/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2002",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 20,
+   "copyright": "LA County, EMERGE",
+   "description": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2002.aprx",
+    "Author": "",
+    "Comments": "Ortho Imagery acquired in 2002 as part of the EMERGE project",
+    "Subject": "1 foot, 1 meter, and 2 meter Ortho Imagery from the 2002.",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "2006,1 foot"
+   },
+   "lods_res": [
+    1.1943285668550503,
+    0.5971642835598172,
+    0.29858214164761665
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2006",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "LA County, LARIAC 1",
+   "description": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+   "extent": {
+    "xmin": -13242495.993891248,
+    "ymin": 3987884.937056886,
+    "xmax": -13094625.31749015,
+    "ymax": 4140818.80948074,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2006.aprx",
+    "Author": "",
+    "Comments": "High resolution Ortho Imagery acquired in 2006 as part of the LARIAC1 project",
+    "Subject": "4 inch Ortho Imagery from LARIAC 1 (2006)",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "LARIAC,2006,4-inch"
+   },
+   "lods_res": [
+    0.07464553541190416,
+    0.03732276770595208,
+    0.01866138385297604
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LACounty_Aerial_2011.aprx",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "Imagery,LARIAC"
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2014/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2014",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LA County - LARIAC 2014",
+   "description": "4 inch Ortho Imagery from LARIAC4 (2014)",
+   "extent": {
+    "xmin": -13242495.993952455,
+    "ymin": 3933665.0452209315,
+    "xmax": -13094625.317551117,
+    "ymax": 4140818.809498574,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "4 inch Ortho Imagery from the LARIAC4 Program (2014)",
+    "Author": "",
+    "Comments": "4 inch Ortho Imagery from LARIAC4 (2014)",
+    "Subject": "",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": ""
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 24,
+   "copyright": "",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243154.184480032,
+    "ymin": 3934182.8584606457,
+    "xmax": -13092290.149894917,
+    "ymax": 4141323.0913509973,
+    "zmin": 0,
+    "zmax": 0,
+    "mmin": null,
+    "mmax": null,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LA County Aerial",
+    "Author": "",
+    "Comments": "2008 Aerial Imagery from LARIAC2",
+    "Subject": "2008 Aerial Imagery",
+    "Category": "",
+    "Version": "3.4.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": ""
+   },
+   "lods_res": [
+    0.07464553541190416,
+    0.03732276770595208,
+    0.01866138385297604
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LARIAC5/LANDCOVER_2017/ImageServer",
+   "name": "LARIAC5/LANDCOVER_2017",
+   "type": "ImageServer",
+   "pixelSizeX": 0.09753619507239035,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works, Esri",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>High resolution land cover dataset for Los Angeles, CA. Eight land cover classes were mapped: (1) tree canopy, (2) grass/shrub, (3) bare earth, (4) water, (5) buildings, (6) roads, (7) other paved surfaces, and (8) tall shrubs. The primary source used to derive this land cover dataset was LARIAC5 (2017) aerial imagery. Esri Imagery Team created a de",
+   "extent": {
+    "xmin": -13241541.942078302,
+    "ymin": 3934095.2327129263,
+    "xmax": -13096720.297171012,
+    "ymax": 4140818.809040079,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857
+    }
+   },
+   "error": null,
+   "documentInfo": null,
+   "lods_res": [],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://cache.gis.lacounty.gov/cache/rest/services/LARIAC7/LANDCOVER_2023/MapServer",
+   "name": "LARIAC7/LANDCOVER_2023",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "Los Angeles County Public Works",
+   "description": "The eight land cover classes contained in this dataset are: tree canopy, grass/shrubs, tall shrubs, bare soil, water, buildings, roads/railroads, and other paved.",
+   "extent": {
+    "xmin": 6273760,
+    "ymin": 1564800,
+    "xmax": 6672400.000000015,
+    "ymax": 2124480,
+    "spatialReference": {
+     "wkid": 103007,
+     "latestWkid": 6424,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 3048.0060960121928,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "Map",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "Version": "3.3.0",
+    "AntialiasingMode": "Fast",
+    "TextAntialiasingMode": "Force",
+    "Keywords": "land cover, LARIAC, deep learning"
+   },
+   "lods_res": [],
+   "spatialReference": 6424
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2011/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2011",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "",
+   "description": "LARIAC 3 Imagery Acquired in 2011",
+   "extent": {
+    "xmin": -13409526.853116022,
+    "ymin": 3926371.8646202288,
+    "xmax": -12930299.332160981,
+    "ymax": 4148953.0389492414,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Version": "10.1",
+    "Keywords": ""
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2012/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2012",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "LA County, LARIAC, Eagle Aerial, 2012",
+   "description": "2012 Aerial Imagery from LARIAC4 - acquired from Eagle Aerial",
+   "extent": {
+    "xmin": -13241846.724658854,
+    "ymin": 3868352.646041732,
+    "xmax": -13096082.23811847,
+    "ymax": 4139928.2566155447,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "",
+    "Author": "",
+    "Comments": "2012 Aerial Imagery from LARIAC4 - acquired from Eagle Aerial",
+    "Subject": "2012 Aerial Imagery",
+    "Category": "",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Version": "1.0.0",
+    "Keywords": ""
+   },
+   "lods_res": [],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial_2013/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial_2013",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LA County, LARIAC, Eagle Aerial",
+   "description": "2013 Aerial Imagery from LARIAC4 - acquired from Eagle Aerial",
+   "extent": {
+    "xmin": -13242495.993952455,
+    "ymin": 3933665.0452209315,
+    "xmax": -13094625.317551117,
+    "ymax": 4140818.809498574,
+    "spatialReference": {
+     "wkid": 102100,
+     "latestWkid": 3857,
+     "xyTolerance": 0.001,
+     "zTolerance": 0.001,
+     "mTolerance": 0.001,
+     "falseX": -20037700,
+     "falseY": -30241100,
+     "xyUnits": 148923141.92838538,
+     "falseZ": -100000,
+     "zUnits": 10000,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Version": "1.0.0",
+    "Keywords": ""
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+   "name": "LACounty_Cache/LACounty_Aerial",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 21,
+   "copyright": "LARIAC, LA County",
+   "description": "2008 Aerial Imagery from LARIAC2",
+   "extent": {
+    "xmin": -13243152.807103345,
+    "ymin": 3934182.228075801,
+    "xmax": -13092288.797819814,
+    "ymax": 4141322.419220764,
+    "spatialReference": {
+     "cs": "pcs",
+     "wkid": 102100
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "LA County Aerial",
+    "Author": "e493614",
+    "Comments": "2008 Aerial Imagery from LARIAC2",
+    "Subject": "2008 Aerial Imagery",
+    "Category": "",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Version": "10.1",
+    "Keywords": "Imagery,LARIAC"
+   },
+   "lods_res": [
+    0.5971642835598172,
+    0.29858214164761665,
+    0.14929107082380833
+   ],
+   "spatialReference": 3857
+  },
+  {
+   "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Dynamic/LARIAC_Buildings_2020/MapServer",
+   "name": "LACounty_Dynamic/LARIAC_Buildings_2020",
+   "type": "MapServer",
+   "pixelSizeX": null,
+   "tileInfo_lods": 0,
+   "copyright": "",
+   "description": "teaset",
+   "extent": {
+    "xmin": 6273645.508363557,
+    "ymin": 1574184.8400968765,
+    "xmax": 6672512.323489222,
+    "ymax": 2122652.7582507255,
+    "spatialReference": {
+     "wkid": 102645,
+     "latestWkid": 2229,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -117608900,
+     "falseY": -91881400,
+     "xyUnits": 36269466.69214637,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "error": null,
+   "documentInfo": {
+    "Title": "",
+    "Author": "",
+    "Comments": "",
+    "Subject": "",
+    "Category": "",
+    "AntialiasingMode": "None",
+    "TextAntialiasingMode": "Force",
+    "Version": "10.1",
+    "Keywords": "stee"
+   },
+   "lods_res": [],
+   "spatialReference": 2229
+  }
+ ],
+ "agol": {
+  "orthoimagery Pasadena": [],
+  "aerial imagery Pasadena": [
+   {
+    "title": "Pasadena Traffic Collisions",
+    "type": "Web Map",
+    "url": null,
+    "owner": "elsingeha",
+    "access": "public",
+    "licenseInfo": "<img alt='' src='https://downloads.esri.com/blogs/arcgisonline/esrilogo_new.png' /> This work is licensed under the Esri Master License Agreement.<br /><div><a href='https://goto.arcgis.com/termsofuse/viewsummary' target='_blank' rel='nofollow ugc noopener noreferrer'><b>View Summary</b></a> | <a hr",
+    "modified": 1670947641000
+   },
+   {
+    "title": "Pasadena Demography - Diversity index",
+    "type": "Web Map",
+    "url": null,
+    "owner": "Roneill55",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1323821893000
+   },
+   {
+    "title": "P2_userGroup2008Q4_Pasadena",
+    "type": "PDF",
+    "url": null,
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1769530208000
+   },
+   {
+    "title": "Countywide Building Outlines (2014)",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines/FeatureServer",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1768600234000
+   },
+   {
+    "title": "Building Outlines",
+    "type": "Feature Service",
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Building_Outlines/FeatureServer",
+    "owner": "CityOfPasadenaCAGIS",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1723659530000
+   },
+   {
+    "title": "Eaton Fire Impacted Trails and Roads",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Eaton_Fire_Impacted_Trails_and_Roads_WFL1/FeatureServer",
+    "owner": "SWong@parks.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1773260884000
+   },
+   {
+    "title": "Division 7 Patrol Map - Community Brigade",
+    "type": "Feature Service",
+    "url": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/arcgis/rest/services/Division_7_Patrol_Map___Community_Brigade_WFL1/FeatureServer",
+    "owner": "mbiller_USCSSI",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1796495486000
+   },
+   {
+    "title": "Environmental and Land Use Assessment_ Altadena_Pasadena Area_WFL1",
+    "type": "Feature Service",
+    "url": "https://services2.arcgis.com/EJBJ6iaHlb2c1Uh1/arcgis/rest/services/Environmental_and_Land_Use_Assessment__Altadena_Pasadena_Area_WFL1/FeatureServer",
+    "owner": "hwong35",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1776310431000
+   },
+   {
+    "title": "Harris County Major Thoroughfares_WFL1",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/QiFO0pStAs0GCOKW/arcgis/rest/services/Harris_County_Major_Thoroughfares_WFL1/FeatureServer",
+    "owner": "bvan_dccm",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1752173885000
+   },
+   {
+    "title": "LA County Legislative Districts 2023",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Legislative_Districts_2023/FeatureServer",
+    "owner": "DNiraula@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p style='margin-top:0px; margin-bottom:0px; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>These legislative districts data are from LA County eGIS Repository and are for visualization p",
+    "modified": 1745368212000
+   },
+   {
+    "title": "Census 2020 SRR and Demographic Charcateristics",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Census_2020_SRR/FeatureServer",
+    "owner": "DNiraula@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p style='margin-top:0px; margin-bottom:0px; font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>This data is for visualization purposes only and may not have been prepared for or be suitable ",
+    "modified": 1719181144000
+   },
+   {
+    "title": "City And Zipcode Look up for GAIN and LWDA Districts_WFL1",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_And_Zipcode_Look_up_for_GAIN_and_LWDA_Districts_WFL1/FeatureServer",
+    "owner": "AdamSakowicz@dpss.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1783027744000
+   },
+   {
+    "title": "ClaremontCrimes",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/ClaremontCrimes/FeatureServer",
+    "owner": "RAWATD5360@cgu.edu_claremont",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1764918064000
+   }
+  ],
+  "orthoimagery Burbank": [],
+  "aerial imagery Burbank": [
+   {
+    "title": "2017 Ortho Basemap",
+    "type": "Web Map",
+    "url": null,
+    "owner": "michael.carson",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1553189697000
+   },
+   {
+    "title": "Columbia Basin Belt Railway (CBBR)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "inamberclad",
+    "access": "public",
+    "licenseInfo": "<p>if you're going to copy this</p><p>A. why?</p><p>B. ask me first I guess</p>",
+    "modified": 1776877894000
+   },
+   {
+    "title": "1928 Aerial Map",
+    "type": "Web Experience",
+    "url": "https://experience.arcgis.com/experience/b7850778fe2841e2848e7e24815f77ec",
+    "owner": "maryn.rhea_burbankca",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1784652663000
+   },
+   {
+    "title": "Zip Codes Urban Trees_WFL1",
+    "type": "Feature Service",
+    "url": "https://services1.arcgis.com/0j6vZbECadDEXdAS/arcgis/rest/services/Zip_Codes_Urban_Trees_WFL1/FeatureServer",
+    "owner": "kdowakin_CalPoly",
+    "access": "public",
+    "licenseInfo": "",
+    "modified": 1591486405000
+   }
+  ],
+  "LARIAC imagery": [
+   {
+    "title": "LARIAC Participants History",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LARIAC_Participants_History/FeatureServer",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1790748779000
+   },
+   {
+    "title": "LARIAC7 Rooftop Albedo - Geographies",
+    "type": "Feature Service",
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/LARIAC7_Rooftop_Albedo___Geographies/FeatureServer",
+    "owner": "RGraham@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:inherit; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-he",
+    "modified": 1769981263000
+   },
+   {
+    "title": "Imagery 2023 LARIAC7",
+    "type": "Map Service",
+    "url": "https://gismaps.ci.pomona.ca.us/arcgis/rest/services/Imagery/Imagery2023_LARIAC7/MapServer",
+    "owner": "wateradmin148",
+    "access": "public",
+    "licenseInfo": "<p>This is a proprietary dataset provided courtesy of the Los Angeles Region &nbsp;Imagery Acquisition Consortium (LAR-IAC) and Pictometry International &nbsp;Corp. Use other than what is allowable under license or by written &nbsp;permission from Pictometry International Corp. will be considered &n",
+    "modified": 1755809676000
+   },
+   {
+    "title": "LARIAC7 Rooftop Albedo - Buildings",
+    "type": "Feature Service",
+    "url": "https://image.gis.lacounty.gov/image/rest/services/CSO/CSO_LARIAC7_BLD_ALBEDO/MapServer/0",
+    "owner": "RGraham@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:inherit; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; font-weight:400; letter-spacing:normal; line-he",
+    "modified": 1791999716000
+   },
+   {
+    "title": "LARIAC7TREE_CANOPY_2023_10ft",
+    "type": "Image Service",
+    "url": "https://image.gis.lacounty.gov/image/rest/services/LARIAC7/TREE_CANOPY_2023/ImageServer",
+    "owner": "NShapiro@dpw.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(36,36,36); font-family:inherit; font-size:14.6667px;'><span style='border:0px solid currentcolor; box-sizing:border-box; display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal; fon",
+    "modified": 1787151353000
+   },
+   {
+    "title": "LARIAC8 Meetings & Presentations",
+    "type": "Hub Page",
+    "url": "",
+    "owner": "ADang@isd.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1792449126000
+   },
+   {
+    "title": "LA County Aerial - Latest Imagery (Labels)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='color:rgb(0,0,0); font-family:Arial, Helvetica, sans-serif; font-size:13px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or surveying intents. The County of Los Angeles reserves the right to change, restrict",
+    "modified": 1796162492000
+   },
+   {
+    "title": "LA County Aerial 2025 Imagery (Urban Areas - Spring 2025)",
+    "type": "WMTS",
+    "url": "https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1785343396000
+   },
+   {
+    "title": "LA County Aerial 2025 Post-Fire Imagery (September 2025)",
+    "type": "WMTS",
+    "url": "https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='display:inline !important; float:none; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal",
+    "modified": 1789486553000
+   },
+   {
+    "title": "LARIAC Participation History",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1792689483000
+   },
+   {
+    "title": "LA County Aerial 2023 (Labels)",
+    "type": "Web Map",
+    "url": "",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p><span style='color:rgb(0,0,0); font-family:Arial, Helvetica, sans-serif; font-size:13px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or surveying intents. The County of Los Angeles reserves the right to change, restrict",
+    "modified": 1787695030000
+   },
+   {
+    "title": "LA County Aerial \u2013 2022 Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1794355595000
+   },
+   {
+    "title": "LARIAC Participant History",
+    "type": "Web Experience",
+    "url": "https://experience.arcgis.com/experience/b0c25b01130d4a49bfd5879169c6c1b0",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<span style='font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'>The data herein is for informational purposes, and may not have been prepared for or be suitable for legal, engineering, or sur",
+    "modified": 1790777955000
+   },
+   {
+    "title": "LA County Aerial Imagery (2008) - Map Service",
+    "type": "Map Service",
+    "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial/MapServer",
+    "owner": "LMarkey@planning.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1793821675000
+   },
+   {
+    "title": "LA County Aerial \u2013 2024 Imagery ",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1794355537000
+   },
+   {
+    "title": "LA County Aerial Imagery (2006) - Map Service",
+    "type": "Map Service",
+    "url": "https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2006/MapServer",
+    "owner": "LMarkey@planning.lacounty.gov_lacounty",
+    "access": "public",
+    "licenseInfo": "<p><span style='background-color:rgb(255,255,255); color:rgb(74,74,74); font-family:&quot;Avenir Next W01&quot;, &quot;Avenir Next W00&quot;, &quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px;'><span style='border:0px solid currentcolor; box-sizing:border-box; f",
+    "modified": 1793821679000
+   },
+   {
+    "title": "LA County Aerial - 2019 Fall Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795117205000
+   },
+   {
+    "title": "LA County Aerial - 2021 Fall Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795115205000
+   },
+   {
+    "title": "LA County Aerial - 2021 Spring Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795115172000
+   },
+   {
+    "title": "LA County Aerial - 2019 Spring Imagery",
+    "type": "WMTS",
+    "url": "https://apis.eagleview.com/imagery/wmts/v2/visual/capabilities.xml",
+    "owner": "lacounty_isd",
+    "access": "public",
+    "licenseInfo": "<p style='background-color:rgb(255, 255, 255); border:0px solid currentcolor; box-sizing:border-box; color:rgb(74, 74, 74); font-family:&quot;Avenir Next&quot;, Avenir, &quot;Helvetica Neue&quot;, sans-serif; font-size:16px; font-style:normal; font-variant-caps:normal; font-variant-ligatures:normal;",
+    "modified": 1795117755000
+   }
+  ]
+ },
+ "all_names": [
+  "https://image.gis.lacounty.gov/image/rest/services CSO/CSO_LARIAC7_BLD_ALBEDO MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services DPH/TowerScout_Cooling_Towers MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services DPW/Drainage_System_Index_Maps_Azure ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services DPW/Wallsheets_Mosaic ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services DRP/DRP_Hillside_Management_Unin_2023 MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services DRP/HOUSE_NUMBERING_MAPS ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services DRP/INDEX_MAPS ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services DRP/TOWNSHIP_RANGE_MAPS ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LACounty_Cache/LACounty_Aerial_2002 MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services LACounty_Cache/LACounty_Aerial_2006 MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services LACounty_Cache/LACounty_Aerial_2011 MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services LACounty_Cache/LACounty_Aerial MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC4/eGIS_Elevation_EGIS_LARIAC_SLOPE_PERCENT_RISE ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC4/EGIS_ENVIRONMENTAL_EGIS_LARIAC_NDVI ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC4/eGIS_Environmental_EGIS_LARIAC_TREE_CANOPY_2016 ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC5/LANDCOVER_2017 ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC6/LANDCOVER_2020 ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB1 ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC7/LANDCOVER_2023 MapServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC7/TREE_CANOPY_2023 ImageServer",
+  "https://image.gis.lacounty.gov/image/rest/services LARIAC7/TREE_CANOPY_2024 ImageServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services SampleWorldCities MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Aerial_2002 MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Aerial_2006 MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Aerial_2011 MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Aerial_2014 MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Aerial MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Base_ForOffline MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Base MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Canvas MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Contours MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Gray MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Landbase MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_Parcel MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LACounty_Cache/LACounty_StreetMap MapServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LARIAC5/LANDCOVER_2017 ImageServer",
+  "https://cache.gis.lacounty.gov/cache/rest/services LARIAC7/LANDCOVER_2023 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Aerial_2011 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Aerial_2012 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Aerial_2013 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Aerial MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Base MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Canvas MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Gray MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_Parcel MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Cache/LACounty_StreetMap MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Administrative_Boundaries MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Basemap_and_Grids MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Demographics MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Elevation MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Hazards MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Hydrology MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Infrastructure MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Land_Types MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Land_Typesv2 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/LARIAC_Buildings_2020 MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/LMS_Data_Public MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Political_Boundaries MapServer",
+  "https://public.gis.lacounty.gov/public/rest/services LACounty_Dynamic/Transportation MapServer"
+ ]
+}
