@@ -56,3 +56,5 @@ Seeded from pre-pilot sites s1 to s3 and engineer pins on proof v4 (s1 c0, c4, c
 10% of junctions labeled twice independently. Reported: crosswalk F1 between passes, bar match rate, median edge offset, stop bar offset. Where the passes disagree, the spec rule is rewritten and the junction relabeled.
 
 Frozen LA test v1 (2026-12-10): all 160 chips labeled twice blind. Raw agreement: crosswalk P 83% R 95%, bars 91%, edges within 0.5 ft 61%, stop bar F1 81%. After the paint snap (rule 13): edges 86% (95% measured across the bar). 131 disagreements in 72 chips adjudicated at full resolution (`decisions_adj.json` on branch mm-data, labels_v1a). Rules 7 to 12 come from them. Each labeler against the adjudicated set: first pass crosswalk R 91%, stop F1 84%; second pass crosswalk P 95%, stop F1 96%.
+
+Test extension v1b (2026-12-10): 120 LA junctions from the frozen test blocks, two blind passes under rules 7 to 13. Agreement after the paint snap: crosswalk F1 96%, bars 95%, edges 92%, stop bar F1 89%. 86 disagreements in 44 chips adjudicated (labels_v1b). Frozen LA test = labels_v1a + labels_v1b: 276 scored chips, 489 crosswalks, 3,456 bars, 501 stop bars.
