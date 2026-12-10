@@ -3075,5 +3075,248 @@
 408,
 420
 ]
+},
+"LA16743919": {
+"keep": [
+402
+],
+"seg": [
+[
+540,
+595,
+570,
+640,
+1.0,
+"SB"
+],
+[
+840,
+640,
+870,
+690,
+1.0,
+"SB"
+]
+],
+"miss": [
+"S side street stop bar: 420 read covers only part; unclear"
+],
+"note": "hillside junction: stop bars NW (STOP legend, reviewer line), E (reviewer line, STOP legend), SW 402"
+},
+"LA1714317618": {
+"keep": [
+180
+],
+"keepbox": [
+[
+555,
+470,
+710,
+545
+],
+[
+490,
+555,
+560,
+700
+],
+[
+710,
+555,
+780,
+700
+],
+[
+530,
+700,
+710,
+780
+]
+],
+"seg": [
+[
+473,
+605,
+473,
+700,
+1.0,
+"SB"
+],
+[
+788,
+555,
+788,
+640,
+1.0,
+"SB"
+],
+[
+620,
+787,
+700,
+787,
+1.0,
+"SB"
+]
+],
+"note": "all-way continentals on 4 legs; stop bars N 180, W, E, S (reviewer lines)"
+},
+"LA18166174": {
+"keep": [
+176,
+342,
+420,
+293
+],
+"keepbox": [
+[
+590,
+440,
+850,
+580
+],
+[
+480,
+500,
+600,
+660
+],
+[
+730,
+620,
+850,
+780
+],
+[
+500,
+680,
+720,
+820
+]
+],
+"miss": [
+"E crosswalk in building shadow: bar ends faint",
+"S crosswalk: westmost bar not read"
+],
+"note": "skewed signal: continentals on 4 legs; stop bars N 176, E 342, S 420, W 293",
+"neg": [
+247,
+363
+]
+},
+"LA1838279280": {
+"keep": [
+884,
+881,
+883,
+889,
+896
+],
+"miss": [
+"NW leg yellow lines (raw 100-330, 280-350) unclear: crosswalk vs channel lines, not labeled"
+],
+"note": "skewed signal with yellow school two-line crosswalks W (884, 881+883) and E (889, 896); no stop bars readable"
+},
+"LA1842084799": {
+"keep": [],
+"seg": [
+[
+680,
+484,
+730,
+508,
+1.0,
+"SB"
+]
+],
+"note": "T, NE side street stop bar (reviewer line, missed); no crosswalks"
+},
+"LA1856453609": {
+"keep": [],
+"ladder": [
+[
+594,
+460,
+452,
+662,
+30,
+69
+]
+],
+"miss": [
+"W crosswalk middle bars under a truck"
+],
+"note": "continental across the W leg (ladder reader); no stop bars readable; NE crosswalk belongs to the next junction"
+},
+"LA1928161940": {
+"keep": [
+144
+],
+"note": "offset junction, S diagonal side street stop bar 144; no crosswalks"
+},
+"LA20659710": {
+"keep": [
+176,
+82
+],
+"set": {
+"82": "SB"
+},
+"seg": [
+[
+615,
+805,
+665,
+810,
+1.0,
+"SB"
+]
+],
+"note": "channelized junction (triangle island markings): stop bars W 176, N 82, S (reviewer line); 81/83/79 are channel lines; no crosswalks"
+},
+"LA21098536": {
+"keep": [
+5,
+524,
+523
+],
+"keepbox": [
+[
+770,
+570,
+830,
+790
+]
+],
+"ladder": [
+[
+468,
+374,
+742,
+497,
+29,
+90
+],
+[
+498,
+736,
+742,
+864,
+34,
+90
+],
+[
+433,
+428,
+452,
+662,
+33,
+16
+]
+],
+"miss": [
+"W crosswalk lower bars in building shadow"
+],
+"note": "skewed signal: continentals on 4 legs (N and S by ladder reader); stop bars N 5, S 524+523"
 }
 }
