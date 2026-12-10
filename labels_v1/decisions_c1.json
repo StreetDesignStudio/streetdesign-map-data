@@ -2875,5 +2875,205 @@
 418
 ],
 "note": "diagonal arterial with side streets W and E: stop bars W 408, E 418; no crosswalks"
+},
+"LA1286727169": {
+"keep": [],
+"note": "curved residential street beside a freeway ramp; no gated markings"
+},
+"LA13414207194": {
+"keep": [
+126,
+162,
+177,
+153,
+252,
+282,
+163
+],
+"set": {
+"126": "XL",
+"162": "XL",
+"177": "XL",
+"153": "XL",
+"252": "XL",
+"282": "XL",
+"163": "XL"
+},
+"miss": [
+"SW crosswalk second line in shadow, not readable"
+],
+"note": "skewed signal: two-line crosswalks NW (126/162), NE (177/153), SE (252/282), SW (163 only); lines on the separated road W are lane/edge lines"
+},
+"LA13440927617": {
+"keep": [],
+"note": "concrete street with diagonal side street W; roof tiles read as bars (NEG); no gated markings"
+},
+"LA13510971582": {
+"keep": [],
+"seg": [
+[
+405,
+485,
+640,
+485,
+1.0,
+"XL"
+],
+[
+380,
+542,
+690,
+542,
+1.0,
+"XL"
+],
+[
+325,
+560,
+325,
+690,
+1.0,
+"XL"
+],
+[
+383,
+542,
+383,
+720,
+1.0,
+"XL"
+],
+[
+390,
+737,
+685,
+737,
+1.0,
+"XL"
+],
+[
+415,
+785,
+710,
+785,
+1.0,
+"XL"
+],
+[
+795,
+570,
+795,
+640,
+1.0,
+"SB"
+]
+],
+"note": "signal: two-line crosswalks N, W, S (reviewer lines), continental E with WB stop bar behind it",
+"ladder": [
+[
+751,
+560,
+751,
+715,
+30
+]
+]
+},
+"LA13511059603": {
+"keep": [
+262,
+255,
+377
+],
+"seg": [
+[
+570,
+456,
+720,
+470,
+1.0,
+"SB"
+]
+],
+"note": "signal: continentals on 4 legs; stop bars N (reviewer line), W 262, E 255, S 377",
+"ladder": [
+[
+562,
+516,
+860,
+516,
+30
+],
+[
+535,
+558,
+535,
+695,
+20
+],
+[
+915,
+570,
+915,
+748,
+25
+],
+[
+560,
+867,
+860,
+867,
+32
+]
+],
+"miss": [
+"N crosswalk first bar partly under a parked car (read wide)"
+]
+},
+"LA1614922718": {
+"keep": [
+896,
+899,
+907,
+905,
+908,
+910,
+912
+],
+"miss": [
+"S yellow crosswalk: bars under two cars; first bar W of 896 not read"
+],
+"note": "skewed junction under freeway structure: yellow school continental S leg; no stop bars readable"
+},
+"LA1669532198": {
+"keep": [
+232,
+440
+],
+"keepbox": [
+[
+580,
+400,
+860,
+620
+],
+[
+530,
+630,
+660,
+850
+],
+[
+740,
+640,
+900,
+820
+]
+],
+"note": "skewed signal: continentals N, W, SE; stop bars NE 232, SE 440",
+"neg": [
+408,
+420
+]
 }
 }
