@@ -36,7 +36,8 @@ def comps(m):
             o = (pts - [cx, cy]) @ n; hst, ed = np.histogram(o, bins=np.arange(o.min(), o.max() + 1.01, 1.0))
             pk = [i for i in range(len(hst)) if hst[i] >= max(hst) * 0.5 and (i == 0 or hst[i] >= hst[i - 1]) and (i == len(hst) - 1 or hst[i] > hst[i + 1])]
             pk = [i for j, i in enumerate(pk) if j == 0 or i - pk[j - 1] >= 3]
-            if len(pk) >= 2 and (ed[pk[-1]] - ed[pk[0]]) * RES >= 0.6:
+            gap = min(hst[pk[0]:pk[-1] + 1]) if len(pk) >= 2 else max(hst)
+            if len(pk) >= 2 and (ed[pk[-1]] - ed[pk[0]]) * RES >= 0.6 and gap < 0.3 * min(hst[i] for i in pk):  # a real gap between the stripes
                 for i in pk: yield None, (cx + n[0] * (ed[i] + 0.5), cy + n[1] * (ed[i] + 0.5), L, 0.5, np.degrees(a))
                 continue
         yield pts, (cx, cy, L, W, ang if w >= h else ang + 90)
