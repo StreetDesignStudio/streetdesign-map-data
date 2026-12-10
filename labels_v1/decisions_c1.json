@@ -3318,5 +3318,200 @@
 "W crosswalk lower bars in building shadow"
 ],
 "note": "skewed signal: continentals on 4 legs (N and S by ladder reader); stop bars N 5, S 524+523"
+},
+"LA21507179": {
+"keep": [],
+"note": "T with SW side street; no stop bar or crosswalk visible (449/563 are gutter edges)"
+},
+"LA25954600": {
+"keep": [],
+"note": "T with N side street, worn paint, no stop bar or crosswalk visible"
+},
+"LA268652298": {
+"keep": [
+229
+],
+"note": "offset T, N side street stop bar 229; S side street approach in shadow; no crosswalks"
+},
+"LA317105943": {
+"keep": [],
+"seg": [
+[
+835,
+650,
+840,
+755,
+1.0,
+"SB"
+]
+],
+"note": "Y junction, NE side street stop bar (reviewer line; 337 read is too long/off); no crosswalks"
+},
+"LA5389850292": {
+"keep": [
+117
+],
+"miss": [
+"W side street: short transverse line at raw (215-245, 265-300) unclear"
+],
+"note": "suburban T with divided side street: stop bar 117 at the side street entry; no crosswalks"
+},
+"LA559795002": {
+"keep": [
+215,
+216
+],
+"keepbox": [
+[
+380,
+290,
+600,
+790
+],
+[
+860,
+900,
+1040,
+1040
+]
+],
+"ladder": [
+[
+388,
+293,
+418,
+352,
+32,
+-17
+]
+],
+"miss": [
+"SE crosswalk continues out of the region"
+],
+"note": "traffic circle: continental W leg (long, top bars by ladder reader) with stop line 215/216; SE leg continental partial",
+"xbpt": [
+[
+0,
+422,
+358
+]
+]
+},
+"LA5981863295": {
+"keep": [],
+"note": "suburban curve with median taper (yellow hatch, 754/756 are chevrons); no crosswalks or stop bars"
+},
+"LA60955420": {
+"keep": [
+171,
+219,
+385,
+466
+],
+"keepbox": [
+[
+460,
+410,
+660,
+660
+],
+[
+650,
+410,
+820,
+580
+],
+[
+680,
+600,
+860,
+880
+],
+[
+480,
+700,
+690,
+880
+]
+],
+"neg": [
+855,
+333,
+840,
+289
+],
+"note": "diagonal signal: continentals on 4 legs; stop bars NW 171, NE 219, SE 385, SW 466"
+},
+"LA6638991579": {
+"keep": [],
+"exclude": "chip has missing tiles (lower half black); port terminal yard, needs re-cut",
+"note": "port terminal: stop lines with STOP legends in the yard; labeling after re-cut"
+},
+"LA840625662": {
+"keep": [],
+"miss": [
+"W edge: crosswalks across the arterial at raw (80-140, 480-510) and (120-180, 610-670) belong to the neighbouring junctions, partly in shadow"
+],
+"note": "hillside junction under heavy tree canopy; no gated markings readable at the junction"
+},
+"LA9490788314": {
+"keep": [
+384
+],
+"seg": [
+[
+530,
+488,
+775,
+488,
+1.0,
+"XL"
+],
+[
+510,
+545,
+775,
+545,
+1.0,
+"XL"
+],
+[
+445,
+555,
+445,
+720,
+1.0,
+"XL"
+],
+[
+510,
+555,
+510,
+720,
+1.0,
+"XL"
+],
+[
+510,
+725,
+775,
+725,
+1.0,
+"XL"
+],
+[
+545,
+770,
+775,
+770,
+1.0,
+"XL"
+]
+],
+"miss": [
+"N approach stop bar in tree shadow, not readable",
+"E leg under tree canopy"
+],
+"note": "all-way stop with yellow school two-line crosswalks N, W, S (reviewer lines); S stop bar 384"
 }
 }
