@@ -2434,5 +2434,182 @@
 ]
 ],
 "note": "diagonal all-way stop, 4 stop bars (reviewer lines, all missed by proposals); 258/262 are a gutter"
+},
+"LA123067662": {
+"keep": [
+200
+],
+"note": "T on curving road, NW side street stop bar 200; 198 is the curb return; no crosswalks"
+},
+"LA123088982": {
+"keep": [],
+"miss": [
+"E side street approach in building shadow; stop bar unreadable"
+],
+"note": "T on a curved street; no crosswalks; no readable stop bar"
+},
+"LA123095593": {
+"keep": [
+402,
+309
+],
+"note": "all-way stop T on a diagonal road: stop bars N 402, NE 309 (STOP legend); SW approach stop bar not readable"
+},
+"LA123120685": {
+"keep": [
+548
+],
+"ladder": [
+[
+528,
+695,
+735,
+812,
+34,
+-60
+],
+[
+678,
+748,
+742,
+636,
+12,
+30
+]
+],
+"note": "yellow school continentals SW leg and E leg (ladder reader), stop bar 548",
+"miss": [
+"E leg yellow continental mostly under tree canopy: only the visible bar ends labeled"
+]
+},
+"LA123128247": {
+"keep": [],
+"note": "T, side street S with no visible stop bar (palm shadows); no crosswalks"
+},
+"LA123128254": {
+"keep": [
+393
+],
+"seg": [
+[
+565,
+455,
+700,
+455,
+1.0,
+"XL"
+],
+[
+550,
+510,
+730,
+510,
+1.0,
+"XL"
+],
+[
+555,
+695,
+730,
+695,
+1.0,
+"XL"
+],
+[
+570,
+755,
+700,
+755,
+1.0,
+"XL"
+],
+[
+488,
+540,
+488,
+680,
+1.0,
+"XL"
+],
+[
+545,
+525,
+545,
+690,
+1.0,
+"XL"
+],
+[
+730,
+525,
+730,
+690,
+1.0,
+"XL"
+],
+[
+788,
+540,
+788,
+675,
+1.0,
+"XL"
+],
+[
+570,
+428,
+635,
+428,
+1.0,
+"SB"
+],
+[
+640,
+780,
+710,
+780,
+1.0,
+"SB"
+],
+[
+810,
+540,
+810,
+600,
+1.0,
+"SB"
+]
+],
+"ladder": [
+[
+568,
+482,
+700,
+482,
+25
+],
+[
+572,
+725,
+700,
+725,
+28
+],
+[
+516,
+542,
+516,
+678,
+26
+],
+[
+759,
+542,
+759,
+673,
+26
+]
+],
+"note": "all-way ladder crosswalks with inner box; stop bars W 393, N, S, E (reviewer lines)"
 }
 }
