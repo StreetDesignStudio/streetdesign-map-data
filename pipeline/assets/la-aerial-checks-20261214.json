@@ -1,0 +1,142 @@
+{
+  "source": "LA County LARIAC6 Winter 2020 RGB",
+  "capture_year": 2020,
+  "review_date": "2026-12-14",
+  "scope": "Historical visual spot checks only. No field verification or current equipment counts. No imagery included.",
+  "rows": [
+    {
+      "sample": "sunset-110",
+      "observed": "Sunset bridge over the freeway. Review grade and ramp connections independently.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13163351.73%2C4037280.0%2C-13163175.73%2C4037456.0&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "5493f8108ac0d96a21239ea473b5f9762d0f9ce9ef16ff8f19108ad4255d31b8",
+      "nodes_in_extent": [
+        "SUN-648659988-184575537",
+        "SUN-648662979-184572473",
+        "SUN-648667238-184568132",
+        "SUN-648670562-184564739",
+        "SUN-648683190-184551898"
+      ]
+    },
+    {
+      "sample": "sunset-101",
+      "observed": "Sunset bridge over the freeway. Visible road crossings on the ramp approaches are separate.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13170809.03%2C4041890.04%2C-13170633.03%2C4042066.04&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "68c63ecd02920d13264e53ae4e4fd89b6d17be01a5a2f47bc4815da39eb84eca",
+      "nodes_in_extent": [
+        "SUN-646637441-185822021",
+        "SUN-646641134-185822046",
+        "SUN-646642406-185822042",
+        "SUN-646649127-185822093",
+        "SUN-646652941-185822081",
+        "SUN-646659602-185822133"
+      ]
+    },
+    {
+      "sample": "sunset-405",
+      "observed": "Sunset bridge over freeway carriageways. Split ramp approaches visible to the northeast.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13187717.34%2C4038500.2%2C-13187541.34%2C4038676.2&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "8ee1632bec60a44c8133c0c35806651af4e72a3098c39af4cd1a6f50ee4e3849",
+      "nodes_in_extent": [
+        "SUN-642032177-184917819",
+        "SUN-642032663-184918107",
+        "SUN-642039527-184922334",
+        "SUN-642043088-184924527",
+        "SUN-642051402-184929666",
+        "SUN-642062062-184936240"
+      ]
+    },
+    {
+      "sample": "sunset-glendale",
+      "observed": "Sunset bridge deck above Glendale. A crossing north of the bridge belongs to the lower level.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13164782.19%2C4039207.12%2C-13164606.19%2C4039383.12&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "0b33b87a08b914fd29b34c8cbd42f1d9982737713fb6e5733ab85980f6e59ebb",
+      "nodes_in_extent": [
+        "SUN-648273315-185090153",
+        "SUN-648279495-185091156"
+      ]
+    },
+    {
+      "sample": "sunset-silverlake-sm",
+      "observed": "Sunset bridge deck above Silver Lake. Library of Congress historic record CA2910 documents this bridge.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13166143.77%2C4039822.96%2C-13165999.77%2C4039966.96&bboxSR=3857&imageSR=3857&size=720%2C720&format=jpg&f=image",
+      "image_sha256": "a68a102777945efd44a00bf740042e487e1b6e07b187d8541bb551c0fd54eebe",
+      "nodes_in_extent": [
+        "SUN-647889431-185268620",
+        "SUN-647905168-185254421"
+      ]
+    },
+    {
+      "sample": "sunset-pch",
+      "observed": "Divided highway and several turning movements. Multiple source nodes occur close together.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13197654.83%2C4033890.18%2C-13197478.83%2C4034066.18&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "a9759ca12cf9cd98730b9d86bd1523a4d77caa12505830dd4ffb96ce731689be",
+      "nodes_in_extent": [
+        "SUN-639329347-183687200",
+        "SUN-639332315-183686929"
+      ]
+    },
+    {
+      "sample": "westwood-i10",
+      "observed": "I-10 deck over Westwood. Visible roadways cross at different levels.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13182761.4%2C4032996.88%2C-13182585.4%2C4033172.88&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "c4a572a73956956885932879640207057bb6ab460cbbee38c68a391f85fa8c26",
+      "nodes_in_extent": [
+        "WES-643381700-183425482",
+        "WES-643386968-183417308"
+      ]
+    },
+    {
+      "sample": "westwood-sm",
+      "observed": "Divided Santa Monica Blvd with one large crossing. Multiple source nodes require grouping review.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13184410.04%2C4035370.67%2C-13184234.04%2C4035546.67&bboxSR=3857&imageSR=3857&size=880%2C880&format=jpg&f=image",
+      "image_sha256": "cd521f93aa06001fc912c69fe6a4cf811a43d63b5868dfccab86841c2def065d",
+      "nodes_in_extent": [
+        "WES-642928521-184080842",
+        "WES-642935807-184070621",
+        "WES-642939266-184071770"
+      ]
+    },
+    {
+      "sample": "sunset-fork",
+      "observed": "Separate driveway or service road visible north of the corridor. Keep the same-name fork for review.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13165442.68%2C4039246.77%2C-13165298.68%2C4039390.77&bboxSR=3857&imageSR=3857&size=720%2C720&format=jpg&f=image",
+      "image_sha256": "510bfc00dca387dab99ed901956d6635b16051cc9903b88c3e755833cf7b498a",
+      "nodes_in_extent": [
+        "SUN-648082821-185105500",
+        "SUN-648085378-185110552",
+        "SUN-648111620-185082788"
+      ]
+    },
+    {
+      "sample": "sunset-brooktree",
+      "observed": "Stop lines and mast-like shadows are visible. Trees obscure corners. Check the LADOT signal record against current equipment.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13193097.44%2C4034849.67%2C-13192953.44%2C4034993.67&bboxSR=3857&imageSR=3857&size=720%2C720&format=jpg&f=image",
+      "image_sha256": "d4afdc8735676d32ee4606660e6c549d7c2540847cb8abe795dba4ca5f271ad0",
+      "nodes_in_extent": [
+        "SUN-640566603-183936304"
+      ]
+    },
+    {
+      "sample": "sunset-rivas",
+      "observed": "Tree cover obscures the side street. No reliable aerial count of signal heads here.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13192981.56%2C4034922.35%2C-13192837.56%2C4035066.35&bboxSR=3857&imageSR=3857&size=720%2C720&format=jpg&f=image",
+      "image_sha256": "b69685d14da49198bcb936c9f23feb2c040cf5777840f6a501beebca91090416",
+      "nodes_in_extent": [
+        "SUN-640598239-183955830",
+        "SUN-640601702-183957741"
+      ]
+    },
+    {
+      "sample": "sunset-iliff",
+      "observed": "An offset intersection appears west of the side-street junction. Check nearby physical head and stop-control associations.",
+      "source": "https://image.gis.lacounty.gov/image/rest/services/LARIAC6/LARIAC6_2020_Winter_WebMercator_RGB/ImageServer/exportImage?bbox=-13193407.25%2C4034299.12%2C-13193263.25%2C4034443.12&bboxSR=3857&imageSR=3857&size=720%2C720&format=jpg&f=image",
+      "image_sha256": "f096ebd877675d2af55223da37033ae2c78eb6c98dd023d611d3e99b3b0df846",
+      "nodes_in_extent": [
+        "SUN-640467069-183785896",
+        "SUN-640467411-183781818",
+        "SUN-640481528-183787605",
+        "SUN-640489204-183789785"
+      ]
+    }
+  ]
+}

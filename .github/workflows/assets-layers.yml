@@ -3,7 +3,7 @@
 on:
   push:
     branches: ['feat/socal-assets-*']
-    paths: ['pipeline/assets/build_layers.py', 'pipeline/assets/layer_sources.json', '.github/workflows/assets-layers.yml']
+    paths: ['pipeline/assets/build_layers.py', 'pipeline/assets/dedupe_layers.py', 'pipeline/assets/test_dedupe_layers.py', 'pipeline/assets/layer_sources.json', '.github/workflows/assets-layers.yml']
   workflow_dispatch:
     inputs:
       layers: {description: 'layer ids, space separated (empty = all)', required: false, default: ''}
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Check observation identity and control review
+        run: python3 -B -m unittest discover -s pipeline/assets -p test_dedupe_layers.py
       - run: pip install -q pyshp shapely
       - name: Tools
         run: |
@@ -28,8 +30,10 @@ jobs:
       - name: Build
         env: {OSM_PBF: /tmp/socal.osm.pbf}
         run: mkdir -p /tmp/out && python3 pipeline/assets/build_layers.py /tmp/out ${{ github.event.inputs.layers }}
-      - name: One record per physical asset
+      - name: Remove exact replays and flag nearby observations
         run: python3 pipeline/assets/dedupe_layers.py /tmp/out
+      # Review files are compressed JSON Lines under review/. Only the
+      # configured top-level <layer>.geojsonl files can become tiles.
       - name: Tiles
         run: |
           cd /tmp/out

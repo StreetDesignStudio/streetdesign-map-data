@@ -1,124 +1,255 @@
 #!/usr/bin/env python3
-"""One record per physical asset in the SoCal point layers.
+"""Collapse repeated source observations, not nearby physical assets.
 
-  python3 pipeline/assets/dedupe_layers.py DIR [layer ids]
+python3 pipeline/assets/dedupe_layers.py DIR [layer ids]
 
-DIR holds <id>.geojsonl and <id>.json (as written by build_layers.py or fold_layers.py). Files are
-rewritten in place. For each layer in RULES:
+Input is fresh build_layers/fold_layers GeoJSON Lines and metadata. Only exact
+replays of an identifiable point observation collapse. Two panels can share a
+pole, two heads can share a signal and multiple stalls can share a meter.
 
-  merge    records closer than the layer's merge distance that describe the same asset (same key, or any
-           record where the layer has no key) become one record. The first record in file order is kept
-           (agency sources are written before fill), and gains merged_records (count), merged_source_ids
-           and, where more than one source is involved, merged_sources.
-  mark     records that still have another record of the layer within 3 ft are kept and marked with
-           colocated = number of such neighbours. They differ in the key (back to back signs, twin
-           luminaires, two trees in one well), so the data does not say they are one asset.
-
-Nothing is moved and no attribute is invented. socal_signs also gains `facing`: the compass bearing the
-sign face points to, in degrees clockwise from north, from the agency's direction code (N, NE, E ...).
+For each collapsed set the surviving feature retains the complete input. The
+review index records its original row numbers, SHA-256 and any fields added
+here. Removing those fields reproduces the exact normalized input for each
+occurrence. Nearby pairs are review leads, never a transitive merge rule.
 """
-import json, math, os, sys
 from collections import Counter, defaultdict
+from hashlib import sha256
+from itertools import product
+import gzip
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import tempfile
 
 FT = 0.3048
-def k_fields(*names):
-    return lambda p: tuple(str(p.get(n, '')) for n in names)
-
-RULES = {   # id: (merge distance in feet, key or None = any record at that spot is the same asset)
-    'socal_parking_meters': (3.0, None),        # spaces sharing one post
-    'socal_transit_stops': (3.0, None),         # one stop pole listed by several operators or by a city inventory
-    'socal_signs': (3.0, lambda p: (str(p.get('sgn_code', p.get('source_name'))), str(p.get('sgn_dir', '')))),
-    'socal_intersection_control': (3.0, k_fields('control')),
-    'socal_street_trees': (0.5, k_fields('genus', 'species', 'common_name')),
-    'socal_street_lights': (0.5, k_fields('lgt_type', 'watts', 'lumen', 'pole_type', 'angle')),
-    'socal_bus_shelters': (3.0, None),
-}
+LAYERS = (
+    'socal_parking_meters', 'socal_transit_stops', 'socal_signs',
+    'socal_intersection_control', 'socal_street_trees', 'socal_street_lights',
+    'socal_bus_shelters',
+)
 COMPASS = {'N': 0, 'NE': 45, 'E': 90, 'SE': 135, 'S': 180, 'SW': 225, 'W': 270, 'NW': 315}
+MISSING = {'', 'N/A', 'NA', 'NULL', '<NULL>', 'NONE', 'UNK', 'UNKNOWN', 'UNREAD', 'UNSPECIFIED', '?'}
+POLICY = 'exact-source-replay-v1'
 
-class Grid:
-    def __init__(self, pts, r):
-        self.r = r; self.pts = pts; self.g = defaultdict(list)
-        for i, (x, y) in enumerate(pts): self.g[(int(x // r), int(y // r))].append(i)
-    def near(self, i):
-        x, y = self.pts[i]; cx, cy = int(x // self.r), int(y // self.r)
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for j in self.g.get((cx + dx, cy + dy), ()):
-                    if j != i and math.hypot(self.pts[j][0] - x, self.pts[j][1] - y) <= self.r: yield j
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('utf-8')
+
+
+def text(value):
+    return str(value).strip().upper()
+
+
+def identifiable(layer, props):
+    # An OBJECTID belongs to one source layer. Source names and proximity
+    # alone cannot identify a panel or a record.
+    if any(text(props.get(k)) in MISSING for k in ('agency', 'source_url', 'source_id')):
+        return False
+    if text(props['source_id']).split('/')[-1] in MISSING:
+        return False
+    if layer == 'socal_signs':
+        code = text(props.get('sgn_code'))
+        return (bool(re.fullmatch(r'[A-Z]{1,4}\d[A-Z0-9()./-]*', code))
+                and text(props.get('sgn_dir')) in COMPASS)
+    if layer == 'socal_intersection_control':
+        return text(props.get('control')) not in MISSING
+    return True
+
+
+def xyz(lon, lat):
+    """WGS84 surface point in metres. Chord distances at 45 m differ by <1 µm."""
+    if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+        raise ValueError('Expected WGS84 longitude and latitude')
+    lon, lat = math.radians(lon), math.radians(lat)
+    e2 = 6.6943799901413165e-3
+    n = 6378137.0 / math.sqrt(1 - e2 * math.sin(lat)**2)
+    return (n * math.cos(lat) * math.cos(lon), n * math.cos(lat) * math.sin(lon),
+            n * (1 - e2) * math.sin(lat))
+
+
+class Near:
+    """Direct neighbours only, measured at the actual point latitude."""
+    def __init__(self, metres):
+        self.metres = metres
+        self.cells = defaultdict(list)
+
+    def key(self, pt):
+        return tuple(math.floor(v / self.metres) for v in pt)
+
+    def add(self, lon, lat, tag):
+        pt = xyz(lon, lat)
+        self.cells[self.key(pt)].append((pt, tag))
+
+    def matches(self, lon, lat):
+        pt = xyz(lon, lat)
+        x, y, z = self.key(pt)
+        for i, j, k in product((-1, 0, 1), repeat=3):
+            for other, tag in self.cells.get((x+i, y+j, z+k), ()):
+                distance = math.dist(pt, other)
+                if distance <= self.metres:
+                    yield distance, tag
+
+
+class Review:
+    """Separate deterministic, compressed audit trail. Never a tile input."""
+    def __init__(self, directory, layer, kind):
+        self.root = Path(directory)
+        self.path = self.root / 'review' / f'{layer}.{kind}.jsonl.gz'
+        self.stream = None
+        self.count = 0
+
+    def write(self, item):
+        if self.stream is None:
+            self.path.parent.mkdir(exist_ok=True)
+            self.stream = gzip.GzipFile(self.path, mode='wb', mtime=0)
+        self.stream.write(encode(item) + b'\n')
+        self.count += 1
+
+    def finish(self):
+        if self.stream is None:
+            self.path.unlink(missing_ok=True)  # stale output from a previous build
+            return {'count': 0}
+        self.stream.close()
+        return {'count': self.count, 'file': self.path.relative_to(self.root).as_posix(),
+                'sha256': checksum(self.path)}
+
+
+def checksum(path):
+    digest = sha256()
+    with path.open('rb') as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
 
 def run(d, lid):
-    r_ft, key = RULES[lid]
-    path = os.path.join(d, lid + '.geojsonl')
-    feats = [json.loads(l) for l in open(path, encoding='utf-8')]
-    idx = [i for i, f in enumerate(feats) if f['geometry']['type'] == 'Point']
-    lat0 = math.radians(sum(feats[i]['geometry']['coordinates'][1] for i in idx) / max(len(idx), 1))
-    pts = [(feats[i]['geometry']['coordinates'][0] * 111320 * math.cos(lat0), feats[i]['geometry']['coordinates'][1] * 110540) for i in idx]
-    keys = [key(feats[i]['properties']) if key else None for i in idx]
-    parent = list(range(len(idx)))
-    def find(a):
-        while parent[a] != a: parent[a] = parent[parent[a]]; a = parent[a]
-        return a
-    g = Grid(pts, r_ft * FT)
-    for a in range(len(idx)):
-        for b in g.near(a):
-            if b > a and keys[a] == keys[b]:
-                ra, rb = find(a), find(b)
-                if ra != rb: parent[max(ra, rb)] = min(ra, rb)
-    groups = defaultdict(list)
-    for a in range(len(idx)): groups[find(a)].append(a)
-    drop = set(); merged_groups = 0
-    for root, members in groups.items():
-        if len(members) < 2: continue
-        merged_groups += 1
-        keep = feats[idx[root]]['properties']
-        ids = [str(feats[idx[m]]['properties'].get('source_id', '')) for m in members]
-        srcs = []
-        for m in members:
-            p = feats[idx[m]]['properties']; s = '%s: %s' % (p.get('agency', ''), p.get('source_name', ''))
-            if s not in srcs: srcs.append(s)
-        keep['merged_records'] = len(members)
-        keep['merged_source_ids'] = '; '.join(ids)[:400]
-        if len(srcs) > 1: keep['merged_sources'] = '; '.join(srcs)[:400]
-        for m in members:
-            if m != root: drop.add(idx[m])
-    # mark what is still within 3 ft
-    live = [a for a in range(len(idx)) if idx[a] not in drop]
-    g3 = Grid([pts[a] for a in live], 3.0 * FT); marked = 0; stacked = 0
-    g05 = Grid([pts[a] for a in live], 0.5 * FT)
-    for n, a in enumerate(live):
-        c = sum(1 for _ in g3.near(n))
-        if c:
-            feats[idx[a]]['properties']['colocated'] = c; marked += 1
-            if any(True for _ in g05.near(n)): stacked += 1
-    by = Counter(); byc = Counter(); facing = 0
-    with open(path, 'w', encoding='utf-8') as w:
-        for i, f in enumerate(feats):
-            if i in drop: continue
-            p = f['properties']
+    root = Path(d)
+    path = root / (lid + '.geojsonl')
+    metadata = root / (lid + '.json')
+    summary = json.loads(metadata.read_text(encoding='utf-8'))
+    held = summary.get('control_review', {})
+    if held.get('count') and checksum(root / held['file']) != held['sha256']:
+        raise ValueError(f'{lid}: control review file changed, rebuild from source')
+    previous = summary.get('duplicates')
+    if previous:
+        if previous.get('policy') != POLICY or previous.get('output_sha256') != checksum(path):
+            raise ValueError(f'{lid}: rebuild from unmerged source observations before deduplication')
+        for audit in ('replays', 'nearby_pairs'):
+            item = previous[audit]
+            if item['count'] and checksum(root / item['file']) != item['sha256']:
+                raise ValueError(f'{lid}: review file changed, rebuild from source')
+        return summary
+
+    # Preserve stable source order. No distance test, arbitrary representative
+    # or union-find operation participates in eliminating a row.
+    seen, repeats, features = {}, {}, []
+    records_in = 0
+    with path.open(encoding='utf-8') as rows:
+        for num, row in enumerate(rows, 1):
+            feature = json.loads(row)
+            props = feature['properties']
+            records_in += 1
+            if feature['geometry']['type'] == 'Point':
+                xyz(*feature['geometry']['coordinates'][:2])
+                if identifiable(lid, props):
+                    digest = sha256(encode(feature)).digest()
+                    if digest in seen:
+                        idx, first = seen[digest]
+                        repeats.setdefault(idx, [first]).append(num)
+                        continue
+                    seen[digest] = (len(features), num)
+            features.append(feature)
+    del seen
+    replays = Review(d, lid, 'replays')
+    pairs = Review(d, lid, 'nearby')
+    grid = Near(3 * FT)
+    neighbours, stacked = Counter(), set()
+    for idx, feature in enumerate(features):
+        if feature['geometry']['type'] != 'Point':
+            continue
+        x, y = feature['geometry']['coordinates'][:2]
+        for metres, other in grid.matches(x, y):
+            neighbours[idx] += 1
+            neighbours[other] += 1
+            if metres <= 0.5 * FT:
+                stacked.update((idx, other))
+            # Row numbers refer to the output before any tile simplification.
+            pairs.write({'output_rows': [other + 1, idx + 1], 'distance_ft': round(metres / FT, 4)})
+        grid.add(x, y, idx)
+    del grid
+
+    groups = {k: Counter() for k in ('county', 'city', 'control', 'agency', 'year', 'road_class')}
+    geometries = Counter()
+    facing = 0
+    with tempfile.NamedTemporaryFile(dir=root, delete=False) as out:
+        for idx, feature in enumerate(features):
+            p = feature['properties']
+            added = {}
+            if idx in neighbours:
+                added['colocated'] = neighbours[idx]
             if lid == 'socal_signs':
-                b = COMPASS.get(str(p.get('sgn_dir', '')).strip().upper())
-                if b is not None: p['facing'] = b; facing += 1
-            by[p.get('county') or 'not placed in a county'] += 1
-            if p.get('city'): byc[p['city']] += 1
-            w.write(json.dumps(f, separators=(',', ':')) + '\n')
-    sp = os.path.join(d, lid + '.json'); s = json.load(open(sp))
-    n_out = len(feats) - len(drop)
-    s['count'] = n_out
-    s['by_county'] = dict(by.most_common())
-    if 'by_city' in s: s['by_city'] = dict(byc.most_common())
-    s['duplicates'] = {'records_in': len(feats), 'merged_away': len(drop), 'assets_with_merged_records': merged_groups,
-                       'merge_rule': 'within %.1f ft and %s' % (r_ft, 'same asset key' if key else 'any record of the layer'),
-                       'kept_but_marked_colocated_within_3ft': marked, 'of_those_within_0.5ft': stacked,
-                       'share_within_3ft_after': round(marked / max(n_out, 1), 4), 'share_within_0.5ft_after': round(stacked / max(n_out, 1), 4)}
-    if lid == 'socal_signs': s['facing'] = {'records_with_facing': facing, 'meaning': 'compass bearing the sign face points to, degrees clockwise from north, from sgn_dir'}
-    json.dump(s, open(sp, 'w'), indent=1)
-    print('%-28s in %7d  merged away %6d  out %7d  still within 3 ft %5d (%.2f%%)  within 0.5 ft %5d (%.2f%%)' % (
-        lid, len(feats), len(drop), n_out, marked, 100 * marked / max(n_out, 1), stacked, 100 * stacked / max(n_out, 1)), flush=True)
+                direction = COMPASS.get(text(p.get('sgn_dir')))
+                if direction is not None and 'facing' not in p:
+                    added['facing'] = direction
+                if 'facing' in p or 'facing' in added:
+                    facing += 1
+            if idx in repeats:
+                added['merged_records'] = len(repeats[idx])
+                added['merged_source_ids'] = str(p['source_id'])
+                replays.write({'output_row': idx + 1, 'input_rows': repeats[idx],
+                               'observation_sha256': sha256(encode(feature)).hexdigest(),
+                               'added_fields': sorted(added)})
+            if p.keys() & added.keys():
+                raise ValueError(f'{lid}: input already contains reserved fields {p.keys() & added.keys()}')
+            p.update(added)
+            for key, counts in groups.items():
+                if p.get(key) not in (None, ''):
+                    counts[str(p[key])] += 1
+            geometries[feature['geometry']['type']] += 1
+            out.write(encode(feature) + b'\n')
+
+    n_out = len(features)
+    no_county = n_out - sum(groups['county'].values())
+    if no_county:
+        groups['county']['not placed in a county'] += no_county
+    summary['count'] = n_out
+    for key, counts in groups.items():
+        if key == 'county' or 'by_' + key in summary:
+            summary['by_' + key] = dict(counts.most_common())
+    if 'geometry' in summary:
+        summary['geometry'] = dict(geometries)
+    if 'no_county' in summary:
+        summary['no_county'] = no_county
+    summary['duplicates'] = {
+        'policy': POLICY, 'records_in': records_in, 'merged_away': records_in - n_out,
+        'assets_with_merged_records': len(repeats),
+        'merge_rule': 'Identical source-qualified point observation, including all attributes and geometry. '
+                      'Sign code and compass direction required for signs. Proximity only flags review.',
+        'kept_but_marked_colocated_within_3ft': len(neighbours), 'of_those_within_0.5ft': len(stacked),
+        'share_within_3ft_after': round(len(neighbours) / max(n_out, 1), 4),
+        'share_within_0.5ft_after': round(len(stacked) / max(n_out, 1), 4),
+        'replays': replays.finish(), 'nearby_pairs': pairs.finish(),
+        'row_reference': '1-based GeoJSON Lines. Source counts are before replay removal.',
+        'output_sha256': checksum(Path(out.name)),
+    }
+    if lid == 'socal_signs':
+        summary['facing'] = {'records_with_facing': facing,
+                             'meaning': 'Existing facing preserved, otherwise degrees clockwise from north from sgn_dir'}
+    Path(out.name).replace(path)
+    metadata.write_text(json.dumps(summary, indent=1) + '\n', encoding='utf-8')
+    print(f'{lid}: {records_in} input, {records_in - n_out} exact replays, {n_out} retained, '
+          f'{len(neighbours)} with neighbours within 3 ft', flush=True)
+    return summary
+
 
 def main():
-    d = sys.argv[1]; want = sys.argv[2:] or list(RULES)
-    for lid in want:
-        if lid in RULES and os.path.exists(os.path.join(d, lid + '.geojsonl')) and os.path.exists(os.path.join(d, lid + '.json')): run(d, lid)
+    root = Path(sys.argv[1])
+    for lid in sys.argv[2:] or LAYERS:
+        if lid in LAYERS and (root / (lid + '.geojsonl')).exists() and (root / (lid + '.json')).exists():
+            run(root, lid)
+
 
 if __name__ == '__main__':
     main()
