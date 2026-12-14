@@ -1,5 +1,7 @@
 # LA City street and marking inspections
 
+This is the original evidence queue. Use the [engineering review](ENGINEERING.md) and [private delivery checkpoint](DELIVERY.md) for current completion and measured corrections.
+
 Use this queue to check the **drawings and the gaps** on each approach. An empty search can mean an omission, poor imagery, an unsuitable data source, or a clear road. A record can be misplaced, duplicated, stale, or on another leg.
 
 The unit is one directed leg × one subject. There are 15 checks per network leg. The queue covers only the supplied LA City legs. Candidate nodes remain in the corridor topology review until their connections are resolved. Start a separate, attributable run for any later jurisdiction. Do not infer adjacent-city or county coverage from this pilot.

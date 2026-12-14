@@ -11,6 +11,11 @@ import crosswalk_audit as crossings
 import delivery_inputs as inputs
 import delivery_products as products
 import marking_review as paint
+import engineering
+import engineering_prior
+import engineering_work
+import engineering_corrections
+import engineering_crossings
 from delivery_history import checkpoint, safe_private
 from delivery_steps import steps_for, report
 from la_inventory import inputs as inventory_files
@@ -20,7 +25,9 @@ DIR=Path(__file__).resolve().parent
 GOAL='Verified existing conditions in the street map and corresponding CAD export'
 CODE=('la_delivery','delivery_inputs','delivery_history','delivery_products','delivery_steps',
       'crosswalk_audit','marking_review','intersection_decisions','placement','review_inbox',
-      'la_rebuild','placement_summary','intersection_network','la_inventory')
+      'la_rebuild','placement_summary','intersection_network','la_inventory',
+      'engineering','engineering_work','engineering_prior','engineering_arrows','engineering_controls',
+      'engineering_crossings','engineering_patterns','engineering_corrections')
 
 
 def check_site(release, index_digest):
@@ -62,10 +69,7 @@ def evidence_inputs(args, graph, tasks, refs, release):
     drafts=inputs.drafts(args.drafts or [],args.run,graph,when)
     inspections=inputs.checked_rows(args.reviews,args.reviews_sha256)
     decisions=inputs.checked_rows(args.decisions,args.decisions_sha256)
-    paths=inputs.assess(tasks,refs,graph,inspections,decisions,
-                        as_of=when, evidence=args.evidence, earliest=args.earliest,
-                        offset=args.offset_ft, heading=args.heading_deg)
-    return when,drafts,inspections,decisions,paths
+    return when,drafts,inspections,decisions
 
 
 def priorities(graph, tasks, audit):
@@ -81,14 +85,33 @@ def priorities(graph, tasks, audit):
     first=None
     for n in order:
         rows=by_node[n]
-        blocked=[r['task_id'] for r in rows if r['holds']]
+        blocked=sorted((r for r in rows if r['holds']),key=engineering.order)
         if blocked and not first:
             first=dict(node=n,corridor=nodes[n]['corridor'],cross=nodes[n]['cross'],
-                       pending=len(blocked),tasks=sorted(blocked))
+                       pending=len(blocked),tasks=[r['task_id'] for r in blocked],
+                       work=[dict(task=r['task_id'],**r['interpretation']) for r in blocked
+                             if 'interpretation' in r])
         if n in crossings.FIRST:
             batch.append(dict(node=n,cross=nodes[n]['cross'],checks=totals(rows),
                               drawings=crossings.counts(audit,{n})))
     return first,batch
+
+
+def bind_corrections(tasks,proposals):
+    """Also hold every check that can claim a record under replacement."""
+    pending={}
+    replaced={}
+    for key,row in sorted(proposals.items()):
+        pending.setdefault(row['task_id'],{})[key]=row['version']
+        if row['replacement_sha256']:
+            replaced.setdefault(row['replacement_sha256'],{})[key]=row['version']
+    for t in tasks:
+        affected=pending.get(t['task_id'],{}).copy()
+        if replaced:
+            for rid in t['records']:
+                affected.update(replaced.get(digest(rid),{}))
+        if affected:
+            t['pending_corrections']=affected
 
 
 def build(args):
@@ -98,7 +121,7 @@ def build(args):
     locks=parse((run/'public/source-lock.json').read_bytes())
     require(inventory_files(cache/'inputs')==locks, 'Regional source cache differs')
     archives=dict(paint.sources(cache/'archive'))
-    when,drafts,reviews,decisions,paths=evidence_inputs(args,graph,tasks,refs,release)
+    when,drafts,reviews,decisions=evidence_inputs(args,graph,tasks,refs,release)
     groups=inputs.feeds(checks,inv)
     city=inputs.city_records(run,groups)
     comparisons=products.reconcile(args.products,args.products_sha256,release,locks,inv,when)
@@ -111,11 +134,30 @@ def build(args):
     else:
         require(not args.points_sha256,'Missing city point file')
     audit=crossings.geometry_audit(cache,run,graph,tasks,refs,points=points,compare=args.compare)
+    styles={}
+    if args.styles:
+        require(points is not None,'Crossing types require the matching city point snapshot')
+        styles=engineering_crossings.audit(graph,audit,args.styles,args.styles_sha256,points)
+        stamp=datetime.fromisoformat(parse(inputs.checked(args.styles,args.styles_sha256))['retrieved'])
+        require(stamp.utcoffset() is not None and stamp.date()<=when,'Invalid style snapshot date')
+    else:
+        require(not args.styles_sha256,'Missing crossing type file')
+    extra,context=engineering.assemble(cache,run,graph,tasks,refs,audit,styles)
+    rows=inputs.checked_rows(args.corrections,args.corrections_sha256)
+    proposals=(engineering_corrections.assess(rows,tasks,graph,args.evidence,args.earliest,when)
+               if rows else {})
+    extra['correction']=proposals
+    context['open_corrections']=len(proposals)
+    bind_corrections(tasks,proposals)
+    paths=inputs.assess(tasks,refs,graph,reviews,decisions,
+                        as_of=when, evidence=args.evidence, earliest=args.earliest,
+                        offset=args.offset_ft, heading=args.heading_deg)
     hosted=check_site(release,index_pin) if args.live else {}
-    summary=dict(schema=1,goal=GOAL,as_of=str(when),source_date=release['asOf'],
+    summary=dict(schema=2,engineering=context,goal=GOAL,as_of=str(when),source_date=release['asOf'],
         source_commit=release['sourceCommit'],source_files=len(locks),archives=len(archives),
         tracker=digest({n:file_digest(DIR/(n+'.py')) for n in CODE}),
-        pins=dict(release=file_digest(run/'public/release.json'),index=index_pin,
+        pins=dict(corrections=args.corrections_sha256,priors=engineering_prior.PINS if context['legacy_sites'] else {},
+            templates=engineering.engineering_arrows.TEMPLATE_SHA,styles=args.styles_sha256,release=file_digest(run/'public/release.json'),index=index_pin,
             queue=inputs.QUEUE, sources=inputs.SOURCES, city_rows=inputs.CITY_ROWS, points=args.points_sha256,
             drawing_compare=audit.get('draft_commit'), reviews=args.reviews_sha256,
             transitions=args.decisions_sha256, products=args.products_sha256, hosted=hosted),
@@ -123,16 +165,16 @@ def build(args):
                          offset_ft=args.offset_ft,heading_deg=args.heading_deg),
         point_snapshot_utc=drawing_date, release_authorized=False)
     facts={}
-    fact_groups={'feed':groups, 'path':paths, 'drawing':audit['records'], 'draft':drafts,
+    fact_groups={**extra,'feed':groups, 'path':paths, 'drawing':audit['records'], 'draft':drafts,
                  'point':audit.get('points',{}), 'delivery':comparisons, 'observation':city}
     for category, items in fact_groups.items():
         for k,v in items.items():
             facts[category,k]=v
     for k,p in graph['nodes'].items():
-        facts['junction',k]=dict(pilot=p['corridor'],cross=p['cross'],kind=p['kind'],
+        facts['junction',k]=dict(pilot=p['corridor'],cross=p['cross'],kind=p['kind'],xy=p['xy'],
                                   issues=p['issues'],legs=p['legs'])
     for k, arm in graph['arms'].items():
-        facts['arm',k]=dict(node=arm['node'],version=arm['version'],paths=arm['paths'])
+        facts['arm',k]=dict(node=arm['node'],version=arm['version'],street=arm['street'],paths=arm['paths'])
     for k,v in refs.items():
         facts['source',k]=dict(subject=v['subject'], flags=v['flags'], archive=v['archive'],
             independent_geometry=paint.needs_independent_geometry(v),
@@ -144,8 +186,9 @@ def build(args):
         k=task['task_id']
         facts['check',k]=dict(version=task['fingerprint'],node=task['junction_id'],
             kind=task['kind'], arm=task['leg_id'], records=task['records'],
+            **({'corrections':task['pending_corrections']} if task.get('pending_corrections') else {}),
             complete=not task['holds'], holds=task['holds'], views=task['views'], pending=draft_counts[k],
-            evidence=task['evidence_sha256'])
+            evidence=task['evidence_sha256'],interpretation=task['interpretation'],judgment=task['judgment'])
     for decision in decisions:
         t=decision['target']
         facts['transition',t['leg']]=dict(version=t['version'],evidence=digest(decision))
@@ -193,18 +236,18 @@ def use_cache(args):
     if not config.is_file():
         return
     spec=parse(config.read_bytes())
-    allow={'as_of','drafts','points_sha256','compare_r4','reviews_sha256','decisions_sha256',
+    allow={'as_of','drafts','points_sha256','styles_sha256','compare_r4','reviews_sha256','decisions_sha256','corrections_sha256',
            'products_sha256','earliest','offset_ft','heading_deg'}
     require(set(spec)<=allow,'Unexpected private delivery configuration')
     require(all(type(spec[k]) is bool for k in ('drafts','compare_r4') if k in spec),
             'Expected boolean selection')
     if spec.get('compare_r4') is True and not args.compare:
         args.compare=args.cache/'r4'
-    for k in ('points','reviews','decisions','products'):
+    for k in ('points','styles','reviews','decisions','products','corrections'):
         key=k+'_sha256'
         if key in spec and getattr(args,k) is None:
             require(not getattr(args,key),'Supply both file and pin to override cached inputs')
-            ext='.json' if k in ('points','products') else '.jsonl'
+            ext='.json' if k in ('points','styles','products') else '.jsonl'
             setattr(args,k,root/(k+ext))
             setattr(args,key,spec[key])
     if spec.get('drafts') is True and not args.drafts:
@@ -224,12 +267,13 @@ def track(args):
     history=safe_private(args.history or args.cache/'delivery/history.sqlite',args.run)
     directory=safe_private(args.run/'private-delivery',args.run)
     summary,steps,records=build(args)
+    sheets=engineering_work.files(records)
     receipt=checkpoint(history,summary,steps,records)
     out=safe_private(directory/receipt['seal'],args.run)
     out.mkdir(parents=True,mode=0o700,exist_ok=True)
     for name,content in [('outcomes.json',encode(dict(summary=summary,steps=steps,
                                   checkpoint=receipt['seal'],run=receipt['run'],delta=receipt['delta']))+b'\n'),
-                         ('outcomes.md',report(summary,steps,receipt).encode())]:
+                         ('outcomes.md',report(summary,steps,receipt).encode()),*sheets]:
         target=out/name
         if target.exists():
             require(target.read_bytes()==content,'Changed checkpoint report')
@@ -254,7 +298,7 @@ def arguments(argv=None):
     p.add_argument('--as-of',type=day)
     p.add_argument('--drafts',nargs='+',type=Path)
     p.add_argument('--compare',type=Path,help='Unissued R4 folder for changes only')
-    for name in ('points','reviews','decisions','products'):
+    for name in ('points','styles','reviews','decisions','products','corrections'):
         p.add_argument('--'+name,type=Path)
         p.add_argument('--'+name+'-sha256')
     p.add_argument('--evidence',type=Path)

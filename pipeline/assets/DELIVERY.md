@@ -68,6 +68,7 @@ The default run needs no provider credentials or drafts. The production operator
 |---|---|---|
 | `as_of` | ISO date between the baseline and assessment day | Bound the validity of evidence. Defaults to the release date. |
 | `drafts` | `true` reads `delivery/drafts/*.json` | Validate raw draft exports with the [intake rules](review_inbox.py). Replays collapse by UUID. Conflicts fail. Drafts remain pending. |
+| `styles_sha256` | `delivery/styles.json` | Compare LADOT crosswalk attributes to the paired point file by ID. Reacquire both if coverage changes. |
 | `points_sha256` | `delivery/points.json` | Recheck the agency point snapshot below. |
 | `compare_r4` | `true` uses the pinned marking archive in `$CACHE/r4/` | Identify added, retained or absent drawings in the [unissued draft](INTERSECTIONS.md). |
 | `reviews_sha256` | `delivery/reviews.jsonl` | Reassess the current [approach decisions](marking_review.md) from the protected captures. |
@@ -84,7 +85,7 @@ python -B pipeline/assets/la_delivery.py "$CACHE" "$RUN" --points "$SNAPSHOT" --
 
 The query checks the object ID set in each window, rejects truncation and merges overlapping windows only when records agree. It uses California State Plane Zone V, EPSG 2229, US survey feet, then restricts points to the existing LA City approach search areas. The check asks whether a point falls in the convex hull of the archived drawing. It reports both shared points and multiple hits as ambiguous. Boundary hits count. The geometry stays untouched. A date attribute may be blank and is never taken as an imagery capture date. The point-only provenance rule also applies without a fresh snapshot. A corrected footprint needs its own independent geometry.
 
-The optional [placement comparison](delivery_products.py) accepts a pinned `sds.placement-comparison.v1` report. It binds the source and site commits, assessment date, per-feed placement manifests, review and history streams, original capture hashes and reported normalized rows for both map and CAD. See the [offline tests](test_delivery.py) for the exact schema. It compares asset ID, type, layer identity across products, geometry, observation and review hashes. A missing or mismatched row stays visible. The current code cannot independently extract those identities from the public map and native CAD files. Even two agreeing reports remain blocked. Controls, unverified positions and pavement are ineligible.
+The optional [placement comparison](delivery_products.py) accepts a pinned `sds.placement-comparison.v1` report. It binds the source and site commits, assessment date, per-feed placement manifests, review and history streams, original capture hashes and reported normalized rows for both map and CAD. See the [offline tests](test_delivery.py) for the exact schema. It compares asset ID, type, layer identity across products, geometry, observation and review hashes. A missing or mismatched row stays visible. The general comparison cannot independently extract every identity from the public map and native CAD files. A [separate curb reader](ENGINEERING_EXPORT.md) checks two reference cuts only. Even two agreeing reports remain blocked. Controls, unverified positions and pavement are ineligible.
 
 ## December 14 baseline and continuation
 
@@ -94,3 +95,16 @@ The optional [placement comparison](delivery_products.py) accepts a pinned `sds.
 - The pilot starts with 280 source junctions, 29 possible crossings, 974 source approaches, 14,610 checks and 306 named paths. Of the 10,714 pavement checks, 7,115 have no nearby record. None had an accepted pair of views in this replay. All 306 paths remain held. No verified placement, paint release or CAD delivery resulted.
 
 The next production work is dated, permitted overhead and street evidence for the four approaches at Westwood and Ohio. Reconcile the two flagged crossings and inferred limit lines against measured curb and transition geometry. Hold the adjoining blocks until the opposite junctions also pass. Preserve source identity and per-asset layers across municipal boundaries. Advance the citywide, adjacent and county scopes separately. A future product reader must recover actual identities and positions from deployed artifacts before any direct delivery credit can be enabled.
+
+
+## Engineering records and field sheets
+
+The [production plan](ENGINEERING.md) governs disposition. The basic inspection report measures evidence only. The private checkpoint also requires judgment against the current context, including referral dependencies. The public viewer has no inspection workflow.
+
+The per-checkpoint `approaches.csv` lists directions, controlling records to inspect, cross-section conflicts, transition links and the possible crossings that still need a connectivity decision. `inspection.csv` retains every subject, even where the original search returned nothing. The coordinates identify the junction. They cannot be reused as asset positions. A blank historical lane count means no usable count. These sheets are read-only derivatives. Write actual decisions to the controlled inputs. The `control`, `prior`, `pattern`, `agency_style`, `arrow`, `continuity`, `criterion` and `check` streams preserve the comparisons behind them.
+
+For a fresh confidential comparison after the standard rebuild, collect a separate snapshot with `python -B pipeline/assets/engineering_crossings.py "$RUN/intersections/intersections.json" "$NEW_FILE"`. Check and pin the original content, set `styles_sha256`, and retain both source files under the configured names. An optional archive of the two site model reports is fetched at a fixed revision with `la_rebuild.py --fetch`. Without that cache no historical comparison is claimed. A partial or changed cache fails.
+
+### Private proposed additions or replacements
+
+Supply `--corrections` and `--corrections-sha256`, or `corrections_sha256` for `delivery/corrections.jsonl`. Set the earliest permitted capture date and evidence directory. Each row carries a stable UUID in `proposal_id`, `task_id`, `fingerprint`, `interpretation_version` from the worksheet context version and `replaces` as an existing candidate ID or null. Record `movement`, `reason`, `author`, independent `checker`, `inspected`, `checked`, `method`, positive `uncertainty_ft`, `crs` of `EPSG:2229`, measured two-dimensional `geometry` with GeoJSON structure, and the two capture objects `overhead` and `street`. Keep the raw row private. Review the [schema and association checks](engineering_corrections.py) before collecting evidence. Pending proposals must be retained for this source edition. Resolve them through adjudication of a new internal source edition, leaving the original record history intact.

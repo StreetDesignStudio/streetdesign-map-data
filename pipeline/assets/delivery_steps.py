@@ -46,6 +46,34 @@ def steps_for(s):
            'A removal can hide a defect while leaving a nearby record in the same class.',
            'each drawing and the pinned draft revision','The draft has no release authority.',
            'Trace each changed record to a replacement or dated evidence of absence.')
+    if 'engineering' in s:
+        e=s['engineering']
+        control=e['controls']
+        record('Control and section','BLOCKED' if s['tasks']['checked']<s['tasks']['checks'] else 'PASS',
+               'Bind directional controls and historical lane sections to individual approaches.',
+               f"{control.get('mixed',0)} arms have mixed indications and {control.get('unknown',0)} lack a unique control. "
+               f"{e['prior'].get('matched',0)} have a matched model, including {e['no_lane_count']} without an aerial count.",
+               'A side-street stop or intersection signal cannot define every movement.',
+               'control, prior, legacy_site and check records',
+               f"{e['width_conflicts']} historical allocations exceed their modeled curb width.",
+               'Check control faces, flow, storage, lane widths and exclusions against the measured cross section.')
+        record('Symbols and crossings','PASS' if paint['checked']==paint['checks'] else 'BLOCKED',
+               'Compare stock shapes, handedness, archived drawing status and agency crosswalk types.',
+               f"{e['matched_shape']} of {e['drawn']} drawn arrows match their declared shape best. "
+               f"{e['varied_styles']} search areas contain different agency crossing types.",
+               'The correct template can still be in the wrong lane. Check each crossing separately.',
+               'arrow, agency_style, site_style and criterion records',
+               f"{e['changed_arrows']} drawn arrow directions differ from their earlier labels. "
+               f"{e['open_corrections']} measured proposals await a new source edition.",
+               'Read and measure the actual marking and resolve changes with an independent checker.')
+        record('Continuity and omissions','PASS' if paths['inspect']==paths['named'] else 'BLOCKED',
+               'Compare longitudinal line identities in three sections and models at both ends of each path.',
+               f"{e['membership_changes']} of {e['patterns']} approaches change record membership. "
+               f"{e['comparison_paths'].get('check_transition',0)} paths have different historical profiles.",
+               'Locate actual breaks, taper ends and buffer changes before drawing through a block.',
+               'pattern and continuity records',
+               'A change can be a tile seam or dashed interval. Matching endpoints can conceal midblock changes.',
+               'Inspect the full interval between independently verified ends.')
     record('Imagery evidence','PASS' if s['paired_views']==paint['checks'] else 'BLOCKED',
            'Recheck capture dates, permitted use, image files and full approach visibility.',
            f"Of {paint['checks']:,} pavement checks, {s['views']['overhead']:,} have usable overhead evidence, "

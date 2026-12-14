@@ -446,7 +446,7 @@ def blockers(task, index, review, root, earliest, as_of):
     return sorted(set(reasons))
 
 
-def assess(rows, index, reviews, root, earliest, as_of):
+def assess(rows, index, reviews, root, earliest, as_of, *, context=None):
     claimed = defaultdict(list)
     referrals = []
     extra = set(reviews)
@@ -455,6 +455,8 @@ def assess(rows, index, reviews, root, earliest, as_of):
         extra.discard(key)
         review = reviews.get(key)
         task['holds'] = blockers(task, index, review, root, earliest, as_of)
+        if context:
+            context(task,review)
         if review and review.get('fingerprint') == task['fingerprint']:
             actions = review.get('decisions')
             if isinstance(actions, dict):
