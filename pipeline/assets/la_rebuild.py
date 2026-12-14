@@ -10,6 +10,7 @@ from delivery_history import safe_private
 from la_inventory import REPO, inputs
 from marking_review import ARCHIVES
 from la_bundle import assemble
+import engineering_prior
 
 DIR=Path(__file__).resolve().parent
 CAMS='567bcf87cdaa446280f42218a2ecd0eee4979c49b0b83c5ea6e29c14aa6cca54'
@@ -25,7 +26,7 @@ WORK={
     'reference':('Verify the issued reference files.', 'Release manifest', 'Avoid changing current map inputs while checking the next edition.'),
     'intersection_network':('Follow transitions past the original search.', 'Path index', 'Avoid truncating turn pockets at the search limit.'),
     'intersection_decisions':('Recheck connections and ends.', 'Blocked and eligible paths', 'Prevent premature midblock inference.'),
-    'la_delivery':('Compare outcomes with history.', 'Private checkpoint', 'Credit only measured progress toward matching map and CAD assets.')
+    'la_delivery':('Interpret control, roadway, crossing and line evidence against prior editions.', 'Private checkpoint', 'Credit only measured progress toward matching map and CAD assets.')
 }
 
 
@@ -73,6 +74,7 @@ def rebuild(cache,out,fetch,jobs):
                 if sha256(tmp.read_bytes()).hexdigest()!=h:raise ValueError('New edition of '+name)
                 tmp.replace(file)
             if sha256(file.read_bytes()).hexdigest()!=h:raise ValueError('Archive drift '+name)
+        engineering_prior.load(cache,fetch=fetch)
     step('la_inventory',inv/'inventory.json',raw,inv,'--lock',DIR/'la-source-lock.json')
     step('curb_alignment',curb/'curb-audit.json',raw,archive/ARCHIVES['curb'][0],curb,'--inventory',inv/'inventory.json')
     step('la_corridor_review',pilot/'audit.json','--cache',cams,'--expect-content',CAMS,'--controls',raw/'socal_intersection_control.geojsonl.gz',

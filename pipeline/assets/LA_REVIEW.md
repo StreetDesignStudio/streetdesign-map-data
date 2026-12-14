@@ -1,6 +1,6 @@
 # LA asset inventory and review
 
-Use the [SDS map](https://streetdesignstudio.github.io/map/?reach=city) for source inspection. The release unit is a versioned set of geometry, evidence and exclusions. A source row is an observation. A field asset can have several observations, components, signs and faces. Keep the raw identity, source coordinates, date, method and uncertainty through every step.
+Use the [SDS map](https://streetdesignstudio.github.io/map/?reach=city) for reference features and exports. Follow the [engineering production plan](ENGINEERING.md) for internal work. The release unit is a versioned set of geometry, evidence and exclusions. A source row is an observation. A field asset can have several observations, components, signs and faces. Keep the raw identity, source coordinates, date, method and uncertainty through every step.
 
 ## Reproduce the December 14 edition
 
@@ -44,13 +44,13 @@ The views overlap. Simi Valley is in Ventura County. Malibu is county only. Prox
 
 ## Review and return
 
-In the map choose **Review**, inspect a curb flag or a named approach, or record an observation on a selected point or the map center. Compare surface geometry in an overhead view to a dated street-level image or field observation. Record image references, dates and issues including obstruction, changed conditions, possible duplicates and absence. The street view camera location is never a surveyed asset. Browser drafts stay on the device. Export them to a private folder before clearing browser data.
+In the site checkout run `python -B pipeline/serve_la_review.py dist` against the built distribution. Keep private files outside that directory. Open [the local inspection workspace](http://127.0.0.1:8050/sds-inspection/) and choose **Review**. Then inspect a curb flag or a named approach, or record an observation on a selected point or the map center. Compare surface geometry in an overhead view to a dated street-level image or field observation. Record image references, dates and issues including obstruction, changed conditions, possible duplicates and absence. The street view camera location is never a surveyed asset. Browser drafts stay on the device. Export them to a private folder before clearing browser data.
 
 ```bash
 python -B pipeline/assets/review_inbox.py /tmp/sds-run /tmp/pending.jsonl /path/to/SDS-review-*.json
 ```
 
-Repeated draft IDs must be identical. Stale editions, moved inspection targets and invented approach IDs fail intake. Intake binds the curb archive ordinal or exact task fingerprint and emits only pending work. General observations require source and jurisdiction matching. An independent reviewer must check identity, image rights, registration, date, geometry and uncertainty, then supply the protected evidence files and adjudication ledger to the two gates. Keep originals and rejected alternatives. Neither CLI trusts a browser decision. Release approved positions first for LA City, then for adjoining municipalities and lastly for the county. A failed gate leaves the last issued data intact. The public inspector can be updated separately from approved geometry.
+Repeated draft IDs must be identical. Stale editions, moved inspection targets and invented approach IDs fail intake. Intake binds the curb archive ordinal or exact task fingerprint and emits only pending work. General observations require source and jurisdiction matching. An independent reviewer must check identity, image rights, registration, date, geometry and uncertainty, then supply the protected evidence files and adjudication ledger to the two gates. Keep originals and rejected alternatives. Neither CLI trusts a browser decision. Release approved positions first for LA City, then for adjoining municipalities and lastly for the county. A failed gate leaves the last issued data intact. The production workspace stays separate from the public map.
 
 ## Sources
 

@@ -1,5 +1,6 @@
 """Recompute outcomes from producer inputs. Do not trust a previous status export."""
 from collections import Counter, defaultdict
+from engineering import judgment
 import gzip
 from hashlib import sha256
 from pathlib import Path
@@ -98,7 +99,15 @@ def assess(tasks, refs, graph, observations, decisions, *, as_of, evidence=None,
     require(set(by_arm)==eligible and all(v==set(paint.SUBJECTS) for v in by_arm.values()),
             'Incomplete inspection denominator')
     paint.checked_image.cache_clear()
-    paint.assess(tasks,refs,reviews,evidence,earliest,as_of)
+    def check_context(t,review):
+        # Owner holds must invalidate dependent referrals, including chains.
+        if t.get('pending_corrections'):
+            t['holds'].append('pending_measured_correction')
+        if 'interpretation' in t:
+            t['judgment']=judgment(t,review)
+            if t['judgment']!='documented':
+                t['holds'].append('engineering_'+t['judgment'])
+    paint.assess(tasks,refs,reviews,evidence,earliest,as_of,context=check_context)
     for t in tasks:
         key=t['task_id']
         t['evidence_sha256']=digest(reviews[key]) if key in reviews else None
@@ -131,7 +140,8 @@ def join_ends(tasks, graph, raw):
         require(n==t['junction_id'] and t['task_id']==t['leg_id']+'/'+t['kind'], 'Wrong arm')
         if t['holds']:
             holds[n].add(t['leg_id'])
-        observed[n].append((t['task_id'],t['fingerprint'],t.get('evidence_sha256'),t['holds']))
+        observed[n].append((t['task_id'],t['fingerprint'],t.get('evidence_sha256'),
+                            t.get('interpretation',{}).get('version'),t.get('pending_corrections'),t['holds']))
     versions = {n:digest(sorted(rows)) for n,rows in observed.items()}
     require(set(raw['paths'])=={p for p,v in graph['paths'].items() if v['route']},
             'Changed path denominator')

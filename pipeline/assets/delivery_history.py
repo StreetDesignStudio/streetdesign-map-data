@@ -115,6 +115,11 @@ def checkpoint(path, summary, steps, records):
         db.executescript(SCHEMA)
         db.execute('BEGIN IMMEDIATE')
         parent, last, prior, previous_date = recover(db)
+        # A missing correction ledger must not silently restore an old absence.
+        # Pending proposals are append-only for this pinned source edition.
+        for key,previous in prior.items():
+            if key[0]=='correction':
+                require(records.get(key)==previous,'Pending correction omitted or rewritten')
         require(not previous_date or summary['as_of']>=previous_date, 'Out-of-order checkpoint')
         seq = db.execute('SELECT coalesce(max(run),0) FROM runs').fetchone()[0]
         if snapshot == last:
