@@ -19,6 +19,8 @@ Without `--fetch` the same command with a new output directory runs from the ret
 
 Use only the seven files in `public/` for a focused site release. Compare the SHA-256 of `release.json` with [the expected checksum](la-release.sha256). The release pins the six products individually. Archive all other run outputs privately. If inputs change, stage a **new** version, examine differences in the geographic roster, source IDs, evidence, records in each scope and per-class omissions, replay the tests and review the deployment diff. Never overwrite an issued version. Refresh the map data directory, module import versions, manifest pin and targeted site release together. Revert by switching back to the previous immutable bundle and code together.
 
+The [intersection review procedure](INTERSECTIONS.md) extends this run with a separately pinned road guide and private queues outside `public/`. For that supplemental map tool, the only publishable output there is `intersections/intersections.json`. Keep the inspection and decision files private. The seven-file review release remains unchanged.
+
 ## Where each record goes
 
 1. Ingest raw provider rows with `build_layers.py`. Retain source IDs and versioned originals. `dedupe_layers.py` suppresses exact replays and tracks proximity separately. Historical downloads may already have lost observations. Recovery requires the original source, never a geometrically invented point.
