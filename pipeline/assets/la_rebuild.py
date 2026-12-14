@@ -41,7 +41,13 @@ def rebuild(cache,out,fetch,jobs):
     expected=(DIR/'la-release.sha256').read_text().split()[0]
     if sha256((out/'public'/'release.json').read_bytes()).hexdigest()!=expected:
         raise ValueError('Web edition differs. Compare products before release.')
-    print('Reference bundle reproduced. No public data changed.',flush=True)
+    # Supplemental guides have their own pin. All work queues stay outside
+    # public/ so the issued bundle and the Actions upload remain unchanged.
+    extra=out/'intersections'
+    run('intersection_network',cache,out,extra)
+    run('intersection_decisions',extra/'intersections.json',extra/'midblocks-private.json',
+        '--as-of','2026-12-14')
+    print('Reference bundle and intersection guide reproduced. No public data changed.',flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

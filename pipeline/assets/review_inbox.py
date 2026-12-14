@@ -31,7 +31,7 @@ def inputs(run):
     check(digest(run/'pilot'/'legs.geojson')==corridors['legs_sha256'],'Changed legs')
     return release,nodes,positions,tasks
 
-def validate(d,release,nodes,positions,tasks):
+def validate(d,release,nodes,positions,tasks,network=None):
     check(set(d)=={'id','edition','release','created','target','finding','note','evidence'},'Unexpected draft fields')
     check(str(uuid.UUID(d['id']))==d['id'] and d['finding'] in FIELDS and valid(d['note'],1000),'Invalid observation')
     check(d['edition']==release['sourceCommit'] and d['release']==release['files'],'Stale draft')
@@ -51,6 +51,12 @@ def validate(d,release,nodes,positions,tasks):
         check(set(t)==fields and p['properties']['asset_class']==t['category'] and
               all(abs(a-b)<.000000051 for a,b in zip(xy,p['geometry']['coordinates'])),'Curb source mismatch')
         result.update(route='position_check',source=p)
+    elif kind=='transition':
+        from intersection_decisions import validate_transition
+        check(network is not None and network['source']==release['sourceCommit'] and
+              network['corridors']==release['files']['corridors.json'],'Missing or stale intersection index')
+        validate_transition(t,network)
+        result.update(route=t['category'])
     elif kind=='corridor':
         node=nodes[key]
         check(set(t)==fields|{'leg'} and node['xy']==xy and t['leg'] in [l[0] for l in node['legs']],'Wrong approach')
@@ -66,13 +72,17 @@ def validate(d,release,nodes,positions,tasks):
     else:raise ValueError('Unknown target')
     return result
 
-def intake(run,drafts,out):
+def intake(run,drafts,out,intersections=None):
+    network=None
+    if intersections is not None:
+        from intersection_decisions import pinned
+        network=pinned(intersections)
     snapshot=inputs(run);items={}
     for path in drafts:
         doc=parse(path.read_bytes())
         check(set(doc)=={'schema','kind','drafts'} and doc['schema']==1 and doc['kind']=='sds-inspection-drafts','Wrong format')
         for d in doc['drafts']:
-            item=validate(d,*snapshot)
+            item=validate(d,*snapshot,network=network)
             check(items.setdefault(d['id'],item)==item,'Conflicting revision for same draft ID')
     check(bool(items),'No drafts')
     with out.open('xb') as sink:
@@ -82,4 +92,5 @@ def intake(run,drafts,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('run',type=Path);p.add_argument('out',type=Path);p.add_argument('drafts',type=Path,nargs='+')
+    p.add_argument('--intersections',type=Path,help='Pinned intersections.json for transition drafts')
     intake(**vars(p.parse_args()))
