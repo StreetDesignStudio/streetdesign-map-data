@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Replay private placement gates on seven locked regional feeds and emit only totals."""
+"""Replay placement on seven locked feeds. Keep optional city hold references private."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import tempfile
+import shutil
 
 import shapely as sh
 
@@ -35,9 +36,13 @@ def reconcile(roster, scope, key, totals):
 
 
 def build(root, edition, out, as_of, jobs=1,
-          lock=Path(__file__).with_name('la-source-lock.json')):
+          lock=Path(__file__).with_name('la-source-lock.json'), private_city=None):
     root, edition, out = map(Path, (root, edition, out))
     placement.require(not out.exists(), 'output_exists')
+    if private_city is not None:
+        from delivery_history import safe_private
+        private_city=safe_private(private_city,out.parent)
+        private_city.mkdir(parents=True,mode=0o700)
     placement.day(as_of)
     expected = placement.parse(Path(lock).read_bytes())
     placement.require(inventory.inputs(root) == expected, 'source_drift')
@@ -59,6 +64,10 @@ def build(root, edition, out, as_of, jobs=1,
             summary[scope] = dict(workers.map(scan, tasks))
             for key, totals in summary[scope].items():
                 reconcile(roster, scope, key, totals)
+                if scope=='city' and private_city is not None:
+                    # Only the source row, observation digest, jurisdiction and hold codes.
+                    # No raw features, ledger, imagery or review text.
+                    shutil.copyfile(work/scope/key/'review.jsonl.gz',private_city/(key+'.jsonl.gz'))
                 print(scope, key, totals['counts'], flush=True)
     placement.require(inventory.inputs(root) == expected and placement.parse(edition.read_bytes()) == roster,
                       'inputs_changed')
@@ -74,5 +83,6 @@ if __name__ == '__main__':
         parser.add_argument(name, type=Path)
     parser.add_argument('--as-of', required=True)
     parser.add_argument('--jobs', type=int, default=1)
+    parser.add_argument('--private-city',type=Path)
     parser.add_argument('--lock', type=Path, default=Path(__file__).with_name('la-source-lock.json'))
     build(**vars(parser.parse_args()))

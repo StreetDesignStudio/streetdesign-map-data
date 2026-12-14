@@ -308,6 +308,20 @@ def collect(legs, files, land):
 # the underlying source was a valid signal, parking rule or asset observation.
 NEEDS_CORRECTION = {'withheld', 'restricted_source', 'standardized', 'inferred',
                     'route_only', 'curb_aligned'}
+# NavigateLA 161 supplies a location point. A drawing attributed to that
+# point has no agency-sourced stripe endpoints. Keep the old fingerprints
+# stable and enforce this distinction when assessing a proposed decision.
+POINT_SOURCE = 'authoritative_ladot_161'
+
+
+def point_derived(record):
+    return record.get('attributes', {}).get('provenance') == POINT_SOURCE
+
+
+def needs_independent_geometry(record):
+    return point_derived(record) or bool(NEEDS_CORRECTION.intersection(record['flags']))
+
+
 PROVIDERS = {
     'overhead': {'image.gis.lacounty.gov', 'server.arcgisonline.com', 'wayback.maptiles.arcgis.com'},
     'street': {'graph.mapillary.com', 'api.kartaview.org'},
@@ -417,7 +431,7 @@ def blockers(task, index, review, root, earliest, as_of):
             any(v not in ('confirm', 'reject', 'other_leg', 'duplicate') for v in decisions.values())):
         return reasons + ['unresolved_records']
     yes = [k for k, v in decisions.items() if v == 'confirm']
-    if any(NEEDS_CORRECTION.intersection(index[k]['flags']) for k in yes):
+    if any(needs_independent_geometry(index[k]) for k in yes):
         reasons.append('independent_geometry_required')
     if yes and review.get('geometry_checked') is not True:
         reasons.append('geometry_unchecked')

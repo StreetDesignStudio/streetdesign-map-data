@@ -196,6 +196,15 @@ class Evidence(unittest.TestCase):
         self.record['street']['full_leg_clear'] = False
         self.assertIn('incomplete_street', self.check())
 
+    def test_city_location_point_does_not_establish_stripe_geometry(self):
+        self.assertEqual(self.check(), [])
+        self.index['a'] = dict(subject='crosswalk', flags=[],
+                               attributes=dict(provenance='authoritative_ladot_161'))
+        self.assertEqual(self.check(), ['independent_geometry_required'])
+        self.record['decisions']['a'] = 'reject'
+        self.record['street']['count'] = self.record['overhead']['count'] = 0
+        self.assertEqual(self.check(), [])
+
     def test_bad_bytes_and_reused_pixels(self):
         capture = self.record['street']['captures'][0]
         for data in [b'not an image', (self.root/'overhead.png').read_bytes()]:

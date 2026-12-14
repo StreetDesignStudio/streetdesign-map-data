@@ -21,6 +21,8 @@ Use only the seven files in `public/` for a focused site release. Compare the SH
 
 The [intersection review procedure](INTERSECTIONS.md) extends this run with a separately pinned road guide and private queues outside `public/`. For that supplemental map tool, the only publishable output there is `intersections/intersections.json`. Keep the inspection and decision files private. The seven-file review release remains unchanged.
 
+Each full rebuild also updates the [private production history](DELIVERY.md). It links each check to its source, intermediate result and effect on the map and CAD. Keep the history and per-record placement holds outside the public artifact.
+
 ## Where each record goes
 
 1. Ingest raw provider rows with `build_layers.py`. Retain source IDs and versioned originals. `dedupe_layers.py` suppresses exact replays and tracks proximity separately. Historical downloads may already have lost observations. Recovery requires the original source, never a geometrically invented point.
