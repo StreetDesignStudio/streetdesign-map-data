@@ -1,0 +1,32 @@
+name: LA asset review
+on:
+  pull_request:
+    paths: ['pipeline/assets/**', '.github/workflows/la-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r pipeline/assets/requirements-la.txt
+      - name: Exercise evidence and geometry rejections
+        run: python -B -m unittest discover -s pipeline/assets -p 'test_*.py'
+      - name: Replay locked sources and check the public bundle checksum
+        if: github.event_name == 'workflow_dispatch'
+        run: python -B pipeline/assets/la_rebuild.py "$RUNNER_TEMP/cache" "$RUNNER_TEMP/run" --fetch
+      - name: Retain only the public counts and inspection indexes
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: la-inventory
+          path: ${{ runner.temp }}/run/public/
+          if-no-files-found: error
+          retention-days: 7

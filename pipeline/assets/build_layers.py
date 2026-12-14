@@ -8,6 +8,8 @@ source (ArcGIS REST), keeps the agency's own attributes, adds city, county, agen
 source name, source URL, source id, source date and license to every record, drops
 records outside the seven SoCal counties, and writes OUT_DIR/<id>.geojsonl plus
 OUT_DIR/<id>.json (counts by source, city and county, sources left out and why).
+Overlapping control observations go to OUT_DIR/review/<id>.controls.jsonl.gz,
+separate from production tiles, with source references and candidate distances.
 
 Rules: nothing is invented. An inventory is kept when the agency's last edit is
 2021-01-01 or later; where no edit date is published the download date is shown and
@@ -17,9 +19,13 @@ exists, and are labeled as such on every record.
 Runs on a GitHub runner (agency servers are not reachable from the cloud workspace).
 Needs: pyshp, shapely. OSM fill needs osmium-tool and a Geofabrik extract (OSM_PBF).
 """
-import json, os, re, sys, time, io, zipfile, datetime, subprocess, urllib.request, urllib.parse, math
+import json, os, re, sys, time, io, zipfile, datetime, subprocess, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from collections import Counter, defaultdict
+from collections import Counter
+if __package__:
+    from .dedupe_layers import Near, Review
+else:
+    from dedupe_layers import Near, Review
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'socal-asset-layers/1.0 (public data inventory)'}
@@ -184,7 +190,7 @@ def arcgis_fetch(url, where='1=1', bbox=None, chunk=None, out_fields='*'):
                 if v is None: continue
                 if k in domains and str(v) in domains[k]: a[k] = domains[k][str(v)]
                 elif k in dates and isinstance(v, (int, float)):
-                    try: a[k] = datetime.datetime.utcfromtimestamp(v / 1000).date().isoformat()
+                    try: a[k] = datetime.datetime.fromtimestamp(v / 1000, datetime.timezone.utc).date().isoformat()
                     except Exception: pass
             out.append((a.get(oid), a, g))
         return out
@@ -194,7 +200,7 @@ def arcgis_fetch(url, where='1=1', bbox=None, chunk=None, out_fields='*'):
     # the agency's last update of the layer: the later of its data edit and its layer edit
     ei = info.get('editingInfo') or {}
     edit = max([v for v in (ei.get('dataLastEditDate'), ei.get('lastEditDate')) if v] or [0])
-    edited = datetime.datetime.utcfromtimestamp(edit / 1000).date().isoformat() if edit else ''
+    edited = datetime.datetime.fromtimestamp(edit / 1000, datetime.timezone.utc).date().isoformat() if edit else ''
     return info, feats, edited, len(ids)
 
 
@@ -270,7 +276,7 @@ def osm_control(pbf, work):
         if not line: continue
         f = json.loads(line); p = f['properties']; g = f['geometry']
         ts = p.get('@timestamp')
-        date = datetime.datetime.utcfromtimestamp(ts).date().isoformat() if isinstance(ts, (int, float)) else str(ts or '')[:10]
+        date = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat() if isinstance(ts, (int, float)) else str(ts or '')[:10]
         if g['type'] == 'Point':
             h = p.get('highway')
             if h == 'traffic_signals':
@@ -286,43 +292,45 @@ def osm_control(pbf, work):
         elif p.get('junction') in ('roundabout', 'circular'):
             c = g['coordinates'] if g['type'] == 'LineString' else (g['coordinates'][0] if g['type'] == 'Polygon' else g['coordinates'][0][0] if g['type'] == 'MultiPolygon' else g['coordinates'][0])
             xs = [q[0] for q in c]; ys = [q[1] for q in c]
-            rings.append((sum(xs) / len(xs), sum(ys) / len(ys), p.get('@id'), date, (max(xs) - min(xs)), c[0] == c[-1]))
-    # one point per roundabout: ways of the same ring fall within 35 m of each other
-    used = []
-    for x, y, wid, date, w, closed in sorted(rings, key=lambda r: -r[5]):
-        if any(abs(x - ux) < 0.0004 and abs(y - uy) < 0.00035 for ux, uy in used): continue
-        used.append((x, y))
-        yield 'way/%s' % wid, {'control': 'Roundabout', 'date': date}, {'type': 'Point', 'coordinates': [x, y]}
+            rings.append((sum(xs) / len(xs), sum(ys) / len(ys), p.get('@id'), date, c[0] == c[-1]))
+    # An open way can be a fragment of a ring. Never publish its midpoint as
+    # another roundabout. Keep the source observation for review below.
+    for x, y, wid, date, closed in sorted(rings, key=lambda r: (not r[4], str(r[2]))):
+        props = {'control': 'Roundabout', 'date': date, 'closed_way': closed,
+                 'geometry_basis': 'inferred mean of OSM way vertices'}
+        yield 'way/%s' % wid, props, {'type': 'Point', 'coordinates': [x, y]}
 
 
-class Near:
-    """Point index for 'is there already a record within R metres'."""
-    def __init__(self, r_m):
-        self.r = r_m; self.cell = r_m / 111000.0; self.g = defaultdict(list)
-    def key(self, x, y): return int(x / (self.cell * 1.2)), int(y / self.cell)
-    def add(self, x, y, tag=None): self.g[self.key(x, y)].append((x, y, tag))
-    def hit(self, x, y, tag=None):
-        kx, ky = self.key(x, y)
-        for i in (-1, 0, 1):
-            for j in (-1, 0, 1):
-                for px, py, t in self.g.get((kx + i, ky + j), ()):
-                    if tag is not None and t != tag: continue
-                    dx = (px - x) * 111000 * math.cos(math.radians(y)); dy = (py - y) * 111000
-                    if dx * dx + dy * dy <= self.r * self.r: return True
-        return False
+# Public control references only. Never forward arbitrary service fields,
+# review comments, contact details or project photo metadata into the queue.
+CONTROL_FIELDS = {
+    'agency', 'source_url', 'source_id', 'source_type', 'source_name',
+    'source_date', 'source_date_basis', 'county', 'city', 'year', 'license',
+    'control', 'direction', 'face', 'sign_type', 'street', 'xstreet', 'st1',
+    'st2', 'st3', 'closed_way', 'geometry_basis', 'status',
+}
+
+
+def reference(props):
+    return (props['source_url'], props['source_id'], props['control'])
 
 
 # ---------- build ----------
 def build(layer, out, places, tiger_dir):
     lid = layer['id']
     path = os.path.join(out, lid + '.geojsonl')
-    summ = {'id': lid, 'title': layer['title'], 'built': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'count': 0,
+    summ = {'id': lid, 'title': layer['title'], 'built': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'count': 0,
             'sources': [], 'left_out': list(layer.get('left_out', [])), 'by_county': Counter(), 'by_city': Counter(), 'by_control': Counter(), 'by_road_class': Counter(), 'outside_region': 0}
-    near_sig = Near(45); near_sign = Near(20)
+    # These are search radii only. A nearby crossing may be on another
+    # approach or have a different control. Keep every competing observation
+    # out of production tiles until a reviewer resolves the association.
+    near_sig = Near(45); near_sign = Near(20); near_ring = Near(35)
+    review = Review(out, lid, 'controls')
+    reasons = Counter()
     covered_counties = set()
     w = open(path, 'w', encoding='utf-8')
 
-    def emit(props, geom, src):
+    def emit(props, geom, src, *, reason=None, matches=()):
         pt = rep_point(geom)
         if not pt: return False
         county, city = places.locate(pt[0], pt[1])
@@ -336,6 +344,16 @@ def build(layer, out, places, tiger_dir):
             if rc: props['road_class'] = rc
             summ['by_road_class'][rc or 'not published'] += 1
         props.update(src)
+        if reason:
+            candidates = [
+                dict(source_url=url, source_id=oid, control=control, distance_m=round(distance, 3))
+                for distance, (url, oid, control) in sorted(matches)
+            ]
+            feature = {'type': 'Feature', 'geometry': geom,
+                       'properties': {k: v for k, v in props.items() if k in CONTROL_FIELDS}}
+            review.write({'reason': reason, 'observation': feature, 'candidates': candidates})
+            reasons[reason] += 1
+            return True
         w.write(json.dumps({'type': 'Feature', 'properties': props, 'geometry': {'type': geom['type'], 'coordinates': rnd(geom['coordinates'])}}, separators=(',', ':')) + '\n')
         summ['count'] += 1; summ['by_county'][county] += 1; summ['by_city'][props['city']] += 1
         if 'control' in props: summ['by_control'][props['control']] += 1
@@ -362,7 +380,7 @@ def build(layer, out, places, tiger_dir):
                 lic = (s.get('license') or re.sub(r'\s+', ' ', info.get('copyrightText') or '').strip() or 'Public agency web service; no license text published')[:160]
                 src = {'agency': agency, 'source_name': name, 'source_url': url, 'source_date': edited or TODAY,
                        'source_date_basis': 'agency last edit' if edited else 'download date (agency publishes no edit date)', 'license': lic, 'source_type': 'agency'}
-                kept = 0; pending = []; near_dup = 0
+                kept = 0; pending = []; held = 0
                 for oid, a, g in feats:
                     if layer.get('pick'):
                         p = {k: pick(a, pats) for k, pats in layer['pick'].items()}
@@ -382,21 +400,26 @@ def build(layer, out, places, tiger_dir):
                         if not c: continue
                         p['control'] = c
                     p['source_id'] = str(oid)
-                    if 'control' in p:
-                        # a record already carried by a higher-priority agency source is not repeated
+                    if lid == 'socal_intersection_control' and 'control' in p:
                         x, y = rep_point(g)
                         idx = near_sig if 'ignal' in p['control'] else near_sign
-                        if idx.hit(x, y): near_dup += 1; continue
-                        pending.append((idx, x, y, p['control']))
-                    if emit(p, g, src): kept += 1
-                for idx, x, y, c in pending: idx.add(x, y, c)
-                if total and not kept and not near_dup:
+                        matches = list(idx.matches(x, y))
+                        if matches:
+                            held += emit(p, g, src, reason='near_higher_priority_agency', matches=matches)
+                            continue
+                    if emit(p, g, src):
+                        kept += 1
+                        if lid == 'socal_intersection_control' and 'control' in p:
+                            pending.append((idx, x, y, reference(p)))
+                # Never let out-of-region or held rows block a later source.
+                for idx, x, y, ref in pending: idx.add(x, y, ref)
+                if total and not kept and not held:
                     g0 = feats[0][2] if feats else None
                     summ['left_out'].append({'url': url, 'layer': name, 'records': total, 'reason': 'no record could be placed inside the region (%d returned with geometry)' % len(feats)})
                     print('  NONE', name, 'features', len(feats), 'first geometry', json.dumps(g0)[:160], flush=True)
                     continue
                 summ['sources'].append({'agency': agency, 'layer': name, 'url': url, 'edited': edited or 'not published', 'records_at_source': total, 'kept': kept,
-                                        **({'dropped_near_higher_priority_agency_record': near_dup} if near_dup else {})})
+                                        **({'held_for_control_review': held} if held else {})})
                 for c in s.get('covers', []): covered_counties.add(c)
                 print('  ok  %-40s %-30s %7d of %7d  %s  %.0fs' % (agency[:40], name[:30], kept, total, edited or '-', time.time() - t0), flush=True)
         elif kind == 'tiger_fill':
@@ -417,28 +440,44 @@ def build(layer, out, places, tiger_dir):
                 summ['left_out'].append({'url': 'OpenStreetMap', 'reason': 'OSM extract not available on this run'}); continue
             src = {'agency': 'OpenStreetMap contributors', 'source_name': 'OpenStreetMap (Geofabrik Southern California extract)',
                    'source_url': 'https://www.openstreetmap.org/', 'source_date_basis': 'OSM object last edit', 'license': 'ODbL', 'source_type': 'fill'}
-            kept = Counter(); dup = Counter()
+            kept = Counter(); held = Counter()
             for oid, p, g in osm_control(pbf, out):
                 x, y = g['coordinates']
                 c = p['control']
-                if 'ignal' in c:
-                    if near_sig.hit(x, y): dup[c] += 1; continue
-                elif c in ('Stop', 'All-way stop', 'Two-way stop', 'Yield'):
-                    if near_sign.hit(x, y): dup[c] += 1; continue
-                p = {k: v for k, v in p.items() if v}
+                p = {k: v for k, v in p.items() if v not in (None, '')}
                 p['source_id'] = oid
-                s2 = dict(src); s2['source_date'] = p.pop('date', '') or TODAY
+                s2 = dict(src); edit_date = p.pop('date', '')
+                s2['source_date'] = edit_date or TODAY
+                if not edit_date: s2['source_date_basis'] = 'download date (OSM edit date unavailable)'
                 s2['source_url'] = 'https://www.openstreetmap.org/' + oid
-                if emit(p, g, s2): kept[c] += 1
+                reason, matches = None, []
+                if c == 'Roundabout':
+                    matches = list(near_ring.matches(x, y))
+                    if not p.get('closed_way'): reason = 'open_roundabout_way'
+                    elif matches: reason = 'near_roundabout_way'
+                elif 'ignal' in c or c in ('Stop', 'All-way stop', 'Two-way stop', 'Yield'):
+                    index = near_sig if 'ignal' in c else near_sign
+                    matches = list(index.matches(x, y))
+                    if matches: reason = 'osm_near_agency'
+                if reason:
+                    held[c] += emit(p, g, s2, reason=reason, matches=matches)
+                elif emit(p, g, s2):
+                    kept[c] += 1
+                    if c == 'Roundabout': near_ring.add(x, y, reference(p))
             summ['sources'].append({'agency': 'OpenStreetMap contributors', 'layer': 'highway=traffic_signals, stop, give_way, mini_roundabout; junction=roundabout',
                                     'url': 'https://download.geofabrik.de/north-america/us/california/socal.html', 'edited': TODAY, 'kept': sum(kept.values()),
-                                    'kept_by_control': dict(kept), 'dropped_near_agency_record': dict(dup)})
-            print('  ok  OSM fill', dict(kept), 'dropped near agency', dict(dup), flush=True)
+                                    'kept_by_control': dict(kept), 'held_for_review_by_control': dict(held)})
+            print('  ok  OSM fill', dict(kept), 'held for review', dict(held), flush=True)
     w.close()
+    audit = review.finish()
+    if lid == 'socal_intersection_control' or audit['count']:
+        summ['control_review'] = dict(audit, by_reason=dict(reasons),
+                                      status='Unresolved observations excluded from counts and tiles')
     for k in ('by_county', 'by_city', 'by_control', 'by_road_class'): summ[k] = dict(sorted(summ[k].items(), key=lambda kv: -kv[1]))
     for k in ('by_control', 'by_road_class'):
         if not summ[k]: del summ[k]
-    json.dump(summ, open(os.path.join(out, lid + '.json'), 'w'), indent=1)
+    with open(os.path.join(out, lid + '.json'), 'w', encoding='utf-8') as summary:
+        json.dump(summ, summary, indent=1)
     print('== %s: %d records, %d sources, %d left out, %d outside region' % (lid, summ['count'], len(summ['sources']), len(summ['left_out']), summ['outside_region']), flush=True)
     return summ
 
@@ -446,10 +485,12 @@ def build(layer, out, places, tiger_dir):
 def main():
     out = sys.argv[1]; want = set(sys.argv[2:])
     os.makedirs(out, exist_ok=True)
-    cfg = json.load(open(os.path.join(HERE, 'layer_sources.json')))
+    with open(os.path.join(HERE, 'layer_sources.json'), encoding='utf-8') as source:
+        cfg = json.load(source)
     tiger_dir = os.environ.get('TIGER_DIR', '/tmp/tiger')
     places = Places(tiger_dir)
     print('places: %d counties, %d cities' % (len(places.c_names), len(places.p_names)), flush=True)
+    failed = []
     for layer in cfg['layers']:
         if want and layer['id'] not in want: continue
         print('\n##', layer['id'], flush=True)
@@ -457,6 +498,9 @@ def main():
         except Exception as e:
             import traceback; traceback.print_exc()
             print('!! %s FAILED: %s' % (layer['id'], e), flush=True)
+            failed.append(layer['id'])
+    if failed:
+        raise SystemExit('Incomplete layer build, publication stopped: ' + ', '.join(failed))
 
 
 if __name__ == '__main__':
