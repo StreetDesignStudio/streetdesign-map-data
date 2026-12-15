@@ -35,6 +35,48 @@ def _lattice(q, pitch):
     return np.where(keep,fitted,q),float(rate),slots
 
 
+def _centers(sc,r,q,width,pitch):
+    """Do both visible edges agree with the pitch grid across the stripe?
+
+    Sample across each bar on 13 parallel transects. A local offset confirmed
+    by the edges is stronger than equal spacing alone. Only remove lateral
+    noise within part of a source cell. Keep wider departures when uncertain.
+    """
+    d=sc['step']
+    dx=np.linspace(-.49*pitch,.49*pitch,33)
+    across=r['q'][:,None,None]+dx
+    y=r['b']+across*r['m']+np.linspace(-.29,.29,13)[None,:,None]*r['length']
+    xy=across[...,None]*r['v']+y[...,None]*r['u']
+    ij=(xy*[1/d,-1/d]+(np.array(sc['valid'].shape[::-1])-1)/2).astype('f')
+    def sample(buf):
+        return cv2.remap(buf,ij.reshape(-1,len(dx),2),None,cv2.INTER_LINEAR).reshape(ij.shape[:-1])
+    z=sample(sc['_signal'])
+    clear=(sample(sc['_clear'])>.999).all(axis=2)
+    side=(z[:,:,:3].mean(axis=2)+z[:,:,-3:].mean(axis=2))/2
+    core=z[:,:,abs(dx)<width*.21].mean(axis=2)
+    # A half-height crossing on each side is insensitive to a bright middle.
+    mask=z>(.5*(side+core))[:,:,None]
+    lo=16-np.argmax(~mask[:,:,16::-1],axis=2)
+    hi=16+np.argmax(~mask[:,:,16:],axis=2)
+    good=clear&(core>side+.18)&(lo<15)&(hi>17)
+    length=dx[hi]-dx[lo]-(dx[1]-dx[0])
+    good&=(length>.62*width)&(length<1.44*width)
+    offsets=(dx[lo]+dx[hi])/2
+    result=r['q'].copy()
+    for i,prior in enumerate(r['q']):
+        centers=offsets[i,good[i]]
+        # Noise below a quarter cell cannot establish a special offset.
+        if len(centers)<7:
+            if abs(q[i]-prior)<=.25*d:result[i]=q[i]
+            continue
+        shift=np.median(centers)
+        if abs(shift)>.95*d or np.median(abs(centers-shift))>.55*d:continue
+        center=prior+.5*shift
+        if abs(q[i]-center)<=.35*d:result[i]=q[i]
+        else:result[i]=center
+    return result
+
+
 def _profiles(sc,r,q,w,pitch):
     """Three inner samples and two adjacent pavement samples per station."""
     d=sc['step']
@@ -160,7 +202,7 @@ def _candidate(sc,r,e,q,width,m,ends,tips,profiles,i,bounds):
             reduced.append(j)
             continue
         if j in bounds and -2.1<gap<.85:continue
-        if np.isfinite(tips[j]) and abs(tips[j]-ends[j])>1.8:
+        if np.isfinite(tips[j]) and abs(tips[j]-ends[j])>2.:
             early=sign*(tips[j]-ends[j])<0
             beyond=(y-tips[j])*sign
             quiet=(beyond>.35)&(beyond<1.8)
@@ -172,10 +214,12 @@ def _candidate(sc,r,e,q,width,m,ends,tips,profiles,i,bounds):
         gap=(ends[j]-prior[j])*sign
         if gap>.85:
             added=((y-prior[j])*sign>=-.4)&((y-ends[j])*sign<=-.2)
-            if not added.any() or np.mean(seen[i,added])<.59:
+            # A visible but faded continuation can fall below half height.
+            weak=(band[i]>.09)&(fg[i]>.31)
+            if not added.any() or np.mean(weak[added])<.62:
                 ends[j]=prior[j]
                 reduced.append(j)
-        elif gap< -1.5:
+        elif gap< -2.25:
             removed=((y-ends[j])*sign>.45)&((y-prior[j])*sign<0)
             if removed.any() and np.mean(seen[i,removed])>.63:
                 ends[j]=prior[j]
@@ -217,6 +261,9 @@ def refine(scene,entities):
         by_id={e['id']:e for e in group}
         q,pitch,slots=_lattice(r['q'],r['pitch'])
         width=r['width']
+        # Keep the nominal lattice separate from each measured placement.
+        origin=float(np.median(q-pitch*slots))
+        q=_centers(sc,r,q,width,pitch)
         profiles=_profiles(sc,r,q,width,pitch)
         tips=_tips(profiles,r,q)
         rails=_rails(q,tips,r)
@@ -242,6 +289,8 @@ def refine(scene,entities):
             note=dict(**datum,**ev,fit_id=fit_id,slot=int(slots[i]),offset_ft=float(q[i]),
                       prior_id=uid,prior_geometry=e['geometry'],prior_width_ft=e['width_ft'],
                       prior_length_ft=e['length_ft'],release_authorized=False)
+            note['grid_offset_ft']=origin+pitch*int(slots[i])
+            note['local_offset_ft']=float(q[i]-note['grid_offset_ft'])
             if 'pitch_ft' in e:note['prior_pitch_ft']=e['pitch_ft']
             results[uid]=dict(e,geometry=sh.geometry.mapping(poly),row_fit=note,
                 length_ft=round(ev['length_ft'],3),width_ft=round(width,3),pitch_ft=round(pitch,3),

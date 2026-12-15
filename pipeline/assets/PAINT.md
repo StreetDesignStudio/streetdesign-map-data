@@ -195,8 +195,11 @@ corners in the row frame are
 
 This keeps the two ends of a skewed crossing on parallel lines while the
 stripes stay parallel to each other. Estimate pitch from observed gaps.
-An integer jump preserves a missing station. A large spacing discrepancy
-keeps its measured offset. No new geometry is inserted by the fit.
+An integer jump preserves a missing station. Each bar has 13 cross
+sections comparing both visible edges with the nominal station. Snap small
+residuals within 0.35 image cells, with a tighter limit on weak evidence.
+Keep measurable departures as local_offset_ft. The pitch in XDATA is nominal.
+Use the as-drawn polygons for actual spacing. No new geometry is inserted.
 
 Read the paint against both neighboring gaps in the intensity raster.
 Use robust regression on the endpoint transitions with one shared slope.

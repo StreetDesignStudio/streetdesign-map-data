@@ -60,6 +60,33 @@ class Alignment(unittest.TestCase):
         self.assertEqual(len({e['pitch_ft'] for e in out.values()}),1)
         self.assertAlmostEqual(next(iter(out.values()))['length_ft'],12,delta=.42)
 
+    def test_visible_local_offset_beats_grid(self):
+        # The original station is real paint slightly off the ideal spacing.
+        # A rigid 5.6 ft grid would erase a 0.4 ft shift visible in both edges.
+        sc,q,s,es=fixture()
+        here=(abs(q)<2)&(abs(s-35)<=6)
+        sc['intensity'][here]=.2
+        sc['intensity'][here&(abs(q-.4)<1)]=.95
+        ring=np.array(es[4]['geometry']['coordinates'][0])
+        es[4]['geometry']['coordinates']=[(ring+[.4,0]).tolist()]
+        identify(sc,es)
+        out=refine(sc,es)
+        self.assertEqual(len(out),9)
+        bar=out[es[4]['id']]
+        self.assertAlmostEqual(shape(bar['geometry']).centroid.x-sc['center'][0],.4,delta=.1)
+        self.assertGreater(abs(bar['row_fit']['local_offset_ft']),.25)
+        self.assertAlmostEqual(bar['pitch_ft'],5.6,delta=.025)
+
+    def test_faint_pixel_noise_is_not_a_station_change(self):
+        sc,q,s,es=fixture()
+        ring=np.array(es[4]['geometry']['coordinates'][0])
+        es[4]['geometry']['coordinates']=[(ring+[.08,0]).tolist()]
+        identify(sc,es)
+        out=refine(sc,es)
+        bar=out[es[4]['id']]
+        self.assertAlmostEqual(bar['row_fit']['local_offset_ft'],0,delta=.001)
+        self.assertAlmostEqual(shape(bar['geometry']).centroid.x-sc['center'][0],0,delta=.025)
+
     def test_borders_remain_separate(self):
         sc,q,s,es=fixture(36,.25,True)
         out=refine(sc,es)
