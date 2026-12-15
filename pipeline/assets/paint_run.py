@@ -86,6 +86,13 @@ def infer(scene, as_of):
     calibration=paint_scene.calibrate(scene)
     crossings=paint_crossings.detect(scene)
     lines,ops=paint_lines.detect(scene,crossings)
+    extra=paint_residual_crossings.detect(scene,crossings) if 'intensity' in scene else []
+    conflicts=paint_residual_crossings.competing(lines,extra)
+    if conflicts:
+        # Re-measure from the pixels before constructing tracks. A former lane
+        # stripe continuing beyond a crossing may still have usable support.
+        lines,ops=paint_lines.detect(scene,crossings+extra)
+        require(not paint_residual_crossings.competing(lines,extra),'Residual paint double assignment')
     arrows=paint_arrows.detect(scene,lines,ops)
     entities=crossings+lines+arrows
     traces=paint_tracks.track(scene,ops,entities)
@@ -95,12 +102,12 @@ def infer(scene, as_of):
             e.update(paint_movements.arrow_context(movement[e['arm']],e))
     # Suppress duplicated strokes. Secondary classes cannot create a directed lane.
     if 'intensity' in scene:
-        entities.extend(paint_residual_crossings.detect(scene,crossings))
+        entities.extend(extra)
         entities.extend(paint_limits.detect(scene,entities,traces))
     checks,masks=paint_verify.review(scene,entities,as_of)
     flow=paint_flow.resolve(scene,traces,movement,entities)
     return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
-                movement=movement,flow=flow),masks
+                movement=movement,flow=flow,competing_line_fits=conflicts),masks
 
 
 def run_one(scene, root, out, as_of, version, ground):
@@ -231,6 +238,7 @@ def run(args):
                       ('pavement_ft2','paired_examined_ft2','aerial_examined_ft2','unknown_ft2','aerial_residual_ft2','aerial_tentative_only_ft2')},
         residual_clusters={role:sum(len(r['checks']['unexplained_'+role]) for r in runs.values())
                            for role in ('aerial','laser')},
+        competing_line_fits=sum(len(r['competing_line_fits']) for r in runs.values()),
         operating_context_sha256=args.context_sha256,
         flow=paint_flow.totals(v for rec in runs.values() for v in rec['flow'].values()),
         operational={key:sum(len(op[key]) for r in runs.values() for op in r['operations'].values())

@@ -82,5 +82,21 @@ class ResidualTests(unittest.TestCase):
             self.assertEqual(detect(scene,[]),[])
 
 
+
+class ExclusiveFits(unittest.TestCase):
+    def test_bar_and_longitudinal_must_not_share_a_stroke(self):
+        from paint_residual_crossings import competing
+        bars=[dict(family='crosswalk_bar',group='one',
+            geometry=dict(type='Polygon',coordinates=[[[x,0],[x+2,0],[x+2,15],[x,15],[x,0]]]))
+              for x in (0,4,8,12)]
+        def line(a,b):
+            return dict(family='longitudinal',geometry=dict(type='LineString',coordinates=[a,b]))
+        rows=[line([1,-4],[1,19]),line([0,8],[15,8]),line([12,14],[12,17])]
+        conflicts=competing(rows,bars)
+        self.assertEqual(len(conflicts),1)
+        self.assertEqual(conflicts[0]['inside_ft'],15)
+        self.assertEqual(conflicts[0]['prior'],rows[0])
+        self.assertFalse(conflicts[0]['release_authorized'])
+
 if __name__=='__main__':
     unittest.main()

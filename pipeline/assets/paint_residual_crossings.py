@@ -276,3 +276,25 @@ def detect(scene,existing):
             old_shapes.append(st['polygon'])
             old_centers.append(st['center'])
     return result
+
+
+def competing(lines,bars):
+    """Flag a single stroke tracking the interior of a bar.
+
+    A transverse crossing through several bars does not qualify on summed
+    intersection alone. Keep the individual earlier fits for private replay.
+    """
+    footprints=[(shape(b['geometry']),b['group']) for b in bars if b['family']=='crosswalk_bar']
+    if not footprints:return []
+    conflicts=[]
+    for item in lines:
+        if item['family']!='longitudinal':continue
+        g=shape(item['geometry'])
+        if g.length==0:continue
+        lengths=[(g.intersection(b).length,key) for b,key in footprints if g.intersects(b)]
+        if not lengths:continue
+        length,group=max(lengths)
+        if length>=5 and length/g.length>=.4:
+            conflicts.append(dict(prior=item,bar_group=group,inside_ft=round(length,3),
+                 fraction=round(length/g.length,4),status='competing_interpretation',release_authorized=False))
+    return conflicts
