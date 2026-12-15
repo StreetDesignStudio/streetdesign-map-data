@@ -1,0 +1,30 @@
+# Reconstruct pavement from sensor observations
+
+Run the private producer on Python 3.12 from the repository root. It produces editable historical candidates. Public map loaders and issued CAD must never read this directory. All outputs carry a release hold. No secrets, hosted notebooks or paid imagery calls are needed for this path.
+
+## Run
+
+Use a private work directory outside the checkout. Start with the intersection graph and matching source cache from [the locked build](LA_REVIEW.md). The producer accepts a WGS84 rectangle, an explicit JSON array of junction IDs, or `--all`. The area selector only covers the supplied graph. Other regions require their own graph, applicable authority, land, imagery and road adapters.
+
+```sh
+python -m pip install -r pipeline/assets/requirements-la.txt
+python -B pipeline/assets/paint_produce.py "$RUN/intersections/intersections.json" "$PRIVATE" \
+  --cache "$CACHE" --run "$RUN" --bbox "$WEST" "$SOUTH" "$EAST" "$NORTH" \
+  --as-of "$AS_OF" --earliest "$FIRST_STREET_DATE" --fetch --ground
+python -B pipeline/assets/paint_plates.py "$RUN/intersections/intersections.json" "$PRIVATE" "$PLOTS"
+```
+
+A new `--fetch` run collects City of Los Angeles road polygons, public USDA NAIP and USGS 3DEP windows. Optional `--ground` enables the bounded KartaView adapter. Check access, terms and data retention for the intended use. Downloaded street images remain private. Remove `--fetch` to run offline. Supply `--grids` for 2011 datum inputs. The four CONUS NADCON5 grids are needed to transform EPSG 6340 into EPSG 2229. An unresolved datum blocks that scene. An alternative cached control input uses `--controls FILE --controls-sha256 DIGEST` instead of the full source build. Controls bind to the graph hash. Omitting both leaves control unknown.
+
+Repeated requests with the same version reuse each completed scene and recheck both exports. Use a new input directory for changed sources. A changed scene, registration, control, road model, algorithm, environment or evaluation date changes the reconstruction key. The output path is private and content addressed. Read `output/last-run.json` before consuming any batch. Exit 2 signals incomplete work. Verify all failures there and in `output/acquisition.json`. A neighboring scene can succeed. Never treat a missing scene as zero paint.
+
+## Inspect the products
+
+- `output/cache/<revision>/result.json` contains local source dates, transform, road opening intervals, islands, curb returns, line groups, measured transverse polygons, arrow fits, competing movements, sensor evidence, unresolved gaps and review reasons. EPSG 2229 coordinates are US survey feet. North is up. The fixed 801 by 801 window samples at 0.4 ft. Interpolation does not improve the physical sensor resolution.
+- `coverage.npz` contains pixel masks for unexplained aerial brightness, unexamined pavement and drawn strokes. The two sensor tests run separately. Positive brightness is a cue rather than a definitive marking. Compare the original sensors, including observed deviations from standard shapes. Areas are sums of scene footprints and may overlap.
+- `output/<batch>/` contains DXF with editable polylines and arrow inserts, RFC 7946 GeoJSON with the same IDs, connection comparisons and measured performance. Family names determine CAD layers. Status remains attached as XDATA. File readback checks vertices and attributes, not physical accuracy. No automated movement permission, through-lane count, installed color, legal compliance, clearance or survey certification follows from the fit.
+- For a blinded evaluation, pass `--reference` with a separate JSON containing `sources` mapping junction IDs to intensity SHA-256 values, `size` in pixels and `arms` mapping directed leg IDs to `visible_bands` (true, false or null) and optional `visual_center_px` in the square intensity plot. Freeze labels before prediction. Exclude occluded and disputed cases from the binary denominator, and disclose missing and excluded arms separately. A shared physical crossing may serve multiple approach searches. These rates measure leg-level visible repeated groups only.
+
+The crosswalk detector estimates pitch and width from the image. It leaves skipped intervals empty. Candidate details include [Caltrans A24A, A24F and A24G](https://dot.ca.gov/programs/design/2025-ccs-standard-plans-and-standard-specifications/2025-standard-plans-toc), the existing A24A contour library and [City and California references](ENGINEERING.md). Check actual construction era, road authority and observed shape. The sensor checks cannot establish presence today. Receiving-leg availability does not prove a permitted turn. Connections require intervening pavement evidence and accepted ends.
+
+The image path uses normalized laser intensity for geometry and aerial contrast for cross-checking. The [DLR aerial benchmark](https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/dlr-skyscapes) and [RoadMarkingExtraction](https://github.com/YuePanEdward/RoadMarkingExtraction) address different sensors and sampling. No model weights were adopted or benchmark scores transferred. This implementation has no calibrated precision estimate for arrows, lanes, hatching, negative findings or true feature coordinates. Recheck hard cases against independent field measurements before considering any release.
