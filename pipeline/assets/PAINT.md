@@ -181,3 +181,36 @@ disputes and misses in the output. Full rows match every agreed bar. Exact
 rows also have no unaccounted predictions or disputes. Count the outermost
 agreed bar at each end separately from the physical stripe tip and curb.
 A reused development panel is not an independent test of generalization.
+
+### Crosswalk row alignment
+
+The private producer runs paint_row_fit after pattern recovery and before
+the image and pavement checks. Fit a group within one approach in US survey
+feet. Use the median undirected stripe axis u and its normal v. The four
+corners in the row frame are
+
+    origin + x v + (b + slope x) u
+    x = offset + slot * normal_pitch +/- half_width
+    b = first_cut or last_cut
+
+This keeps the two ends of a skewed crossing on parallel lines while the
+stripes stay parallel to each other. Estimate pitch from observed gaps.
+An integer jump preserves a missing station. A large spacing discrepancy
+keeps its measured offset. No new geometry is inserted by the fit.
+
+Read the paint against both neighboring gaps in the intensity raster.
+Use robust regression on the endpoint transitions with one shared slope.
+For a bordered crosswalk constrain the cuts to the inner faces of the
+measured borders. Preserve a supported exception to a common end and
+retain the old polygon if the proposed change fails checks. Skip groups
+that span a curb, and reject invalid or obstructed placements. These are
+empirical fit tolerances, not agency dimensions or accuracy guarantees.
+
+The row_fit object retains prior footprint in EPSG:2229, prior ID, local
+axis and origin, proposed cut lines, fitted slot and actual normal offset,
+evidence and any end exceptions. The prior footprint is provenance only.
+The GeoJSON feature geometry is the candidate in WGS84. DXF XDATA gives
+the shared fit ID, prior ID, station index, pitch and end exception count.
+An unchanged slot or an inferred footprint does not become an observation.
+Recompute all independent image screens on the delivered polygons. A joint
+fit remains unresolved or contradicted and cannot authorize release.
