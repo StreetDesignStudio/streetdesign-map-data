@@ -9,6 +9,7 @@ import shapely as sh
 from shapely.geometry import shape
 from placement import digest,require
 import paint_curb_ties
+import paint_inbound
 import paint_stop_search
 from paint_stop_context import _curb,_frame
 import paint_verify
@@ -50,8 +51,21 @@ def refine(scene,record,as_of,masks):
     stops,log=paint_stop_search.recover(sc,entities)
     updates,ties=paint_curb_ties.refine(sc,entities+stops)
     record.update(stop_search_checks=log,curb_checks=ties)
-    if not stops and not ties:return record,masks
     final=[updates.get(e['id'],e) for e in entities+stops]
+    # Finish existing candidates first so a new proposal can never move
+    # a prior stripe or silently cover an inferred tip on an adjacent leg.
+    extra,checks_inbound=paint_inbound.recover(sc,final)
+    record['inbound_checks']=checks_inbound
+    if not stops and not ties and not extra:return record,masks
+    if extra:
+        extended,new_ties=paint_curb_ties.refine(sc,final+extra)
+        ids={e['id'] for e in extra}
+        ties.extend(row for row in new_ties if row['prior_id'] in ids)
+        for e in extra:
+            item=extended.get(e['id'],e)
+            for log in checks_inbound:
+                if log.get('id')==e['id']:log['id']=item['id']
+            final.append(item)
     occupied=sh.STRtree([shape(e['geometry']) for e in final])
     guesses=record.get('pattern_hypotheses',[])
     blocked={e['id'] for e in guesses if occupied.query(shape(e['geometry']),predicate='intersects').size}
@@ -65,7 +79,7 @@ def refine(scene,record,as_of,masks):
     for e in final:
         if e['id'] in signals:e['transverse_ridge']=signals[e['id']]
         _check_envelope(sc,e)
-        if 'stop_search' in e or 'curb_fit' in e:
+        if 'stop_search' in e or 'curb_fit' in e or 'independent_stop' in e:
             require(not e['release_authorized'] and e['status'] in ('unresolved','contradicted'),
                     'Do not certify a fitted transverse candidate')
     record.update(entities=final,checks=checks,pattern_hypotheses=[e for e in guesses if e['id'] not in blocked])
@@ -114,7 +128,8 @@ def totals(runs):
     added=[e for e in rows if 'stop_search' in e]
     tied=[e for e in rows if 'curb_fit' in e]
     ends=[t for e in tied for t in e['curb_fit']['ends']]
-    return dict(search=dict(Counter(c['outcome'] for c in checks)),
+    inbound=Counter(c['outcome'] for r in runs.values() for c in r.get('inbound_checks',[]))
+    return dict(independent_search=dict(inbound),search=dict(Counter(c['outcome'] for c in checks)),
                 new_lines=len(added),legend=dict(Counter(e['stop_search']['legend']['kind'] for e in added)),
                 tied_by_family=dict(Counter(e['family'] for e in tied)),
                 ends_by_basis=dict(Counter(t['basis'] for t in ends)),
