@@ -102,20 +102,31 @@ def plot(pdf,scene,record,masks,index,count,title):
     pdf.showPage()
 
 
-def plates(root,graph,grids,output,title='HISTORICAL COMPARISON'):
+def plates(root,graph,grids,output,title='HISTORICAL COMPARISON',previous=None,heldout=None):
     out=safe_private(output,root)
     require(not out.exists(),'Select a new plate file')
     r=root/'output'
     summary=parse((r/parse((r/'last-run.json').read_bytes())['batch']/'summary.json').read_bytes())
     doc=canvas.Canvas(str(out),pagesize=(1488,798),invariant=1)
     doc.setTitle('SDS marking reconstruction | '+title)
-    for i,(key,v) in enumerate(summary['sites'].items(),1):
+    from paint_compare import records
+    from paint_difference import changes,render
+    prior=records(previous) if previous else {}
+    current=records(r)
+    changed=[k for k in current if k in prior and any(changes(prior[k],current[k]))]
+    changed.sort(key=lambda k:-len(changes(prior[k],current[k])[0]))
+    for i,key in enumerate(changed,1):
+        scene=load(key,root,graph,grids=grids)
+        render(doc,scene,prior[key],current[key],i,len(changed))
+    selected=set(parse(heldout.read_bytes())) if heldout else set()
+    items=sorted(summary['sites'].items(),key=lambda kv:(kv[0] not in selected,kv[0]))
+    for i,(key,v) in enumerate(items,1):
         d=r/'cache'/v
         record=parse((d/'result.json').read_bytes())
         scene=load(key,root,graph,grids=grids)
         require(scene['source']==record['source'],'Changed image inputs')
         with np.load(d/'coverage.npz',allow_pickle=False) as masks:
-            plot(doc,scene,record,masks,i,len(summary['sites']),title)
+            plot(doc,scene,record,masks,i,len(items),'UNSEEN TEST' if key in selected else title)
     doc.save()
 
 
@@ -123,5 +134,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('graph','root','out'):p.add_argument(k,type=Path)
     p.add_argument('--grids',type=Path)
+    p.add_argument('--previous',type=Path)
+    p.add_argument('--heldout',type=Path)
     a=p.parse_args()
-    plates(a.root,parse(a.graph.read_bytes()),a.grids,a.out)
+    plates(a.root,parse(a.graph.read_bytes()),a.grids,a.out,previous=a.previous,heldout=a.heldout)
