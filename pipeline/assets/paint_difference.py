@@ -4,14 +4,26 @@ import cv2
 import numpy as np
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
-from placement import require
+from placement import require,digest
 from paint_intervals import strips
 
 
 def changes(previous,now):
-    ids={e['id'] for e in previous['entities']}
-    current={e['id'] for e in now['entities']}
-    return current-ids,ids-current
+    # Match on original returns, so CAD curve fitting cannot inflate recoveries.
+    def index(record):
+        result={}
+        for e in record['entities']:
+            trace=e.get('fit',{}).get('trace_ft')
+            key=e['id']
+            if trace and e['family']=='longitudinal':
+                key=digest([record['id'],e['family'],e['arm'],
+                            dict(type='LineString',coordinates=trace)])[:24]
+            require(key not in result,'Duplicate raw stroke in comparison')
+            result[key]=e['id']
+        return result
+    prior,current=index(previous),index(now)
+    return ({current[i] for i in current.keys()-prior.keys()},
+            {prior[i] for i in prior.keys()-current.keys()})
 
 
 def render(pdf,scene,before,after,index,total):

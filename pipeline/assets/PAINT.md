@@ -106,3 +106,47 @@ For additional paired reference batches pass `--additional` to paint_plates.py.
 For a recorded boundary failure pass `--receipts` with a mapping from junction
 ID to reason and hashes in intensity, aerial order. Record the prior failed
 attempt and compare only identical imagery. All geometry remains private.
+
+## Measured geometry, secondary detections and blind tests
+
+The private producer keeps the raw stripe trace in fit.trace_ft for accepted
+fits. DXF stores a signed bulge for an arc. GeoJSON samples that arc. DXF
+verification checks geometry and tags and compares both representations.
+When width_basis is apparent_raster_width, width_ft is the legacy detector
+band. Use physical_width_ft (null) and sensor_band_ft. CAD width is zero.
+Changes between versions count a refit of the same trace as retained.
+
+Secondary arrow and limit candidates are flagged and excluded from the
+lane, storage, control and movement solvers. Missing support remains open.
+A transverse_ridge tests a fixed crossbar axis at native aerial resolution
+and two nearby displaced axes. Another crosswalk bar can support a displaced
+probe. The controls do not estimate false-positive rates. Local geometric
+hypotheses in lane intervals do not establish legal movements. For diagnostic
+withheld-cue scoring, use the same exclusions as paint_run.infer.
+
+Broken components carry measured gaps, phase and alternative patterns in
+cadence. References and dimensions live in paint_cadence.py. Multiple details
+share cycles. No stroke is generated across a gap or assigned a width from a
+pattern. A missing dash can double the apparent pitch.
+
+    python3 paint_transect.py OUTPUT META READER_A READER_B --multi
+    python3 paint_view_support.py OUTPUT GROUND PREVIEW_CACHE NEW_RECEIPT
+
+The first command scores distinct contacts at 68, 100 and 132 ft and actual
+paired intervals. Each reader supplies one record per panel with distance keys
+in feet, lists of [pixel, clear or possible] observations or null for each cut,
+and bars and limit presence (boolean or null). Read from separate raw-image
+panels with 0.4 ft pixels and 160 px half-width. Both readings share a sensor.
+Perform any tuning on development samples and reserve image-disjoint sites.
+The second command uses pinned source receipts and checksums for historical
+KartaView previews. Multiple frames on a drive are correlated. Never promote
+a qualitative visual cue to a metric tie, a current condition or an absence.
+
+    python3 paint_endpoints.py BATCH NEW_RECEIPT
+
+This independent pass reloads the two sensors and requires the reconstructed
+road and sensor calibration to match the cached run. For a rectangular
+transverse candidate it probes both ends along the fitted axis. It reports
+only a unique exit on fully visible pavement. Positive offsets indicate that
+the sensor response continues beyond the drawn endpoint. A native cell is
+a diagnostic scale, never a survey tolerance. Each key is a model-space ID.

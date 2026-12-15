@@ -63,7 +63,7 @@ def _anchors(trial):
     import paint_lines,paint_tracks,paint_scene
     paint_scene.calibrate(trial)
     lines,ops=paint_lines.detect(trial,[])
-    strong=[e for e in lines if e['family']=='longitudinal' and e['contrast']>.24]
+    strong=[e for e in lines if e['family']=='longitudinal' and e['contrast']>.24 and 'isolated_stroke' not in e.get('flags',[])]
     traces=paint_tracks.track(trial,ops,strong)
     return sorted(k for k,v in traces.items() if any(t['observed_band_ft']>=14
                   and t['station_ft'][1]>=60 for t in v['tracks']))

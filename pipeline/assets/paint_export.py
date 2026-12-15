@@ -7,6 +7,7 @@ No source is snapped, extended, connected to another stroke or approved here.
 """
 from collections import Counter
 import math
+import paint_cadence
 import os
 from pathlib import Path
 import re
@@ -60,6 +61,8 @@ def _crs_xml():
 
 def _inputs(entities):
     rows = {}
+    entities = list(entities)
+    cadence = paint_cadence.classify(entities)
     for item in entities:
         row = parse(encode(item))  # normalize tuple coordinates without mutating input
         require(all(isinstance(row.get(k),str) and row[k].strip()
@@ -73,6 +76,10 @@ def _inputs(entities):
         require(row['family']!='arrow' or
                 (isinstance(row.get('arrow_kind'),str) and row['arrow_kind'].strip()),
                 'Missing arrow class')
+        if row['id'] in cadence:
+            row['cadence'] = cadence[row['id']]
+        if row.get('width_basis') == 'apparent_raster_width':
+            row.update(sensor_band_ft=row['width_ft'], physical_width_ft=None, cad_width_ft=0)
         raw = row.pop('geometry')
         require(raw.get('type') in ('LineString','Polygon'), 'Unsupported paint geometry')
         rows[row['id']] = (row, geometry(raw, NAD))
@@ -96,12 +103,25 @@ def _color(row):
     return {'color':COLORS.get(value.removesuffix('_candidate'),256)}
 
 
+def _width(row,closed):
+    # An intensity footprint is a search radius, never an installed dimension.
+    return 0 if closed or row.get('width_basis')=='apparent_raster_width' else row['width_ft']
+
+
 def _tags(row):
     fields = ('id','family','arm','group','status','confidence','width_ft','length_ft',
               'color','arrow_kind','heading_deg','template','mirrored','pattern','role',
               'control_basis','control_candidate')
     tags = [f'{k}={row[k]}' for k in fields if k in row and row[k] is not None]
+    if 'transverse_ridge' in row:tags.append('transverse_ridge='+row['transverse_ridge']['status'])
     if 'thin' in row:tags.append('aerial_ridge='+row['thin']['status'])
+    if row.get('width_basis')=='apparent_raster_width':
+        tags=[tag for tag in tags if not tag.startswith('width_ft=')]
+        tags+=['width_unknown=true','sensor_band_ft='+str(row['width_ft'])]
+    if 'cadence' in row:
+        c = row['cadence']
+        tags += ['cadence_status='+c['status'], 'cadence_hypothesis='+str(c['pattern_hypothesis'])]
+    if row.get('fit'):tags.append('fit='+row['fit']['kind'])
     tags.extend(['crs='+NAD, 'release_authorized=false', 'properties_sha256='+digest(row)])
     require(all(len(s.encode('utf-8'))<=255 and all(c.isprintable() for c in s) for s in tags),
             'Invalid DXF identity or excessively long data field')
@@ -157,7 +177,7 @@ def _cad(rows, path):
         paths = _paths(g)
         closed = g.geom_type == 'Polygon'
         # The outline already represents the entire painted area of a polygon.
-        width = 0 if closed else row['width_ft']
+        width = _width(row,closed)
         layer = _layer(row)
         if layer not in doc.layers:
             doc.layers.add(layer,color=9)  # gray BYLAYER when color is unresolved
@@ -171,6 +191,10 @@ def _cad(rows, path):
                     block.add_lwpolyline(coords,close=closed,
                         dxfattribs=dict(layer='0',color=0,const_width=width))
             entity = model.add_blockref(name,insert,dxfattribs=dict(attrs,rotation=angle))
+        elif row.get('fit',{}).get('bulge'):
+            require(not closed and row['family']=='longitudinal','Only open linework can have an arc')
+            entity=model.add_lwpolyline([(*paths[0][0],row['fit']['bulge']),(*paths[0][-1],0)],
+                              format='xyb',dxfattribs=dict(attrs,const_width=width))
         else:
             entity = model.add_lwpolyline(paths[0],close=closed,
                                           dxfattribs=dict(attrs,const_width=width))
@@ -259,7 +283,7 @@ def _read_cad(rows, path):
                 'Changed DXF candidate metadata, visibility or layer')
         expected = _paths(g)
         closed = g.geom_type=='Polygon'
-        width = 0 if closed else row['width_ft']
+        width = _width(row,closed)
         kinds[e.dxftype()] += 1
         if row['family']=='arrow' or len(expected)>1:
             require(e.dxftype()=='INSERT' and e.dxf.name==_block(row,expected,width)[0]
@@ -280,9 +304,22 @@ def _read_cad(rows, path):
                     and not line.dxf.invisible and not line.dxf.thickness and not line.dxf.elevation
                     and tuple(line.dxf.extrusion)==(0,0,1)
                     and abs(line.dxf.const_width-width)<=EPS
-                    and all(a==b==c==0 for a,b,c in line.get_points('seb')),
+                    and all(a==b==0 for a,b in line.get_points('se')),
                     'Changed polyline width, plane, curvature or closure')
-            actual.append(line.get_points('xy'))
+            bulge=row.get('fit',{}).get('bulge',0.)
+            require(all(abs(c-(bulge if i==0 else 0.))<1.e-12
+                    for i,(c,) in enumerate(line.get_points('b'))),'Changed arc orientation or sweep')
+            if bulge:
+                from paint_fit import arc_points
+                pts=line.get_points('xy')
+                require(len(pts)==2,'Arc must have two endpoints')
+                true_arc=list(line.virtual_entities())
+                require(len(true_arc)==1 and true_arc[0].dxftype()=='ARC','Not an editable circular arc')
+                center=true_arc[0].dxf.center;radius=true_arc[0].dxf.radius
+                require(all(abs(math.hypot(x-center.x,y-center.y)-radius)<EPS for x,y in expected[0]),
+                        'Spatial export departed from CAD circle')
+                actual.append(arc_points(pts[0],pts[1],bulge))
+            else:actual.append(line.get_points('xy'))
             vertices += len(line)
         worst = max(worst, _error(expected,actual))
     require(seen==set(rows), 'Missing DXF candidates')
@@ -301,6 +338,7 @@ def _verify(rows, folder):
     require(all(file_digest(folder/name)==pin for name,pin in files.items()), 'Export changed during verification')
     return dict(result, files=files, roundtrip='PASS', crs=NAD, units='US survey feet',
                 geojson_features=len(rows), max_geojson_error_ft=geo_error, tolerance_ft=EPS,
+                cadence=paint_cadence.totals(r['cadence'] for r,g in rows.values() if 'cadence' in r),
                 by_status=dict(Counter(r['status'] for r,g in rows.values())),
                 by_family=dict(Counter(r['family'] for r,g in rows.values())),
                 release_authorized=False, verified_placements=0)

@@ -246,6 +246,67 @@ def _skew(traces,guides,im,usable,d,t):
         yield dict(_guide(chain),skew=True)
 
 
+def _residual_strokes(traces,guides,im,usable,d,t):
+    """Fit individual short strokes near sustained parallel paint.
+
+    A single isolated run does not establish a dash pattern. Require actual
+    coincident support from a neighboring stripe, unobstructed intervening
+    pavement and contrast on both sides. Do not let a rescued stroke recruit
+    its own neighbors. Pattern, function and color remain unresolved.
+    """
+    known=[r for g in guides for r in g['strokes']]
+    used={id(r) for r in known}
+    if not known:return
+    for r in traces:
+        if id(r) in used:continue
+        st=r['st']
+        length,shift=st[-1]-st[0]
+        if (st[0,0]<55 or not 7<=length<14 or r['support']<.87 or
+                r['contrast']<.22 or r['width']>1.85):continue
+        slope=shift/length
+        if abs(slope)>.2 or np.max(abs(st[:,1]-st[0,1]-slope*(st[:,0]-st[0,0])))>.8:continue
+        ii=np.arange(round(st[0,0]/d),round(st[-1,0]/d)+1)
+        lateral=np.interp(ii*d,*st.T)
+        jj=np.rint((lateral-t[0])/d).astype(int)
+        delta=np.arange(-round(4/d),round(4/d)+1)
+        cols=jj[:,None]+delta
+        if cols.min()<0 or cols.max()>=len(t):continue
+        patch=im[ii[:,None],cols]
+        clean=usable[ii[:,None],cols].all(axis=1)
+        left=patch[:,delta*d<=-2.4].mean(axis=1)
+        right=patch[:,delta*d>=2.4].mean(axis=1)
+        peak=patch[:,abs(delta*d)<=.45].max(axis=1)
+        if np.mean(clean & (peak-np.maximum(left,right)>.18))<.68:continue
+        # Look for a separate, measured piece on the same alignment. This
+        # cue supplies orientation only, not an extrapolated stripe or gap.
+        end_support=False
+        for other in traces:
+            p=other['st']
+            if p[-1,0]-p[0,0]<7 or other['contrast']<.20 or other['width']>2.05:continue
+            if abs((p[-1,1]-p[0,1])/(p[-1,0]-p[0,0])-slope)>.15:continue
+            for end,tip in [(st[0],p[-1]),(p[0],st[-1])]:
+                gap=end[0]-tip[0]
+                if 0<gap<=35 and abs(end[1]-tip[1])<=.85+.04*gap:
+                    end_support=True
+        if not end_support:continue
+        neighbors=False
+        for other in known:
+            p=other['st']
+            shared=(ii*d>=p[0,0]) & (ii*d<=p[-1,0])
+            if shared.sum()<.60*len(ii):continue
+            other_offset=np.interp(ii[shared]*d,*p.T)
+            width=other_offset-lateral[shared]
+            spacing=abs(np.median(width))
+            if spacing<7.5:
+                neighbors=False
+                break
+            if not 8<=spacing<=14 or np.ptp(width)>1:continue
+            cuts=np.linspace(lateral[shared],other_offset,round(15/d)+1,axis=1)
+            grid=np.rint((cuts-t[0])/d).astype(int)
+            if usable[ii[shared,None],grid].all():neighbors=True
+        if neighbors:yield dict(_guide([r]),pattern='isolated')
+
+
 def _overlap(a,b):
     lower=max(a[0,0],b[0,0])
     upper=min(a[-1,0],b[-1,0])
@@ -408,6 +469,10 @@ def detect(scene,crossings):
         guides=list(_repeat(traces,im,usable,d,t))
         guides+=list(_skew(traces,guides,im,usable,d,t))
         boundaries=list(_boundary(guides))
+        # Keep these separate from paired and repeated markings. An isolated
+        # stroke cannot establish a patterned separator or authorize a lane.
+        for g in _residual_strokes(traces,guides,im,usable,d,t):
+            boundaries.append(dict(st=g['st'],parts=[g],spacing=None,pattern='isolated'))
         hatchsets=[]
         def stroke(family,group,st,width,score,**kwargs):
             coords=world(st)
@@ -440,6 +505,8 @@ def detect(scene,crossings):
                 strokes=g['strokes']
                 for ix,r in enumerate(strokes):
                     flags=['sensor_width_only']
+                    if g['pattern']=='isolated':
+                        flags.extend(['isolated_stroke','pattern_unresolved'])
                     if g.get('skew'):flags.append('oblique_dash_chain')
                     if g['pattern']=='broken' and len(strokes)==2:
                         flags.append('single_gap_only')
@@ -448,6 +515,7 @@ def detect(scene,crossings):
                     following=strokes[ix+1]['st'] if ix+1<len(strokes) else None
                     gap=np.linalg.norm(following[0]-r['st'][-1]) if following is not None else None
                     score=.27+.21*r['support']+.23*min(r['contrast']/.42,1)+.14*min(np.ptp(r['st'][:,0])/38,1)
+                    if g['pattern']=='isolated':score=min(.58,score)
                     stroke('longitudinal',group,r['st'],r['width'],score,pattern=b['pattern'],role=role,
                         component=component,component_pattern=g['pattern'],spacing_ft=b['spacing'],
                         support=_round(r['support']),contrast=_round(r['contrast']),flags=flags,

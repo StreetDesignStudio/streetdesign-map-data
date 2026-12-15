@@ -150,5 +150,35 @@ class ObliqueDashes(unittest.TestCase):
             self.assertFalse(detect(data,[])[0])
 
 
+class IsolatedStroke(unittest.TestCase):
+    def test_against_parallel_and_interrupted_alignment(self):
+        data,s,t,mark=scene(23)
+        mark(-11,20,150)
+        mark(0,26,68)
+        mark(0,88,98)
+        lines,ops=detect(data,[])
+        additions=[e for e in lines if e['pattern']=='isolated']
+        self.assertEqual(len(additions),1)
+        item=additions[0]
+        self.assertIn('pattern_unresolved',item['flags'])
+        self.assertIsNone(item['gap_to_next_ft'])
+        self.assertAlmostEqual(item['station_ft'][0],88,delta=1.2)
+        self.assertAlmostEqual(item['station_ft'][1],98,delta=1.2)
+        self.assertLessEqual(item['confidence'],.58)
+        self.assertFalse(any(a['station_ft'][0]<=80<=a['station_ft'][1] for a in ops['A']['lane_bands']))
+
+    def test_no_support_no_stroke(self):
+        for mode in ('alignment','neighbor','median','short','blocked','broad','between'):
+            data,s,t,mark=scene()
+            if mode!='neighbor':mark(-11,20,150)
+            if mode!='alignment':mark(0,26,65)
+            if mode=='median':data['pavement']&=abs(t+6)>1
+            if mode=='blocked':data['valid']&=~((s>90)&(s<98)&(abs(t+7)<.6))
+            if mode=='between':mark(-5.5,20,160)
+            mark(0,88,93 if mode=='short' else 98,2.3 if mode=='broad' else .75)
+            lines,_=detect(data,[])
+            self.assertFalse([e for e in lines if e['pattern']=='isolated'],mode)
+
+
 if __name__=='__main__':
     unittest.main()
