@@ -101,6 +101,7 @@ def _tags(row):
               'color','arrow_kind','heading_deg','template','mirrored','pattern','role',
               'control_basis','control_candidate')
     tags = [f'{k}={row[k]}' for k in fields if k in row and row[k] is not None]
+    if 'thin' in row:tags.append('aerial_ridge='+row['thin']['status'])
     tags.extend(['crs='+NAD, 'release_authorized=false', 'properties_sha256='+digest(row)])
     require(all(len(s.encode('utf-8'))<=255 and all(c.isprintable() for c in s) for s in tags),
             'Invalid DXF identity or excessively long data field')

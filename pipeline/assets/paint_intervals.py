@@ -4,7 +4,7 @@ import shapely as sh
 from placement import TO_LL,TO_FT,require,digest
 
 
-def strips(track):
+def _strips(track):
     """Clip to paired measurements only, with no polygon across a missing dash."""
     supported=[]
     turn=set((track.get('turn_cue') or {}).get('stations_ft',[]))
@@ -23,6 +23,16 @@ def strips(track):
                     supported=[supported[-1]]
             supported.append((s,q,w))
     if len(supported)>1:yield supported
+
+
+def strips(track):
+    if 'sides' not in track:
+        yield from _strips(track)
+        return
+    for row in track['sides']:
+        # Preserve every measured endpoint when the evidence category changes.
+        subset=[p for p in track['samples'] if row['start_ft']<=p[0]<=row['end_ft']]
+        yield from _strips(dict(track,samples=subset))
 
 
 def polygons(record):
@@ -47,6 +57,17 @@ def polygons(record):
                     control_basis=flow['control']['basis'],start_ft=section[0][0],end_ft=section[-1][0],
                     area_ft2=round(geom.area,3),width_min_ft=min(w for _,_,w in section),
                     width_max_ft=max(w for _,_,w in section),release_authorized=False)
+                if 'sides' in t:
+                    ev=next(v['evidence'] for v in t['sides'] if v['start_ft']<=section[0][0]
+                            and v['end_ft']>=section[-1][0])
+                    props.update(group_ids=ev['groups'],sides=ev,
+                        paired_ridge=ev['paired_ridge'],paired_fit=ev['paired_fit'])
+                    props['separator_hypotheses']=[v['separator_id'] for v in
+                        flow.get('carriageway',{}).get('hypotheses',[]) if v['track_id']==t['id']
+                        and v['station_ft'][0]<=section[0][0] and v['station_ft'][1]>=section[-1][0]]
+                    props['turn_evidence']=[v['status'] for k in ('pockets','open_turn_bands')
+                        for v in flow.get('storage',{}).get(k,[]) if v['track_id']==t['id']
+                        and v['station_ft'][0]<=section[0][0] and v['station_ft'][1]>=section[-1][0]]
                 ll=sh.transform(sh.orient_polygons(geom),TO_LL,interleaved=False)
                 restored=sh.transform(ll,TO_FT,interleaved=False)
                 require(restored.hausdorff_distance(geom)<.0001,'Lane coordinate mismatch')

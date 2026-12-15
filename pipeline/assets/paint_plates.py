@@ -88,9 +88,9 @@ def plot(pdf,scene,record,masks,index,count,title):
     chk=record['checks'];ops=record['operations']
     y=130
     text(30,y,'What was measured',14,True)
-    text(30,y-19,f"{len(record['arms'])} legs   /   {len(record['entities'])} candidate entities   /   {sum(len(a['lane_bands']) for a in ops.values())} bounded lane intervals")
+    text(30,y-19,f"{len(record['arms'])} legs   /   {len(record['entities'])} candidate entities   /   {sum(len(a['tracks']) for a in record['flow'].values())} provisional lane tracks")
     text(30,y-36,'Overlay colors identify families. They do not specify the installed paint color.',10,False,MUTED)
-    text(512,y,'What needs a second look',14,True)
+    text(512,y,'Two-sensor coverage' if not chk.get('search_only_ft2') else 'Includes {:,.0f} sq ft of provisional search area'.format(chk['search_only_ft2']),14,True)
     text(512,y-19,f"{int(chk['paired_examined_ft2']):,} of {int(chk['pavement_ft2']):,} sq ft screened in both sensors. {int(chk['unknown_ft2']):,} sq ft unresolved.")
     text(512,y-36,'Lane intervals can overlap in station. They do not establish a lane count.',10,False,MUTED)
     text(994,y,'What the aerial can resolve',14,True)
@@ -102,7 +102,7 @@ def plot(pdf,scene,record,masks,index,count,title):
     pdf.showPage()
 
 
-def plates(root,graph,grids,output,title='HISTORICAL COMPARISON',previous=None,heldout=None):
+def plates(root,graph,grids,output,title='HISTORICAL COMPARISON',previous=None,heldout=None,additional=None,receipts=None):
     out=safe_private(output,root)
     require(not out.exists(),'Select a new plate file')
     r=root/'output'
@@ -112,7 +112,19 @@ def plates(root,graph,grids,output,title='HISTORICAL COMPARISON',previous=None,h
     from paint_compare import records
     from paint_difference import changes,render
     prior=records(previous) if previous else {}
+    if additional:
+        subset=records(additional)
+        require(not prior.keys() & subset.keys(),'Duplicate comparison sites')
+        prior.update(subset)
     current=records(r)
+    if receipts:
+        # A boundary failure has zero emitted geometry. Require evidence that
+        # the prior processor actually attempted the identical sensor pair.
+        for key,v in parse(receipts.read_bytes()).items():
+            require(key in current and key not in prior and v['reason']=='unresolved_road_boundary'
+                    and v['hashes']==[current[key]['source'][k]['sha256'] for k in ('intensity','aerial')],
+                    'Unconfirmed prior failure or changed data')
+            prior[key]=dict(entities=[],source=current[key]['source'],held=True)
     changed=[k for k in current if k in prior and any(changes(prior[k],current[k]))]
     changed.sort(key=lambda k:-len(changes(prior[k],current[k])[0]))
     for i,key in enumerate(changed,1):
@@ -126,7 +138,7 @@ def plates(root,graph,grids,output,title='HISTORICAL COMPARISON',previous=None,h
         scene=load(key,root,graph,grids=grids)
         require(scene['source']==record['source'],'Changed image inputs')
         with np.load(d/'coverage.npz',allow_pickle=False) as masks:
-            plot(doc,scene,record,masks,i,len(items),'UNSEEN TEST' if key in selected else title)
+            plot(doc,scene,record,masks,i,len(items),'TRANSFER SAMPLE' if key in selected else title)
     doc.save()
 
 
@@ -136,5 +148,8 @@ if __name__=='__main__':
     p.add_argument('--grids',type=Path)
     p.add_argument('--previous',type=Path)
     p.add_argument('--heldout',type=Path)
+    p.add_argument('--additional',type=Path)
+    p.add_argument('--receipts',type=Path)
     a=p.parse_args()
-    plates(a.root,parse(a.graph.read_bytes()),a.grids,a.out,previous=a.previous,heldout=a.heldout)
+    plates(a.root,parse(a.graph.read_bytes()),a.grids,a.out,previous=a.previous,heldout=a.heldout,
+           additional=a.additional,receipts=a.receipts)

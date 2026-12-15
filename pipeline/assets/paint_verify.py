@@ -134,6 +134,8 @@ def review(scene,entities,as_of):
             if r-b>=35 and g-b>=14:color='yellow_candidate'
             elif max(r,g,b)-min(r,g,b)<24 and min(r,g,b)>120:color='white_candidate'
         issues=['historical_only','unverified_street_view',*e.get('flags',[])]
+        if 'search_only' in scene and (fg & scene['search_only'][box]).any():
+            issues.append('unresolved_road_extent')
         if cover<.8:issues.append('occlusion_or_gap')
         if overlap<.88:issues.append('outside_pavement')
         if laser<.45:issues.append('weak_laser_support')
@@ -154,12 +156,15 @@ def review(scene,entities,as_of):
         elif {'partial','ambiguous_class','outbound_heading','line_overlap','unresolved_lane'}.intersection(issues):status='unresolved'
         elif cover<.8 or laser<.45 or image<(.32 if broad else .18):status='unresolved'
         family='crosswalk' if e['family'].startswith('crosswalk') else e['family']
-        if 'arm_assignment_needs_review' in issues and status!='contradicted':
+        if {'arm_assignment_needs_review','unresolved_road_extent'}.intersection(issues) and status!='contradicted':
             status='unresolved'
         e.update(status=status,color=color,release_authorized=False,issues=issues,
                  criteria=SHEETS.get(family,[])+DETAILS.get(family,[]),
                  screening_score=round(priority,3),support=dict(laser=laser,aerial=image,
                  paired_visibility=cover,on_pavement=overlap,sensor_age_days=ages))
+        if 'search_only' in scene:
+            e['support']['inside_search_envelope']=overlap
+            e['support']['on_pavement']=ratio(pavement[box] & ~scene['search_only'][box],fg)
         if status=='reconstructed':
             cv2.bitwise_or(supported,layer,supported)
     # Unresolved paint hypotheses cannot close the search for omissions.

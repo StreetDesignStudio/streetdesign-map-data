@@ -159,3 +159,29 @@ class Acquisition(TestCase):
                 self.assertEqual(r['arms']['0']['width_ft'],40)
                 s['center']=[1000,0]
                 self.assertEqual(roads.reconstruct(s,cache)['flags'],['outside_source_windows'])
+
+
+class PartialRoadway(TestCase):
+    def test_far_pair_requires_uninterrupted_observations(self):
+        def points(seq):
+            return [(dict(station_ft=s,left_ft=34,right_ft=36),{7}) for s in seq]
+        self.assertEqual(roads._far_components({'A':points([115,120,125,130,135])}),{7})
+        for seq in [[115,120,130,135,140],[130,135,140,145,150],[20,25,30,35,40],[115,120,125,130]]:
+            self.assertFalse(roads._far_components({'A':points(seq)}))
+        pts=points([115,120,125,130,135])
+        pts[1][0]['right_ft']=57
+        self.assertFalse(roads._far_components({'A':pts}))
+
+    def test_open_frontage_retains_only_paired_cuts(self):
+        # Two short curb segments against long, uncurbed parcel frontages.
+        s=sample(0,180)
+        r=solve(s,[edge(-20,50,130,w=-.5),edge(20,50,130)],
+                parcels=[edge(-20.5,w=-95),edge(20.5,w=95)])
+        self.assertIn('paired_cuts_only',r['flags'])
+        self.assertTrue(r['pavement'][150,400])
+        self.assertFalse(r['pavement'][400,400])
+        self.assertFalse(r['pavement'][50,400])
+        self.assertFalse(r['pavement'][150,460])
+        self.assertFalse(r['returns'])
+        self.assertEqual(r['arms']['0']['width_ft'],40)
+        self.assertIsNone(r['arms']['180']['width_ft'])

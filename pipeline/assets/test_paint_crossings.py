@@ -147,5 +147,24 @@ class CrossingTests(unittest.TestCase):
         self.assertEqual(detect(sample),[])
 
 
+class RetryTests(unittest.TestCase):
+    def test_clip_rotated_retry_to_measured_faces(self):
+        from paint_crossings import _edge_retry, _arm, _Frame
+        sample,_,_=scene(bearing=30,slope=-.32)
+        arm=sample['arms'][0]
+        rows=_arm(_Frame(sample,arm))
+        edges=[e for e in rows if e['family']=='crosswalk_edge']
+        self.assertEqual(len(edges),2)
+        self.assertEqual(_edge_retry(sample,arm,rows),[])
+        self.assertEqual(_edge_retry(sample,arm,edges[:1]),[])
+        bars=_edge_retry(sample,arm,edges)
+        self.assertEqual(len(bars),9)
+        for bar in bars:
+            for edge in edges:
+                self.assertLess(shape(bar['geometry']).intersection(shape(edge['geometry'])).area,1.e-5)
+        blank,_,_=scene(bearing=30,slope=-.32,bars=[])
+        self.assertEqual(_edge_retry(blank,arm,edges),[])
+
+
 if __name__=='__main__':
     unittest.main()

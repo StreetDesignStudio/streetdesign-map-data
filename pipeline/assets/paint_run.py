@@ -19,9 +19,14 @@ import paint_crossings
 import paint_export
 import paint_movements
 import paint_lines
+import paint_reach
 import paint_roads
 import paint_scene
 import paint_verify
+import paint_thin
+import paint_storage
+import paint_carriageway
+import paint_sides
 import paint_flow
 import paint_intervals
 import paint_tracks
@@ -29,7 +34,8 @@ import paint_limits
 import paint_residual_crossings
 
 HERE=Path(__file__).parent
-MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads',
+MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads','paint_reach',
+         'paint_thin','paint_storage','paint_carriageway','paint_sides',
          'paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
 
 
@@ -105,7 +111,20 @@ def infer(scene, as_of):
         entities.extend(extra)
         entities.extend(paint_limits.detect(scene,entities,traces))
     checks,masks=paint_verify.review(scene,entities,as_of)
+    if 'search_only' in scene:
+        masks['search_only']=scene['search_only']
+        checks['search_only_ft2']=scene['roads']['search_only_ft2']
     flow=paint_flow.resolve(scene,traces,movement,entities)
+    if 'intensity' in scene:
+        thin=paint_thin.check(scene,entities,checks['alignment'])
+        for e in entities:
+            if e['id'] in thin:e['thin']=thin[e['id']]
+        paint_sides.attach(scene,flow,entities)
+        separators=paint_carriageway.analyze(scene,entities,flow)
+        storage=paint_storage.analyze(scene,entities,flow)
+        for k,arm in flow.items():
+            arm['carriageway']=separators[k]
+            arm['storage']=storage[k]
     return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
                 movement=movement,flow=flow,competing_line_fits=conflicts),masks
 
@@ -113,7 +132,9 @@ def infer(scene, as_of):
 def run_one(scene, root, out, as_of, version, ground):
     road=paint_roads.reconstruct(scene,root/'roads')
     scene.update(pavement=road.pop('pavement'),roads=road)
+    paint_reach.interior_search(scene,root/'roads')
     require(scene['pavement'].any(),'unresolved_road_boundary')
+    paint_reach.expand(scene,root/'roads')
     # The road snapshot includes only relevant source pages and the fitted road envelope.
     revision=digest([scene['id'],version,str(as_of),scene['node'],scene['arms'],scene['source'],
                      scene['registration'],road,ground])
@@ -240,6 +261,14 @@ def run(args):
                            for role in ('aerial','laser')},
         competing_line_fits=sum(len(r['competing_line_fits']) for r in runs.values()),
         operating_context_sha256=args.context_sha256,
+        search_only_ft2=round(sum(r['checks'].get('search_only_ft2',0) for r in runs.values()),2),
+        scenes_without_curb_pairs=sorted(k for k,v in runs.items()
+                                         if 'image_search_only' in v['roads'].get('flags',[])),
+        sides=paint_sides.totals(runs),
+        separation=paint_carriageway.totals(v['carriageway'] for rec in runs.values()
+                                      for v in rec['flow'].values() if 'carriageway' in v),
+        storage={k:sum(len(v['storage'][k]) for r in runs.values() for v in r['flow'].values()
+                      if 'storage' in v) for k in ('open_turn_bands','pockets','tapers')},
         flow=paint_flow.totals(v for rec in runs.values() for v in rec['flow'].values()),
         operational={key:sum(len(op[key]) for r in runs.values() for op in r['operations'].values())
                      for key in ('lane_bands','tapers','pockets','channelization')},
