@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
-from math import floor, ceil, isfinite
+from math import floor, ceil, isfinite, hypot, sin, radians
 
 import shapely as sh
 
@@ -109,6 +109,49 @@ def read_points(graph, file, expected):
     return points, snap['retrieved']
 
 
+def stroke_profile(geometry):
+    """Screen the encoded polylines relative to the long axis of their envelope.
+
+    This is a representation test for the archived point-derived drawings, not
+    a template fitter. Ambiguous axes, nonlinear parts and mixed layouts abstain.
+    """
+    parts=list(sh.get_parts(geometry))
+    result=dict(parts=len(parts),bars=None,edges=None,layout='unresolved')
+    if not parts:
+        return result
+    for stroke in parts:
+        if (stroke.geom_type!='LineString' or not stroke.is_simple or stroke.is_closed
+                or stroke.length<=0 or not isfinite(stroke.length)):
+            return result
+        if len(stroke.coords)>2:
+            # At latitude 34 the z16/4096 lattice is about 0.406 ft.
+            # Allow small digitization kinks, never a long detour or a corner.
+            chord=sh.LineString([stroke.coords[0],stroke.coords[-1]])
+            if stroke.length>1.01*chord.length or stroke.hausdorff_distance(chord)>.25:
+                return result
+    box=geometry.minimum_rotated_rectangle
+    if box.geom_type!='Polygon':
+        return result
+    vertices=list(box.exterior.coords)
+    sides=[(hypot(x-u,y-v),x-u,y-v) for (x,y),(u,v) in zip(vertices,vertices[1:])]
+    length,dx,dy=max(sides)
+    if min(sides)[0]<=0 or length<1.25*min(sides)[0]:
+        return result
+    bars=edges=0
+    for line in parts:
+        (x,y),(u,v)=line.coords[0],line.coords[-1]
+        denominator=length*hypot(x-u,y-v)
+        # 15 degrees is a search tolerance only. Ignore stroke direction.
+        bars+=abs(dx*(x-u)+dy*(y-v))/denominator<=sin(radians(15))
+        edges+=abs(dx*(y-v)-dy*(x-u))/denominator<=sin(radians(15))
+    result.update(bars=bars,edges=edges)
+    if len(parts)>=3 and bars==len(parts):
+        result['layout']='bars_only'
+    elif edges==len(parts)==2:
+        result['layout']='pair_only'
+    return result
+
+
 def geometry_ids(file, zones):
     result = {}
     for g, attrs, locator in paint.candidates(file, zones):
@@ -207,6 +250,7 @@ def geometry_audit(cache, run, graph, tasks, index, *, points=None, compare=None
                 matched_zones[oid]=sorted({graph['arms'][areas[i]]['node'] for i in found})
         hits, reverse = support(drawn, scoped)
         for k in drawn:
+            records[k]['stroke_profile']=stroke_profile(drawn[k])
             records[k].update(point_test=footprint_state(k,hits,reverse),agency_ids=hits.get(k,[]))
         details['points'] = {str(k):dict(junctions=matched_zones[k], drawings=sorted(reverse[k]),version=digest(points[k]),
                                            source_date=points[k]['attributes']['Date_'])

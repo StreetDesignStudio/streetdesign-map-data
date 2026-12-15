@@ -48,6 +48,18 @@ def steps_for(s):
            'Trace each changed record to a replacement or dated evidence of absence.')
     if 'engineering' in s:
         e=s['engineering']
+        counts=e.get('crossing_layouts',{})
+        conflicts=sum(counts.get(k,0) for k in ('bars_vs_standard','ladder_edges_unseen','crossing_bars_unseen'))
+        outcome=('PASS' if paint['checked']==paint['checks'] else 'BLOCKED') if counts else 'NOT RUN'
+        record('Crossing pattern evidence',outcome,
+               'Compare individual drawn strokes to each uniquely linked municipal crossing style.',
+               f"{sum(counts.values())} point-based drawings screened. {conflicts} layout conflicts, "
+               f"{counts.get('compatible_layout_only',0)} compatible shapes and "
+               f"{counts.get('crossing_link_unresolved',0)+counts.get('crossing_pattern_unresolved',0)} unresolved comparisons.",
+               'This isolates a repeated template from observed paint and prevents assigning one type to an entire junction.',
+               'drawing stroke profiles, reciprocal point links, agency styles and approach checks',
+               'A shape match establishes neither present condition nor position.',
+               'Check the actual bars, boundary lines, color and limits separately against dated views.')
         control=e['controls']
         record('Control and section','BLOCKED' if s['tasks']['checked']<s['tasks']['checks'] else 'PASS',
                'Bind directional controls and historical lane sections to individual approaches.',
