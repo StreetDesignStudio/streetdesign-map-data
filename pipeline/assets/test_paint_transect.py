@@ -113,3 +113,17 @@ class DeliveredSpacing(unittest.TestCase):
         self.assertEqual(score(170,195)['matched'],0)
         t['samples'].pop(1)
         self.assertEqual(score(160,185)['matched'],0)
+
+
+class MultipleCuts(unittest.TestCase):
+    def test_dash_gaps_and_absent_arms(self):
+        from paint_transect import multi
+        a={'1A':dict(bars=True,limit=False,**{'68':clear(160),'100':clear(160),'132':None}),
+           '1B':dict(bars=False,limit=True,**{'68':clear(120),'100':[],'132':[]})}
+        run={'key':dict(center=[0,0],arms=[dict(id='north',outbound_deg=0)],entities=[stroke(160,'id')])}
+        r=multi(run,{'1':['north','west']},a,a)['overall']
+        self.assertEqual(r['raw']['matched'],1)
+        self.assertEqual(r['raw']['misses'],2)
+        self.assertEqual(r['raw']['excluded_panels'],1)
+        self.assertEqual(r['limit']['counts'],dict(tn=1,fn=1))
+        self.assertEqual(r['bars']['counts'],dict(fn=1,missing=1))

@@ -27,16 +27,23 @@ import paint_thin
 import paint_storage
 import paint_carriageway
 import paint_sides
+import paint_fit
+import paint_direction
+import paint_bar_recovery
 import paint_flow
 import paint_intervals
 import paint_tracks
 import paint_limits
+import paint_limit_recovery
+import paint_arrow_recovery
+import paint_transverse_evidence
 import paint_residual_crossings
 
 HERE=Path(__file__).parent
 MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads','paint_reach',
          'paint_thin','paint_storage','paint_carriageway','paint_sides',
-         'paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
+         'paint_arrow_recovery','paint_limit_recovery','paint_transverse_evidence',
+         'paint_fit','paint_bar_recovery','paint_direction','paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
 
 
 def snapshot():
@@ -93,14 +100,20 @@ def infer(scene, as_of):
     crossings=paint_crossings.detect(scene)
     lines,ops=paint_lines.detect(scene,crossings)
     extra=paint_residual_crossings.detect(scene,crossings) if 'intensity' in scene else []
+    if 'intensity' in scene:
+        extra.extend(paint_bar_recovery.detect(scene,crossings+extra))
     conflicts=paint_residual_crossings.competing(lines,extra)
     if conflicts:
         # Re-measure from the pixels before constructing tracks. A former lane
         # stripe continuing beyond a crossing may still have usable support.
         lines,ops=paint_lines.detect(scene,crossings+extra)
         require(not paint_residual_crossings.competing(lines,extra),'Residual paint double assignment')
-    arrows=paint_arrows.detect(scene,lines,ops)
-    entities=crossings+lines+arrows
+    if 'intensity' in scene:paint_fit.regularize(scene,lines,crossings+extra)
+    # Orphan strokes remain available to the verifier and candidate export.
+    # They cannot support a lane, block an arrow, or claim a traffic use.
+    tied=[e for e in lines if 'isolated_stroke' not in e.get('flags',[])]
+    arrows=paint_arrows.detect(scene,tied,ops)
+    entities=crossings+tied+arrows
     traces=paint_tracks.track(scene,ops,entities)
     movement=paint_movements.interpret(scene,ops,entities)
     for e in entities:
@@ -110,21 +123,32 @@ def infer(scene, as_of):
     if 'intensity' in scene:
         entities.extend(extra)
         entities.extend(paint_limits.detect(scene,entities,traces))
+        entities.extend(e for e in lines if 'isolated_stroke' in e.get('flags',[]))
+        # Additional shapes can explain a residual, never establish lane use.
+        entities.extend(paint_limit_recovery.recover(scene,entities,traces))
+        entities.extend(paint_arrow_recovery.recover(scene,entities,ops))
     checks,masks=paint_verify.review(scene,entities,as_of)
     if 'search_only' in scene:
         masks['search_only']=scene['search_only']
         checks['search_only_ft2']=scene['roads']['search_only_ft2']
-    flow=paint_flow.resolve(scene,traces,movement,entities)
+    quarantined={'isolated_stroke','arrow_recovery','limit_recovery'}
+    context=[e for e in entities if not quarantined.intersection(e.get('flags',[]))]
+    flow=paint_flow.resolve(scene,traces,movement,context)
     if 'intensity' in scene:
         thin=paint_thin.check(scene,entities,checks['alignment'])
         for e in entities:
             if e['id'] in thin:e['thin']=thin[e['id']]
-        paint_sides.attach(scene,flow,entities)
-        separators=paint_carriageway.analyze(scene,entities,flow)
-        storage=paint_storage.analyze(scene,entities,flow)
+        broad=paint_transverse_evidence.measure(scene,entities,checks['alignment'])
+        for e in entities:
+            if e['id'] in broad:e['transverse_ridge']=broad[e['id']]
+        paint_sides.attach(scene,flow,context)
+        separators=paint_carriageway.analyze(scene,context,flow)
+        storage=paint_storage.analyze(scene,context,flow)
         for k,arm in flow.items():
             arm['carriageway']=separators[k]
             arm['storage']=storage[k]
+        directions=paint_direction.analyze(scene,context,flow)
+        for k,arm in flow.items():arm['directions']=directions[k]
     return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
                 movement=movement,flow=flow,competing_line_fits=conflicts),masks
 
@@ -264,6 +288,9 @@ def run(args):
         search_only_ft2=round(sum(r['checks'].get('search_only_ft2',0) for r in runs.values()),2),
         scenes_without_curb_pairs=sorted(k for k,v in runs.items()
                                          if 'image_search_only' in v['roads'].get('flags',[])),
+        fits=paint_fit.totals(records),
+        direction_hypotheses=paint_direction.totals(v['directions'] for r in runs.values()
+                                                    for v in r['flow'].values() if 'directions' in v),
         sides=paint_sides.totals(runs),
         separation=paint_carriageway.totals(v['carriageway'] for rec in runs.values()
                                       for v in rec['flow'].values() if 'carriageway' in v),
@@ -276,7 +303,7 @@ def run(args):
         release_holds=['unsettled_geometric_accuracy','requires_independent_review','coverage_not_complete'])
     if args.reference:
         summary.update(reference_sha256=file_digest(args.reference),evaluation=score(runs,parse(args.reference.read_bytes())))
-    stamp=digest([summary,connections,file_digest(HERE/'paint_export.py')])
+    stamp=digest([summary,connections,file_digest(HERE/'paint_export.py'),file_digest(HERE/'paint_cadence.py')])
     target=out/stamp
     if records:
         if not target.exists():

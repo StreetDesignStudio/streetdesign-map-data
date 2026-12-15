@@ -64,7 +64,7 @@ def plot(pdf,scene,record,masks,index,count,title):
         for e in record['entities']:
             g=e['geometry'];line=g['type']=='LineString'
             xy=points(g['coordinates'] if line else g['coordinates'][0],clip_x)
-            width=max(.92,scale*min(e['width_ft'],1.4)) if line else 1.0
+            width=1.0 if not line or e.get('width_basis')=='apparent_raster_width' else max(.92,scale*min(e['width_ft'],1.4))
             stroke(xy,'#0D2533',width+1.0,not line,.78)
             stroke(xy,COLORS.get(e['family'],'#fff'),width,not line)
     clip_x=xs[2]

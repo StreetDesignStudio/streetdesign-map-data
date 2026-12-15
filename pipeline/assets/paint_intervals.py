@@ -35,6 +35,16 @@ def strips(track):
         yield from _strips(dict(track,samples=subset))
 
 
+def subdivide(sections,breaks):
+    for section in sections:
+        start=0
+        for i in range(1,len(section)):
+            if section[i][0] in breaks:
+                yield section[start:i+1]
+                start=i
+        if start<len(section)-1:yield section[start:]
+
+
 def polygons(record):
     x,y=record['center']
     for a in record['arms']:
@@ -43,7 +53,9 @@ def polygons(record):
         def world(s,t):
             return (x+s*u+t*v,y+s*v-t*u)
         for t in flow['tracks']:
-            for index,section in enumerate(strips(t)):
+            claims=[h for h in flow.get('directions',{}).get('hypotheses',[]) if h['track_id']==t['id']]
+            breaks={s for h in claims for s in h['station_ft']}
+            for section in subdivide(strips(t),breaks):
                 left=[world(s,q-w/2) for s,q,w in section]
                 right=[world(s,q+w/2) for s,q,w in section]
                 geom=sh.Polygon(left+right[::-1])
@@ -68,6 +80,13 @@ def polygons(record):
                     props['turn_evidence']=[v['status'] for k in ('pockets','open_turn_bands')
                         for v in flow.get('storage',{}).get(k,[]) if v['track_id']==t['id']
                         and v['station_ft'][0]<=section[0][0] and v['station_ft'][1]>=section[-1][0]]
+                local=[h for h in claims if h['station_ft'][0]<=section[0][0]
+                       and h['station_ft'][1]>=section[-1][0]]
+                if local:
+                    require(len({h['direction'] for h in local})==1 and t['direction']=='unknown',
+                            'Conflicting local direction')
+                    props.update(inferred_direction=local[0]['direction'],direction_hypotheses=local,
+                                 permission=None)
                 ll=sh.transform(sh.orient_polygons(geom),TO_LL,interleaved=False)
                 restored=sh.transform(ll,TO_FT,interleaved=False)
                 require(restored.hausdorff_distance(geom)<.0001,'Lane coordinate mismatch')

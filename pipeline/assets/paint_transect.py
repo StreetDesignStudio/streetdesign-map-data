@@ -46,7 +46,7 @@ def _labels(a,b):
     return sorted((left[i]+right[j])/2 for i,j in match.items()),sorted(uncertain)
 
 
-def _crossings(record,arm):
+def _crossings(record,arm,station=STATION):
     """Interpolate actual center strokes. Shared vertices count once per entity."""
     cx,cy=record['center']
     az=radians(arm['outbound_deg'])
@@ -59,8 +59,8 @@ def _crossings(record,arm):
         points=[(round((x-cx)*u+(y-cy)*v,8),(x-cx)*v-(y-cy)*u) for x,y in g['coordinates']]
         cuts=set()
         for (s,t),(end,q) in pairwise(points):
-            if s==end or not min(s,end)<=STATION<=max(s,end):continue
-            offset=t+(q-t)*(STATION-s)/(end-s)
+            if s==end or not min(s,end)<=station<=max(s,end):continue
+            offset=t+(q-t)*(station-s)/(end-s)
             x=round(160+offset/STEP,8)
             if 0<=x<320:cuts.add(x)
         for x in sorted(cuts):
@@ -146,7 +146,7 @@ def _score(samples,mode,radius):
              panels=panels)
 
 
-def _lane_score(index,panels,radius):
+def _lane_score(index,panels,radius,station=STATION):
     """Can a consumer cut the delivered spacing polygons at the test station?
 
     Require BOTH boundaries, not just a plausible width. A mark missing from
@@ -162,7 +162,7 @@ def _lane_score(index,panels,radius):
         if key in index:
             scene,_=index[key]
             for tr in scene.get('flow',{}).get(key,{}).get('tracks',[]):
-                values=[(q,w) for part in strips(tr) for s,q,w in part if s==STATION]
+                values=[(q,w) for part in strips(tr) for s,q,w in part if s==station]
                 if not values:continue
                 q,w=values[0]
                 ends=[160+(q+v*w)/STEP for v in (-.5,.5)]
@@ -184,7 +184,7 @@ def _lane_score(index,panels,radius):
                 recall=len(errors)/targets if targets else None,panels=details,**_summary(errors))
 
 
-def evaluate(runs,ids,reader_a,reader_b):
+def evaluate(runs,ids,reader_a,reader_b,station=STATION):
     """Read graph arm IDs in panel order. Never use reader labels to fit paint."""
     index={}
     for record in runs.values():
@@ -208,13 +208,53 @@ def evaluate(runs,ids,reader_a,reader_b):
                 ref,unknown=_labels(a,b)
                 samples[panel]=dict(arm=key,reference_px=ref,uncertain_px=unknown,
                                     missing=key not in index,
-                                    hits=_crossings(*index[key]) if key in index else [])
+                                    hits=_crossings(*index[key],station) if key in index else [])
     require(samples and set(samples)==set(reader_a)==set(reader_b),'Reader and panel IDs disagree')
-    result=dict(station_ft=STATION,pixel_ft=STEP,reader_tolerance_px=4,
+    result=dict(station_ft=station,pixel_ft=STEP,reader_tolerance_px=4,
         **{mode:_score(samples,mode,4) for mode in MODES},
         sensitivity_2px={mode:_score(samples,mode,2) for mode in MODES})
-    result['delivered_spacing']=_lane_score(index,result['raw']['panels'],4)
+    result['delivered_spacing']=_lane_score(index,result['raw']['panels'],4,station)
     return result
+
+
+def multi(runs,ids,reader_a,reader_b):
+    """Stratify by distance, count clear misses even in a completely held scene."""
+    from collections import Counter
+    cuts={}
+    for distance in (68,100,132):
+        a,b=[{panel:row[str(distance)] for panel,row in r.items()} for r in (reader_a,reader_b)]
+        cuts[str(distance)]=evaluate(runs,ids,a,b,distance)
+    overall={}
+    for field in ('raw','thin_supported','reconstructed','delivered_spacing'):
+        rows=[v[field] for v in cuts.values()]
+        totals={k:sum(row.get(k,0) for row in rows) for k in ('reference','predictions','matched','misses')}
+        if field!='delivered_spacing':
+            totals.update({k:sum(row[k] for row in rows) for k in
+                           ('indeterminate','unmatched_by_either_reader','examined_panels','excluded_panels','missing_panels')})
+            denom=totals['predictions']-totals['indeterminate']
+            totals['screen_precision']=totals['matched']/denom if denom else None
+        errors=[item['error_ft'] for row in rows for p in row['panels'].values()
+                for item in p.get('matched' if field=='delivered_spacing' else 'matches',[])]
+        require(len(errors)==totals['matched'],'Inconsistent pooled counts')
+        totals['recall']=totals['matched']/totals['reference'] if totals['reference'] else None
+        overall[field]=dict(totals,**_summary(errors))
+    # Each approach contributes once for transverse paint presence, not once per cut.
+    features={a['id']:[e for e in r['entities'] if e['arm']==a['id']]
+              for r in runs.values() for a in r['arms']}
+    for label,family in [('bars','crosswalk_bar'),('limit','limit_line')]:
+        c=Counter();details={}
+        for panel,row in cuts['100']['raw']['panels'].items():
+            a,b=reader_a[panel][label],reader_b[panel][label]
+            groups=Counter(e['group'] for e in features.get(row['arm'],[]) if e['family']==family)
+            found=max(groups.values(),default=0)>=(3 if label=='bars' else 1)
+            if not isinstance(a,bool) or not isinstance(b,bool) or a!=b:tag='unknown'
+            elif row['arm'] not in features and not a:tag='missing'
+            elif a:tag='tp' if found else 'fn'
+            else:tag='fp' if found else 'tn'
+            c[tag]+=1
+            details[panel]=dict(arm=row['arm'],result=tag,entities=sum(groups.values()))
+        overall[label]=dict(counts=dict(c),panels=details)
+    return dict(by_station=cuts,overall=overall,release_authorized=False)
 
 
 if __name__=='__main__':
@@ -224,6 +264,7 @@ if __name__=='__main__':
     from placement import parse
     cmd=argparse.ArgumentParser(description=__doc__)
     for k in ('output','panels','reader_a','reader_b'):cmd.add_argument(k,type=Path)
+    cmd.add_argument('--multi',action='store_true')
     args=cmd.parse_args()
     rec=records(args.output)
     meta=parse(args.panels.read_bytes())
@@ -234,5 +275,5 @@ if __name__=='__main__':
                 [a['outbound_deg'] for a in r['arms']]==item['bearings'] and
                 [a['id'] for a in r['arms']]==meta['ids'][item['panel']],
                 'Registration or imagery changed since labeling')
-    print(json.dumps(evaluate(rec,meta['ids'],parse(args.reader_a.read_bytes()),
+    print(json.dumps((multi if args.multi else evaluate)(rec,meta['ids'],parse(args.reader_a.read_bytes()),
                                parse(args.reader_b.read_bytes())),sort_keys=True,indent=2))
