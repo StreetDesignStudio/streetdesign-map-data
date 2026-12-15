@@ -113,6 +113,11 @@ def _tags(row):
               'color','arrow_kind','heading_deg','template','mirrored','pattern','role',
               'control_basis','control_candidate')
     tags = [f'{k}={row[k]}' for k in fields if k in row and row[k] is not None]
+    if 'row_fit' in row:
+        fit=row['row_fit']
+        tags.extend(['row_fit_id='+fit['fit_id'],'row_fit_source='+fit['prior_id'],
+                     'row_slot='+str(fit['slot']),'normal_pitch_ft='+str(row['pitch_ft']),
+                     'row_end_exceptions='+str(len(fit['end_exceptions']))])
     if 'fill' in row:tags.append('crosswalk_fill='+row['fill']['position'])
     if 'whole_row_recovery' in row.get('flags',[]):tags.append('crosswalk_fill=whole_row')
     for measure in ('endfill','bar_endfill','skew_refit'):

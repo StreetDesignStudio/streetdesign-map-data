@@ -34,6 +34,7 @@ import paint_pattern
 import paint_endfill
 import paint_skew
 import paint_bar_ends
+import paint_row_fit
 import paint_fullrow
 import paint_flow
 import paint_intervals
@@ -48,7 +49,7 @@ HERE=Path(__file__).parent
 MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads','paint_reach',
          'paint_thin','paint_storage','paint_carriageway','paint_sides',
          'paint_arrow_recovery','paint_limit_recovery','paint_transverse_evidence',
-         'paint_pattern','paint_skew','paint_endfill','paint_bar_ends','paint_fullrow',
+         'paint_pattern','paint_skew','paint_endfill','paint_bar_ends','paint_row_fit','paint_fullrow',
          'paint_fit','paint_bar_recovery','paint_direction','paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
 
 
@@ -145,6 +146,10 @@ def infer(scene, as_of):
         entities=[skewed.get(e['id'],e) for e in entities]
         longer=paint_bar_ends.refine(scene,entities)
         entities=[longer.get(e['id'],e) for e in entities]
+        # Freeze the unregularized footprint ID before the row changes it.
+        paint_pattern.identify(scene,entities)
+        aligned=paint_row_fit.refine(scene,entities)
+        entities=[aligned.get(e['id'],e) for e in entities]
     checks,masks=paint_verify.review(scene,entities,as_of)
     if 'search_only' in scene:
         masks['search_only']=scene['search_only']

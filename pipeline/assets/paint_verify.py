@@ -156,7 +156,7 @@ def review(scene,entities,as_of):
         elif {'partial','ambiguous_class','outbound_heading','line_overlap','unresolved_lane'}.intersection(issues):status='unresolved'
         elif cover<.8 or laser<.45 or image<(.32 if broad else .18):status='unresolved'
         family='crosswalk' if e['family'].startswith('crosswalk') else e['family']
-        if {'arm_assignment_needs_review','unresolved_road_extent','measured_skew_extension','observed_bar_endfill','observed_endfill','measured_pattern_fill','whole_row_recovery',
+        if {'arm_assignment_needs_review','unresolved_road_extent','joint_crosswalk_fit','measured_skew_extension','observed_bar_endfill','observed_endfill','measured_pattern_fill','whole_row_recovery',
             'isolated_stroke','arrow_recovery','limit_recovery','paired_edge_retry'}.intersection(issues) and status!='contradicted':
             status='unresolved'
         e.update(status=status,color=color,release_authorized=False,issues=issues,
