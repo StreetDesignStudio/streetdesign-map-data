@@ -98,8 +98,9 @@ def _color(row):
 
 def _tags(row):
     fields = ('id','family','arm','group','status','confidence','width_ft','length_ft',
-              'color','arrow_kind','heading_deg','template','mirrored','pattern','role')
-    tags = [f'{k}={row[k]}' for k in fields if k in row]
+              'color','arrow_kind','heading_deg','template','mirrored','pattern','role',
+              'control_basis','control_candidate')
+    tags = [f'{k}={row[k]}' for k in fields if k in row and row[k] is not None]
     tags.extend(['crs='+NAD, 'release_authorized=false', 'properties_sha256='+digest(row)])
     require(all(len(s.encode('utf-8'))<=255 and all(c.isprintable() for c in s) for s in tags),
             'Invalid DXF identity or excessively long data field')

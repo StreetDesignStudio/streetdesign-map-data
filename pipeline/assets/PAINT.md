@@ -34,3 +34,29 @@ The image path uses normalized laser intensity for geometry and aerial contrast 
 Keep a secondary single-turn template only if the shaft and head have separate physical support, the core is fully observed and the glyph does not cross detected stripes. The detector records competing scores and marks such additions ambiguous. An opposing heading remains a conflict. A strong fit takes precedence during duplicate removal. Control conflicts shared at the throat apply to the approach. A disputed lane or glyph affects the relevant arrows only. An ambiguous join retains a hold.
 
 The aerial residual includes bright pavement around unresolved and contradicted shapes. The subset `aerial_tentative_only_ft2` measures bright pixels near those shapes but outside the reconstructed buffer. The corresponding `tentative_only` bitmap is in each coverage file. Subtract that area from `aerial_residual_ft2` to recover cues beyond all candidates. Both measures are screening areas, not counts or proof of omission. All independent field checks remain open.
+
+## Directional evidence and measured lane intervals
+
+The optional private context input combines a hash-bound control snapshot with an attribute-only road graph match. Use a public regional OSM PBF from a named edition. The road extractor requires osmium 4.4.0 only when preparing the extract. Record the unmodified source SHA-256. Check [OpenStreetMap attribution and terms](https://www.openstreetmap.org/copyright) and preserve the stated attribution with the context. Do not publish this development product.
+
+```sh
+cd pipeline/assets
+python3 paint_control_evidence.py --graph "$GRAPH" --controls "$CONTROLS" --cache "$CACHE" --run "$RUN" --out "$PRIVATE/signal.json"
+python3 paint_osm.py "$GRAPH" "$REGIONAL_PBF" "$PRIVATE/roads-context.json" --sha256 "$PBF_SHA" --source "$PUBLIC_EXTRACT_URL"
+python3 paint_flow.py "$PRIVATE/signal.json" "$PRIVATE/roads-context.json" "$PRIVATE/network.json"
+```
+
+Pass the final printed hash with `--context-sha256`, plus `--context "$PRIVATE/network.json"` and the same `--controls` and `--controls-sha256` to the producer. A changed source needs a new output path. Placements reuse the original head inventory. Corner pairs indicate equipment in a forward sector, never face orientation or a phase. A control at a shared node cannot be assigned to all incoming lanes. A one-way road record can flag a conflicting heading but cannot identify a carriageway across a divided road. The graph uses OpenStreetMap directional conventions for [turn designations](https://wiki.openstreetmap.org/wiki/Key:turn:lanes). A blank slot is not an observed through arrow.
+
+The detector searches original reflectance for grouped unaccounted bars. Separate stop-line searches require a control cue, two-sided contrast and an opening or paired stripe support. New secondary matches are held. The coverage check keeps searching near provisional geometry.
+
+The result for each approach includes paired stripe observations at two-foot stations, track fragments, cross-section counts, competing control records and receiving-leg evidence. The private lane-intervals.geojson contains polygons between observed stripe pairs only. A track can own multiple polygons. A missing station or narrow end breaks the polygon. A turn designation requires the same observed ordering at contiguous stations and applies only to the supported portion. Keep these polygons out of paint layers and issued geometry. Lane track counts do not measure traffic lane counts.
+
+For a second independent reading, freeze the panel order, image hash and bearing before running inference. The input to `paint_compare.py` maps each scene to its intensity SHA-256, arm bearings and two readings per arm in the form [visible repeated bars, distinct limit line, midpoint row]. Use null for obscured readings. Each 320 by 400 pixel panel faces outward, with the junction at (160,400) and a 0.4-foot grid. A station error compares a line midpoint with image readings, never survey control.
+
+```sh
+python3 paint_compare.py "$PRIVATE/output" "$PRIVATE/blind.json"
+python3 paint_plates.py "$GRAPH" "$PRIVATE" "$PRIVATE/changes.pdf" --grids "$GRIDS" --previous "$EARLIER/output" --heldout "$PRIVATE/blind.json"
+```
+
+The comparison pages require identical sensor receipts. A mark highlighted as new is a detector change on the same imagery. Historical observations require separate current evidence.

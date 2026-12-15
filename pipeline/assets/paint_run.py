@@ -22,10 +22,15 @@ import paint_lines
 import paint_roads
 import paint_scene
 import paint_verify
+import paint_flow
+import paint_intervals
+import paint_tracks
+import paint_limits
+import paint_residual_crossings
 
 HERE=Path(__file__).parent
 MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads',
-         'paint_verify','paint_run','engineering_controls','engineering_arrows')
+         'paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
 
 
 def snapshot():
@@ -83,12 +88,19 @@ def infer(scene, as_of):
     lines,ops=paint_lines.detect(scene,crossings)
     arrows=paint_arrows.detect(scene,lines,ops)
     entities=crossings+lines+arrows
+    traces=paint_tracks.track(scene,ops,entities)
     movement=paint_movements.interpret(scene,ops,entities)
     for e in entities:
         if e['family']=='arrow':
             e.update(paint_movements.arrow_context(movement[e['arm']],e))
+    # Suppress duplicated strokes. Secondary classes cannot create a directed lane.
+    if 'intensity' in scene:
+        entities.extend(paint_residual_crossings.detect(scene,crossings))
+        entities.extend(paint_limits.detect(scene,entities,traces))
     checks,masks=paint_verify.review(scene,entities,as_of)
-    return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,movement=movement),masks
+    flow=paint_flow.resolve(scene,traces,movement,entities)
+    return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
+                movement=movement,flow=flow),masks
 
 
 def run_one(scene, root, out, as_of, version, ground):
@@ -170,6 +182,7 @@ def run(args):
     elif args.run or args.cache:
         require(args.run and args.cache,'Provide the matching baseline run and cache')
         controls=engineering_controls.audit(args.cache,args.run,graph)
+    hints=paint_flow.bind(args.graph,args.controls,args.context,args.context_sha256,args.as_of)
     out=safe_private(args.out,args.root)
     (out/'cache').mkdir(parents=True,mode=0o700,exist_ok=True)
     cv2.setNumThreads(1)
@@ -183,6 +196,7 @@ def run(args):
         try:
             require(graph['nodes'][key]['kind']=='junction','Topology must be resolved first')
             scene=paint_scene.load(key,args.root,graph,controls,args.grids)
+            for arm in scene['arms']:arm.update(hints.get(arm['id'],{}))
             ground=args.root/'ground'/(key+'.json')
             evidence=parse(ground.read_bytes()) if ground.exists() else None
             if evidence:
@@ -203,7 +217,10 @@ def run(args):
     evaluated_arms={a['id'] for r in runs.values() for a in r['arms']}
     ground_counts=Counter(((r['ground'] or {}).get('arms',{}).get(a['id'],{}).get('status','not_available'))
                           for r in runs.values() for a in r['arms'])
-    summary=dict(approaches_with_candidates=len(evaluated_arms & candidate_arms),ground_counts=dict(ground_counts),
+    intervals=paint_intervals.collection(runs)
+    # Keep operating intervals in a sidecar, outside the paint exchange set.
+    summary=dict(lane_intervals=dict(polygons=len(intervals['features']),digest=digest(intervals),
+                 exporter=file_digest(HERE/'paint_intervals.py')),approaches_with_candidates=len(evaluated_arms & candidate_arms),ground_counts=dict(ground_counts),
         requested=len(keys),processed=len(runs),failed=failed,
         graph_junctions=sum(n['kind']=='junction' for n in graph['nodes'].values()),
         version=version,as_of=str(args.as_of),source_graph_sha256=file_digest(args.graph),
@@ -214,6 +231,8 @@ def run(args):
                       ('pavement_ft2','paired_examined_ft2','aerial_examined_ft2','unknown_ft2','aerial_residual_ft2','aerial_tentative_only_ft2')},
         residual_clusters={role:sum(len(r['checks']['unexplained_'+role]) for r in runs.values())
                            for role in ('aerial','laser')},
+        operating_context_sha256=args.context_sha256,
+        flow=paint_flow.totals(v for rec in runs.values() for v in rec['flow'].values()),
         operational={key:sum(len(op[key]) for r in runs.values() for op in r['operations'].values())
                      for key in ('lane_bands','tapers','pockets','channelization')},
         named_connections=len(connections),verified_markings=0,release_authorized=False,
@@ -228,12 +247,14 @@ def run(args):
                 draft=Path(tmp)/'export'
                 draft.mkdir()
                 summary['cad']=paint_export.write(records,draft)
+                atomic_json(draft/'lane-intervals.geojson',intervals)
                 atomic_json(draft/'connections.json',connections)
                 atomic_json(draft/'summary.json',summary)
                 draft.rename(target)
         else:
             summary['cad']=paint_export.verify(records,target)
-            require(parse((target/'connections.json').read_bytes())==connections and
+            require(digest(parse((target/'lane-intervals.geojson').read_bytes()))==digest(intervals) and
+                    parse((target/'connections.json').read_bytes())==connections and
                     parse((target/'summary.json').read_bytes())==summary,'Changed batch')
     log=dict(batch=stamp if records else None,wall_seconds=round(perf_counter()-started,3),
              reused=reused,scene_seconds=elapsed,failed=failed,release_authorized=False)
@@ -246,7 +267,8 @@ def arguments(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('graph','root','out'):p.add_argument(k,type=Path)
     p.add_argument('--controls-sha256')
-    for k in ('cache','run','reference','controls'):p.add_argument('--'+k,type=Path)
+    p.add_argument('--context-sha256')
+    for k in ('cache','run','reference','controls','context'):p.add_argument('--'+k,type=Path)
     p.add_argument('--grids',type=Path)
     p.add_argument('--junction',action='append')
     p.add_argument('--as-of',required=True,type=day)

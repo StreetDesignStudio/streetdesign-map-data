@@ -51,7 +51,7 @@ def execute(a):
                 missing_ground.append(key)
     args=paint_run.arguments([str(a.graph),str(root),str(root/'output'),'--as-of',str(a.as_of)])
     args.junction=keys
-    for name in ('grids','run','cache','reference','controls','controls_sha256'):
+    for name in ('grids','run','cache','reference','controls','controls_sha256','context','context_sha256'):
         setattr(args,name,getattr(a,name))
     summary,log=paint_run.run(args)
     paint_run.atomic_json(root/'output'/'acquisition.json',dict(requested=keys,
@@ -65,8 +65,9 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('graph',type=Path)
     p.add_argument('root',type=Path)
-    for k in ('cache','run','grids','reference','controls'):p.add_argument('--'+k,type=Path)
+    for k in ('cache','run','grids','reference','controls','context'):p.add_argument('--'+k,type=Path)
     p.add_argument('--controls-sha256')
+    p.add_argument('--context-sha256')
     p.add_argument('--as-of',required=True,type=day)
     p.add_argument('--earliest',required=True,type=day,help='Street frame search cutoff, independent of sensor epoch')
     p.add_argument('--ground',action='store_true',help='Query or reuse KartaView candidates within the adapter budget')
