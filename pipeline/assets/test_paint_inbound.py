@@ -195,5 +195,50 @@ class InboundSearch(unittest.TestCase):
         self.assertFalse(recover(sc,[e])[0])
 
 
+    def test_observed_return_can_be_much_wider_than_the_inbound_throat(self):
+        sc,_=road(outer=-22.,inner=-9.)
+        boundary=sh.MultiLineString([[(-24,-51),(-24,51)],[(50,-51),(50,51)]])
+        sc['mapped_curb']=sc['raw_road_context'][0]['curb']=boundary
+        sc['pavement']=(grid(sc)[0]>=-24)&(grid(sc)[0]<=50)
+        found,_=recover(sc,[])
+        self.assertEqual(len(found),1)
+        self.assertTrue(found[0]['independent_stop']['flared_width'])
+        self.assertLess(found[0]['independent_stop']['road_share'],.22)
+        sc['arms'][0]['control']='unknown'
+        self.assertFalse(recover(sc,[])[0])
+
+    def test_shifted_inbound_leg_uses_measured_curb_and_stays_unresolved(self):
+        sc,_=road(outer=9.,inner=24.)
+        x,_=grid(sc)
+        boundary=sh.MultiLineString([[(q,-52),(q,52)] for q in (8.,44.)])
+        sc['mapped_curb']=sc['raw_road_context'][0]['curb']=boundary
+        sc['pavement']=(x>=8)&(x<=44)
+        sc['roads']['arms']['A']={'width_ft':None,'center_right_ft':None}
+        found,_=recover(sc,[])
+        self.assertEqual(len(found),1)
+        self.assertTrue(found[0]['independent_stop']['offset_search'])
+        self.assertEqual(found[0]['status'],'unresolved')
+        sc['arms'][0]['control']='unknown'
+        self.assertFalse(recover(sc,[])[0])
+
+    def test_no_width_fabricated_when_opposite_curb_unknown(self):
+        sc,_=road(outer=-23.5,inner=-9.)
+        boundary=sh.LineString([(-24.,-52.),(-24.,52.)])
+        sc['mapped_curb']=sc['raw_road_context'][0]['curb']=boundary
+        sc['roads']['arms']['A']['width_ft']=None
+        found,_=recover(sc,[])
+        self.assertEqual(len(found),1)
+        self.assertIsNone(found[0]['independent_stop']['road_share'])
+        self.assertEqual(found[0]['independent_stop']['width_basis'],'unresolved')
+
+    def test_signed_leg_cannot_override_a_pedestrian_or_parcel_conflict(self):
+        sc,_=road()
+        x,y=grid(sc)
+        sc['source']={}
+        sc['pavement']=y<21.
+        sc['raw_road_context'][0]['sidewalk']=sh.box(-25,30,2,36)
+        self.assertFalse(recover(sc,[])[0])
+
+
 if __name__=='__main__':
     unittest.main()

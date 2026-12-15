@@ -59,6 +59,75 @@ def _seeds(sc,x,y):
         yield pt,t,n
 
 
+
+def _edge_seeds(sc,x,y):
+    """Recover short, faded and offset stripes from opposing edge gradients.
+
+    A Hough vote can split at a small rotation or saturated patch. A finite
+    contrast edge nominates a second axis. Its dark/light orientation alone
+    never determines a marking, width or traffic use.
+    """
+    d=sc['step']
+    q=np.arange(-76.,76.,d)
+    s=np.arange(5.,105.,d)
+    p=sc['center']+np.outer(s,y)[:,None,:]+np.outer(q,x)
+    a,valid,road=_sample(sc,p)
+    # A slow spatial background removes changes in surface brightness.
+    high=a-cv2.GaussianBlur(a,(0,0),3./d)
+    image=np.uint8(np.clip(106+175*high,0,255))
+    # Favor elongated weak transverse returns without averaging the
+    # reconstruction itself. Always remeasure at native sample spacing.
+    smooth=cv2.blur(high,(9,1))
+    k=round(2.5/d)
+    z=smooth[k:-k]
+    profile=z-np.maximum(smooth[:-2*k],smooth[2*k:])
+    active=(profile>.095)&(profile>=maximum_filter1d(profile,5,axis=0))&road[k:-k]&valid[k:-k]
+    votes=cv2.HoughLinesP(np.uint8(active)*255,1,np.pi/180,threshold=15,minLineLength=round(12/d),maxLineGap=round(3/d))
+    if votes is not None:
+        for u,v,w,h in votes[:,0]:
+            if w<=u or abs(v-h)>.24*(w-u):continue
+            tx=(w-u)*x+(h-v)*y
+            tx/=np.linalg.norm(tx)
+            mid=sc['center']+x*.5*(q[u]+q[w])+y*.5*(s[k+v]+s[k+h])
+            yield mid,tx,np.array([-tx[1],tx[0]])
+    edges=cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD).detect(image)[0]
+    if edges is None:return
+    spans=[]
+    for u,v,w,z in edges[:,0]:
+        if abs(v-z)>1.18*abs(w-u):continue
+        length=np.hypot(w-u,z-v)*d
+        if length<5.6:continue
+        i,j=round((v+z)/2),round((u+w)/2)
+        if not (valid[i,j] and road[i,j]):continue
+        tx=(w-u)*x+(z-v)*y
+        tx=tx/np.linalg.norm(tx)*np.sign(w-u)
+        ny=np.array([-tx[1],tx[0]])
+        mid=sc['center']+x*(q[0]+d*.5*(u+w))+y*(s[0]+d*.5*(v+z))
+        steps=np.linspace(-.38,.38,9)*length
+        pair=mid+np.outer(steps,tx)[:,None,:]+np.outer([-1.,1.],ny)
+        lum,ok,_=_sample(sc,pair)
+        if ok.all(axis=1).sum()<6:continue
+        contrast=float(np.median(lum[:,1]-lum[:,0]))
+        if abs(contrast)<.12:continue
+        spans.append((length*min(.6,abs(contrast)),mid+ny*np.sign(contrast),tx,ny))
+    seen=[]
+    for score,pt,t,n in sorted(spans,key=lambda e:-e[0]):
+        if any(t@a>.998 and abs((pt-c)@b)<.55 and abs((pt-c)@a)<6 for c,a,b in seen):continue
+        seen.append((pt,t,n))
+        yield pt,t,n
+
+
+def _extra_mask(sc,arm):
+    """Permit a search beyond a clipped *derived* mask only at a signed
+    approach with raw curb and land data. The original pavement and the
+    independent verifier are unchanged, so any conflict remains explicit.
+    """
+    if _control(arm)['kind']!='stop':return sc
+    if 'source' not in sc or 'raw_road_context' not in sc:return sc
+    if not sc['_road'].any():return sc
+    return dict(sc,_road=sc['_ok'],_expanded=True)
+
+
 def _ridges(sc,pt,x,y):
     # Subcell profiles normal to a candidate axis. A sample only counts
     # with a distinct bright core and two visible darker flanks.
@@ -177,10 +246,10 @@ def _rank(sc,arm,right,up,ridge,items,obstacles,reasons):
     road=sc.get('roads',{}).get('arms',{}).get(arm['id'],{})
     dx=(mid-sc['center'])@right-(road.get('center_right_ft') or 0.)
     station=(mid-sc['center'])@up
-    if station<12 or station>96 or (not one and dx>-.8):return reject('outside_inbound')
+    if station<12 or station>96:return reject('outside_inbound')
     near=_curb(sc,mid,-t)
     far=_curb(sc,mid,t)
-    if near is None or near<l/2-1.25:return reject('missing_inbound_curb')
+    if near is None or near<l/2-min(2.,.13*l):return reject('missing_inbound_curb')
     rays=[_curb(sc,mid+n*h,-t) for h in (-w/2,w/2)]
     if None in rays:return reject('curb_uncertain')
     left=min(l/2,min(near,*rays)-.04)
@@ -208,14 +277,45 @@ def _rank(sc,arm,right,up,ridge,items,obstacles,reasons):
         if left+l/2-clipped<9:return reject('short')
         bounds=sh.Polygon([mid+t*q+n*h for q,h in
                 ((-left,-w/2),(l/2-clipped,-w/2),(l/2-clipped,w/2),(-left,w/2))])
+    # A sloped hypothesis may end in the middle of a longer stripe.
+    # Recheck the refitted axis beyond its inner tip before accepting the span.
+    ends=mid+np.outer(l/2+np.arange(1.,5.1,.4),t)[:,None,:]+np.outer([-2.5,0.,2.5],n)
+    lum,val,rd=_sample(sc,ends)
+    continuation=(val.all(axis=1)&rd[:,1]&(lum[:,1]>.46)&
+                  (lum[:,1]-np.maximum(lum[:,0],lum[:,2])>.16))
+    if continuation.mean()>.78:return reject('continued_paint')
     fail,joins=_collisions(bounds,t,obstacles)
     if fail:return reject(fail)
     mid=mid+t*(l/2-left-clipped)/2
     l=left+l/2-clipped
     width=near+far if far is not None else road.get('width_ft')
-    if width is None or width<13:return reject('unknown_width')
-    share=l/width
-    if (not one and not .22<=share<=.79) or share>1.02:return reject('road_share')
+    # A one-sided cut on a return cannot supply a road width. A signed,
+    # offset side street can still supply two measured tips. Keep the
+    # width and carriageway fraction unknown in this case.
+    single=width is None
+    if single:
+        if not (control['kind']=='stop' and c>.91 and p>.40 and gap<1.5 and
+                9<=l<=24 and w>1.2 and rms<.22):return reject('unknown_width')
+    elif width<13:return reject('unknown_width')
+    share=None if single else l/width
+    direct=control['kind']=='stop'
+    # Across a flaring return the next hit on the far side can be on a
+    # different street. The paint span is still measured independently.
+    flared=not single and direct and .15<=share<.22 and c>.89 and p>.27 and gap<=5 and rms<.24
+    if not one and not single and not flared and not .22<=share<=.79:return reject('road_share')
+    if not single and share>1.02:return reject('road_share')
+    offset=bool(not one and dx>-.8)
+    paired=not single and far is not None and near+l*.5<=width*.76
+    if offset and not (direct and (single or paired) and gap<3.5 and
+                       (c>=.81 and p>.24 or c>=.71 and p>.53 and rms<.25)
+                       and abs(dx)<53):return reject('outside_inbound')
+    beyond=False
+    if sc.get('_expanded'):
+        _,_,on=_sample(dict(sc,_road=sc['pavement'].astype('f')),mid+np.outer(np.linspace(-.48,.48,15)*l,t)[:,None,:])
+        beyond=bool(on.mean()<.88)
+        if beyond and (not direct or far is None or gap>3.2 or not .29<=share<=.62 or
+                       c<.8 or p<.24 or abs(dx)>15 or t@right<.91):
+            return reject('outside_road_envelope')
     face=_crossing(items,mid,t,n,l)
     if clipped and not face:return reject("crossing_unresolved")
     if face:
@@ -228,16 +328,21 @@ def _rank(sc,arm,right,up,ridge,items,obstacles,reasons):
         if _pair(sc,mid,t,n,l):return reject('parallel_stripe')
     ctl=control['kind'] in ('stop','signal')
     if gap>min(12.,.42*l+1.):return reject('remote_curb')
-    if not .97<=w<=2.78 or c<.72 or rms>.29:return reject('shape')
+    # A high contrast core can lose one flank at a divider. Preserve
+    # that disagreement explicitly rather than claiming continuous flanks.
+    interrupted=c>=.71 and p>.53 and direct and gap<3.5 and rms<.25 and 1.3<w<2.45
+    faded=(arm.get('control')=='signal_context' and l>=22 and gap<=3.5 and
+           c>=.63 and p>.19 and 1.45<w<2.35 and rms<.26 and len(joins)>0)
+    if not .97<=w<=2.78 or (c<.72 and not faded and not interrupted) or rms>.29:return reject('shape')
     strong=(p>.235 and c>.81 and rms<.26 and 1.25<=w<=2.65)
     legend=paint_stop_legend.examine(sc,mid,t,n,float(l))
     divider=_divider(items,mid,t,n,l)
     full_one_way=one and far is not None and gap<=3 and 0<=width-l-gap<=3 and share>.78
     context=bool(ctl or face or divider or legend['support'] or (strong and full_one_way))
-    if not strong and not (context and c>.77 and p>.165):return reject('weak_ridge')
-    if (share<.28 or gap>6 or t@right<.83) and not (context or len(joins)>=1):
+    if not (strong or interrupted or faded or (context and c>.77 and p>.165)):return reject('weak_ridge')
+    if ((not single and share<.28) or gap>6 or t@right<.83) and not (context or len(joins)>=1):
         return reject('weak_context')
-    if not context and (gap>3.5 or not .28<share<.72 or l<11) and not joins:
+    if not context and not faded and (gap>3.5 or not .28<share<.72 or l<11) and not joins:
         return reject('unexplained_ends')
     if not context and not one and far is None and dx+l/2*(t@right)<-max(9.,.24*width):
         return reject('short_of_lanes')
@@ -246,9 +351,10 @@ def _rank(sc,arm,right,up,ridge,items,obstacles,reasons):
     priority=(c+.36*min(p,.7)-rms-.04*abs(w-2)+.07*ctl+.10*bool(legend['support'])
               +.07*bool(divider)+.06*bool(joins)+.10*bool(face)-.012*gap+.003*min(l,48.))
     if gaps:priority-=.014*min(abs(np.mean(gaps)-4.5),7.)
-    fit=dict(coverage=round(float(c),4),contrast=round(float(p),4),fit_rms_ft=round(float(rms),4),
+    fit=dict(offset_search=offset,mask_conflict=beyond,flared_width=bool(flared),coverage=round(float(c),4),contrast=round(float(p),4),fit_rms_ft=round(float(rms),4),
              crossing_clip_ft=round(float(clipped),3),station_ft=round(float(station),3),curb_gap_ft=round(float(gap),3),
-             road_share=round(float(share),4),width_basis='curb_rays' if far is not None else 'approach',
+             road_share=None if single else round(float(share),4),
+             width_basis='unresolved' if single else ('curb_rays' if far is not None else 'approach'),
              control_basis=control['basis'],face_gaps_ft=gaps,legend=legend,divider=divider,
              longitudinal_contacts=joins,skew_deg=round(float(np.degrees(np.arctan2(t@up,t@right))),3),
              ranking_score=round(float(priority),5),release_authorized=False)
@@ -283,6 +389,14 @@ def recover(scene,entities):
             for ridge in _ridges(sc,*seed):
                 item=_rank(sc,a,right,up,ridge,items,obstacles,reasons)
                 if item:rows.append(item)
+        if not rows:
+            trial=_extra_mask(sc,a)
+            for seed in _edge_seeds(trial,right,up):
+                for ridge in _ridges(trial,*seed):
+                    item=_rank(trial,a,right,up,ridge,items,obstacles,reasons)
+                    if item:
+                        item[-1]['proposal']='edge_gradient'
+                        rows.append(item)
         log.update(rejected=dict(reasons))
         if not rows:continue
         rows.sort(key=lambda r:-r[0])
@@ -290,6 +404,7 @@ def recover(scene,entities):
         if any(score-s<.14 and poly.disjoint(g) for s,g,*_ in rows[1:]):
             log.update(outcome='competing_returns')
             continue
+        fit.setdefault('proposal','ridge_vote')
         e=dict(arm=key,family='limit_line',pattern='independent_transverse',group=key+'/inbound',
                geometry=mapping(poly),width_ft=round(float(w),3),length_ft=round(float(l),3),
                confidence=round(.63*fit['coverage'],3),color='unknown',status='unresolved',
