@@ -41,6 +41,23 @@ def glyph(scene,kind='left',station=85,offset=0,angle=0,size=1):
 
 
 class Arrows(unittest.TestCase):
+    def test_competing_turn_requires_two_parts_and_full_sampling(self):
+        from paint_arrows import _supported_turn
+        mask=np.ones(70,bool)
+        self.assertTrue(_supported_turn(mask,.89,[.78,.93]))
+        self.assertFalse(_supported_turn(mask,.91,[.42,.99]))
+        self.assertFalse(_supported_turn(mask,.91,[.94,.57]))
+        self.assertFalse(_supported_turn(mask,.65,[.79,.78]))
+        self.assertFalse(_supported_turn(mask,.9,[.85]))
+        mask[0]=False
+        self.assertFalse(_supported_turn(mask,.99,[.96,.99]))
+
+    def test_marginal_turn_stays_ambiguous(self):
+        from paint_arrows import _context
+        f=dict(score=.69,coverage=1,support=.9,parts=[.8,.9],margin=.11,angle=0,weak_class=True)
+        flags,_=_context(fixture()['arms'][0],[],{},40,0,None,f)
+        self.assertIn('ambiguous_class',flags)
+
     def test_all_hands_and_calibrated_fit(self):
         for kind in source.KINDS:
             with self.subTest(kind=kind):

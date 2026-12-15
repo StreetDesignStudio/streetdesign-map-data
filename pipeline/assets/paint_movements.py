@@ -61,16 +61,21 @@ def _arm(scene,arm,ops,features,roads):
         alternatives.add('channelized_turn_or_painted_island')
     if 'divided_section' in road.get('flags',[]):
         alternatives.add('split_carriageway')
+    # Throat and control conflicts cannot yet be scoped to a specific movement.
+    # Never reuse the growing arm summary as an individual arrow's input.
+    shared_conflicts=conflicts.copy()
+    shared_alternatives=alternatives.copy()
     assignments={}
     arrows=[]
     for e in sorted((e for e in features if e['family']=='arrow'),key=lambda e:e['group']):
         s,q=e['station_ft'],e['offset_ft']
         kinds=set(e['arrow_kind'].split('-'))
         cues=set(e.get('flags',[]))
-        issues=set()
+        issues=shared_conflicts.copy()
+        options=shared_alternatives.copy()
         if 'outbound_heading' in cues:
             issues.add('outbound_arrow_on_inbound_search')
-            alternatives.add('outbound_or_reversible_lane')
+            options.add('outbound_or_reversible_lane')
         if 'line_overlap' in cues:
             issues.add('glyph_crosses_delineation')
         if 'movement_conflict' in cues:
@@ -93,28 +98,33 @@ def _arm(scene,arm,ops,features,roads):
                    for p in ops.get('pockets',[]))
         if pocket and 'through' in kinds:
             issues.add('through_arrow_in_converging_band')
-            alternatives.update(['shared_turn_lane','lane_transition','auxiliary_lane'])
+            options.update(['shared_turn_lane','lane_transition','auxiliary_lane'])
         if 'outbound_heading' not in cues:
             for kind in sorted(kinds):
                 legs=choices.get(kind,[])
                 if not legs:
                     issues.add(kind+'_receiver_missing')
-                    alternatives.update(['offset_leg_or_driveway','unmapped_connection','glyph_class_error'])
+                    options.update(['offset_leg_or_driveway','unmapped_connection','glyph_class_error'])
                 elif len(legs)>1:
                     cues.add(kind+'_receiver_ambiguous')
-                    alternatives.add('split_or_skewed_receiver')
+                    options.add('split_or_skewed_receiver')
                 elif not legs[0]['width_ft']:
                     cues.add(kind+'_receiver_width_unknown')
                 elif 35<=abs(legs[0]['deflection_deg'])<=55:
                     cues.add('skewed_receiver')
             if len(lanes)==1:
                 assignments.setdefault(tuple(lanes[0]),set()).add(e['arrow_kind'])
-        conflicts.update(issues)
         arrows.append(dict(group=e['group'],kind=e['arrow_kind'],lane_groups=lanes,
-            pocket_overlap=pocket,flags=sorted(cues),conflicts=sorted(issues)))
-    if any(len(kinds)>1 for kinds in assignments.values()):
-        conflicts.add('same_lane_different_arrows')
-        alternatives.update(['movement_change_along_lane','shared_or_time_specific_lane','glyph_class_error'])
+            pocket_overlap=pocket,flags=sorted(cues),conflicts=issues,alternatives=options))
+    disputed={lane for lane,kinds in assignments.items() if len(kinds)>1}
+    for row in arrows:
+        if any(tuple(lane) in disputed for lane in row['lane_groups']):
+            row['conflicts'].add('same_lane_different_arrows')
+            row['alternatives'].update(['movement_change_along_lane','shared_or_time_specific_lane','glyph_class_error'])
+        conflicts.update(row['conflicts'])
+        alternatives.update(row['alternatives'])
+        row['conflicts']=sorted(row['conflicts'])
+        row['alternatives']=sorted(row['alternatives'])
     if ops.get('pockets') and not any(e['pocket_overlap'] for e in arrows):
         flags.add('pocket_without_linked_arrow')
         alternatives.update(['unmarked_turn_storage','merge_or_drop','painted_buffer'])
@@ -124,7 +134,24 @@ def _arm(scene,arm,ops,features,roads):
         sample_station_ft=face.get('station_ft'),width_ft=face.get('width_ft'),open_ft=face.get('open_ft'),
         pocket_candidates=len(ops.get('pockets',[])),taper_candidates=len(ops.get('tapers',[])))
     return dict(control=control,receiving_legs=choices,throat=throat,arrows=arrows,flags=sorted(flags),
-        conflicts=sorted(conflicts),alternatives=sorted(alternatives),permissions=None,release_authorized=False)
+        shared_conflicts=sorted(shared_conflicts),conflicts=sorted(conflicts),alternatives=sorted(alternatives),
+        permissions=None,release_authorized=False)
+
+
+def arrow_context(arm,entity):
+    """Use a unique glyph match. An old or ambiguous report cannot safely narrow a hold."""
+    rows=[r for r in arm.get('arrows',[]) if r['group']==entity['group']]
+    flags=set(entity.get('flags',[]))
+    if len(rows)==1 and rows[0]['kind']==entity['arrow_kind'] and 'shared_conflicts' in arm:
+        report=rows[0]
+        flags.update(report['flags'])
+    else:
+        report=arm
+        flags.update(['movement_scope_unresolved','unresolved_lane'])
+    if report['conflicts']:
+        flags.update(report['conflicts'])
+        flags.add('movement_conflict')
+    return dict(flags=sorted(flags),alternatives=list(report['alternatives']))
 
 
 def interpret(scene,operations,entities):

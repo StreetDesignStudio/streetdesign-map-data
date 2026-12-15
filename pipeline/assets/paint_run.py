@@ -86,10 +86,7 @@ def infer(scene, as_of):
     movement=paint_movements.interpret(scene,ops,entities)
     for e in entities:
         if e['family']=='arrow':
-            r=movement[e['arm']]
-            e['flags']=sorted(set(e.get('flags',[]))|set(r['conflicts']))
-            if r['conflicts']:e['flags'].append('movement_conflict')
-            e['alternatives']=r['alternatives']
+            e.update(paint_movements.arrow_context(movement[e['arm']],e))
     checks,masks=paint_verify.review(scene,entities,as_of)
     return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,movement=movement),masks
 
@@ -214,7 +211,7 @@ def run(args):
         classes=dict(Counter(r['family'] for r in records)),states=dict(Counter(r['status'] for r in records)),
         flags=dict(Counter(reason for r in records for reason in r['issues'])),
         coverage_ft2={key:round(sum(r['checks'][key] for r in runs.values()),2) for key in
-                      ('pavement_ft2','paired_examined_ft2','aerial_examined_ft2','unknown_ft2','aerial_residual_ft2')},
+                      ('pavement_ft2','paired_examined_ft2','aerial_examined_ft2','unknown_ft2','aerial_residual_ft2','aerial_tentative_only_ft2')},
         residual_clusters={role:sum(len(r['checks']['unexplained_'+role]) for r in runs.values())
                            for role in ('aerial','laser')},
         operational={key:sum(len(op[key]) for r in runs.values() for op in r['operations'].values())
