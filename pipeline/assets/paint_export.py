@@ -113,6 +113,10 @@ def _tags(row):
               'color','arrow_kind','heading_deg','template','mirrored','pattern','role',
               'control_basis','control_candidate')
     tags = [f'{k}={row[k]}' for k in fields if k in row and row[k] is not None]
+    if 'fill' in row:tags.append('crosswalk_fill='+row['fill']['position'])
+    if 'whole_row_recovery' in row.get('flags',[]):tags.append('crosswalk_fill=whole_row')
+    for measure in ('endfill','bar_endfill','skew_refit'):
+        if measure in row:tags.append(measure+'_source='+row[measure]['prior_id'])
     if 'transverse_ridge' in row:tags.append('transverse_ridge='+row['transverse_ridge']['status'])
     if 'thin' in row:tags.append('aerial_ridge='+row['thin']['status'])
     if row.get('width_basis')=='apparent_raster_width':

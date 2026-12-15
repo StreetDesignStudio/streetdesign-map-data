@@ -150,3 +150,34 @@ transverse candidate it probes both ends along the fitted axis. It reports
 only a unique exit on fully visible pavement. Positive offsets indicate that
 the sensor response continues beyond the drawn endpoint. A native cell is
 a diagnostic scale, never a survey tolerance. Each key is a model-space ID.
+
+## Crosswalk completeness and observed end fits
+
+The production runner now checks individual repeated positions, searches for
+whole rows on skewed or saturated approaches and measures actual ends before
+review. The local frame derives pitch, direction and skew from observed
+neighbors. The detector tests both sides of every proposed bar in the laser
+image. Mapped curb rays restrict the search. A measured gap to a curb can be
+legitimate. Neither a single periodic fit nor a missing return fills it.
+
+The patterns array in each cached site records slots and curb distances.
+The outcomes distinguish missing evidence, interrupted pavement, competing
+paint and measured returns. An obstructed interior slot with support from
+its neighbors may appear in inferred-slots.geojson. These unconfirmed
+rectangles are excluded from pavement-candidates.geojson, the DXF and all
+operating decisions. A row found across a gap in municipal coverage keeps
+curb_mask_conflict on disputed bars and remains private. Each end revision
+retains its previous footprint and ID in skew_refit, bar_endfill or endfill.
+Only physically observed, tentative placements enter the candidate drawing.
+
+    python3 paint_bar_score.py OUTPUT META READER_A READER_B
+
+Each file maps a panel key to a list of [x, y, certainty] bar centers in
+the unmarked 320 by 400 local panel. Use clear or possible for certainty,
+an empty list for a visible panel with no bars and null for unreadable.
+The reference consists of one-to-one pairs of clear image readings on the
+same source. Check the reader and detector gates, stricter result, extras,
+disputes and misses in the output. Full rows match every agreed bar. Exact
+rows also have no unaccounted predictions or disputes. Count the outermost
+agreed bar at each end separately from the physical stripe tip and curb.
+A reused development panel is not an independent test of generalization.
