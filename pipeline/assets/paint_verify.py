@@ -95,6 +95,7 @@ def review(scene,entities,as_of):
     total=int(pavement.sum())
     d=scene['step']
     drawn=np.zeros(pavement.shape,np.uint8)
+    supported=np.zeros_like(drawn)
     layer=np.zeros_like(drawn)
     aerial_cue=ndi.maximum_filter(signals['strong'],size=2*round(1.2/d)+1)
     direct=ndi.maximum_filter(signals['high'],size=3)
@@ -159,14 +160,21 @@ def review(scene,entities,as_of):
                  criteria=SHEETS.get(family,[])+DETAILS.get(family,[]),
                  screening_score=round(priority,3),support=dict(laser=laser,aerial=image,
                  paired_visibility=cover,on_pavement=overlap,sensor_age_days=ages))
-    residual_zone=visible&~ndi.maximum_filter(drawn.astype(bool),size=2*round(1.4/d)+1)
+        if status=='reconstructed':
+            cv2.bitwise_or(supported,layer,supported)
+    # Unresolved paint hypotheses cannot close the search for omissions.
+    # Account separately for cues around tentative strokes and outside all strokes.
+    size=2*round(1.4/d)+1
+    residual_zone=visible&~ndi.maximum_filter(supported.astype(bool),size=size)
+    tentative=residual_zone&ndi.maximum_filter(drawn.astype(bool),size=size)&signals['strong']
     omitted=residual_zone&signals['strong']
     unexplained=components(scene,omitted)
     extra=components(scene,residual_zone&signals['high'])
     checks=dict(pavement_ft2=round(total*d*d,2),paired_examined_ft2=round(visible.sum()*d*d,2),
                 unknown_ft2=round((total-visible.sum())*d*d,2),
                 aerial_examined_ft2=round((pavement&aerial).sum()*d*d,2),
+                aerial_tentative_only_ft2=round(tentative.sum()*d*d,2),
                 aerial_residual_ft2=round(omitted.sum()*d*d,2),unexplained_aerial=unexplained,
                 unexplained_laser=extra,alignment=signals['alignment'],verified=0,
                 incomplete=True,release_authorized=False)
-    return checks,dict(unexplained=omitted,unexamined=pavement&~visible,paint=drawn>0)
+    return checks,dict(unexplained=omitted,tentative_only=tentative,unexamined=pavement&~visible,paint=drawn>0)

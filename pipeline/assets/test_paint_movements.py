@@ -2,8 +2,9 @@
 from copy import deepcopy
 import json
 import unittest
+from unittest.mock import patch
 
-from paint_movements import interpret
+from paint_movements import arrow_context, interpret
 
 
 def arrow(name='g',kind='left',**changes):
@@ -51,6 +52,51 @@ class Movements(unittest.TestCase):
         self.assertIn('same_lane_different_arrows',out['conflicts'])
         self.assertIn('offset_leg_or_driveway',out['alternatives'])
         self.assertIn('limit_line_search_open',out['flags'])
+
+    def test_infer_does_not_transfer_another_arrows_conflict_into_review(self):
+        import paint_run as run
+        self.ops['A']['lane_bands'].append(dict(self.band,groups=['c','d'],offset_ft=5))
+        arrows=[arrow('bad','right'),arrow('good',offset_ft=5,lane_groups=[['c','d']],flags=['partial'])]
+        with patch.object(run.paint_scene,'calibrate',return_value={}), \
+             patch.object(run.paint_crossings,'detect',return_value=[]), \
+             patch.object(run.paint_lines,'detect',return_value=([],self.ops)), \
+             patch.object(run.paint_arrows,'detect',return_value=arrows), \
+             patch.object(run.paint_verify,'review',return_value=({},{})) as review:
+            result,_=run.infer(self.scene,None)
+        bad,good=review.call_args.args[1]
+        self.assertIn('right_receiver_missing',result['movement']['A']['conflicts'])
+        self.assertIn('movement_conflict',bad['flags'])
+        self.assertIn('right_receiver_missing',bad['flags'])
+        self.assertEqual(good['flags'],['partial'])
+        self.assertNotIn('glyph_class_error',good['alternatives'])
+
+    def test_same_lane_disagreement_is_shared_only_by_that_lane(self):
+        self.ops['A']['lane_bands'].append(dict(self.band,groups=['c','d'],offset_ft=5))
+        a,b,c=arrow('a'),arrow('b','through-right'),arrow('c',offset_ft=5,lane_groups=[['c','d']])
+        out=self.check(c,b,a)
+        for row in (a,b):
+            self.assertIn('same_lane_different_arrows',arrow_context(out,row)['flags'])
+        self.assertNotIn('right_receiver_missing',arrow_context(out,a)['flags'])
+        self.assertNotIn('movement_conflict',arrow_context(out,c)['flags'])
+
+    def test_shared_control_conflict_stays_on_all_arrows(self):
+        self.scene['arms'][0]['control']='yield'
+        a,b=arrow('a'),arrow('b',flags=['line_overlap'])
+        out=self.check(a,b,line('limit_line',45))
+        for row in (a,b):
+            self.assertIn('yield_and_limit_line',arrow_context(out,row)['flags'])
+            self.assertIn('movement_conflict',arrow_context(out,row)['flags'])
+        self.assertNotIn('glyph_crosses_delineation',arrow_context(out,a)['flags'])
+
+    def test_ambiguous_missing_and_legacy_links_keep_hold(self):
+        a,b=arrow('a'),arrow('a',flags=['line_overlap'])
+        out=self.check(a,b)
+        for report,row in [(out,a),(out,arrow('missing')),({k:v for k,v in self.check(a,arrow('b','right')).items()
+                 if k!='shared_conflicts'},a)]:
+            flags=arrow_context(report,row)['flags']
+            self.assertIn('movement_scope_unresolved',flags)
+            self.assertIn('unresolved_lane',flags)
+            self.assertIn('movement_conflict',flags)
 
     def test_divided_opening_and_ambiguous_assignment(self):
         self.band['offset_ft']=0

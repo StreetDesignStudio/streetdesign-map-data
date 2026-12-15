@@ -42,6 +42,23 @@ class Production(unittest.TestCase):
         self.assertTrue(a['unexplained_aerial'])
         self.assertFalse(a['release_authorized'])
 
+    def test_unresolved_and_contradicted_cannot_cover_an_omission(self):
+        s,_,_=scene()
+        s['arms'][0]['control']='unknown'
+        s.update(aerial=np.full((801,801,3),92,np.uint8),
+                 source={n:dict(date='2023-01-01') for n in ('intensity','aerial')})
+        s['aerial'][330:355,360:365]=205
+        x,y=s['center']
+        feature=dict(family='arrow',arm='A',width_ft=2,confidence=.92,
+            geometry=dict(type='LineString',coordinates=[[x-15,y+19],[x-15,y+29]]))
+        bare,original=review(s,[],date(2026,1,1))
+        self.assertGreater(bare['aerial_residual_ft2'],0)
+        for reason in ('ambiguous_class','movement_conflict'):
+            measurements,masks=review(s,[dict(feature,flags=[reason])],date(2026,1,1))
+            self.assertTrue(np.array_equal(original['unexplained'],masks['unexplained']))
+            self.assertGreater(measurements['aerial_tentative_only_ft2'],0)
+            self.assertFalse(np.any(masks['tentative_only']&~masks['unexplained']))
+
     def test_missing_not_negative_and_mismatched_evaluation_refused(self):
         r=dict(sources={'x':'1'},arms={'A':dict(visible_bands=True)})
         self.assertEqual(score({},r)['counts']['missing'],1)

@@ -102,6 +102,12 @@ def _peaks(patch, mask, step):
             yield i,j,rad
 
 
+def _supported_turn(core_valid,support,parts):
+    """Rescue only sampled glyphs with both a visible shaft and a visible turn head."""
+    return bool(core_valid.size and core_valid.all() and support>=.8 and
+                len(parts)==2 and min(parts)>=.75)
+
+
 def _fit(patch, mask, step, pos):
     """Search translation then refine scale and heading. Preserve runner-up evidence."""
     i,j,rad = pos
@@ -129,7 +135,10 @@ def _fit(patch, mask, step, pos):
     margin = value-fits[1][0]
     # Two possible outcomes for a worn turn. A weak fit needs a strong
     # distinction from all competing classes and support at both ends.
-    if value < .73 and (margin < .14 or (value < .64 and margin < .21)):
+    ambiguous = value < .73 and (margin < .14 or (value < .64 and margin < .21))
+    # Keep a weaker turn match only if the entire glyph was sampled and
+    # its separate shaft and turn head have strong physical support.
+    if ambiguous and (kind not in ('left','right') or value < .58 or margin < .09):
         return
     target,core,features,shoulders = _kernel(kind,step,angle,size)
     cut = np.s_[i:i+2*rad+1,j:j+2*rad+1]
@@ -151,7 +160,9 @@ def _fit(patch, mask, step, pos):
             return
     if contrast < .20 or support < .52 or min(parts) < (.65 if value < .64 else .37):
         return
-    return dict(kind=kind, angle=angle, size=size, row=int(i+rad), col=int(j+rad),
+    if ambiguous and not _supported_turn(good[core],support,parts):
+        return
+    return dict(kind=kind, weak_class=bool(ambiguous), angle=angle, size=size, row=int(i+rad), col=int(j+rad),
                 score=round(float(value),4), margin=round(value-fits[1][0],4),
                 scores={f[1]:round(float(f[0]),4) for f in fits},
                 coverage=round(float(good[core].mean()),4), support=round(support,4),
@@ -163,7 +174,7 @@ def _context(arm, lines, ops, station, offset, polygon, f):
     flags = []
     if f['score'] < .64 or f['coverage'] < .97 or f['support'] < .80 or min(f['parts']) < .65:
         flags.append('partial')
-    if f['margin'] < .07:
+    if f['margin'] < .07 or f.get('weak_class'):
         flags.append('ambiguous_class')
     if f['angle'] > 90:
         flags.append('outbound_heading')
@@ -207,8 +218,13 @@ def detect(scene, lines, operations):
             x0,y0,x1,y1 = glyph.bounds
             polygon = translate(rotate(glyph,-heading,origin=(0,0)), *center)
             flags,lanes = _context(arm,lines,operations.get(arm['id'],{}),station,-lateral,polygon,f)
-            if f['score'] < .70 and (('outbound_heading' in flags or 'line_overlap' in flags)
-                                     or (not lanes and f['margin'] < .20)):
+            if f['weak_class']:
+                # Opposing turn arrows may share the same lane. Keep heading
+                # conflicts explicit. Never accept an intersecting line as a glyph.
+                if 'line_overlap' in flags:
+                    continue
+            elif f['score'] < .70 and (('outbound_heading' in flags or 'line_overlap' in flags)
+                                       or (not lanes and f['margin'] < .20)):
                 continue
             candidates.append(dict(family='arrow',arm=arm['id'],geometry=mapping(polygon),
                 confidence=min(f['score'],1.),group=f"{scene['id']}:{arm['id']}:arrow:{f['row']}:{f['col']}",
@@ -218,7 +234,8 @@ def detect(scene, lines, operations):
                 template_sha256=source.TEMPLATE_SHA, mirrored=f['kind'] in source.MIRROR,
                 geometry_basis='fitted_template', center_ft=center.tolist(), release_authorized=False))
     keep=[]
-    for item in sorted(candidates,key=lambda x:-x['confidence']):
+    # A secondary, ambiguous hypothesis cannot displace a primary fit.
+    for item in sorted(candidates,key=lambda x:(x['fit']['weak_class'],-x['confidence'])):
         if not any(math.dist(item['center_ft'],t['center_ft']) < 5 for t in keep):
             keep.append(item)
     return keep
