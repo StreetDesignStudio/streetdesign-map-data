@@ -10,6 +10,9 @@ from shapely.geometry import shape
 from placement import digest,require
 import paint_curb_ties
 import paint_inbound
+import paint_joint_stop
+import paint_row_consensus
+import paint_stop_crossing
 import paint_stop_search
 from paint_stop_context import _curb,_frame
 import paint_verify
@@ -56,7 +59,6 @@ def refine(scene,record,as_of,masks):
     # a prior stripe or silently cover an inferred tip on an adjacent leg.
     extra,checks_inbound=paint_inbound.recover(sc,final)
     record['inbound_checks']=checks_inbound
-    if not stops and not ties and not extra:return record,masks
     if extra:
         extended,new_ties=paint_curb_ties.refine(sc,final+extra)
         ids={e['id'] for e in extra}
@@ -66,6 +68,13 @@ def refine(scene,record,as_of,masks):
             for log in checks_inbound:
                 if log.get('id')==e['id']:log['id']=item['id']
             final.append(item)
+    final,joint=paint_joint_stop.reconcile(sc,final,checks_inbound)
+    final,consensus=paint_row_consensus.refine(sc,final)
+    record.update(joint_stop_checks=joint,row_consensus_checks=consensus)
+    bars,record['stop_crossing_checks']=paint_stop_crossing.recover(sc,final)
+    final=final+bars
+    if not (stops or ties or extra or bars or any('id' in c for c in joint+consensus)):
+        return record,masks
     occupied=sh.STRtree([shape(e['geometry']) for e in final])
     guesses=record.get('pattern_hypotheses',[])
     blocked={e['id'] for e in guesses if occupied.query(shape(e['geometry']),predicate='intersects').size}
@@ -79,7 +88,7 @@ def refine(scene,record,as_of,masks):
     for e in final:
         if e['id'] in signals:e['transverse_ridge']=signals[e['id']]
         _check_envelope(sc,e)
-        if 'stop_search' in e or 'curb_fit' in e or 'independent_stop' in e:
+        if any(k in e for k in ('stop_search','curb_fit','independent_stop','joint_stop','row_consensus','stop_crossing')):
             require(not e['release_authorized'] and e['status'] in ('unresolved','contradicted'),
                     'Do not certify a fitted transverse candidate')
     record.update(entities=final,checks=checks,pattern_hypotheses=[e for e in guesses if e['id'] not in blocked])
@@ -129,7 +138,12 @@ def totals(runs):
     tied=[e for e in rows if 'curb_fit' in e]
     ends=[t for e in tied for t in e['curb_fit']['ends']]
     inbound=Counter(c['outcome'] for r in runs.values() for c in r.get('inbound_checks',[]))
-    return dict(independent_search=dict(inbound),search=dict(Counter(c['outcome'] for c in checks)),
+    return dict(joint_stops=sum('joint_stop' in e for e in rows),
+                challenged_arrows=sum(e.get('joint_stop',{}).get('basis')=='continuous_stripe_over_partial_arrow' for e in rows),
+                realigned_bars=sum('row_consensus' in e for e in rows),
+                bars_from_stops=sum('stop_crossing' in e for e in rows),
+                search_from_stop=dict(Counter(c['outcome'] for r in runs.values() for c in r.get('stop_crossing_checks',[]))),
+                independent_search=dict(inbound),search=dict(Counter(c['outcome'] for c in checks)),
                 new_lines=len(added),legend=dict(Counter(e['stop_search']['legend']['kind'] for e in added)),
                 tied_by_family=dict(Counter(e['family'] for e in tied)),
                 ends_by_basis=dict(Counter(t['basis'] for t in ends)),
