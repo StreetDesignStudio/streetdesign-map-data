@@ -30,6 +30,11 @@ import paint_sides
 import paint_fit
 import paint_direction
 import paint_bar_recovery
+import paint_pattern
+import paint_endfill
+import paint_skew
+import paint_bar_ends
+import paint_fullrow
 import paint_flow
 import paint_intervals
 import paint_tracks
@@ -43,6 +48,7 @@ HERE=Path(__file__).parent
 MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads','paint_reach',
          'paint_thin','paint_storage','paint_carriageway','paint_sides',
          'paint_arrow_recovery','paint_limit_recovery','paint_transverse_evidence',
+         'paint_pattern','paint_skew','paint_endfill','paint_bar_ends','paint_fullrow',
          'paint_fit','paint_bar_recovery','paint_direction','paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
 
 
@@ -97,11 +103,16 @@ def connection_checks(graph, runs):
 def infer(scene, as_of):
     # The complete road mask is retained for the omission audit, including sensor gaps.
     calibration=paint_scene.calibrate(scene)
+    patterns=[]
     crossings=paint_crossings.detect(scene)
     lines,ops=paint_lines.detect(scene,crossings)
     extra=paint_residual_crossings.detect(scene,crossings) if 'intensity' in scene else []
     if 'intensity' in scene:
         extra.extend(paint_bar_recovery.detect(scene,crossings+extra))
+        extra.extend(paint_fullrow.detect(scene,crossings+extra))
+        paint_pattern.identify(scene,crossings+extra)
+        additions,patterns=paint_pattern.search(scene,crossings+extra,scene.get('mapped_curb',shapely.Polygon()))
+        extra.extend(additions)
     conflicts=paint_residual_crossings.competing(lines,extra)
     if conflicts:
         # Re-measure from the pixels before constructing tracks. A former lane
@@ -127,11 +138,20 @@ def infer(scene, as_of):
         # Additional shapes can explain a residual, never establish lane use.
         entities.extend(paint_limit_recovery.recover(scene,entities,traces))
         entities.extend(paint_arrow_recovery.recover(scene,entities,ops))
+        paint_pattern.identify(scene,entities)
+        revised=paint_endfill.refine(scene,entities)
+        entities=[revised.get(e['id'],e) for e in entities]
+        skewed=paint_skew.refine(scene,entities)
+        entities=[skewed.get(e['id'],e) for e in entities]
+        longer=paint_bar_ends.refine(scene,entities)
+        entities=[longer.get(e['id'],e) for e in entities]
     checks,masks=paint_verify.review(scene,entities,as_of)
     if 'search_only' in scene:
         masks['search_only']=scene['search_only']
         checks['search_only_ft2']=scene['roads']['search_only_ft2']
-    quarantined={'isolated_stroke','arrow_recovery','limit_recovery'}
+    # A length change must not imply an extra permitted movement.
+    quarantined={'isolated_stroke','arrow_recovery','limit_recovery','observed_endfill',
+                 'observed_bar_endfill','measured_skew_extension','whole_row_recovery','measured_pattern_fill'}
     context=[e for e in entities if not quarantined.intersection(e.get('flags',[]))]
     flow=paint_flow.resolve(scene,traces,movement,context)
     if 'intensity' in scene:
@@ -150,7 +170,7 @@ def infer(scene, as_of):
         directions=paint_direction.analyze(scene,context,flow)
         for k,arm in flow.items():arm['directions']=directions[k]
     return dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
-                movement=movement,flow=flow,competing_line_fits=conflicts),masks
+                movement=movement,flow=flow,patterns=patterns,competing_line_fits=conflicts),masks
 
 
 def run_one(scene, root, out, as_of, version, ground):
@@ -164,6 +184,10 @@ def run_one(scene, root, out, as_of, version, ground):
                      scene['registration'],road,ground])
     folder=out/'cache'/revision
     if not folder.exists():
+        # Use the original municipal curb, never a clipped analysis boundary.
+        frame=paint_roads._grid(scene)[2].buffer(105,join_style='mitre')
+        layers,_,_=paint_roads._load(root/'roads',frame)
+        scene['mapped_curb']=layers.get('curb',shapely.Polygon())
         result,masks=infer(scene,as_of)
         result.update(id=scene['id'],center=scene['center'],arms=scene['arms'],roads=road,
                       source=scene['source'],registration=scene['registration'],ground=ground,
@@ -270,8 +294,10 @@ def run(args):
     ground_counts=Counter(((r['ground'] or {}).get('arms',{}).get(a['id'],{}).get('status','not_available'))
                           for r in runs.values() for a in r['arms'])
     intervals=paint_intervals.collection(runs)
+    suggested=paint_pattern.inference(runs)
     # Keep operating intervals in a sidecar, outside the paint exchange set.
-    summary=dict(lane_intervals=dict(polygons=len(intervals['features']),digest=digest(intervals),
+    summary=dict(patterns=paint_pattern.totals(runs),inferred_digest=digest(suggested),
+        lane_intervals=dict(polygons=len(intervals['features']),digest=digest(intervals),
                  exporter=file_digest(HERE/'paint_intervals.py')),approaches_with_candidates=len(evaluated_arms & candidate_arms),ground_counts=dict(ground_counts),
         requested=len(keys),processed=len(runs),failed=failed,
         graph_junctions=sum(n['kind']=='junction' for n in graph['nodes'].values()),
@@ -312,12 +338,14 @@ def run(args):
                 draft.mkdir()
                 summary['cad']=paint_export.write(records,draft)
                 atomic_json(draft/'lane-intervals.geojson',intervals)
+                atomic_json(draft/'inferred-slots.geojson',suggested)
                 atomic_json(draft/'connections.json',connections)
                 atomic_json(draft/'summary.json',summary)
                 draft.rename(target)
         else:
             summary['cad']=paint_export.verify(records,target)
-            require(digest(parse((target/'lane-intervals.geojson').read_bytes()))==digest(intervals) and
+            require(digest(parse((target/'inferred-slots.geojson').read_bytes()))==digest(suggested) and
+                    digest(parse((target/'lane-intervals.geojson').read_bytes()))==digest(intervals) and
                     parse((target/'connections.json').read_bytes())==connections and
                     parse((target/'summary.json').read_bytes())==summary,'Changed batch')
     log=dict(batch=stamp if records else None,wall_seconds=round(perf_counter()-started,3),
