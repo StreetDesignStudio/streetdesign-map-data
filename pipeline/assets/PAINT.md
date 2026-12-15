@@ -217,3 +217,17 @@ the shared fit ID, prior ID, station index, pitch and end exception count.
 An unchanged slot or an inferred footprint does not become an observation.
 Recompute all independent image screens on the delivered polygons. A joint
 fit remains unresolved or contradicted and cannot authorize release.
+
+Optional drafting templates are a separate product.
+
+    python3 paint_row_blocks.py PRIVATE_BATCH NEW_TEMPLATES.dxf
+
+This creates one editable definition per fitted row with at least three
+eligible positions. Its single closed Layer 0 polyline has normal width
+and skewed ends. All inserts have the same orientation, cut lengths and
+normal pitch within that row. Keep observed slot numbers, including jumps.
+Exclude individual ends, deviations over one 0.4 ft cell, road conflicts
+and overlap with other paint. Do not interpret the template drawing as a
+complete inventory. Each insert has the source candidate ID in SDS_MAP
+XDATA. The drawing is a replacement option for drafting selected bars.
+Never concatenate it with the measured inventory or publish it.
