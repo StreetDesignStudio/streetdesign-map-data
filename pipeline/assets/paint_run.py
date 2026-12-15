@@ -32,6 +32,7 @@ import paint_direction
 import paint_bar_recovery
 import paint_pattern
 import paint_joint
+import paint_transverse_finish
 import paint_endfill
 import paint_skew
 import paint_bar_ends
@@ -49,6 +50,7 @@ HERE=Path(__file__).parent
 MODULES=('engineering','paint_movements','paint_scene','paint_crossings','paint_lines','paint_arrows','paint_roads','paint_reach',
          'paint_thin','paint_storage','paint_carriageway','paint_sides',
          'paint_arrow_recovery','paint_limit_recovery','paint_transverse_evidence',
+         'paint_stop_search','paint_stop_legend','paint_curb_ties','paint_transverse_finish',
          'paint_pattern','paint_joint','paint_row_datum','paint_row_completion','paint_stop_context',
          'paint_skew','paint_endfill','paint_bar_ends','paint_row_fit','paint_fullrow',
          'paint_fit','paint_bar_recovery','paint_direction','paint_flow','paint_limits','paint_tracks','paint_residual_crossings','paint_verify','paint_run','engineering_controls','engineering_arrows')
@@ -174,7 +176,9 @@ def infer(scene, as_of):
         for k,arm in flow.items():arm['directions']=directions[k]
     record=dict(entities=entities,operations=ops,checks=checks,calibration=calibration,
                 movement=movement,flow=flow,patterns=patterns,competing_line_fits=conflicts)
-    if 'intensity' in scene:return paint_joint.refine(scene,record,as_of)
+    if 'intensity' in scene:
+        record,masks=paint_joint.refine(scene,record,as_of)
+        return paint_transverse_finish.refine(scene,record,as_of,masks)
     return record,masks
 
 
@@ -302,7 +306,8 @@ def run(args):
     intervals=paint_intervals.collection(runs)
     suggested=paint_joint.inference(runs)
     # Keep operating intervals in a sidecar, outside the paint exchange set.
-    summary=dict(patterns=paint_pattern.totals(runs),joint=paint_joint.totals(runs),inferred_digest=digest(suggested),
+    summary=dict(patterns=paint_pattern.totals(runs),joint=paint_joint.totals(runs),
+        transverse=paint_transverse_finish.totals(runs),inferred_digest=digest(suggested),
         lane_intervals=dict(polygons=len(intervals['features']),digest=digest(intervals),
                  exporter=file_digest(HERE/'paint_intervals.py')),approaches_with_candidates=len(evaluated_arms & candidate_arms),ground_counts=dict(ground_counts),
         requested=len(keys),processed=len(runs),failed=failed,
@@ -339,11 +344,12 @@ def run(args):
     stamp=digest([file_digest(HERE/'paint_inferred_bars.py'),summary,connections,file_digest(HERE/'paint_export.py'),file_digest(HERE/'paint_cadence.py')])
     target=out/stamp
     if records:
+        exchange=paint_transverse_finish.pieces(records)
         if not target.exists():
             with TemporaryDirectory(dir=out) as tmp:
                 draft=Path(tmp)/'export'
                 draft.mkdir()
-                summary['cad']=paint_export.write(records,draft)
+                summary['cad']=paint_export.write(exchange,draft)
                 summary['inferred_cad']=paint_inferred_bars.write(runs,draft)
                 atomic_json(draft/'lane-intervals.geojson',intervals)
                 atomic_json(draft/'inferred-slots.geojson',suggested)
@@ -351,7 +357,7 @@ def run(args):
                 atomic_json(draft/'summary.json',summary)
                 draft.rename(target)
         else:
-            summary['cad']=paint_export.verify(records,target)
+            summary['cad']=paint_export.verify(exchange,target)
             summary['inferred_cad']=paint_inferred_bars.verify(runs,target)
             require(digest(parse((target/'inferred-slots.geojson').read_bytes()))==digest(suggested) and
                     digest(parse((target/'lane-intervals.geojson').read_bytes()))==digest(intervals) and
