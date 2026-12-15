@@ -139,6 +139,28 @@ def adjacent_patterns(graph, prior):
     return result
 
 
+def pattern_review(row,styles):
+    """Only compare a single, reciprocal point link. A match grants no credit."""
+    if not row.get('stroke_profile'):
+        return None
+    ids=row['agency_ids']
+    if row['point_test']!='one_point_in_hull' or len(ids)!=1:
+        return 'crossing_link_unresolved'
+    pattern=styles.get(str(ids[0]),{}).get('pattern')
+    layout=row['stroke_profile']['layout']
+    if pattern not in {'Standard','Continental','Ladder'} or layout=='unresolved':
+        return 'crossing_pattern_unresolved'
+    if layout=='bars_only' and pattern=='Standard':
+        return 'bars_vs_standard'
+    if layout=='bars_only' and pattern=='Ladder':
+        return 'ladder_edges_unseen'
+    if layout=='pair_only' and pattern in {'Continental','Ladder'}:
+        return 'crossing_bars_unseen'
+    if (layout,pattern) in {('bars_only','Continental'),('pair_only','Standard')}:
+        return 'compatible_layout_only'
+    return 'crossing_pattern_unresolved'
+
+
 def interpret(t, control, prior, lines, arrows, crossings, styles, changes, shared, refs):
     kind=t['kind']
     model=prior['model']
@@ -175,6 +197,8 @@ def interpret(t, control, prior, lines, arrows, crossings, styles, changes, shar
                 flags.add('missing_from_comparison')
             if row['point_basis']:
                 flags.add('measure_footprint')
+            if row.get('pattern_review') not in (None,'compatible_layout_only'):
+                flags.add(row['pattern_review'])
             related.append(row)
     if kind in ('centerline','lane_line','arrow','hatching','bike_paint','bus_paint'):
         flags.update(lines['flags'])
@@ -187,6 +211,7 @@ def interpret(t, control, prior, lines, arrows, crossings, styles, changes, shar
             flags.add('different_crossing_types_at_site')
     # Separate sources of information, not an uncalibrated average. No release score.
     priority='reconcile' if flags.intersection({
+        'bars_vs_standard','ladder_edges_unseen','crossing_bars_unseen',
         'control_disagreement_or_separate_movement','missing_from_comparison',
         'changed_control_hypothesis','old_detection_without_current_candidate','inspect_stopping_location',
         'check_yield_approach_conflict','inspect_yield_movement','arrow_direction_changed',
@@ -236,6 +261,13 @@ def site_context(keys,crossings,styles):
 
 
 def assemble(cache,run,graph,tasks,refs,crossings,styles):
+    comparisons=Counter()
+    for row in crossings['records'].values():
+        if row['kind']=='crosswalk':
+            outcome=pattern_review(row,styles)
+            if outcome:
+                row['pattern_review']=outcome
+                comparisons[outcome]+=1
     reports=engineering_prior.load(cache)
     prior,old=engineering_prior.bind(graph,reports)
     control=engineering_controls.audit(cache,run,graph)
@@ -271,6 +303,7 @@ def assemble(cache,run,graph,tasks,refs,crossings,styles):
         width_conflicts=sum(bool(v['model'] and v['model']['width_residual_ft']<0) for v in prior.values()),
         patterns=len(lines),three_hits=sum(bool(v['continuous_ids']) for v in lines.values()),
         membership_changes=sum('section_membership_change' in v['flags'] for v in lines.values()),
+        crossing_layouts=dict(comparisons),
         styles=dict(Counter(v['pattern'] for v in styles.values() if v['pattern'])),
         comparison_paths=dict(Counter(v['state'] for v in paths.values())),
         arrows=len(arrows),drawn=sum(v['fit'] is not None for v in arrows.values()),
