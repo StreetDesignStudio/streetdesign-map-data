@@ -349,9 +349,9 @@ def _line_entity(f,ln,family,pattern):
                    two_sided_fraction=round(float(ln['dual']),3))
 
 
-def _arm(f):
+def _arm(f,faces=None):
     bars,bed = _bars(f)
-    edges,limit = ((),None) if f.local else _stripes(f,bed)
+    edges,limit = (faces,None) if faces else (((),None) if f.local else _stripes(f,bed))
     pattern = ('bars_and_paired_edges' if edges else 'repeated_bars') if bars else 'paired_edges'
     result=[]
     if bars:
@@ -383,11 +383,55 @@ def _arm(f):
             scale = np.hypot(1,m)
             result.append(_entity(f,'crosswalk_bar',coords,w/scale,np.mean(spans)*scale,bar,pattern,
                         pitch_ft=round(float(pitch),3),pitch_samples=len(regular)))
+    if faces:return result
     for edge in edges:
         result.append(_line_entity(f,edge,'crosswalk_edge',pattern))
     if limit:
         result.append(_line_entity(f,limit,'limit_line','inbound_transverse'))
     return result
+
+
+def _edge_retry(scene,arm,items):
+    """An edge pair alone cannot rule out interior bars. Keep original edges.
+
+    Re-scan for repeated paint, clipping against *measured* inner faces in
+    each rotated frame. A trial alone cannot create a stroke. Every retained
+    bar needs a second, spatially coincident fit at another bearing.
+    """
+    edges=[e for e in items if e['family']=='crosswalk_edge']
+    if len(edges)!=2 or any(e['family']=='crosswalk_bar' for e in items):return []
+    trials=[]
+    for delta in (-3,3,-6,6):
+        f=_Frame(scene,dict(arm,outbound_deg=arm['outbound_deg']+delta))
+        faces=[]
+        for edge,index in zip(edges,(2,0)):
+            points=np.array(edge['geometry']['coordinates'][0][index:index+2])-f.center
+            q,s=points@f.v,points@f.u
+            if abs(q[1]-q[0])<5:break
+            m=(s[1]-s[0])/(q[1]-q[0])
+            faces.append(dict(s=s[0]-m*q[0],m=m,width=0.,bounds=sorted(q)))
+        if len(faces)!=2:continue
+        bars=[]
+        for bar in _arm(f,faces):
+            ctr=np.mean(bar['geometry']['coordinates'][0][:-1],axis=0)-f.center
+            q,s=ctr@f.v,ctr@f.u
+            lo,hi=[face['s']+face['m']*q for face in faces]
+            if any(q<e['bounds'][0]-1. or q>e['bounds'][1]+1. for e in faces):continue
+            if abs(s-.5*(lo+hi))>2 or bar['length_ft']<.65*(hi-lo):continue
+            bars.append(bar)
+        if len(bars)>=5:trials.append((delta,bars))
+    candidates=[]
+    for delta,bars in trials:
+        for other,rows in trials:
+            if abs(delta-other)<3 or abs(bars[0]['pitch_ft']-rows[0]['pitch_ft'])>.7:continue
+            dist=np.linalg.norm(_bar_centers(bars)[:,None,:]-_bar_centers(rows)[None,:,:],axis=2)
+            stable=[bar for bar,row in zip(bars,dist) if min(row)<1.7]
+            if len(stable)<5:continue
+            candidates.append((len(stable),np.mean([b['confidence'] for b in stable]),delta,stable))
+    if not candidates:return []
+    _,_,delta,bars=max(candidates,key=lambda x:x[:2])
+    for bar in bars:bar.update(search_rotation_deg=delta,flags=['paired_edge_retry'])
+    return bars
 
 
 def detect(scene):
@@ -403,6 +447,8 @@ def detect(scene):
     unmatched=[]
     for arm in scene['arms']:
         items=_arm(_Frame(scene,arm))
+        retry=_edge_retry(scene,arm,items)
+        if retry and _distinct(retry,result):items.extend(retry)
         if items and not _distinct(items,result):
             continue
         result.extend(items)

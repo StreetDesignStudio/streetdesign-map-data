@@ -62,26 +62,29 @@ def render(pdf,scene,before,after,index,total):
             if changed:shape(points,x,'#301902',3.4,closed)
             shape(points,x,color if changed else '#00CFEC',1.6 if changed else .78,closed,.68 if changed else 0)
     tile(scene['aerial'][:,:,::-1],994)
-    hues={'inbound':'#42F7CA','outbound':'#45BFFF','conflict':'#FA7198','unknown':'#C9AFFB'}
-    shown=0;directed=0
+    hues={'ridge':'#28FFE5','fit':'#FFBD37','partial':'#CAACFF'}
+    shown=0;paired=0
     for a in after['arms']:
         b=np.radians(a['outbound_deg']);u,v=np.sin(b),np.cos(b)
         def pt(s,t):return scene['center'][0]+s*u+t*v,scene['center'][1]+s*v-t*u
         for t in after['flow'][a['id']]['tracks']:
             for strip in strips(t):
                 shown+=1
-                directed+=t['direction'] in ('inbound','outbound')
+                evidence=next((r['evidence'] for r in t.get('sides',[]) if r['start_ft']<=strip[0][0]
+                        and r['end_ft']>=strip[-1][0]),{})
+                level='ridge' if evidence.get('paired_ridge') else 'fit' if evidence.get('paired_fit') else 'partial'
+                paired+=(strip[-1][0]-strip[0][0]) if level=='ridge' else 0
                 xy=[pt(s,q-w/2) for s,q,w in strip]+[pt(s,q+w/2) for s,q,w in strip[::-1]]
-                shape(xy,994,hues[t['direction']],.85,True,.38)
+                shape(xy,994,hues[level],.78,True,.54)
     for x,col,name in [(30,'#00CFEC','Retained strokes'),(222,'#FF7288','Removed candidates'),
-            (512,'#FFBC17','Added candidates'),(994,hues['inbound'],'Incoming cue'),
-            (1127,hues['unknown'],'Unknown'),(1240,hues['outbound'],'Outgoing cue'),(1371,hues['conflict'],'Conflict')]:
+            (512,'#FFBC17','Added candidates'),(994,hues['ridge'],'Two aerial ridges'),
+            (1167,hues['fit'],'Two fitted sides'),(1320,hues['partial'],'Tentative sides')]:
         rect(x,171,15,10,col);text(x+21,170,name,10,True)
     for x,title,detail,sub in [
-        (30,'Prior fit',f"{len(before['entities'])} strokes. {len(lost)} removed.",'Sensor date   '+scene['source']['intensity']['date']),
+        (30,'Prior fit','Withheld because the road boundary failed.' if before.get('held') else f"{len(before['entities'])} strokes. {len(lost)} removed.",'Sensor date   '+scene['source']['intensity']['date']),
         (512,'Revised fit',f"{len(after['entities'])} strokes. {len(new)} added. All held for verification.",'Positions come from measured image returns. Colors indicate change.'),
-        (994,'Possible lane space',f'{shown} sections between paired markings. {directed} have a direction cue.',
-        'Gaps are left open. These observations do not establish complete lanes.')]:
+        (994,'Possible lane space',f'{shown} measured sections. Both sides have aerial ridge support over {paired} ft.',
+        'Section lengths are summed across lanes. Color describes evidence only.')]:
         text(x,130,title,14,True);text(x,110,detail,11);text(x,93,sub,10,False,'#47616C')
     rect(30,66,1428,.8,'#C6D4D9')
     text(30,42,'USGS 3DEP     /     USDA NAIP '+scene['source']['aerial']['date']+'     /     City of Los Angeles     /     © OpenStreetMap contributors, ODbL 1.0',10)

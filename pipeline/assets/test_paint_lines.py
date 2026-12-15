@@ -132,5 +132,23 @@ class PaintLines(unittest.TestCase):
         self.assertFalse(detect(data,[])[0])
 
 
+class ObliqueDashes(unittest.TestCase):
+    def test_bearing_from_paint(self):
+        data,s,t,mark=scene(17)
+        for start in (29,69,109):mark(-12+.123*s,start,start+10)
+        lines,_=detect(data,[])
+        self.assertEqual(len(lines),3)
+        self.assertTrue(all(e['pattern']=='broken' and 'oblique_dash_chain' in e['flags']
+                            and e['length_ft']<12 for e in lines))
+
+    def test_no_links_across_missing_data_or_lateral_step(self):
+        for step in [True,False]:
+            data,s,t,mark=scene()
+            for start in (29,69):
+                mark((start-29)*.125 if step else -12+.125*s,start,start+10)
+            if not step:data['valid'][(s>45)&(s<52)]=False
+            self.assertFalse(detect(data,[])[0])
+
+
 if __name__=='__main__':
     unittest.main()

@@ -60,3 +60,49 @@ python3 paint_plates.py "$GRAPH" "$PRIVATE" "$PRIVATE/changes.pdf" --grids "$GRI
 ```
 
 The comparison pages require identical sensor receipts. A mark highlighted as new is a detector change on the same imagery. Historical observations require separate current evidence.
+
+## Local stripe support and transfer evaluation
+
+The interval exporter splits a provisional track whenever its two observed
+boundary identities or aerial evidence change. Each side lists actual stroke
+IDs. A segment with different endpoint sources is excluded. The
+`paired_ridge` field requires continuous narrow-ridge support on both sides,
+including each visible component of a double stripe. The `paired_fit` field
+means both source strokes passed the original fit screen. These attributes
+can differ. Neither establishes width accuracy, paint color or traffic use.
+Aerial intensity is measured at native spacing with a fixed scene registration.
+Use `paint_thin.shift_test` for a displacement control. Shifted positions can
+hit neighboring paint and are unsuitable for estimating false-positive rates.
+
+Where near curb cuts fail, the producer tests consecutive measured cuts farther
+out. Partial masks retain paired sections. Connected texture searches outside
+them and interior searches with stripe pairs on multiple arms have separate
+`search_only` pixels in coverage.npz. Any candidate touching those pixels
+remains unresolved or contradicted and leaves residual checks open.
+The summary's search_only_ft2 is included in pavement_ft2, which is the total
+screened footprint. Do not use this area as an estimate of paved surface.
+An entry in scenes_without_curb_pairs carries no reconstructed curb footprint.
+Track and separator hypotheses, unsupported storage lengths and partial tapers
+remain private. A rotation retry inside a measured crosswalk pair can retain
+coincident repeated bars clipped to the two inside faces. Do not assume the
+remaining interior is blank. The code fits existing conditions only.
+
+Freeze input hashes and use readers who have not seen the fit. At 100 ft
+outward mark individual longitudinal centers crossing the cut, including
+visible separated components and omitting actual dash gaps. A reader file
+maps panel IDs to lists of [local x pixel, "clear" or "possible"]. Use null
+for an obscured panel. The panel manifest maps ids to ordered arm lists and
+keys to per-scene intensity sha256, panel number and ordered bearings.
+The scorer keeps missed readable marks when a scene fails. It separates
+disputed detections and tests both edges of the delivered intervals.
+Four pixels (1.6 ft) and two pixels (0.8 ft) are image comparison gates.
+No survey tolerance, general precision, lane-use or release claim follows.
+
+```sh
+python3 paint_transect.py "$PRIVATE/output" panels.json reader-a.json reader-b.json
+```
+
+For additional paired reference batches pass `--additional` to paint_plates.py.
+For a recorded boundary failure pass `--receipts` with a mapping from junction
+ID to reason and hashes in intensity, aerial order. Record the prior failed
+attempt and compare only identical imagery. All geometry remains private.

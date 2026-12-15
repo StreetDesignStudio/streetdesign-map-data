@@ -195,6 +195,57 @@ def _repeat(traces,im,usable,d,t):
             yield _guide(chain)
 
 
+def _skew(traces,guides,im,usable,d,t):
+    """Rescue orphan dashes aligned to one another but skew to the network bearing.
+
+    The two local headings must agree with the chord across the blank space.
+    Reject an apparent jump by a step or diagonal across another marking. Use
+    only unclaimed, high-contrast traces. Never draw the intervening chord.
+    """
+    taken={id(r) for g in guides for r in g['strokes']}
+    pool=[]
+    for tr in traces:
+        st=tr['st'];span,delta=st[-1]-st[0]
+        if id(tr) in taken or not 6<=span<14 or tr['support']<.86 or tr['contrast']<.24:
+            continue
+        slope=delta/span
+        if abs(slope)>.29 or np.max(abs(st[:,1]-st[0,1]-slope*(st[:,0]-st[0,0])))>.48:
+            continue
+        pool.append((tr,span,slope))
+    # Form chains only if each endpoint has one plausible continuation.
+    edges=[];incoming={};outgoing={}
+    for i,(a,l,sa) in enumerate(pool):
+        for j in range(i+1,len(pool)):
+            b,m,sb=pool[j]
+            start,end=a['st'][-1],b['st'][0]
+            gap,shift=end-start
+            if gap>41:break
+            if gap<7 or abs(m-l)>max(2,.3*l) or abs(a['width']-b['width'])>.55:continue
+            if abs(shift)<=.48+.03*gap:continue
+            bearing=shift/gap
+            if max(abs(sa-bearing),abs(sb-bearing))>.059 or abs(sa-sb)>.079:continue
+            rr=np.arange(int(round(start[0]/d))+1,int(round(end[0]/d)))
+            cc=np.rint((start[1]+(rr*d-start[0])*bearing-t[0])/d).astype(int)
+            if not usable[rr,cc].all():continue
+            bg=np.percentile(im[rr[:,None],np.clip(cc[:,None]+np.arange(-5,6),0,len(t)-1)],25,axis=1)
+            if np.mean(im[rr,cc]-bg>.14)>.25:continue
+            edges.append((i,j,gap))
+            incoming[j]=incoming.get(j,0)+1
+            outgoing[i]=outgoing.get(i,0)+1
+    links={i:(j,gap) for i,j,gap in edges if incoming[j]==outgoing[i]==1}
+    consumed=set()
+    for i in sorted(links):
+        if i in consumed:continue
+        chain=[pool[i][0]]
+        prev_gap=None
+        while i in links:
+            j,gap=links[i]
+            if prev_gap is not None and abs(gap-prev_gap)>.30*prev_gap:break
+            chain.append(pool[j][0]);consumed.add(j)
+            i=j;prev_gap=gap
+        yield dict(_guide(chain),skew=True)
+
+
 def _overlap(a,b):
     lower=max(a[0,0],b[0,0])
     upper=min(a[-1,0],b[-1,0])
@@ -355,6 +406,7 @@ def detect(scene,crossings):
         s,t,im,usable,world=_strip(scene,arm,crossings)
         traces=_traces(s,t,im,usable,d)
         guides=list(_repeat(traces,im,usable,d,t))
+        guides+=list(_skew(traces,guides,im,usable,d,t))
         boundaries=list(_boundary(guides))
         hatchsets=[]
         def stroke(family,group,st,width,score,**kwargs):
@@ -388,6 +440,7 @@ def detect(scene,crossings):
                 strokes=g['strokes']
                 for ix,r in enumerate(strokes):
                     flags=['sensor_width_only']
+                    if g.get('skew'):flags.append('oblique_dash_chain')
                     if g['pattern']=='broken' and len(strokes)==2:
                         flags.append('single_gap_only')
                     if r['support']<.85:

@@ -396,6 +396,45 @@ def _edges(road,curb,view,center):
     return islands,returns
 
 
+def _far_components(profiles):
+    """A wide junction can hide the near cross-sections inside curb returns.
+
+    Require five consecutive pairs of curb faces spanning at least 20 ft
+    on one connected surface. Reject discontinuities and width steps.
+    """
+    found=set()
+    for rows in profiles.values():
+        for i in range(4,len(rows)):
+            window=rows[i-4:i+1]
+            if window[0][0]['station_ft']<65 or window[-1][0]['station_ft']>155:continue
+            if window[0][0]['station_ft']>125:continue
+            if any(b['station_ft']-a['station_ft']!=5 or
+                max(abs(a[k]-b[k]) for k in ('left_ft','right_ft'))>4
+                for (a,_),(b,_) in zip(window,window[1:])):continue
+            found.update(set.intersection(*(ids for _,ids in window)))
+    return found
+
+
+def _paired_only(scene,profiles,selected,road):
+    """Clip a leaky polygon to adjacent observed curb pairs. No end extensions."""
+    pieces=[]
+    for arm in scene['arms']:
+        b=math.radians(arm['outbound_deg'])
+        u,v=math.sin(b),math.cos(b)
+        x,y=scene['center']
+        def pt(s,t):return x+s*u+t*v,y+s*v-t*u
+        rows=profiles[arm['id']]
+        for (a,ia),(brow,ib) in zip(rows,rows[1:]):
+            start,end=a['station_ft'],brow['station_ft']
+            if end-start!=5 or ia!=ib or not ia<=selected:continue
+            l,r=a['intervals_ft'],brow['intervals_ft']
+            if len(l)!=len(r):continue
+            for (i,j),(k,m) in zip(l,r):
+                if max(abs(i-k),abs(j-m))>4:continue
+                pieces.append(sh.Polygon([pt(start,i),pt(start,j),pt(end,m),pt(end,k)]))
+    return sh.union_all(pieces).intersection(road)
+
+
 def _solve(scene, layers, land, sources):
     x,y,view = _grid(scene)
     frame = view.buffer(105,join_style='mitre')
@@ -415,29 +454,35 @@ def _solve(scene, layers, land, sources):
             count = sum(65<=r['station_ft']<=125 and component in indices for r,indices in rows)
             if count>=3:
                 selected.add(component)
+    flags=[]
     if not selected:
-        return _empty(scene,'no_paired_edges',sources)
+        selected=_far_components(profiles)
+        if not selected:return _empty(scene,'no_paired_edges',sources)
+        flags.append('extended_curb_pair_search')
     surfaces_for_mask = [surfaces[i] for i in sorted(selected)]
     road = sh.union_all(surfaces_for_mask)
     # Open-ended fragments can bound several cuts while letting both shoulders
     # join the road outside those cuts. Abstain on a flooded neighborhood.
     if road.intersection(view).area>.75*view.area:
         return _empty(scene,'unbounded_road_surface',sources)
-    flags = []
     # Do not allow a broken curb network to flood the scene or create a width
     # from parcel lines alone. Remove unsupported frontage from the search area.
     boundary = road.boundary.intersection(view)
     missing = boundary.difference(curb.buffer(.12,quad_segs=2))
     fraction = 1-missing.length/max(.001,boundary.length)
-    if boundary.length<25 or fraction<.55:
-        return _empty(scene,'insufficient_curb_coverage',sources)
-    if missing.length>1:
+    if boundary.length<25:return _empty(scene,'insufficient_curb_coverage',sources)
+    if fraction<.55:
+        road=_paired_only(scene,profiles,selected,road)
+        if road.intersection(view).area<200:return _empty(scene,'insufficient_curb_coverage',sources)
+        flags.extend(['partial_curb_coverage','paired_cuts_only'])
+    elif missing.length>1:
         flags.append('partial_curb_coverage')
         road = road.difference(missing.buffer(12))
     if not land.covers(view):
         flags.append('municipal_boundary')
         road = road.intersection(land)
-    islands,returns = _edges(road,curb,view,center)
+    # Artificial clips at the last measured cut are never curb returns.
+    islands,returns = ([],[]) if 'paired_cuts_only' in flags else _edges(road,curb,view,center)
     clipped = sh.union_all(_surfaces(road.intersection(view)))
     if clipped.is_empty:
         return _empty(scene,'no_supported_area',sources)

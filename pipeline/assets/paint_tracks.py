@@ -141,7 +141,7 @@ def _summarize(chain,key,sections):
     if any(_open(sections,s,t-w/2,t+w/2) is None for s,t,w,_,_ in chain):
         flags.append('incomplete_section_support')
     return dict(id=key,groups=list(dict.fromkeys(g for r in chain for g in r[3])),
-        station_ft=[chain[0][0],chain[-1][0]],samples=samples,intervals_ft=intervals,
+        sample_groups=[list(r[3]) for r in chain],station_ft=[chain[0][0],chain[-1][0]],samples=samples,intervals_ft=intervals,
         offset_ft=round(median(r[1] for r in body),3),width_ft=round(median(r[2] for r in body),3),
         observed_band_ft=observed,flags=flags,status='candidate',release_authorized=False)
 
